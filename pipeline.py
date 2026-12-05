@@ -27,3 +27,20 @@ class PipelineConfig:
 
 
 class Pipeline:
+    def __init__(self, cfg: PipelineConfig):
+        self.cfg = cfg
+        cfg.out_dir.mkdir(parents=True, exist_ok=True)
+        self.detector = det.Detector(cfg.detector or det.DetectorConfig())
+        self.rooms = None
+        if cfg.room_model and cfg.room_model.lower() != "none":
+            try:
+                self.rooms = scene.RoomClassifier(cfg.room_model)
+            except Exception as exc:  # no network or model cache: fall back to object cues
+                log.warning("Room model unavailable (%s); using object cues only", exc)
+        self.room: Optional[str] = None
+        self.room_conf: Optional[float] = None
+        self.last_scene_t = -1e9
+        self.writer: Optional[cv2.VideoWriter] = None
+        self.segment_started = 0.0
+        self.events = open(cfg.out_dir / "events.jsonl", "a", encoding="utf-8")
+        self.last_kinds: frozenset = frozenset()
