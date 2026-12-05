@@ -53,3 +53,7 @@ class SummarizeTests(unittest.TestCase):
 class ConfigTests(unittest.TestCase):
     def setUp(self):
         self._saved = dict(os.environ)
+
+    def tearDown(self):
+        os.environ.clear()
+        os.environ.update(self._saved)
