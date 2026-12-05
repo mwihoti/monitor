@@ -1,0 +1,13 @@
+"""Tests for logic that does not need a model or a camera. Run: python -m unittest discover tests"""
+import os
+import sys
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import annotate  # noqa: E402
+import config  # noqa: E402
+import detector as det  # noqa: E402
+import scene  # noqa: E402
