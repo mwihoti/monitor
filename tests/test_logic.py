@@ -79,3 +79,6 @@ class ConfigTests(unittest.TestCase):
         os.environ.pop("CAMERA_HOST", None)
         with self.assertRaises(RuntimeError):
             config.camera_url()
+
+
+class AnnotateTests(unittest.TestCase):
