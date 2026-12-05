@@ -30,3 +30,6 @@ class RoomHintTests(unittest.TestCase):
 
     def test_toilet_and_sink_means_bathroom(self):
         self.assertEqual(scene.room_from_objects({"toilet": 1, "sink": 1}), "bathroom")
+
+    def test_no_clear_hint_returns_none(self):
+        self.assertIsNone(scene.room_from_objects({"cup": 2}))
