@@ -55,3 +55,9 @@ class RoomClassifier:
             probs = (100.0 * img_emb @ self.text_emb.T).softmax(dim=-1)[0]
         idx = int(probs.argmax())
         return self.labels[idx], float(probs[idx])
+
+    def update(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
+        """Classify a frame and return the smoothed (label, confidence)."""
+        label, conf = self.classify(frame_bgr)
+        self.history.append(label)
+        return smooth(self.history), conf
