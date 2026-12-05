@@ -1,1 +1,2 @@
 opencv-python-headless>=4.9
+python-dotenv>=1.0
