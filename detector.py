@@ -36,3 +36,14 @@ class DetectorConfig:
 
 
 class Detector:
+    def __init__(self, cfg: DetectorConfig):
+        from ultralytics import YOLO, YOLOWorld
+
+        self.cfg = cfg
+        if cfg.backend == "yolo-world":
+            self.model = YOLOWorld(cfg.weights)
+            self.model.set_classes(cfg.vocab)
+        elif cfg.backend == "yolo11n":
+            self.model = YOLO(cfg.weights)
+        else:
+            raise ValueError(f"unknown backend: {cfg.backend}")
