@@ -39,3 +39,12 @@ def draw(frame: np.ndarray, dets: List[Detection], room: Optional[str] = None,
     if fps is not None:
         _banner(out, f"{fps:.1f} fps", 1)
     return out
+
+
+def _banner(img: np.ndarray, text: str, row: int) -> None:
+    scale, thickness = 0.8, 2
+    (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, thickness)
+    y0 = 10 + row * (th + base + 14)
+    cv2.rectangle(img, (10, y0), (10 + tw + 16, y0 + th + base + 12), (0, 0, 0), -1)
+    cv2.putText(img, text, (18, y0 + th + 6), cv2.FONT_HERSHEY_SIMPLEX,
+                scale, (255, 255, 255), thickness, cv2.LINE_AA)
