@@ -65,3 +65,31 @@ class Pipeline:
         rec = {"t": time.time(), "kind": kind, **data}
         self.events.write(json.dumps(rec) + "\n")
         self.events.flush()
+
+    def process(self, frame: np.ndarray, now: float, fps: Optional[float] = None) -> np.ndarray:
+        dets = self.detector.detect(frame)
+        counts = det.summarize(dets)
+
+        if now - self.last_scene_t >= self.cfg.scene_every:
+            self.last_scene_t = now
+            hint = scene.room_from_objects(counts)
+            if self.rooms is not None:
+                room, conf = self.rooms.update(frame)
+            else:
+                room, conf = hint, None
+            if room != self.room:
+                self._log_event("room", room=room, confidence=None if conf is None else round(conf, 3),
+                                hint=hint)
+            self.room, self.room_conf = room, conf
+
+        kinds = frozenset(counts)
+        if kinds != self.last_kinds:
+            self._log_event("objects", counts=counts)
+            self.last_kinds = kinds
+
+        drawn = annotate.draw(frame, dets, room=self.room or "unknown",
+                             room_conf=self.room_conf, fps=fps)
+        if self.writer is None or now - self.segment_started >= self.cfg.segment_seconds:
+            self._open_segment(drawn, now)
+        self.writer.write(drawn)
+        return drawn
