@@ -12,3 +12,13 @@ event log. Everything runs locally; no video leaves your network.
 - `output/events.jsonl`: one JSON line per change, such as `room` (the room label changed) and
   `objects` (the set of objects in view changed).
 
+## Setup
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env    # fill in the camera address and credentials
+```
+
+The first run downloads the detector and CLIP weights.
+
