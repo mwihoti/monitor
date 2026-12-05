@@ -47,3 +47,33 @@ class Detector:
             self.model = YOLO(cfg.weights)
         else:
             raise ValueError(f"unknown backend: {cfg.backend}")
+
+    def detect(self, frame: np.ndarray) -> List[Detection]:
+        """Run detection and tracking on one BGR frame."""
+        results = self.model.track(
+            frame,
+            persist=True,
+            tracker="bytetrack.yaml",
+            conf=self.cfg.conf,
+            imgsz=self.cfg.imgsz,
+            verbose=False,
+        )
+        out: List[Detection] = []
+        for r in results:
+            names = r.names
+            boxes = r.boxes
+            if boxes is None or len(boxes) == 0:
+                continue
+            ids = boxes.id.int().tolist() if boxes.id is not None else [None] * len(boxes)
+            for xyxy, conf, cls, tid in zip(
+                boxes.xyxy.tolist(), boxes.conf.tolist(), boxes.cls.int().tolist(), ids
+            ):
+                out.append(
+                    Detection(
+                        label=names[cls],
+                        conf=float(conf),
+                        box=tuple(int(v) for v in xyxy),
+                        track_id=tid,
+                    )
+                )
+        return out
