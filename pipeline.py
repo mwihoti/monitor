@@ -54,3 +54,9 @@ class Pipeline:
         self.segment_started = now
         self.segment_path = path
         log.info("Recording %s", path)
+
+    def _close_segment(self) -> None:
+        if self.writer is not None:
+            self.writer.release()
+            self.writer = None
+            log.info("Closed %s", self.segment_path)
