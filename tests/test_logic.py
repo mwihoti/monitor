@@ -45,3 +45,6 @@ class SummarizeTests(unittest.TestCase):
                 det.Detection("person", 0.8, (0, 0, 1, 1)),
                 det.Detection("chair", 0.7, (0, 0, 1, 1))]
         self.assertEqual(det.summarize(dets), {"chair": 2, "person": 1})
+
+    def test_empty(self):
+        self.assertEqual(det.summarize([]), {})
