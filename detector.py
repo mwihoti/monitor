@@ -1,0 +1,18 @@
+"""Object detection and tracking with Ultralytics.
+
+Two backends:
+- "yolo11n": COCO's 80 classes. Fastest; the default.
+- "yolo-world": open vocabulary. Set ROOM_VOCAB to any list of names.
+"""
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+import numpy as np
+
+DEFAULT_VOCAB = [
+    "person", "chair", "couch", "bed", "dining table", "table", "desk", "tv",
+    "laptop", "keyboard", "mouse", "cell phone", "book", "clock", "vase",
+    "potted plant", "lamp", "refrigerator", "oven", "sink", "toilet", "bottle",
+    "cup", "bowl", "backpack", "handbag", "suitcase", "cat", "dog", "teddy bear",
+    "pillow", "rug", "curtain", "window", "door", "shelf", "picture frame",
+]
