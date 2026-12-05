@@ -33,3 +33,7 @@ class RoomHintTests(unittest.TestCase):
 
     def test_no_clear_hint_returns_none(self):
         self.assertIsNone(scene.room_from_objects({"cup": 2}))
+
+    def test_pretty_strips_article(self):
+        self.assertEqual(scene.pretty("a living room"), "living room")
+        self.assertEqual(scene.pretty("an office"), "office")
