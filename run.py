@@ -43,7 +43,7 @@ def main() -> None:
     p.add_argument("--backend", default="yolo11n", choices=["yolo11n", "yolo-world"])
     p.add_argument("--weights", default=None, help="detector weights (defaults by backend)")
     p.add_argument("--conf", type=float, default=0.3)
-    p.add_argument("--room-model", default="openai/clip-vit-base-patch32",
+    p.add_argument("--room-model", default=config.room_model(),
                    help="CLIP model for room labels; 'none' uses object cues only")
     args = p.parse_args()
 
