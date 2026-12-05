@@ -87,7 +87,7 @@ class Pipeline:
             self._log_event("objects", counts=counts)
             self.last_kinds = kinds
 
-        drawn = annotate.draw(frame, dets, room=self.room or "unknown",
+        drawn = annotate.draw(frame, dets, room=scene.pretty(self.room or "unknown"),
                              room_conf=self.room_conf, fps=fps)
         if self.writer is None or now - self.segment_started >= self.cfg.segment_seconds:
             self._open_segment(drawn, now)
