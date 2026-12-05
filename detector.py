@@ -33,3 +33,6 @@ class DetectorConfig:
     conf: float = 0.3
     imgsz: int = 640
     vocab: List[str] = field(default_factory=lambda: list(DEFAULT_VOCAB))
+
+
+class Detector:
