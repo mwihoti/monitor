@@ -73,3 +73,19 @@ def smooth(history) -> str:
         if counts[lbl] == best:
             return lbl
     return history[-1]
+
+
+def room_from_objects(counts: dict) -> Optional[str]:
+    """Cheap cross-check: infer a room from detected objects, or None."""
+    hints = [
+        ({"bed"}, "bedroom"),
+        ({"toilet", "sink"}, "bathroom"),
+        ({"refrigerator", "oven"}, "kitchen"),
+        ({"dining table", "chair"}, "dining room"),
+        ({"couch", "tv"}, "living room"),
+        ({"laptop", "keyboard", "desk"}, "office"),
+    ]
+    for needed, room in hints:
+        if needed.issubset(counts):
+            return room
+    return None
