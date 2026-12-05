@@ -82,3 +82,5 @@ class ConfigTests(unittest.TestCase):
 
 
 class AnnotateTests(unittest.TestCase):
+    def test_color_is_stable(self):
+        self.assertEqual(annotate.color_for("chair"), annotate.color_for("chair"))
