@@ -74,3 +74,8 @@ class ConfigTests(unittest.TestCase):
 
     def test_redaction_leaves_plain_url(self):
         self.assertEqual(config.redacted("rtsp://10.0.0.5:554/"), "rtsp://10.0.0.5:554/")
+
+    def test_missing_host_raises(self):
+        os.environ.pop("CAMERA_HOST", None)
+        with self.assertRaises(RuntimeError):
+            config.camera_url()
