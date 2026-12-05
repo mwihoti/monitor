@@ -44,3 +44,13 @@ class Pipeline:
         self.segment_started = 0.0
         self.events = open(cfg.out_dir / "events.jsonl", "a", encoding="utf-8")
         self.last_kinds: frozenset = frozenset()
+
+    def _open_segment(self, frame: np.ndarray, now: float) -> None:
+        self._close_segment()
+        h, w = frame.shape[:2]
+        path = self.cfg.out_dir / f"room_{time.strftime('%Y%m%d_%H%M%S', time.localtime(now))}.mp4"
+        self.writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"),
+                                      self.cfg.fps, (w, h))
+        self.segment_started = now
+        self.segment_path = path
+        log.info("Recording %s", path)
