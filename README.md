@@ -43,3 +43,12 @@ The first run downloads the detector and CLIP weights.
 - `pipeline.py` ties the stages together and writes the video and events.
 - `config.py` builds the camera URL from `.env`. Credentials are never printed.
 
+## Tests
+
+```bash
+.venv/bin/python -m unittest discover tests
+```
+
+The tests cover the logic that needs no camera or model. Model-based behaviour is checked on
+recorded video.
+
