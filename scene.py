@@ -24,3 +24,20 @@ def pretty(label: str) -> str:
 
 
 class RoomClassifier:
+    def __init__(self, model_id: str = "openai/clip-vit-base-patch32",
+                 labels: Sequence[str] = ROOM_LABELS, window: int = 5):
+        import torch
+        from transformers import CLIPModel, CLIPProcessor
+
+        self.torch = torch
+        self.labels = list(labels)
+        self.model = CLIPModel.from_pretrained(model_id).eval()
+        self.processor = CLIPProcessor.from_pretrained(model_id)
+        with torch.no_grad():
+            inputs = self.processor(
+                text=[f"a photo of {lbl}" for lbl in self.labels],
+                return_tensors="pt", padding=True,
+            )
+            self.text_emb = self.model.get_text_features(**inputs)
+            self.text_emb = self.text_emb / self.text_emb.norm(dim=-1, keepdim=True)
+        self.history: deque = deque(maxlen=window)
