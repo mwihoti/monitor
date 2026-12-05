@@ -19,3 +19,6 @@ class SmoothTests(unittest.TestCase):
 
     def test_majority_wins(self):
         self.assertEqual(scene.smooth(["a kitchen", "a bedroom", "a kitchen"]), "a kitchen")
+
+    def test_tie_goes_to_most_recent(self):
+        self.assertEqual(scene.smooth(["a kitchen", "a bedroom"]), "a bedroom")
