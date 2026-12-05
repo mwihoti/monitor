@@ -93,3 +93,18 @@ class Pipeline:
             self._open_segment(drawn, now)
         self.writer.write(drawn)
         return drawn
+
+    def run(self, frames: Iterable[np.ndarray], max_seconds: Optional[float] = None) -> None:
+        start = time.time()
+        last = start
+        try:
+            for frame in frames:
+                now = time.time()
+                fps = 1.0 / max(now - last, 1e-6)
+                last = now
+                self.process(frame, now, fps=fps)
+                if max_seconds is not None and now - start >= max_seconds:
+                    break
+        finally:
+            self._close_segment()
+            self.events.close()
