@@ -21,3 +21,6 @@ def pretty(label: str) -> str:
         if label.startswith(article):
             return label[len(article):]
     return label
+
+
+class RoomClassifier:
