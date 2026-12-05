@@ -52,3 +52,7 @@ The first run downloads the detector and CLIP weights.
 The tests cover the logic that needs no camera or model. Model-based behaviour is checked on
 recorded video.
 
+## Privacy
+
+Credentials stay in `.env`, which is git-ignored. Output folders (`output/`, `snapshots/`) are
+also ignored, because they contain footage of people.
