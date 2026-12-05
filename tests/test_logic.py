@@ -92,3 +92,7 @@ class AnnotateTests(unittest.TestCase):
         self.assertEqual(out.shape, frame.shape)
         self.assertEqual(int(frame.sum()), 0)
         self.assertGreater(int(out.sum()), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
