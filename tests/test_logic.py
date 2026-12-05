@@ -62,3 +62,8 @@ class ConfigTests(unittest.TestCase):
         os.environ.update({"CAMERA_HOST": "10.0.0.5", "CAMERA_RTSP_PORT": "554",
                            "CAMERA_RTSP_PATH": "/", "CAMERA_USER": "", "CAMERA_PASSWORD": ""})
         self.assertEqual(config.camera_url(), "rtsp://10.0.0.5:554/")
+
+    def test_url_with_credentials(self):
+        os.environ.update({"CAMERA_HOST": "10.0.0.5", "CAMERA_RTSP_PORT": "554",
+                           "CAMERA_RTSP_PATH": "/live", "CAMERA_USER": "u", "CAMERA_PASSWORD": "p"})
+        self.assertEqual(config.camera_url(), "rtsp://u:p@10.0.0.5:554/live")
