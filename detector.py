@@ -77,3 +77,11 @@ class Detector:
                     )
                 )
         return out
+
+
+def summarize(dets: List[Detection]) -> dict:
+    """Count detections per label, e.g. {'person': 2, 'chair': 3}."""
+    counts: dict = {}
+    for d in dets:
+        counts[d.label] = counts.get(d.label, 0) + 1
+    return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
