@@ -84,3 +84,11 @@ class ConfigTests(unittest.TestCase):
 class AnnotateTests(unittest.TestCase):
     def test_color_is_stable(self):
         self.assertEqual(annotate.color_for("chair"), annotate.color_for("chair"))
+
+    def test_draw_keeps_shape_and_does_not_touch_input(self):
+        frame = np.zeros((120, 160, 3), dtype=np.uint8)
+        dets = [det.Detection("chair", 0.9, (10, 10, 60, 60), track_id=3)]
+        out = annotate.draw(frame, dets, room="living room", room_conf=0.8, fps=3.0)
+        self.assertEqual(out.shape, frame.shape)
+        self.assertEqual(int(frame.sum()), 0)
+        self.assertGreater(int(out.sum()), 0)
