@@ -24,3 +24,6 @@ class PipelineConfig:
     fps: float = 3.0                   # output frame rate
     detector: det.DetectorConfig = None
     room_model: str = "openai/clip-vit-base-patch32"
+
+
+class Pipeline:
