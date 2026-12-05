@@ -25,3 +25,8 @@ def redacted(url: str) -> str:
         return url
     scheme, rest = url.split("://", 1)
     return f"{scheme}://***@{rest.split('@', 1)[1]}"
+
+
+def room_model() -> str:
+    """CLIP model used for room labels: a Hugging Face id or a local folder."""
+    return os.environ.get("ROOM_MODEL", "openai/clip-vit-base-patch32")
