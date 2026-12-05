@@ -24,3 +24,12 @@ class Detection:
     conf: float
     box: tuple  # x1, y1, x2, y2 in pixels
     track_id: Optional[int] = None
+
+
+@dataclass
+class DetectorConfig:
+    backend: str = "yolo11n"
+    weights: str = "yolo11n.pt"
+    conf: float = 0.3
+    imgsz: int = 640
+    vocab: List[str] = field(default_factory=lambda: list(DEFAULT_VOCAB))
