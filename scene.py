@@ -61,3 +61,15 @@ class RoomClassifier:
         label, conf = self.classify(frame_bgr)
         self.history.append(label)
         return smooth(self.history), conf
+
+
+def smooth(history) -> str:
+    """Majority vote over recent labels; ties go to the most recent label."""
+    if not history:
+        return "unknown"
+    counts = Counter(history)
+    best = max(counts.values())
+    for lbl in reversed(history):
+        if counts[lbl] == best:
+            return lbl
+    return history[-1]
