@@ -27,3 +27,6 @@ class SmoothTests(unittest.TestCase):
 class RoomHintTests(unittest.TestCase):
     def test_bed_means_bedroom(self):
         self.assertEqual(scene.room_from_objects({"bed": 1, "person": 1}), "bedroom")
+
+    def test_toilet_and_sink_means_bathroom(self):
+        self.assertEqual(scene.room_from_objects({"toilet": 1, "sink": 1}), "bathroom")
