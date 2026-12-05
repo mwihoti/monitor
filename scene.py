@@ -41,3 +41,17 @@ class RoomClassifier:
             self.text_emb = self.model.get_text_features(**inputs)
             self.text_emb = self.text_emb / self.text_emb.norm(dim=-1, keepdim=True)
         self.history: deque = deque(maxlen=window)
+
+    def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
+        """Return (label, confidence) for one frame, before smoothing."""
+        from PIL import Image
+
+        rgb = frame_bgr[:, :, ::-1]
+        image = Image.fromarray(np.ascontiguousarray(rgb))
+        with self.torch.no_grad():
+            inputs = self.processor(images=image, return_tensors="pt")
+            img_emb = self.model.get_image_features(**inputs)
+            img_emb = img_emb / img_emb.norm(dim=-1, keepdim=True)
+            probs = (100.0 * img_emb @ self.text_emb.T).softmax(dim=-1)[0]
+        idx = int(probs.argmax())
+        return self.labels[idx], float(probs[idx])
