@@ -14,3 +14,5 @@ import scene  # noqa: E402
 
 
 class SmoothTests(unittest.TestCase):
+    def test_empty_history_is_unknown(self):
+        self.assertEqual(scene.smooth([]), "unknown")
