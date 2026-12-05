@@ -38,7 +38,7 @@ class RoomClassifier:
                 text=[f"a photo of {lbl}" for lbl in self.labels],
                 return_tensors="pt", padding=True,
             )
-            self.text_emb = self.model.get_text_features(**inputs)
+            self.text_emb = _embedding(self.model.get_text_features(**inputs))
             self.text_emb = self.text_emb / self.text_emb.norm(dim=-1, keepdim=True)
         self.history: deque = deque(maxlen=window)
 
@@ -50,7 +50,7 @@ class RoomClassifier:
         image = Image.fromarray(np.ascontiguousarray(rgb))
         with self.torch.no_grad():
             inputs = self.processor(images=image, return_tensors="pt")
-            img_emb = self.model.get_image_features(**inputs)
+            img_emb = _embedding(self.model.get_image_features(**inputs))
             img_emb = img_emb / img_emb.norm(dim=-1, keepdim=True)
             probs = (100.0 * img_emb @ self.text_emb.T).softmax(dim=-1)[0]
         idx = int(probs.argmax())
@@ -61,6 +61,11 @@ class RoomClassifier:
         label, conf = self.classify(frame_bgr)
         self.history.append(label)
         return smooth(self.history), conf
+
+
+def _embedding(out):
+    """Newer transformers return a model output; older ones return the tensor itself."""
+    return out if hasattr(out, "shape") else out.pooler_output
 
 
 def smooth(history) -> str:
