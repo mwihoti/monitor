@@ -16,3 +16,11 @@ DEFAULT_VOCAB = [
     "cup", "bowl", "backpack", "handbag", "suitcase", "cat", "dog", "teddy bear",
     "pillow", "rug", "curtain", "window", "door", "shelf", "picture frame",
 ]
+
+
+@dataclass
+class Detection:
+    label: str
+    conf: float
+    box: tuple  # x1, y1, x2, y2 in pixels
+    track_id: Optional[int] = None
