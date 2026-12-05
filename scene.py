@@ -13,3 +13,11 @@ ROOM_LABELS = [
     "a bedroom", "a living room", "a kitchen", "a bathroom", "an office",
     "a dining room", "a hallway", "a garage", "a laundry room", "a nursery",
 ]
+
+
+def pretty(label: str) -> str:
+    """'a living room' -> 'living room'."""
+    for article in ("a ", "an "):
+        if label.startswith(article):
+            return label[len(article):]
+    return label
