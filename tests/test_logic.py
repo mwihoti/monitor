@@ -48,3 +48,6 @@ class SummarizeTests(unittest.TestCase):
 
     def test_empty(self):
         self.assertEqual(det.summarize([]), {})
+
+
+class ConfigTests(unittest.TestCase):
