@@ -22,3 +22,13 @@ cp .env.example .env    # fill in the camera address and credentials
 
 The first run downloads the detector and CLIP weights.
 
+## Usage
+
+```bash
+.venv/bin/python run.py                              # live camera from .env
+.venv/bin/python run.py --source clip.mp4            # a recorded file, for testing
+.venv/bin/python run.py --max-seconds 300            # stop after 5 minutes
+.venv/bin/python run.py --backend yolo-world         # open vocabulary (slower)
+.venv/bin/python snapshot.py 3                       # save 3 frames to check the connection
+```
+
