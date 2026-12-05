@@ -22,3 +22,6 @@ class SmoothTests(unittest.TestCase):
 
     def test_tie_goes_to_most_recent(self):
         self.assertEqual(scene.smooth(["a kitchen", "a bedroom"]), "a bedroom")
+
+
+class RoomHintTests(unittest.TestCase):
