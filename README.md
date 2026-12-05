@@ -32,3 +32,14 @@ The first run downloads the detector and CLIP weights.
 .venv/bin/python snapshot.py 3                       # save 3 frames to check the connection
 ```
 
+## Design
+
+- `ingest.py` reads the RTSP stream and reconnects when it drops.
+- `detector.py` runs YOLO11n detection and ByteTrack tracking. The `yolo-world` backend
+  accepts any list of object names.
+- `scene.py` labels the room with CLIP zero-shot classification. Labels are the majority vote of
+  the last five predictions, so the banner doesn't flicker. Object counts act as a cross-check.
+- `annotate.py` draws the boxes, tags and banner.
+- `pipeline.py` ties the stages together and writes the video and events.
+- `config.py` builds the camera URL from `.env`. Credentials are never printed.
+
