@@ -62,3 +62,7 @@ def main() -> None:
     else:
         frames = ingest.frames(config.camera_url(), fps=args.fps)
     pipe.run(frames, max_seconds=args.max_seconds)
+
+
+if __name__ == "__main__":
+    main()
