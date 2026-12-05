@@ -37,3 +37,6 @@ class RoomHintTests(unittest.TestCase):
     def test_pretty_strips_article(self):
         self.assertEqual(scene.pretty("a living room"), "living room")
         self.assertEqual(scene.pretty("an office"), "office")
+
+
+class SummarizeTests(unittest.TestCase):
