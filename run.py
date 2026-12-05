@@ -32,3 +32,33 @@ def frames_from_file(path: str, fps: float):
             yield frame
         i += 1
     cap.release()
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--source", help="video file to read instead of the camera")
+    p.add_argument("--out", default="output", help="output folder")
+    p.add_argument("--fps", type=float, default=3.0, help="frames per second to process")
+    p.add_argument("--max-seconds", type=float, default=None, help="stop after N seconds")
+    p.add_argument("--backend", default="yolo11n", choices=["yolo11n", "yolo-world"])
+    p.add_argument("--weights", default=None, help="detector weights (defaults by backend)")
+    p.add_argument("--conf", type=float, default=0.3)
+    p.add_argument("--room-model", default="openai/clip-vit-base-patch32",
+                   help="CLIP model for room labels; 'none' uses object cues only")
+    args = p.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    weights = args.weights or ("yolov8s-worldv2.pt" if args.backend == "yolo-world" else "yolo11n.pt")
+    cfg = pl.PipelineConfig(
+        out_dir=pathlib.Path(args.out),
+        fps=args.fps,
+        detector=det.DetectorConfig(backend=args.backend, weights=weights, conf=args.conf),
+        room_model=args.room_model,
+    )
+    pipe = pl.Pipeline(cfg)
+
+    if args.source:
+        frames = frames_from_file(args.source, args.fps)
+    else:
+        frames = ingest.frames(config.camera_url(), fps=args.fps)
+    pipe.run(frames, max_seconds=args.max_seconds)
