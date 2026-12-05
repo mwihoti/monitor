@@ -71,3 +71,6 @@ class ConfigTests(unittest.TestCase):
     def test_redaction_hides_password(self):
         self.assertEqual(config.redacted("rtsp://u:secret@10.0.0.5:554/live"),
                          "rtsp://***@10.0.0.5:554/live")
+
+    def test_redaction_leaves_plain_url(self):
+        self.assertEqual(config.redacted("rtsp://10.0.0.5:554/"), "rtsp://10.0.0.5:554/")
