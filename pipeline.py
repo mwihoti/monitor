@@ -60,3 +60,8 @@ class Pipeline:
             self.writer.release()
             self.writer = None
             log.info("Closed %s", self.segment_path)
+
+    def _log_event(self, kind: str, **data) -> None:
+        rec = {"t": time.time(), "kind": kind, **data}
+        self.events.write(json.dumps(rec) + "\n")
+        self.events.flush()
