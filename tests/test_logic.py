@@ -11,3 +11,6 @@ import annotate  # noqa: E402
 import config  # noqa: E402
 import detector as det  # noqa: E402
 import scene  # noqa: E402
+
+
+class SmoothTests(unittest.TestCase):
