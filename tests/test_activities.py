@@ -21,3 +21,6 @@ def pose(shoulder=(100, 100), hip=(100, 200), knee=(100, 280), conf=0.9):
         for i in (13, 14):
             kps[i] = [knee[0] + (i - 13) * 4, knee[1], conf]
     return kps
+
+
+class ClassifyTests(unittest.TestCase):
