@@ -7,3 +7,10 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 import numpy as np
+
+
+@dataclass
+class Person:
+    track_id: Optional[int]
+    box: tuple              # x1, y1, x2, y2 in pixels
+    keypoints: np.ndarray   # shape (17, 3): x, y, confidence
