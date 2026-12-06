@@ -10,7 +10,8 @@ event log. Everything runs locally; no video leaves your network.
   Each frame has a box and tracking ID for every detected object, and a banner with the room
   label and its confidence.
 - `output/events.jsonl`: one JSON line per change, such as `room` (the room label changed) and
-  `objects` (the set of objects in view changed).
+  `objects` (the set of objects in view changed), `activity` (a person's activity changed, such
+  as standing to sitting), and `fall` (a person went from upright to lying within 2 seconds).
 
 ## Setup
 
@@ -29,6 +30,7 @@ The first run downloads the detector and CLIP weights.
 .venv/bin/python run.py --source clip.mp4            # a recorded file, for testing
 .venv/bin/python run.py --max-seconds 300            # stop after 5 minutes
 .venv/bin/python run.py --backend yolo-world         # open vocabulary (slower)
+.venv/bin/python run.py --no-pose                    # objects and room only, no activities
 .venv/bin/python snapshot.py 3                       # save 3 frames to check the connection
 ```
 
@@ -39,7 +41,12 @@ The first run downloads the detector and CLIP weights.
   accepts any list of object names.
 - `scene.py` labels the room with CLIP zero-shot classification. Labels are the majority vote of
   the last five predictions, so the banner doesn't flicker. Object counts act as a cross-check.
-- `annotate.py` draws the boxes, tags and banner.
+- `pose.py` runs the YOLO pose model: each person gets a tracking ID, a box and 17 body keypoints.
+- `activities.py` labels each person standing, sitting, lying or unknown from the keypoints, using
+  torso angle and knee position. A label is the majority of the last five frames. A fall is
+  reported when a person goes from upright to lying within two seconds. The thresholds are
+  constants at the top of the file, to be tuned on real footage.
+- `annotate.py` draws the boxes, skeletons, labels and banners.
 - `pipeline.py` ties the stages together and writes the video and events.
 - `config.py` builds the camera URL from `.env`. Credentials are never printed.
 
