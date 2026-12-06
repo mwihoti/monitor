@@ -35,3 +35,8 @@ class ClassifyTests(unittest.TestCase):
 
     def test_unknown_when_legs_hidden(self):
         self.assertEqual(act.classify(pose(knee=None)), act.UNKNOWN)
+
+    def test_unknown_when_shoulders_missing(self):
+        kps = pose()
+        kps[5, 2] = kps[6, 2] = 0.0
+        self.assertEqual(act.classify(kps), act.UNKNOWN)
