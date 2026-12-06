@@ -43,6 +43,7 @@ def main() -> None:
     p.add_argument("--backend", default="yolo11n", choices=["yolo11n", "yolo-world"])
     p.add_argument("--weights", default=None, help="detector weights (defaults by backend)")
     p.add_argument("--conf", type=float, default=0.3)
+    p.add_argument("--no-pose", action="store_true", help="skip people tracking and activities")
     p.add_argument("--room-model", default=config.room_model(),
                    help="CLIP model for room labels; 'none' uses object cues only")
     args = p.parse_args()
@@ -54,6 +55,7 @@ def main() -> None:
         fps=args.fps,
         detector=det.DetectorConfig(backend=args.backend, weights=weights, conf=args.conf),
         room_model=args.room_model,
+        pose=not args.no_pose,
     )
     pipe = pl.Pipeline(cfg)
 
