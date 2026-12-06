@@ -84,3 +84,14 @@ class TrackerTests(unittest.TestCase):
             if tr.update(9, i * 0.1, pose(shoulder=(100, 100), hip=(250, 110))).fall:
                 falls += 1
         self.assertEqual(falls, 0)
+
+    def test_no_fall_when_upright_was_too_long_ago(self):
+        tr = act.ActivityTracker(window=5, fall_seconds=2.0)
+        falls = 0
+        for i in range(5):
+            tr.update(3, i * 0.1, pose())
+        t = 10.0  # upright history is now 10 seconds old
+        for i in range(8):
+            if tr.update(3, t + i * 0.1, pose(shoulder=(100, 100), hip=(250, 110))).fall:
+                falls += 1
+        self.assertEqual(falls, 0)
