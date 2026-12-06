@@ -86,3 +86,22 @@ class ActivityTracker:
         self.last_upright: Dict[int, float] = {}
         self.last_fall: Dict[int, float] = {}
         self.smoothed: Dict[int, str] = {}
+
+    def update(self, track_id: int, t: float, kps: np.ndarray) -> Update:
+        label = classify(kps)
+        history = self.raw.setdefault(track_id, deque(maxlen=self.window))
+        history.append(label)
+        state = scene.smooth(list(history))
+        self.smoothed[track_id] = state
+
+        if label in (STANDING, SITTING):
+            self.last_upright[track_id] = t
+
+        fall = False
+        if state == LYING and track_id in self.last_upright:
+            recent = t - self.last_upright[track_id] <= self.fall_seconds
+            cooled = t - self.last_fall.get(track_id, -math.inf) > self.fall_seconds * 5
+            if recent and cooled:
+                fall = True
+                self.last_fall[track_id] = t
+        return Update(activity=state, fall=fall)
