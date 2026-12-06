@@ -40,3 +40,8 @@ class ClassifyTests(unittest.TestCase):
         kps = pose()
         kps[5, 2] = kps[6, 2] = 0.0
         self.assertEqual(act.classify(kps), act.UNKNOWN)
+
+    def test_unknown_when_leaning(self):
+        # torso about 45 degrees from vertical: between upright and lying
+        self.assertEqual(act.classify(pose(shoulder=(100, 100), hip=(170, 170), knee=(170, 260))),
+                         act.UNKNOWN)
