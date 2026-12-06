@@ -45,3 +45,7 @@ class ClassifyTests(unittest.TestCase):
         # torso about 45 degrees from vertical: between upright and lying
         self.assertEqual(act.classify(pose(shoulder=(100, 100), hip=(170, 170), knee=(170, 260))),
                          act.UNKNOWN)
+
+    def test_low_confidence_keypoints_are_ignored(self):
+        kps = pose(conf=0.1)
+        self.assertEqual(act.classify(kps), act.UNKNOWN)
