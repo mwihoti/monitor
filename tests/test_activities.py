@@ -49,3 +49,6 @@ class ClassifyTests(unittest.TestCase):
     def test_low_confidence_keypoints_are_ignored(self):
         kps = pose(conf=0.1)
         self.assertEqual(act.classify(kps), act.UNKNOWN)
+
+
+class TrackerTests(unittest.TestCase):
