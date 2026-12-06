@@ -63,3 +63,16 @@ class TrackerTests(unittest.TestCase):
         out = self._feed(tr, 1, 0.0, [pose()] * 5)
         self.assertEqual(out.activity, act.STANDING)
         self.assertFalse(out.fall)
+
+    def test_fall_detected_once_when_upright_then_lying(self):
+        tr = act.ActivityTracker(window=5, fall_seconds=2.0)
+        falls = 0
+        standing = [pose()] * 5
+        lying = [pose(shoulder=(100, 100), hip=(250, 110))] * 8
+        t = 0.0
+        for kps in standing + lying:
+            if tr.update(7, t, kps).fall:
+                falls += 1
+            t += 0.1
+        self.assertEqual(falls, 1)
+        self.assertEqual(tr.smoothed[7], act.LYING)
