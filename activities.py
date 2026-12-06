@@ -38,3 +38,14 @@ def _mid(kps: np.ndarray, ids) -> Optional[np.ndarray]:
     if not pts:
         return None
     return np.mean(pts, axis=0)
+
+
+def torso_angle(kps: np.ndarray) -> Optional[float]:
+    """Angle in degrees between the shoulder-to-hip line and vertical, or None if unseen."""
+    shoulder = _mid(kps, [L_SHOULDER, R_SHOULDER])
+    hip = _mid(kps, [L_HIP, R_HIP])
+    if shoulder is None or hip is None:
+        return None
+    dx = abs(hip[0] - shoulder[0])
+    dy = abs(hip[1] - shoulder[1])
+    return math.degrees(math.atan2(dx, dy + 1e-9))
