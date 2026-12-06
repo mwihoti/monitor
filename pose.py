@@ -23,3 +23,24 @@ class PoseEstimator:
         self.model = YOLO(weights)
         self.conf = conf
         self.imgsz = imgsz
+
+    def track(self, frame: np.ndarray) -> List[Person]:
+        """Detect and track people in one BGR frame, with keypoints."""
+        results = self.model.track(
+            frame,
+            persist=True,
+            tracker="bytetrack.yaml",
+            conf=self.conf,
+            imgsz=self.imgsz,
+            verbose=False,
+        )
+        people: List[Person] = []
+        for r in results:
+            if r.boxes is None or len(r.boxes) == 0 or r.keypoints is None:
+                continue
+            boxes = r.boxes
+            ids = boxes.id.int().tolist() if boxes.id is not None else [None] * len(boxes)
+            kps = r.keypoints.data.cpu().numpy()
+            for xyxy, tid, k in zip(boxes.xyxy.tolist(), ids, kps):
+                people.append(Person(track_id=tid, box=tuple(int(v) for v in xyxy), keypoints=k))
+        return people
