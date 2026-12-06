@@ -49,3 +49,22 @@ def torso_angle(kps: np.ndarray) -> Optional[float]:
     dx = abs(hip[0] - shoulder[0])
     dy = abs(hip[1] - shoulder[1])
     return math.degrees(math.atan2(dx, dy + 1e-9))
+
+
+def classify(kps: np.ndarray) -> str:
+    """Classify one pose from its keypoints. Returns one of the label constants above."""
+    angle = torso_angle(kps)
+    if angle is None:
+        return UNKNOWN
+    if angle >= LYING_ANGLE:
+        return LYING
+    if angle > UPRIGHT_ANGLE:
+        return UNKNOWN          # leaning or bending: not clear enough to label
+    knee = _mid(kps, [L_KNEE, R_KNEE])
+    shoulder = _mid(kps, [L_SHOULDER, R_SHOULDER])
+    hip = _mid(kps, [L_HIP, R_HIP])
+    if knee is None:
+        return UNKNOWN          # upright torso but legs hidden: could be seated behind furniture
+    torso_len = float(np.linalg.norm(hip - shoulder)) or 1.0
+    gap = knee[1] - hip[1]      # knees far below the hips => standing; level => seated
+    return SITTING if gap < SIT_RATIO * torso_len else STANDING
