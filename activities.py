@@ -74,3 +74,7 @@ def classify(kps: np.ndarray) -> str:
 class Update:
     activity: str   # smoothed label
     fall: bool      # True only on the frame a fall is detected
+
+
+class ActivityTracker:
+    """Keeps per-person history so labels are stable and falls can be detected."""
