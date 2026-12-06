@@ -76,3 +76,11 @@ class TrackerTests(unittest.TestCase):
             t += 0.1
         self.assertEqual(falls, 1)
         self.assertEqual(tr.smoothed[7], act.LYING)
+
+    def test_no_fall_when_lying_without_prior_upright(self):
+        tr = act.ActivityTracker(window=5)
+        falls = 0
+        for i in range(8):
+            if tr.update(9, i * 0.1, pose(shoulder=(100, 100), hip=(250, 110))).fall:
+                falls += 1
+        self.assertEqual(falls, 0)
