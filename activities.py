@@ -68,3 +68,9 @@ def classify(kps: np.ndarray) -> str:
     torso_len = float(np.linalg.norm(hip - shoulder)) or 1.0
     gap = knee[1] - hip[1]      # knees far below the hips => standing; level => seated
     return SITTING if gap < SIT_RATIO * torso_len else STANDING
+
+
+@dataclass
+class Update:
+    activity: str   # smoothed label
+    fall: bool      # True only on the frame a fall is detected
