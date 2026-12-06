@@ -32,3 +32,6 @@ class ClassifyTests(unittest.TestCase):
 
     def test_lying_torso_horizontal(self):
         self.assertEqual(act.classify(pose(shoulder=(100, 100), hip=(250, 110))), act.LYING)
+
+    def test_unknown_when_legs_hidden(self):
+        self.assertEqual(act.classify(pose(knee=None)), act.UNKNOWN)
