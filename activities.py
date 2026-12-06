@@ -78,3 +78,11 @@ class Update:
 
 class ActivityTracker:
     """Keeps per-person history so labels are stable and falls can be detected."""
+
+    def __init__(self, window: int = 5, fall_seconds: float = 2.0):
+        self.window = window
+        self.fall_seconds = fall_seconds
+        self.raw: Dict[int, deque] = {}
+        self.last_upright: Dict[int, float] = {}
+        self.last_fall: Dict[int, float] = {}
+        self.smoothed: Dict[int, str] = {}
