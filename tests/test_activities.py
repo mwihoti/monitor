@@ -8,3 +8,16 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import activities as act  # noqa: E402
+
+
+def pose(shoulder=(100, 100), hip=(100, 200), knee=(100, 280), conf=0.9):
+    """Build a (17, 3) keypoint array. Pass knee=None to hide the knees."""
+    kps = np.zeros((17, 3), dtype=float)
+    for i in (5, 6):
+        kps[i] = [shoulder[0] + (i - 5) * 4, shoulder[1], conf]
+    for i in (11, 12):
+        kps[i] = [hip[0] + (i - 11) * 4, hip[1], conf]
+    if knee is not None:
+        for i in (13, 14):
+            kps[i] = [knee[0] + (i - 13) * 4, knee[1], conf]
+    return kps
