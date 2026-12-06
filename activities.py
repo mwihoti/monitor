@@ -30,3 +30,11 @@ UNKNOWN = "unknown"
 UPRIGHT_ANGLE = 35.0    # torso within this many degrees of vertical counts as upright
 LYING_ANGLE = 60.0      # torso beyond this many degrees from vertical counts as lying
 SIT_RATIO = 0.4         # knee-to-hip vertical gap below this share of torso length => sitting
+
+
+def _mid(kps: np.ndarray, ids) -> Optional[np.ndarray]:
+    """Average position of the given keypoints, using only the confident ones."""
+    pts = [kps[i, :2] for i in ids if kps[i, 2] >= MIN_CONF]
+    if not pts:
+        return None
+    return np.mean(pts, axis=0)
