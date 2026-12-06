@@ -17,3 +17,9 @@ class Person:
 
 
 class PoseEstimator:
+    def __init__(self, weights: str = "yolo11n-pose.pt", conf: float = 0.4, imgsz: int = 640):
+        from ultralytics import YOLO
+
+        self.model = YOLO(weights)
+        self.conf = conf
+        self.imgsz = imgsz
