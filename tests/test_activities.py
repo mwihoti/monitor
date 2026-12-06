@@ -57,3 +57,9 @@ class TrackerTests(unittest.TestCase):
         for i, kps in enumerate(poses):
             out = tracker.update(track, start + i * step, kps)
         return out
+
+    def test_label_settles_after_majority(self):
+        tr = act.ActivityTracker(window=5)
+        out = self._feed(tr, 1, 0.0, [pose()] * 5)
+        self.assertEqual(out.activity, act.STANDING)
+        self.assertFalse(out.fall)
