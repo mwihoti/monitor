@@ -95,3 +95,7 @@ class TrackerTests(unittest.TestCase):
             if tr.update(3, t + i * 0.1, pose(shoulder=(100, 100), hip=(250, 110))).fall:
                 falls += 1
         self.assertEqual(falls, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
