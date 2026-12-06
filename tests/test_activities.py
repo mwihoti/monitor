@@ -52,3 +52,8 @@ class ClassifyTests(unittest.TestCase):
 
 
 class TrackerTests(unittest.TestCase):
+    def _feed(self, tracker, track, start, poses, step=0.1):
+        out = None
+        for i, kps in enumerate(poses):
+            out = tracker.update(track, start + i * step, kps)
+        return out
