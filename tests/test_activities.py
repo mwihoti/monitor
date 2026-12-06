@@ -26,3 +26,6 @@ def pose(shoulder=(100, 100), hip=(100, 200), knee=(100, 280), conf=0.9):
 class ClassifyTests(unittest.TestCase):
     def test_standing(self):
         self.assertEqual(act.classify(pose(knee=(100, 280))), act.STANDING)
+
+    def test_sitting_knees_level_with_hips(self):
+        self.assertEqual(act.classify(pose(knee=(160, 205))), act.SITTING)
