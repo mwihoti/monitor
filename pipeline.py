@@ -13,7 +13,9 @@ import activities
 import annotate
 import detector as det
 import pose as posemod
+import retention
 import scene
+import status as statusfile
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +30,8 @@ class PipelineConfig:
     room_model: str = "openai/clip-vit-base-patch32"
     pose: bool = True                  # track people and their activities
     pose_weights: str = "yolo11n-pose.pt"
+    retention_days: float = 7.0        # delete recordings older than this (0 keeps everything)
+    status_every: float = 5.0          # rewrite the status file every N seconds
 
 
 class Pipeline:
@@ -52,6 +56,11 @@ class Pipeline:
         self.acts = activities.ActivityTracker()
         self.person_activity: dict = {}
         self.alert_until = 0.0
+        self.status_path = cfg.out_dir / "status.json"
+        self.last_people = 0
+        self.last_status_t = -1e9
+        self.last_prune_t = -1e9
+        self.last_frame_t: Optional[float] = None
 
     def _open_segment(self, frame: np.ndarray, now: float) -> None:
         self._close_segment()
@@ -81,6 +90,8 @@ class Pipeline:
         # so the object detector's person boxes are dropped to avoid duplicates.
         objects = [d for d in dets if d.label != "person"] if self.pose else dets
         counts = det.summarize(objects)
+        self.last_people = len(people)
+        self.last_frame_t = now
         if people:
             counts["person"] = len(people)
             counts = dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
@@ -125,6 +136,21 @@ class Pipeline:
         self.writer.write(drawn)
         return drawn
 
+    def _housekeeping(self, now: float) -> None:
+        """Write the status file, and prune old recordings about once an hour."""
+        if now - self.last_status_t >= self.cfg.status_every:
+            self.last_status_t = now
+            statusfile.write_status(self.status_path, {
+                "room": scene.pretty(self.room) if self.room else None,
+                "room_confidence": None if self.room_conf is None else round(self.room_conf, 3),
+                "people_in_view": self.last_people,
+                "last_frame_at": self.last_frame_t,
+                "recording": str(self.segment_path) if self.writer is not None else None,
+            }, now=now)
+        if self.cfg.retention_days > 0 and now - self.last_prune_t >= 3600:
+            self.last_prune_t = now
+            retention.prune(self.cfg.out_dir, self.cfg.retention_days, now=time.time())
+
     def run(self, frames: Iterable[np.ndarray], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         last = start
@@ -134,6 +160,7 @@ class Pipeline:
                 fps = 1.0 / max(now - last, 1e-6)
                 last = now
                 self.process(frame, now, fps=fps)
+                self._housekeeping(now)
                 if max_seconds is not None and now - start >= max_seconds:
                     break
         finally:
