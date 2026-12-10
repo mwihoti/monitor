@@ -108,7 +108,7 @@ class Pipeline:
             if room != self.room:
                 self._log_event("room", room=room, confidence=None if conf is None else round(conf, 3),
                                 hint=hint)
-            self.room, self.room_conf = room, conf
+            self.room, self.room_conf = room, (conf if room else None)
 
         kinds = frozenset(counts)
         if kinds != self.last_kinds:
