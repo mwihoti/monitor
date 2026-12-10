@@ -1,0 +1,21 @@
+# systemd user service for the room monitor.
+# Install:  deploy/install.sh   (see README)
+
+[Unit]
+Description=Room monitor (camera detection, activities and room labels)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/room-monitor
+Environment=ROOM_MODEL=%h/models/clip-vit-b32
+Environment=ROOM_OUT=%h/room-monitor/output
+Environment=RETENTION_DAYS=7
+ExecStart=%h/room-monitor/.venv/bin/python run.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
