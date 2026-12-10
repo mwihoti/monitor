@@ -63,3 +63,18 @@ recorded video.
 
 Credentials stay in `.env`, which is git-ignored. Output folders (`output/`, `snapshots/`) are
 also ignored, because they contain footage of people.
+
+## Running as a service
+
+The pipeline can run unattended as a systemd user service. It restarts on failure,
+reconnects when the camera drops, and deletes recordings older than `RETENTION_DAYS` (default 7).
+
+```bash
+deploy/install.sh                         # installs and starts room-monitor.service
+systemctl --user status room-monitor      # check it is running
+journalctl --user -u room-monitor -f      # follow the logs
+cat output/status.json                    # current room, people in view, last frame time
+sudo loginctl enable-linger $USER         # keep it running after you log out
+```
+
+Recordings and `events.jsonl` go in `output/`. The status file is rewritten every five seconds.
