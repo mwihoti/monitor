@@ -9,6 +9,10 @@ from typing import Optional, Sequence, Tuple
 
 import numpy as np
 
+MIN_ROOM_CONFIDENCE = 0.5   # below this, the room is reported as unknown
+ROOM_WINDOW = 12            # room votes over the last 12 readings (about a minute at 5 s)
+
+
 ROOM_LABELS = [
     "a bedroom", "a living room", "a kitchen", "a bathroom", "an office",
     "a dining room", "a hallway", "a garage", "a laundry room", "a nursery",
@@ -25,7 +29,7 @@ def pretty(label: str) -> str:
 
 class RoomClassifier:
     def __init__(self, model_id: str = "openai/clip-vit-base-patch32",
-                 labels: Sequence[str] = ROOM_LABELS, window: int = 5):
+                 labels: Sequence[str] = ROOM_LABELS, window: int = ROOM_WINDOW):
         import torch
         from transformers import CLIPModel, CLIPProcessor
 
@@ -66,6 +70,11 @@ class RoomClassifier:
 def _embedding(out):
     """Newer transformers return a model output; older ones return the tensor itself."""
     return out if hasattr(out, "shape") else out.pooler_output
+
+
+def accept_room(label: str, confidence: float, min_confidence: float = MIN_ROOM_CONFIDENCE) -> Optional[str]:
+    """Return the room label only when the model is confident enough, otherwise None."""
+    return label if confidence >= min_confidence else None
 
 
 def smooth(history) -> str:
