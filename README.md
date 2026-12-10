@@ -40,7 +40,9 @@ The first run downloads the detector and CLIP weights.
 - `detector.py` runs YOLO11n detection and ByteTrack tracking. The `yolo-world` backend
   accepts any list of object names.
 - `scene.py` labels the room with CLIP zero-shot classification. Labels are the majority vote of
-  the last five predictions, so the banner doesn't flicker. Object counts act as a cross-check.
+  the last 12 predictions (about a minute), so the banner doesn't flicker. A label is shown only
+  when the model is at least 50% confident, otherwise the room is 'unknown'. Object counts act as a
+  cross-check.
 - `pose.py` runs the YOLO pose model: each person gets a tracking ID, a box and 17 body keypoints.
 - `activities.py` labels each person standing, sitting, lying or unknown from the keypoints, using
   torso angle and knee position. A label is the majority of the last five frames. A fall is
