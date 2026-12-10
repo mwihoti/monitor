@@ -7,7 +7,10 @@ Examples:
 """
 import argparse
 import logging
+import os
 import pathlib
+import signal
+import sys
 
 import config
 import detector as det
@@ -37,7 +40,9 @@ def frames_from_file(path: str, fps: float):
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--source", help="video file to read instead of the camera")
-    p.add_argument("--out", default="output", help="output folder")
+    p.add_argument("--out", default=os.environ.get("ROOM_OUT", "output"), help="output folder")
+    p.add_argument("--retention-days", type=float, default=float(os.environ.get("RETENTION_DAYS", "7")),
+                   help="delete recordings older than N days (0 keeps everything)")
     p.add_argument("--fps", type=float, default=3.0, help="frames per second to process")
     p.add_argument("--max-seconds", type=float, default=None, help="stop after N seconds")
     p.add_argument("--backend", default="yolo11n", choices=["yolo11n", "yolo-world"])
@@ -56,7 +61,11 @@ def main() -> None:
         detector=det.DetectorConfig(backend=args.backend, weights=weights, conf=args.conf),
         room_model=args.room_model,
         pose=not args.no_pose,
+        retention_days=args.retention_days,
     )
+    # systemd stops the service with SIGTERM; turn it into a normal exit so the
+    # current recording segment is closed properly.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     pipe = pl.Pipeline(cfg)
 
     if args.source:
