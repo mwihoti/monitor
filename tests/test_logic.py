@@ -24,6 +24,17 @@ class SmoothTests(unittest.TestCase):
         self.assertEqual(scene.smooth(["a kitchen", "a bedroom"]), "a bedroom")
 
 
+class AcceptRoomTests(unittest.TestCase):
+    def test_confident_label_is_kept(self):
+        self.assertEqual(scene.accept_room("a kitchen", 0.7), "a kitchen")
+
+    def test_low_confidence_label_is_dropped(self):
+        self.assertIsNone(scene.accept_room("a garage", 0.28))
+
+    def test_threshold_is_inclusive(self):
+        self.assertEqual(scene.accept_room("a hallway", 0.5, min_confidence=0.5), "a hallway")
+
+
 class RoomHintTests(unittest.TestCase):
     def test_bed_means_bedroom(self):
         self.assertEqual(scene.room_from_objects({"bed": 1, "person": 1}), "bedroom")
