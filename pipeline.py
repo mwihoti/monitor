@@ -28,6 +28,7 @@ class PipelineConfig:
     fps: float = 3.0                   # output frame rate
     detector: det.DetectorConfig = None
     room_model: str = "openai/clip-vit-base-patch32"
+    room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE  # below this the room is unknown
     pose: bool = True                  # track people and their activities
     pose_weights: str = "yolo11n-pose.pt"
     retention_days: float = 7.0        # delete recordings older than this (0 keeps everything)
@@ -101,6 +102,7 @@ class Pipeline:
             hint = scene.room_from_objects(counts)
             if self.rooms is not None:
                 room, conf = self.rooms.update(frame)
+                room = scene.accept_room(room, conf, self.cfg.room_min_confidence)
             else:
                 room, conf = hint, None
             if room != self.room:
