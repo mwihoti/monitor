@@ -105,3 +105,11 @@ class ShapeTests(unittest.TestCase):
 class SameBodyTests(unittest.TestCase):
     def body(self, dx):
         k = np.full((17, 3), 0.9)
+        k[:, 0], k[:, 1] = 300 + dx, np.linspace(100, 600, 17)
+        return pose.Person(1, (200 + dx, 80, 400 + dx, 640), k)
+
+    def test_found_twice(self):
+        self.assertTrue(pose.same_body(self.body(0), self.body(10)))
+        self.assertFalse(pose.same_body(self.body(0), self.body(200)))
+
+
