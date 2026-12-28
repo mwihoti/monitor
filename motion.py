@@ -118,3 +118,21 @@ def shape_of(path: np.ndarray) -> str:
     return CURVE if one_way else LOOSE
 
 
+def describe(times: np.ndarray, points: np.ndarray) -> Optional[Movement]:
+    """Describe a path given in body sizes, or None when the hand is (nearly) still."""
+    if len(points) < MIN_POINTS:
+        return None
+    reach = float(np.linalg.norm(np.ptp(points, axis=0)))
+    if reach < MIN_REACH or np.linalg.norm(np.ptp(points[-3:], axis=0)) < STOPPED_REACH:
+        return None
+    path = corners(points)
+    shape = shape_of(path)
+    if shape in (LOOSE, BACK) and reach < VAGUE_REACH:
+        return None
+    steps = np.linalg.norm(np.diff(points, axis=0), axis=1)
+    moving = steps > STOPPED_REACH / 2              # waiting before the movement isn't slowness
+    seconds = float(np.diff(times)[moving].sum())
+    return Movement(shape, direction(path[-1] - path[0]), reach,
+                    float(steps[moving].sum()) / max(seconds, 1e-3))
+
+
