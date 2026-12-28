@@ -207,3 +207,6 @@ class ExpressionTests(unittest.TestCase):
         self.assertIsNone(self.word(None, None, None))
         self.assertIsNone(self.word(*[reading(yaw=80, smile=0.9)] * 3))
 
+    def test_one_reading_is_not_enough(self):
+        self.assertIsNone(self.word(reading(smile=0.9)))
+
