@@ -42,3 +42,10 @@ READING = {"papers", "book"}
 DRINKS = {"cup", "bottle"}
 
 
+@dataclass
+class State:
+    posture: str = "unknown"            # standing, sitting, leaning, lying, unknown
+    moving: Optional[str] = None        # walking, shifting position
+    attention: Optional[str] = None     # focused on the screen, looking down at papers, ...
+    hands: List[str] = field(default_factory=list)
+
