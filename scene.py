@@ -1,16 +1,17 @@
 """Room labelling with CLIP zero-shot classification, smoothed over time.
 
-A single frame can be ambiguous (a dark IR frame, a close-up of a wall), so the
-label is the majority vote over the last `window` predictions. This stops the
-banner from flickering.
+A single frame can be ambiguous (a dark IR frame, somebody standing in front of the camera), so
+the scores are averaged over the last `window` readings. This stops the banner from flickering.
 """
 from collections import Counter, deque
-from typing import Optional, Sequence, Tuple
+from typing import Collection, Optional, Sequence, Tuple
 
 import numpy as np
 
 MIN_ROOM_CONFIDENCE = 0.5   # below this, the room is reported as unknown
-ROOM_WINDOW = 12            # room votes over the last 12 readings (about a minute at 5 s)
+KEEP_CONFIDENCE = 0.35      # a room that is already known is kept down to this
+HINT_WEIGHT = 4.0           # a room that fits the objects in it counts this many times
+ROOM_WINDOW = 4             # readings averaged: the last minute at one per 15 s
 
 
 ROOM_LABELS = [
