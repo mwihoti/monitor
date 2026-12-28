@@ -278,11 +278,23 @@ class Pipeline:
 
     def _log_activities(self, now: float) -> None:
         for s in self._confirmed(now):
-            doing = actions.describe(s.posture, s.action, s.walking)
-            if doing != s.said and self._is_due(f"say{s.number}", now, 3.0):
-                s.said = doing
-                self._log_event(now, "activity", f"Person {s.number}: {doing}",
-                                person=s.number, activity=s.posture, action=s.action)
+            main = behaviour.State(s.state.posture, s.state.moving, s.state.attention).text()
+            if main != s.said and self._is_due(f"say{s.number}", now, 2.0):
+                s.said = main
+                self._log_event(now, "activity", f"Person {s.number}: {main}", person=s.number,
+                                activity=s.state.posture, moving=s.state.moving,
+                                attention=s.state.attention)
+            for gesture in s.state.hands:
+                if now - s.gestures.get(gesture, -1e9) >= GESTURE_GAP:
+                    self._log_event(now, "gesture", f"Person {s.number}: {gesture}",
+                                    person=s.number, gesture=gesture)
+                s.gestures[gesture] = now       # a gesture that goes on is logged once
+            word = s.face_word()
+            if word and word != s.looked and self._is_due(f"look{s.number}", now, 3.0):
+                s.looked = word
+                self._log_event(now, "expression", f"Person {s.number} looks {word}"
+                                if word in actions.LOOKS else f"Person {s.number}: {word}",
+                                person=s.number, expression=word)
 
     # --- what we know ----------------------------------------------------------------------
 
