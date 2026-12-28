@@ -42,3 +42,9 @@ def under(point: np.ndarray, objects: list, reach: float) -> List[str]:
     """Names of up to two things at a point, small ones first."""
     near = [o for o in objects if o.label not in NOT_TOUCHED and distance(point, o.box) <= reach]
     small = [o for o in near if o.label not in LARGE] or near
+    small.sort(key=lambda o: (o.box[2] - o.box[0]) * (o.box[3] - o.box[1]))
+    return list(dict.fromkeys(o.label for o in small))[:2]
+
+
+def at_sink(point: np.ndarray, objects: list) -> bool:
+    """The detector finds taps more easily than sinks; a sink is below and beside its tap."""
