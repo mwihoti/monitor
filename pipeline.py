@@ -406,7 +406,7 @@ class Pipeline:
             "order": self.judged[0], "cleanliness": self.judged[1],
             "summary": actions.summary([self._describe(s, now) for s in confirmed],
                                        len(unverified), self.counts(), self.view.text(room),
-                                       len(unverified), self.counts(), self.view.text(room)),
+                                       self._condition_text()),
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
@@ -457,6 +457,7 @@ class Pipeline:
                 "room_confidence": None if self.room_conf is None else round(float(self.room_conf), 3),
                 "people_in_view": len(confirmed),
                 "scenery": self.view.text(scene.pretty(self.room) if self.room else None),
+                "order": self.judged[0], "cleanliness": self.judged[1],
                 "activities": {s.number: s.activity.text(now) for s in confirmed},
                 "motions": {s.number: s.state.motions for s in confirmed},
                 "expressions": {s.number: s.face_word() for s in confirmed},
