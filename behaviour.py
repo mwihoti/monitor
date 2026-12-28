@@ -20,3 +20,9 @@ import activities
 NOSE, EYES, EARS = 0, (1, 2), (3, 4)
 SHOULDERS, ELBOWS, WRISTS, HIPS = (5, 6), (7, 8), (9, 10), (11, 12)
 
+LEANING = "leaning on the table"
+
+SEEN = 0.4                  # keypoints below this confidence are ignored
+WINDOW = 1.5                # seconds of movement looked at
+
+WALK_TRAVEL = 0.9           # shoulders moved this many body sizes within WINDOW => walking
