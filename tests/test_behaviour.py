@@ -139,3 +139,8 @@ class AttentionTests(unittest.TestCase):
         self.assertEqual(play(lambda t: person(**held), objects=[CHAIR]).attention,
                          "looking at something in hand")
 
+    def test_a_short_glance_does_not_change_it(self):
+        state = play(lambda t: person(nose=(60, -50), ear=(10, -120)) if t > 5.5 else person())
+        self.assertEqual(state.attention, "focused on the screen")
+
+
