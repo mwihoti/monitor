@@ -168,3 +168,10 @@ class HandTests(unittest.TestCase):
         self.assertEqual(state.hands, [])
 
 
+class SteadyTests(unittest.TestCase):
+    def test_changes_only_after_lasting(self):
+        s = b.Steady(1.0)
+        got = [s.update(v, t) for t, v in enumerate(["a", "a", "b", "a", "b", "b"])]
+        self.assertEqual(got, [None, "a", "a", "a", "a", "b"])
+
+
