@@ -310,9 +310,9 @@ class Pipeline:
     def snapshot(self, now: float, size: tuple) -> dict:
         confirmed = self._confirmed(now)
         ids = {s.number for s in confirmed}
-        unverified = [s for s in self.people.values() if s.hits >= 3 and s.number not in ids]
+        unverified = [s for s in self._shown(now) if s.number not in ids]
         room = scene.pretty(self.room) if self.room else None
-        doing = {s.number: actions.describe(s.posture, s.action, s.walking) for s in confirmed}
+        doing = {s.number: s.state.text() for s in confirmed}
         return {
             "t": now, "size": size, "online": True, "room": room,
             "room_confidence": self.room_conf, "motion": round(self.motion.level, 4),
