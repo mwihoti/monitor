@@ -81,3 +81,11 @@ class Touch:
         self.last: Dict[str, float] = {}            # name -> when last touched
         self.work: Optional[str] = None             # in this frame
 
+    def update(self, hands: List[Tuple[np.ndarray, bool]], objects: list, reach: float, t: float,
+               room: Optional[str]) -> None:
+        """`hands` holds each hand's place and whether the picture is changing there."""
+        names: List[str] = []
+        self.work = None
+        for point, moving in hands:
+            if not moving:
+                continue
