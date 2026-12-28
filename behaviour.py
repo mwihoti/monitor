@@ -26,3 +26,7 @@ SEEN = 0.4                  # keypoints below this confidence are ignored
 WINDOW = 1.5                # seconds of movement looked at
 
 WALK_TRAVEL = 0.9           # shoulders moved this many body sizes within WINDOW => walking
+SHIFT_TRAVEL = 0.35         # ... and this many => shifting position
+HAND_TRAVEL = 1.1           # path of a wrist relative to the shoulders => moving hands
+LOOK_DOWN = 32.0            # nose this many degrees below the ear => looking down
+SCREEN_PITCH = 28.0         # looking at a screen allows this much up or down
