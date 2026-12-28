@@ -153,9 +153,9 @@ class RoomTests(unittest.TestCase):
         self.assertEqual(scene.room_from_objects({"screen": 1, "whiteboard": 1}), "office")
 
     def test_busy_at_something(self):
-        state = State("standing", hands=["moving hands"], near=["tap"])
-        self.assertEqual(doing.name(state, [], None), "busy at the sink")
-        self.assertNotEqual(doing.name(State("standing", near=["tap"]), [], None), "busy at the sink")
+        state = State("standing", motions=["right hand moving"])
+        self.assertEqual(doing.name(state, [], None, "handling the dishes"), "handling the dishes")
+        self.assertEqual(doing.name(state, [], None), doing.GESTURING)
 
 
 class SceneryTests(unittest.TestCase):
