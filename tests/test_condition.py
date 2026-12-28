@@ -16,3 +16,5 @@ class FakeClip:
 
     def embed_text(self, prompts):
         bad = prompts in (c.ORDER[1], c.CLEAN[1])
+        axis = 0 if prompts in c.ORDER else 1
+        vector = np.zeros(2)
