@@ -19,3 +19,14 @@ RNG = np.random.default_rng(2)
 NOISE = [RNG.normal(0, 3, (720, 1280, 3)).astype(np.float32) for _ in range(4)]
 
 
+def thing(label, *box):
+    return SimpleNamespace(label=label, box=box)
+
+
+TAP = thing("tap", 400, 160, 500, 260)
+PLATE = thing("plate", 300, 400, 420, 440)
+CUP = thing("cup", 330, 380, 370, 430)
+DESK = thing("desk", 200, 300, 900, 700)
+SINK_WORK = "washing or tidying up at the sink"
+
+
