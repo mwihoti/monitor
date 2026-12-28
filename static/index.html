@@ -129,3 +129,13 @@ function render(s){
 }
 
 const source=new EventSource('/state');
+source.onmessage=m=>{lastMessage=Date.now();render(JSON.parse(m.data))};
+let dropped=false;
+source.onerror=()=>{dropped=true;state=null;status(false,'Monitor not running');cover('The monitor is not running. Waiting for it to start…')};
+source.onopen=()=>{if(dropped){dropped=false;startVideo()}};
+setInterval(()=>{$('clock').textContent=time(Date.now()/1000);
+  if(state&&Date.now()-lastMessage>15000){state=null;status(false,'No updates');cover('Analysis has stopped sending updates.')}},1000);
+
+/* Overlay: boxes glide towards their newest position, because analysis is slower than video. */
+const canvas=$('hud'),g=canvas.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
