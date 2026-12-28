@@ -92,6 +92,14 @@ class Dashboard:
         self._headers(req, "text/html; charset=utf-8", len(body))
         req.wfile.write(body)
 
+    def _photo(self, req, name: str) -> None:
+        path = self.find_photo(name)
+        try:
+            body = path.read_bytes() if path else None
+        except OSError:         # deleted, or the drive was unplugged
+            body = None
+        req.wfile.write(body)
+
     def _stream_state(self, req) -> None:
         self._headers(req, "text/event-stream")
         seen = 0
