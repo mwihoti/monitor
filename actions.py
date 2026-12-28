@@ -60,3 +60,19 @@ class ActionReader:
         self.history.pop(number, None)
 
 
+def near_hands(keypoints: np.ndarray, box: tuple, objects: list) -> List[str]:
+    """Names of small objects touching or right next to a person's wrists."""
+    reach = 0.08 * max(box[3] - box[1], 1)
+    found = []
+    for item in objects:
+        if item.label not in HANDHELD:
+            continue
+        x1, y1, x2, y2 = item.box
+        for i in WRISTS:
+            x, y, c = keypoints[i]
+            if c >= 0.4 and x1 - reach <= x <= x2 + reach and y1 - reach <= y <= y2 + reach:
+                found.append(item.label)
+                break
+    return sorted(set(found))
+
+
