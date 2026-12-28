@@ -366,13 +366,14 @@ class Pipeline:
         ids = {s.number for s in confirmed}
         unverified = [s for s in self._shown(now) if s.number not in ids]
         room = scene.pretty(self.room) if self.room else None
-        doing = {s.number: s.state.text() for s in confirmed}
+        doing = {s.number: s.doing(now) for s in confirmed}
         return {
             "t": now, "size": size, "online": True, "room": room,
             "room_confidence": self.room_conf, "motion": round(self.motion.level, 4),
             "fps": round(self.rate(), 1), "alert": "Possible fall" if now < self.alert_until else None,
-            "summary": actions.summary([(s.number, doing[s.number], s.face_word()) for s in confirmed],
-                                       len(unverified), self.counts(), room),
+            "scenery": self.view.text(room),
+            "summary": actions.summary([self._describe(s, now) for s in confirmed],
+                                       len(unverified), self.counts(), self.view.text(room)),
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
