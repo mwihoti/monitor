@@ -39,3 +39,13 @@ def person(x=500.0, nose=(90, -130), ear=(10, -135), wrists=((60, 170), (120, 17
     return k
 
 
+def play(pose_at, seconds=6.0, objects=DESK, fps=4):
+    """Run a person through time. `pose_at` gives the keypoints at each moment."""
+    who = b.Behaviour()
+    for i in range(int(seconds * fps)):
+        t = i / fps
+        k = pose_at(t)
+        who.update(k, (k[5, 0] - 60, 300, k[6, 0] + 100, 715), objects, t)
+    return who.state
+
+
