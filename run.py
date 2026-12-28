@@ -111,8 +111,10 @@ def main() -> None:
             import dashboard
 
             board = dashboard.Dashboard(camera, args.port)
-            publish = dashboard.Dashboard(camera, args.port).publish
-    pl.Pipeline(cfg, publish, turn).run(frames, max_seconds=args.max_seconds)
+    monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
+    if board and monitor.photos:
+        board.find_photo = monitor.photos.find
+    monitor.run(frames, max_seconds=args.max_seconds)
 
 
 if __name__ == "__main__":
