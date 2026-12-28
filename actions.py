@@ -36,10 +36,9 @@ def about(person: Person) -> str:
     return " ".join(lines)
 
 
-def summary(people: List[Tuple[int, str, Optional[str]]], unverified: int, counts: Dict[str, int],
-            room: Optional[str]) -> str:
+def summary(people: List[Person], unverified: int, counts: Dict[str, int], scenery: str) -> str:
     """Plain-English description of the room right now."""
-    where = f"the {room}" if room else "the room"
+    lines = [f"{scenery}."]
     if people:
         lines = [f"{len(people)} {'person' if len(people) == 1 else 'people'} in {where}."]
         for number, doing, expression in people:
