@@ -321,7 +321,9 @@ class Pipeline:
                                        len(unverified), self.counts(), room),
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
-                "posture": s.posture, "action": s.action, "walking": s.walking, "near": s.near,
+                "posture": s.state.posture, "moving": s.state.moving,
+                "attention": s.state.attention, "hands": s.state.hands,
+                "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
                 "action_confidence": round(s.action_conf, 2) if s.action else None,
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
