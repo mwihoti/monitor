@@ -38,3 +38,7 @@ def sections(frame: np.ndarray) -> List[np.ndarray]:
                       for y in (0, 0.4) for x in (0, 0.25, 0.5)]
 
 
+def word(score: float, words: list) -> Optional[str]:
+    return next(name for limit, name in words if score <= limit)
+
+
