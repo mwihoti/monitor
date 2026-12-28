@@ -71,3 +71,10 @@ class ShapeTests(unittest.TestCase):
         self.assertAlmostEqual(found[0].tip[0], 510, delta=25)
         self.assertAlmostEqual(found[0].tip[1], 340, delta=25)
 
+    def test_a_thing_left_behind_is_not_alive(self):
+        for _ in range(3):
+            found = self.watcher.see(room(arm=300))
+        self.assertFalse(any(s.moving for s in found))
+
+    def test_change_of_exposure(self):
+        self.watcher.see(room(light=0.85))
