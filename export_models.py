@@ -40,6 +40,7 @@ def fetch_face_models() -> None:
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
+    fetch_face_models()
     build = MODELS / "build"
     build.mkdir(parents=True, exist_ok=True)
     os.chdir(build)     # ultralytics downloads into the current folder
