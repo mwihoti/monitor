@@ -346,7 +346,11 @@ class Pipeline:
     def _same_person(self, box: tuple, seen: set, now: float, alone: bool) -> Optional[int]:
         """The tracker gives someone a new ID after losing them for a moment, for example when
         they walk quickly or are half hidden. Give them their old number if they are close to where
-        they walk quickly. Give them their old number if they are close to where they were."""
+        they were, or when they are `alone` and only one person can be meant."""
+        lost = [n for n, s in self.people.items() if n not in seen and s.skeletons + s.hits > 3]
+        if alone and len(lost) == 1 and self.people[lost[0]].hat_votes < 3 \
+                and self.people[lost[0]].verified(now):
+            return lost[0]
         width, height = box[2] - box[0], box[3] - box[1]
         best = (1.0, None)
         for number, s in self.people.items():
