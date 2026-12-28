@@ -24,3 +24,17 @@ HAND_LENGTH = 1.0           # wrist to fingertips, in head sizes
 # often a little off, so the best of a few tries is taken.
 LOOKS = ((0.5, 2.2), (0.8, 2.0), (0.3, 1.6))
 SIGN_SECONDS = 1.6          # a sign has to be seen MIN_SEEN times within this
+MIN_SEEN = 2
+
+# Output order of the sign network, from its own label file.
+SIGNS = [None, "fist", "open palm", "pointing up", "thumbs down", "thumbs up", "victory sign",
+         "love-you sign"]
+
+# When that network isn't sure: signs from which fingers are stretched (index to little finger).
+COUNTED = {(True, True, False, False): "two fingers", (True, True, True, False): "three fingers",
+           (True, False, False, True): "rock sign"}
+
+WRIST, THUMB_TIP, INDEX_BASE, INDEX_TIP, MIDDLE_BASE, RING_BASE = 0, 4, 5, 8, 9, 13
+FINGERS = ((5, 6, 8), (9, 10, 12), (13, 14, 16), (17, 18, 20))      # base, middle joint, tip
+
+
