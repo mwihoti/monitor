@@ -39,3 +39,8 @@ def room(arm=None, light=1.0, screen=None):
     frame[400:, 600:900] = 60
     if screen is not None:
         frame[:, :200] = screen
+    if arm:
+        frame[300:380, :arm] = 20
+    return np.clip(frame * np.float32(light), 0, 255).astype(np.uint8)
+
+
