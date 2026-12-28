@@ -63,3 +63,8 @@ class ActivityPhotos:
             return True
         return now - last[1] >= (GAP_SECONDS if activity != last[0] else AGAIN_SECONDS)
 
+    def save(self, picture: np.ndarray, now: float, person: int, activity: str) -> Optional[str]:
+        """Write one photo and return its name; None when that wasn't possible."""
+        ok, data = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, QUALITY])
+        if not ok:
+            return None
