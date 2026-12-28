@@ -99,3 +99,7 @@ class EmptyRoom:
             return cv2.blur(image, (WINDOW, WINDOW))
 
         now, room = small.mean(axis=2), self.mean.mean(axis=2)
+        now_mid, room_mid = blur(now), blur(room)
+        now_spread = np.sqrt(np.maximum(blur(now * now) - now_mid ** 2, 0))
+        room_spread = np.sqrt(np.maximum(blur(room * room) - room_mid ** 2, 0))
+        match = (blur(now * room) - now_mid * room_mid) / (now_spread * room_spread + 1.0)
