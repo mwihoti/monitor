@@ -88,10 +88,10 @@ def main() -> None:
     # systemd stops the service with SIGTERM; turn it into a normal exit so the
     # current recording segment is closed properly.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    pipe = pl.Pipeline(cfg)
 
+    publish = turn = None
     if args.source:
-        frames = frames_from_file(args.source, args.fps)
+        frames = frames_from_file(args.source, args.fps, args.source_rotate)
     else:
         frames = ingest.frames(config.camera_url(), fps=args.fps)
     pipe.run(frames, max_seconds=args.max_seconds)
