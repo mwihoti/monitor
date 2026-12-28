@@ -169,3 +169,7 @@ SMILE = 0.12
 SMILE_ENDS = 0.05           # once smiling, the average has to drop below this to end it
 MIN_READINGS = 3
 LAUGH_JAW = 0.25            # smiling with the mouth open at least this much => laughing
+YAWN_JAW = 0.6
+FROWN = 0.35
+SURPRISE_EYES = 0.35
+CLOSED_EYES = 0.65
