@@ -10,6 +10,9 @@ from typing import Dict, List, Optional
 import activities
 from behaviour import LEANING, State
 
+WORK_SECONDS = 20.0         # work goes on through short pauses: it is judged over this long
+WORK_SHARE = 0.2            # hands have to be busy in this share of the time
+WORK_PAUSE = 8.0            # work has ended when the hands were idle this long
 VOTE_SECONDS = 6.0          # the activity is the one seen most over this long
 STRONG = 3                  # short, clear actions count this many times
 
@@ -22,11 +25,6 @@ PHONE, READING, HOLDING = "using a phone", "reading papers", "looking at somethi
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
 CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING}
-
-# Moving hands next to one of these. "Busy" because the camera can't tell more than that.
-BUSY_AT = [({"stove", "pot", "pan"}, "busy at the stove"), ({"sink", "tap", "dish rack"}, "busy at the sink"),
-           ({"microwave", "oven"}, "using the oven or microwave"), ({"refrigerator"}, "busy at the fridge"),
-           ({"whiteboard"}, "busy at the whiteboard"), ({"washing machine"}, "busy at the washing machine")]
 
 BY_ATTENTION = {
     "resting head": RESTING, "looking at a phone": PHONE, "looking down at papers": READING,
