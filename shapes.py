@@ -109,3 +109,11 @@ class EmptyRoom:
     def _learn(self, small: np.ndarray, apart: np.ndarray, where: np.ndarray) -> None:
         """Update the empty room. Somebody who stands still must not become part of it, so parts
         that are covered wait; a thing that was put down is accepted in the end."""
+        self.frames += 1
+        rate = max(LEARN, 1 / self.frames)          # quickly at first
+        self.mean += (small - self.mean) * (rate * where)[..., None]
+        self.variance += (apart ** 2 - self.variance) * max(LEARN, 1 / (self.frames + 20)) * where
+
+    def _shapes(self, apart: np.ndarray, changed: Optional[np.ndarray], size: tuple,
+                covered: np.ndarray, detail: np.ndarray, hidden: np.ndarray) -> List[Shape]:
+        """Find the shapes, and mark in `covered` where they are."""
