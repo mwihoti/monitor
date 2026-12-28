@@ -25,3 +25,8 @@ class FakeClip:
         return (image[0, 0, :2].astype(float) - 100) / 100
 
 
+def picture(order, clean):
+    """A picture that scores about these values (2 is very bad, -2 very good)."""
+    return np.full((60, 100, 3), (100 + order * 50, 100 + clean * 50, 0), np.uint8)
+
+
