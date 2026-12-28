@@ -64,3 +64,6 @@ class State:
         return ", ".join(parts + self.hands) or "in view"
 
 
+class Steady:
+    """Holds a value until a different one has lasted `seconds`, so labels don't flicker."""
+
