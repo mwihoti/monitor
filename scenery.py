@@ -66,3 +66,16 @@ class RoomView:
         self.seen = {k: at for k, at in self.seen.items() if k in labels}
         self.times = Counter({k: n for k, n in self.times.items() if k in labels})
 
+    def lasting(self) -> Set[str]:
+        """Objects seen more than once."""
+        return {k for k in self.seen if self.times[k] >= MIN_TIMES}
+
+    def equipment(self) -> List[str]:
+        return [words for labels, words in EQUIPMENT if labels & self.lasting()]
+
+    def text(self, room: Optional[str]) -> str:
+        """For example 'A well lit office with a computer desk and a whiteboard for planning'."""
+        kind = " ".join(filter(None, [self.lighting, room or "room"]))
+        things = self.equipment()
+        text = article(kind) + (f" with {listed(things)}" if things else "")
+        return text[0].upper() + text[1:]
