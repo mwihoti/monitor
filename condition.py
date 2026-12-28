@@ -84,3 +84,6 @@ class RoomCondition:
         self.waiting, self.partial = [], []
         self.checks.clear()
 
+    def scores(self) -> Optional[Tuple[float, float]]:
+        if not self.checks:
+            return None
