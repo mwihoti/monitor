@@ -173,3 +173,10 @@ YAWN_JAW = 0.6
 FROWN = 0.35
 SURPRISE_EYES = 0.35
 CLOSED_EYES = 0.65
+TALK_CHANGE = 0.08          # how much the jaw has to vary while talking
+KEEP_SECONDS = 5.0          # readings older than this are forgotten
+
+
+class Expression:
+    """Smooths one person's face readings and puts a word to them."""
+
