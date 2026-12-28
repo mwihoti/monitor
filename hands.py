@@ -45,3 +45,12 @@ class Hand:
     confidence: float
 
 
+@dataclass
+class Look:
+    """What the point network saw in one square of the picture."""
+    presence: float
+    points: np.ndarray
+    depth: np.ndarray
+    world: np.ndarray
+    right: np.ndarray
+
