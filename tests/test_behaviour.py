@@ -235,6 +235,14 @@ class HandSignTests(unittest.TestCase):
         self.assertTrue(hands.is_ok_sign(hand(1, 2, 3, ring=True)))
         self.assertFalse(hands.is_ok_sign(hand(0, 1, 2, 3)))
 
+    def test_a_sign_has_to_be_seen_twice(self):
+        m = hands.SignMemory()
+        m.add(hands.Hand(hand(), "thumbs up", 0.9), 0.0)
+        self.assertEqual(m.current(0.0), [])
+        m.add(None, 0.3)
+        m.add(hands.Hand(hand(), "thumbs up", 0.9), 0.6)
+        self.assertEqual(m.current(0.6), ["thumbs up"])
+        self.assertEqual(m.current(5.0), [])
 
 
 def reading(yaw=0.0, **measures):
