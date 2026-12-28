@@ -156,3 +156,6 @@ class HandTests(unittest.TestCase):
     def test_arm_raised(self):
         self.assertIn("arm raised", play(lambda t: person(wrists=((-80, -340), (120, 170)))).hands)
 
+    def test_hand_at_face(self):
+        self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
+
