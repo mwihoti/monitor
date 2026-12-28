@@ -319,6 +319,11 @@ class Pipeline:
 
     def _follow_touch(self, s: memory.Subject, now: float) -> None:
         body = behaviour.Body(s.keypoints)
+        size = body.size() or 0.3 * (s.box[2] - s.box[0])
+        hands = []
+        for wrist, elbow in zip(body.wrists, body.elbows):
+            at = touch.hand_at(wrist, elbow)
+            # A hand that swings past things while walking doesn't touch them.
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
