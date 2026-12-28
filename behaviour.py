@@ -67,3 +67,9 @@ class State:
 class Steady:
     """Holds a value until a different one has lasted `seconds`, so labels don't flicker."""
 
+    def __init__(self, seconds: float):
+        self.seconds = seconds
+        self.value = None
+        self._next = None
+        self._since = 0.0
+
