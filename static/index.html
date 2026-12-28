@@ -92,3 +92,40 @@ startVideo();
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
+function render(s){
+  if(s.online){
+    status(true,'Camera live');cover(null);
+    $('room').textContent=s.room?`${s.room} (${Math.round(s.room_confidence*100)}%)`:'Room not recognised';
+    $('fps').textContent=s.fps.toFixed(1)+' fps';
+    $('motion').textContent=s.motion>=.05?'high':s.motion>=.002?'some':'still';
+    const r=s.recording||{};
+    $('rec').textContent=r.on?`${r.where==='usb'?'USB drive':'laptop'}${r.free_gb!=null?`, ${r.free_gb} GB free`:''}`:'off';
+    $('summary').textContent=s.summary;
+    $('alert').hidden=!s.alert;$('alert').textContent=s.alert||'';
+
+    const sure=s.people.filter(p=>p.verified).length;
+    $('npeople').textContent=sure;
+    $('plist').replaceChildren(...(s.people.length?s.people.map(p=>{
+      const d=el('div','person'+(p.verified?'':' unsure'));
+      d.append(el('strong','',p.verified?`Person ${p.id}`:'Unverified shape'),el('div','doing',p.doing));
+      if(p.near.length)d.append(el('div','meta','At hand: '+p.near.join(', ')));
+      d.append(el('div','meta',`In view for ${ago(s.t-p.since)}`+(p.action_confidence?`, activity ${Math.round(p.action_confidence*100)}% sure`:'')));
+      return d}):[el('div','empty','Nobody in view')]));
+
+    const groups={};s.objects.forEach(o=>(groups[o.label]??=[]).push(o.conf));
+    $('nobjects').textContent=s.objects.length;
+    const rows=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+    $('olist').replaceChildren(...(rows.length?rows.map(([k,c])=>{
+      const d=el('div','row');d.append(el('span','',c.length>1?`${k} ×${c.length}`:k),el('i','',Math.round(Math.max(...c)*100)+'%'));return d
+    }):[el('div','empty','No objects recognised yet')]));
+    state=s;
+  }else{status(false,'Camera offline');cover('No picture from the camera. Reconnecting…');state=null}
+  const last=s.events.length?s.events[s.events.length-1].id:0;
+  if(last!==lastEvent){
+    lastEvent=last;
+    $('entries').replaceChildren(...s.events.slice().reverse().map(e=>{
+      const d=el('div',e.kind);d.append(el('time','',time(e.t)),el('span','',e.text));return d}));
+  }
+}
+
+const source=new EventSource('/state');
