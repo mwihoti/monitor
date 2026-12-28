@@ -79,3 +79,11 @@ def straight(points: np.ndarray) -> List[bool]:
     return [bool(reach[tip] > 1.15 * reach[joint]) for _, joint, tip in FINGERS]
 
 
+def is_ok_sign(points: np.ndarray) -> bool:
+    """Thumb and index finger touching in a ring, the other three fingers stretched out."""
+    palm = float(np.linalg.norm(points[MIDDLE_BASE] - points[WRIST])) + 1e-6
+    touching = np.linalg.norm(points[THUMB_TIP] - points[INDEX_TIP]) < 0.3 * palm
+    ring = np.linalg.norm(points[INDEX_TIP] - points[INDEX_BASE]) > 0.35 * palm
+    return bool(touching and ring and all(straight(points)[1:]))
+
+
