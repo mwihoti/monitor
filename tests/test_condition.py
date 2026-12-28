@@ -58,3 +58,5 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual(room.words(), (None, None))
         self.assertFalse(room.step())
 
+    def test_one_section_per_step(self):
+        room = c.RoomCondition(FakeClip())
