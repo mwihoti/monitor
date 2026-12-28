@@ -47,6 +47,12 @@ People who are partly hidden are followed too. The monitor learns what the empty
 (this takes a few minutes after a start) and notices when something moving hides part of it, such as an
 arm reaching in or somebody right in front of the camera. This needs a camera that stays in place.
 Somebody alone who comes back within two minutes keeps their number; the monitor doesn't
+recognise faces, so somebody else walking in just then would get that number as well.
+
+A photo is saved when somebody starts an activity, and every minute while it goes on. Photos show
+the person's outline, the activity and what they touch. They are kept in `activity_photos/` next to
+the recordings, for as long as the recordings, and the newest twelve are on the dashboard.
+`--no-photos` turns this off.
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
