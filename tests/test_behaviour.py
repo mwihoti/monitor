@@ -25,3 +25,17 @@ def person(x=500.0, nose=(90, -130), ear=(10, -135), wrists=((60, 170), (120, 17
     to the shoulders."""
     k = np.zeros((17, 3))
 
+    def put(i, at):
+        k[i] = (x + at[0], 460 + at[1], 0.9)
+
+    put(0, nose)
+    put(4, ear)
+    put(5, (-70, 0))
+    put(6, (70, 0))
+    for i, at in zip((7, 8), elbows):
+        put(i, at)
+    for i, at in zip((9, 10), wrists):
+        put(i, at)
+    return k
+
+
