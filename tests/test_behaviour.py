@@ -171,6 +171,20 @@ class HandTests(unittest.TestCase):
         self.assertIn("both arms raised", state.hands)
         self.assertNotIn("arm raised", state.hands)
 
+    def test_hand_above_the_picture(self):
+        def reach(t):
+            k = person(elbows=((-80, -200), (70, 150)))
+            k[9, 2] = 0.0
+            return k
+
+        self.assertIn("arm raised", play(reach).hands)
+
+    def test_hand_movement_is_described(self):
+        state = play(lambda t: person(wrists=((-130 + 110 * t, -20), (120, 170))), 3)
+        self.assertEqual(len(state.motions), 1)
+        self.assertIn("left hand moving in a", state.motions[0])
+        self.assertIn("straight line to the right", state.motions[0])
+
     def test_hand_at_face(self):
         self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
 
