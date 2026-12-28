@@ -70,3 +70,10 @@ def corners(points: np.ndarray, tolerance: float = WOBBLE) -> np.ndarray:
     return np.vstack([corners(points[:far + 1], tolerance)[:-1], corners(points[far:], tolerance)])
 
 
+def turns(path: np.ndarray) -> np.ndarray:
+    """Degrees turned at each corner; positive is clockwise in the picture."""
+    steps = np.diff(path, axis=0)
+    heading = np.degrees(np.arctan2(steps[:, 1], steps[:, 0]))
+    return (np.diff(heading) + 180) % 360 - 180
+
+
