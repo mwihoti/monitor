@@ -343,8 +343,9 @@ class Pipeline:
                 kept.append(p)
         return kept
 
-    def _same_person(self, box: tuple, seen: set, now: float) -> Optional[int]:
+    def _same_person(self, box: tuple, seen: set, now: float, alone: bool) -> Optional[int]:
         """The tracker gives someone a new ID after losing them for a moment, for example when
+        they walk quickly or are half hidden. Give them their old number if they are close to where
         they walk quickly. Give them their old number if they are close to where they were."""
         width, height = box[2] - box[0], box[3] - box[1]
         best = (1.0, None)
