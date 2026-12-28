@@ -27,3 +27,9 @@ class PhotoTests(unittest.TestCase):
         self.store = storage.Storage(self.root)
         self.photos = photos.ActivityPhotos(self.store)
 
+    def test_name_tells_what_it_shows(self):
+        name = photos.file_name(NOON, 2, WORK)
+        self.assertEqual(name, "activity_20260504_120000_p2_washing-or-tidying-up-at-the-sink.jpg")
+        self.assertEqual(photos.describe(name), {"name": name, "t": NOON, "person": 2, "activity": WORK})
+        self.assertIsNone(photos.describe("../.env"))
+
