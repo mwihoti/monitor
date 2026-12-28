@@ -144,3 +144,8 @@ class AttentionTests(unittest.TestCase):
         self.assertEqual(state.attention, "focused on the screen")
 
 
+class HandTests(unittest.TestCase):
+    def test_waving(self):
+        state = play(lambda t: person(wrists=((60, 170), (150, -20 + 90 * (int(t * 2) % 2)))))
+        self.assertIn("moving hands", state.hands)
+
