@@ -76,3 +76,13 @@ class MovingTests(unittest.TestCase):
     def test_leaning_is_shifting_position(self):
         self.assertEqual(play(lambda t: person(x=500 + 50 * t), 3).moving, "shifting position")
 
+    def test_standing_up(self):
+        def rise(t):
+            k = person()
+            k[:, 1] -= 0 if t < 8 else 200
+            return k
+
+        self.assertEqual(play(rise, 7).posture, "sitting")
+        self.assertEqual(play(rise, 14).posture, "standing")
+
+
