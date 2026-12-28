@@ -141,3 +141,24 @@ class MotionMap:
         return float(self.changed[y1:y2, x1:x2][usable].mean())
 
 
+@dataclass
+class Subject:
+    """One tracked person."""
+    number: int
+    box: tuple
+    first_seen: float
+    last_seen: float
+    keypoints: np.ndarray = None
+    hits: int = 0
+    last_moved: Optional[float] = None
+    last_walked: Optional[float] = None
+    hat_votes: int = 0      # recent frames where the "face" was really a hat
+    posture: str = "unknown"
+    posture_t: float = 0.0          # when the posture was last clearly seen
+    action: Optional[str] = None
+    action_conf: float = 0.0
+    walking: bool = False
+    near: List[str] = field(default_factory=list)
+    path: List[tuple] = field(default_factory=list)
+    said: Optional[str] = None      # activity text last written to the log
+
