@@ -72,10 +72,14 @@ class Doing:
 
     def __init__(self):
         self.votes: deque = deque()
+        self.work: deque = deque()          # (t, work or None) over WORK_SECONDS
         self.name: Optional[str] = None
         self.since = 0.0
 
-    def update(self, activity: str, t: float) -> str:
+    def update(self, activity: str, t: float, work: Optional[str] = None) -> str:
+        self.work.append((t, work))
+        while t - self.work[0][0] > WORK_SECONDS:
+            self.work.popleft()
         self.votes.append((t, activity))
         while t - self.votes[0][0] > VOTE_SECONDS:
             self.votes.popleft()
@@ -83,6 +87,7 @@ class Doing:
         for _, vote in self.votes:
             totals[vote] = totals.get(vote, 0) + (STRONG if vote in CLEAR else 1)
         best = max(totals, key=totals.get)
+        busy = self._busy(t)
         if best != self.name and totals[best] > totals.get(self.name, 0):
             self.name, self.since = best, t
         return self.name
