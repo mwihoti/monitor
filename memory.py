@@ -91,8 +91,10 @@ class ObjectMemory:
 
         appeared, left, keep = [], [], []
         for it in self.items:
+            if it.announced and any(inside(it.box, p) > 0.5 for p in people):
+                it.last_seen = max(it.last_seen, t - FORGET_SECONDS / 2)
             # Unconfirmed sightings are dropped quickly; confirmed ones get more patience.
-            if t - it.last_seen > (FORGET_SECONDS if it.announced else FORGET_SECONDS / 3):
+            if t - it.last_seen > self._patience(it):
                 if it.announced:
                     left.append(it.announced)
                 continue
