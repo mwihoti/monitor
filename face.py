@@ -50,3 +50,9 @@ class Face:
     pitch: float    # degrees; positive looks down
     measures: Dict[str, float] = field(default_factory=dict)
 
+    @property
+    def readable(self) -> bool:
+        """True when enough of the face is visible to trust the expression."""
+        return abs(self.yaw) <= MAX_YAW
+
+
