@@ -71,3 +71,6 @@ class RoomCondition:
 
     def step(self) -> bool:
         """Score one waiting section. True when that completed a check."""
+        if not self.waiting:
+            return False
+        self.partial.append(100 * self.axes @ self.clip.embed_image(self.waiting.pop()))
