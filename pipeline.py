@@ -310,6 +310,9 @@ class Pipeline:
         if people < condition.MAX_COVERED * frame.shape[0] * frame.shape[1] \
                 and self._is_due("condition", now, condition.CHECK_SECONDS):
             self.condition.start(frame)
+        if not self.condition.step():
+            return
+        words = self.condition.words()
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
