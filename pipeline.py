@@ -61,14 +61,20 @@ class PipelineConfig:
 
 
 class Pipeline:
-    def __init__(self, cfg: PipelineConfig):
+    def __init__(self, cfg: PipelineConfig, publish: Optional[Callable[[dict], None]] = None,
+                 turn: Optional[Callable[[], None]] = None):
         self.cfg = cfg
+        self.publish = publish
+        self.turn = turn        # turns the camera picture upside down; None when it is fixed
         cfg.out_dir.mkdir(parents=True, exist_ok=True)
-        self.detector = det.Detector(cfg.detector or det.DetectorConfig())
-        self.rooms = None
+        self.store = cfg.storage or storage.Storage(cfg.out_dir)
+        self.detector = det.Detector(cfg.detector)
+        self.pose = posemod.PoseEstimator(cfg.pose_weights) if cfg.pose else None
+        self.rooms = self.reader = None
         if cfg.room_model and cfg.room_model.lower() != "none":
             try:
                 self.rooms = scene.RoomClassifier(cfg.room_model)
+                self.reader = actions.ActionReader(self.rooms)
             except Exception as exc:  # no network or model cache: fall back to object cues
                 log.warning("Room model unavailable (%s); using object cues only", exc)
         self.room: Optional[str] = None
