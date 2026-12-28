@@ -261,9 +261,9 @@ class Pipeline:
                             room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
         self.room, self.room_conf = room, (conf if room else None)
 
-    def _read_actions(self, frame: np.ndarray, now: float) -> None:
-        """Read one person's activity per frame at most, so the picture never stalls."""
-        if self.reader is None:
+    def _read_faces(self, frame: np.ndarray, now: float) -> None:
+        """Read one person's face per frame at most, so the picture never stalls."""
+        if self.faces is None:
             return
         for s in self._confirmed(now):
             if s.last_seen == now and self._is_due(f"action{s.number}", now, self.cfg.action_every):
