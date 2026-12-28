@@ -56,3 +56,13 @@ class Face:
         return abs(self.yaw) <= MAX_YAW
 
 
+def anchors() -> np.ndarray:
+    """Centres of the 896 places the face finder looks, in 0-1 coordinates."""
+    out = []
+    for cells, each in ((16, 2), (8, 6)):
+        for y in range(cells):
+            for x in range(cells):
+                out += [((x + 0.5) / cells, (y + 0.5) / cells)] * each
+    return np.array(out, np.float32)
+
+
