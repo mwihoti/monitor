@@ -19,3 +19,9 @@ LARGE = {"desk", "table", "shelf", "cabinet", "door", "window", "curtain", "whit
 NOT_TOUCHED = {"person", "cat", "dog", "hat", "jacket", "headphones", "watch", "shoe"}  # or worn
 
 DISHES = {"plate", "bowl", "cup", "dish rack", "knife", "food"}
+KITCHEN_WORK = [
+    (DISHES, "handling the dishes"), ({"stove", "pot", "pan", "kettle"}, "busy with the pots or the stove"),
+    ({"microwave", "oven"}, "using the oven or microwave"), ({"refrigerator"}, "busy at the fridge"),
+]
+
+
