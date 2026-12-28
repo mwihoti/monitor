@@ -159,3 +159,9 @@ def cut(frame: np.ndarray, centre, width: float, angle: float, out: int):
     return crop[:, :, ::-1].astype(np.float32) / 255.0, back
 
 
+def apply(matrix: np.ndarray, point) -> np.ndarray:
+    return matrix[:, :2] @ np.asarray(point, np.float32) + matrix[:, 2]
+
+
+# On a dim or bowed face, single smile readings jump between 0 and 0.5 while smiling but stay
+# below 0.05 otherwise, so the average over a few seconds is compared with a low limit.
