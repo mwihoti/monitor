@@ -141,3 +141,11 @@ class TouchTests(unittest.TestCase):
 
     def test_still_hand_does_not_touch(self):
         t = touch.Touch()
+        for i in range(6):
+            t.update([(np.array([350.0, 410.0]), False)], [CUP], 10, i / 4, "kitchen")
+        self.assertEqual(t.current(1.5), [])
+
+
+class WorkTests(unittest.TestCase):
+    def test_places(self):
+        below_tap = np.array([430, 330])
