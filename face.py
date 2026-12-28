@@ -180,3 +180,8 @@ KEEP_SECONDS = 5.0          # readings older than this are forgotten
 class Expression:
     """Smooths one person's face readings and puts a word to them."""
 
+    def __init__(self):
+        self.readings = []      # (t, measures) from faces that could be read
+        self.turned_away = True
+        self.smiling = False
+
