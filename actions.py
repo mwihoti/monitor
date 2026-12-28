@@ -1,6 +1,6 @@
 """Put what was measured into words: the sentences on the dashboard and in the log."""
-from typing import Dict, List, Optional, Tuple
-
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
 
 LOOKS = {"calm", "surprised"}      # words that follow "looks"
 
