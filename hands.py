@@ -156,3 +156,10 @@ class SignMemory:
     def __init__(self):
         self.seen: List[Tuple[float, str]] = []
 
+    def add(self, hand: Optional[Hand], t: float) -> None:
+        if hand is not None and hand.sign:
+            self.seen.append((t, hand.sign))
+
+    def current(self, t: float) -> List[str]:
+        self.seen = [s for s in self.seen if t - s[0] <= SIGN_SECONDS]
+        return sorted(k for k, n in Counter(name for _, name in self.seen).items() if n >= MIN_SEEN)
