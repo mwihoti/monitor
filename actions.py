@@ -42,3 +42,17 @@ class ActionReader:
         self.window = window
         self.history: Dict[int, deque] = {}
 
+    def update(self, number: int, frame: np.ndarray, box: tuple) -> Tuple[Optional[str], float]:
+        h, w = frame.shape[:2]
+        x1, y1, x2, y2 = box
+        px, py = int(0.15 * (x2 - x1)), int(0.08 * (y2 - y1))   # include what the hands hold
+        crop = frame[max(y1 - py, 0):min(y2 + py, h), max(x1 - px, 0):min(x2 + px, w)]
+        if min(crop.shape[:2]) < 40:
+            return None, 0.0
+        history = self.history.setdefault(number, deque(maxlen=self.window))
+        history.append(self.clip.score(crop, self.text))
+        probs = np.mean(history, axis=0)
+        best = int(probs.argmax())
+        conf = float(probs[best])
+        return (ACTIONS[self.prompts[best]] if conf >= MIN_ACTION_CONFIDENCE else None), conf
+
