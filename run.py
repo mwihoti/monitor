@@ -52,6 +52,7 @@ def main() -> None:
     p.add_argument("--port", type=int, default=int(env("DASHBOARD_PORT", "8088")),
                    help="dashboard port (0 turns the dashboard off)")
     p.add_argument("--no-record", action="store_true", help="don't save video")
+    p.add_argument("--no-photos", action="store_true", help="don't save photos of activities")
     p.add_argument("--retention-days", type=float, default=float(env("RETENTION_DAYS", "7")),
                    help="delete recordings older than N days (0 keeps everything)")
     p.add_argument("--fps", type=float, default=4.0, help="frames per second to process")
@@ -81,6 +82,7 @@ def main() -> None:
         hands=not args.no_hands,
         retention_days=args.retention_days,
         record=not args.no_record,
+        photos=not args.no_photos,
         live=not args.source,
         storage=storage.Storage(
             local_dir=out,
@@ -93,7 +95,7 @@ def main() -> None:
     # current recording segment is closed properly.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 
-    publish = turn = None
+    board = turn = None
     if args.source:
         frames = frames_from_file(args.source, args.fps, args.source_rotate)
     else:
@@ -108,6 +110,7 @@ def main() -> None:
         if args.port:
             import dashboard
 
+            board = dashboard.Dashboard(camera, args.port)
             publish = dashboard.Dashboard(camera, args.port).publish
     pl.Pipeline(cfg, publish, turn).run(frames, max_seconds=args.max_seconds)
 
