@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import behaviour as b  # noqa: E402
 import face  # noqa: E402
+import hands  # noqa: E402
 
 CHAIR = SimpleNamespace(label="chair", box=(300, 300, 480, 720))
 SCREEN = SimpleNamespace(label="screen", box=(860, 260, 1120, 710))
@@ -155,6 +156,12 @@ class HandTests(unittest.TestCase):
 
     def test_arm_raised(self):
         self.assertIn("arm raised", play(lambda t: person(wrists=((-80, -340), (120, 170)))).hands)
+
+    def test_hands_up_beside_the_head(self):
+        # As measured when both hands were held up at eye level and read as "hands on head".
+        state = play(lambda t: person(wrists=((-130, -180), (230, -170))))
+        self.assertIn("both arms raised", state.hands)
+        self.assertNotIn("hands on head", state.hands)
 
     def test_hand_at_face(self):
         self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
