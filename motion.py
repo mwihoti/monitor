@@ -96,3 +96,25 @@ def thinness(points: np.ndarray) -> Tuple[float, np.ndarray]:
     return float(width / (length + 1e-9)), axes[0]
 
 
+def shape_of(path: np.ndarray) -> str:
+    """Name the shape of a path that was reduced to its corners."""
+    if len(path) < 3:
+        return STRAIGHT
+    turned = turns(path)
+    thin, axis = thinness(path)
+    sharp = turned[np.abs(turned) >= SHARP]
+    onwards = np.sign(np.diff(path, axis=0) @ axis)
+    returns = int((np.diff(onwards) != 0).sum())        # a zigzag keeps going forwards instead
+    if thin < NARROW and returns >= 2:
+        return SIDEWAYS if abs(axis[0]) >= abs(axis[1]) else UP_DOWN
+    if thin < NARROW and returns == 1:
+        return BACK
+    if abs(turned.sum()) >= FULL_TURN and np.abs(turned).max() < CORNER and (np.sign(turned) == np.sign(turned.sum())).mean() >= 0.75:
+        return CIRCLE
+    strokes = np.linalg.norm(np.diff(path, axis=0), axis=1)
+    if len(sharp) >= 2 and np.all(np.diff(np.sign(sharp)) != 0) and (strokes >= STROKE).sum() >= 3:
+        return ZIGZAG
+    one_way = np.all(np.sign(turned) == np.sign(turned[0])) and np.abs(turned).max() < CORNER
+    return CURVE if one_way else LOOSE
+
+
