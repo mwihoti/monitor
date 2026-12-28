@@ -159,3 +159,7 @@ class HandTests(unittest.TestCase):
     def test_hand_at_face(self):
         self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
 
+    def test_reaching_out(self):
+        state = play(lambda t: person(elbows=((-60, 150), (190, 10)), wrists=((60, 170), (310, 15))))
+        self.assertIn("reaching out", state.hands)
+
