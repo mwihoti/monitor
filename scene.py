@@ -106,12 +106,15 @@ def room_from_objects(counts: Collection[str]) -> Optional[str]:
     """Cheap cross-check: infer a room from detected objects, or None."""
     hints = [
         ({"bed"}, "bedroom"),
-        ({"toilet", "sink"}, "bathroom"),
-        ({"refrigerator", "oven"}, "kitchen"),
+        ({"toilet"}, "bathroom"),
+        *(({label}, "kitchen") for label in ("microwave", "stove", "refrigerator", "oven", "pot")),
+        ({"washing machine"}, "laundry room"),
         ({"dining table", "chair"}, "dining room"),
         ({"couch", "tv"}, "living room"),
         ({"couch", "screen"}, "living room"),
         ({"laptop", "keyboard", "desk"}, "office"),
+        ({"screen", "whiteboard"}, "office"),
+        ({"screen", "microphone"}, "office"),
     ]
     for needed, room in hints:
         if needed.issubset(counts):
