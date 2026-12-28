@@ -40,3 +40,20 @@ class Storage:
             mount = _mount_point(device)
         return mount if mount and os.access(mount, os.W_OK) else None
 
+    def choose(self) -> tuple:
+        """Return (folder, "usb" or "laptop"), making room first by removing the oldest files."""
+        try:
+            mount = self.usb_mount()
+            if mount:
+                folder = mount / self.usb_folder
+                folder.mkdir(exist_ok=True)
+                make_room(folder, self.usb_max_gb, self.min_free_gb)
+                if free_gb(folder) >= self.min_free_gb:
+                    return folder, "usb"
+        except (OSError, subprocess.SubprocessError) as exc:
+            log.warning("USB drive not usable (%s); recording to the laptop", exc)
+        self.local_dir.mkdir(parents=True, exist_ok=True)
+        make_room(self.local_dir, self.local_max_gb, self.min_free_gb)
+        return self.local_dir, "laptop"
+
+
