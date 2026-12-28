@@ -6,6 +6,7 @@ editing vocabulary.py:
 The first run downloads the YOLOE weights and a text encoder (about 280 MB) into models/build.
 The live system never needs that folder, so it can be deleted afterwards.
 """
+import io
 import os
 import pathlib
 import shutil
@@ -19,6 +20,10 @@ MODELS = ROOT / "models"
 FACE_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/"
             "float16/1/face_landmarker.task")
 FACE_PARTS = ("face_detector.tflite", "face_landmarks_detector.tflite", "face_blendshapes.tflite")
+HAND_URL = ("https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/"
+            "float16/1/gesture_recognizer.task")
+HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite"],      # zips in a zip
+              "hand_gesture_recognizer.task": ["gesture_embedder.tflite", "canned_gesture_classifier.tflite"]}
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
