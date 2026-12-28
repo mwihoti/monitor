@@ -149,3 +149,10 @@ class TouchTests(unittest.TestCase):
 class WorkTests(unittest.TestCase):
     def test_places(self):
         below_tap = np.array([430, 330])
+        self.assertEqual(touch.work_at(below_tap, [], [TAP], "kitchen"), SINK_WORK)
+        self.assertEqual(touch.work_at(np.array([340, 600]), ["plate"], [PLATE], "kitchen"),
+                         "handling the dishes")
+        self.assertIsNone(touch.work_at(np.array([340, 600]), ["cup"], [CUP], "office"))
+
+    def test_work_goes_on_through_short_pauses(self):
+        d = doing.Doing()
