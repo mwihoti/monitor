@@ -48,8 +48,8 @@ class RoomClassifier:
             emb = _embedding(self.model.get_text_features(**inputs))
             return emb / emb.norm(dim=-1, keepdim=True)
 
-    def score(self, image_bgr: np.ndarray, text_emb) -> np.ndarray:
-        """How well each description fits the picture, as probabilities."""
+    def embed_image(self, image_bgr: np.ndarray) -> np.ndarray:
+        """Turn a picture into a vector that descriptions can be compared with."""
         from PIL import Image
 
         image = Image.fromarray(np.ascontiguousarray(image_bgr[:, :, ::-1]))
