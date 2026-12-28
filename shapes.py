@@ -59,3 +59,11 @@ class EmptyRoom:
         small = cv2.resize(frame, (WIDTH, height), interpolation=cv2.INTER_AREA)
         return cv2.GaussianBlur(small, (5, 5), 0).astype(np.float32)
 
+    def accept(self, box: tuple, frame: np.ndarray) -> None:
+        """What is in `box` turned out not to be a person, for example a screen that was switched
+        on: make it part of the room, and expect it to change."""
+        small, scale = self._small(frame), WIDTH / frame.shape[1]
+        x1, y1, x2, y2 = (int(v * scale) for v in box)
+        self.mean[y1:y2, x1:x2] = small[y1:y2, x1:x2]
+        self.variance[y1:y2, x1:x2] = 80.0 ** 2
+
