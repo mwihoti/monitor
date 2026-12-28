@@ -78,3 +78,15 @@ class Doing:
         self.name: Optional[str] = None
         self.since = 0.0
 
+    def update(self, activity: str, t: float) -> str:
+        self.votes.append((t, activity))
+        while t - self.votes[0][0] > VOTE_SECONDS:
+            self.votes.popleft()
+        totals: Dict[str, int] = {}
+        for _, vote in self.votes:
+            totals[vote] = totals.get(vote, 0) + (STRONG if vote in CLEAR else 1)
+        best = max(totals, key=totals.get)
+        if best != self.name and totals[best] > totals.get(self.name, 0):
+            self.name, self.since = best, t
+        return self.name
+
