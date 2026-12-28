@@ -88,3 +88,9 @@ class ShapeTests(unittest.TestCase):
         found = [watcher.see(room(screen=RNG.integers(0, 255))) for _ in range(10)]
         self.assertEqual(sum(len(f) for f in found), 0)
 
+    def test_light_from_a_screen_is_not_a_person(self):
+        self.watcher.see(room())
+        lit = room().astype(np.float32)
+        lit[:, :700] = lit[:, :700] * (0.9, 0.95, 1.25) + 15
+        self.assertEqual(self.watcher.see(np.clip(lit, 0, 255).astype(np.uint8)), [])
+
