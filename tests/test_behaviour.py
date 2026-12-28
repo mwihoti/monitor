@@ -86,3 +86,6 @@ class MovingTests(unittest.TestCase):
         self.assertEqual(play(rise, 14).posture, "standing")
 
 
+class PostureTests(unittest.TestCase):
+    """Shoulders are at y=460; the chair back in CHAIR starts at y=300."""
+
