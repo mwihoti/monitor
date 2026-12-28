@@ -155,3 +155,16 @@ class DashboardTests(unittest.TestCase):
         c.request("GET", path, headers=headers)
         return c.getresponse()
 
+    def test_page_video_and_state(self):
+        self.assertEqual(self.get("/").status, 200)
+        self.assertIn(b"image/jpeg", self.get("/live.mjpg?123").read(200))
+        self.board.publish({"online": True})
+        self.assertEqual(self.get("/state").readline(), b'data: {"online": true}\n')
+
+    def test_other_sites_are_refused(self):
+        self.assertEqual(self.get("/", Host="evil.example:8088").status, 403)
+        self.assertEqual(self.get("/live.mjpg", **{"Sec-Fetch-Site": "cross-site"}).status, 403)
+
+
+if __name__ == "__main__":
+    unittest.main()
