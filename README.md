@@ -11,8 +11,8 @@ deploy/open-dashboard.sh        # or open http://127.0.0.1:8088 in a browser
 ```
 
 It shows the camera picture with a box around every person and object, a panel for each person
-(body, attention, hands and face), the list of objects, a sentence describing the room, and
-a running log. The page is only reachable from this computer.
+(activity, body, attention, hands, movement and face), the list of objects, a description of the
+room and what is happening in it, and a running log. The page is only reachable from this computer.
 
 A person counts once they have been seen to move. Person-shaped things that never move, such as
 clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
@@ -23,7 +23,8 @@ before it counts, because a chair with clothes on it can be nudged.
 
 | Panel line | Values | How |
 |---|---|---|
-| Body | standing, sitting, leaning on the table, lying, walking, shifting position | how far the shoulders travel, their height, the chair |
+| Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, busy at the stove, sink, fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds |
+| Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
 | Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
 | Hands | moving hands, hand at face, hand(s) on head, arm(s) raised, reaching out, drinking | wrists compared with the head and shoulders |
 | Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
