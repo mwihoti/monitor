@@ -11,3 +11,5 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import behaviour as b  # noqa: E402
 import face  # noqa: E402
 
+CHAIR = SimpleNamespace(label="chair", box=(300, 300, 480, 720))
+SCREEN = SimpleNamespace(label="screen", box=(860, 260, 1120, 710))
