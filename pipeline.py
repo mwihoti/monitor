@@ -384,6 +384,7 @@ class Pipeline:
         if room != self.room:
             if room and self.known_room not in (None, room):        # the camera was moved: forget what the last room held
                 self.view.forget(self.counts())
+                self.empty_room.reset()
                 if self.condition:
                     self.condition.reset()
                     self.due.pop("condition", None)
@@ -459,6 +460,11 @@ class Pipeline:
                 s.moved = s.state.motions
                 self._log_event(now, "motion", f"Person {s.number}: {'; '.join(s.moved)}",
                                 person=s.number, motions=s.moved)
+            for thing in s.touch.current(now):
+                if now - s.touched.get(thing, -1e9) >= TOUCH_GAP:
+                    self._log_event(now, "touch", f"Person {s.number} is touching: {thing}",
+                                    person=s.number, thing=thing)
+                s.touched[thing] = now
             for gesture in s.hand_words(now):
                 if gesture == "moving hands":       # described above, in more detail
                     continue
