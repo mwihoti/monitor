@@ -101,3 +101,13 @@ class ObjectMemory:
         return shown
 
 
+class MotionMap:
+    """Finds where the picture changed since the previous frame, on a small grey copy."""
+
+    SCALE = 4
+
+    def __init__(self):
+        self.previous: Optional[np.ndarray] = None
+        self.changed: Optional[np.ndarray] = None
+        self.level = 1.0        # share of the whole picture that changed
+
