@@ -78,13 +78,7 @@ class Camera:
         """Yield the newest frame at up to `fps`. Yields None while the camera is offline."""
         seq, due = -1, time.monotonic()
         while True:
-            ok, frame = cap.read()
-            if not ok:
-                log.warning("Stream dropped; reconnecting in %.0fs", retry_seconds)
-                break
-            now = time.monotonic()
-            if now - last_yield >= interval:
-                last_yield = now
-                yield frame
-        cap.release()
-        time.sleep(retry_seconds)
+            time.sleep(max(0.0, due - time.monotonic()))
+            due = max(due + 1.0 / fps, time.monotonic())
+            seq, frame = self.latest(seq)
+            yield frame
