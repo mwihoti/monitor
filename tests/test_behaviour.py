@@ -149,3 +149,7 @@ class HandTests(unittest.TestCase):
         state = play(lambda t: person(wrists=((60, 170), (150, -20 + 90 * (int(t * 2) % 2)))))
         self.assertIn("moving hands", state.hands)
 
+    def test_hands_on_head(self):
+        state = play(lambda t: person(wrists=((0, -190), (60, -200))))
+        self.assertIn("hands on head", state.hands)
+
