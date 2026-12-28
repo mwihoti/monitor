@@ -36,3 +36,18 @@ class Movement:
     reach: float            # size of the area covered, in body sizes
     speed: float            # body sizes per second
 
+    def text(self) -> str:
+        """For example 'in a wide zigzag to the right, quickly'."""
+        size = "wide " if self.reach >= WIDE else "small " if self.reach < SMALL else ""
+        if self.shape == STRAIGHT:
+            words = f"in a {size.replace('small', 'short').replace('wide', 'long')}straight line {self.direction}"
+        elif self.shape in (ZIGZAG, CURVE):
+            words = f"in a {size}{self.shape} {self.direction}"
+        elif self.shape == CIRCLE:
+            words = f"in a {size}circle"
+        else:
+            words = {"wide ": "widely ", "small ": "slightly "}.get(size, "") + self.shape
+        pace = ", slowly" if self.speed < SLOW else ", quickly" if self.speed > FAST else ""
+        return words.strip() + pace
+
+
