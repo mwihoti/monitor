@@ -10,3 +10,13 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 
+PATH_SECONDS = 3.0          # length of movement that is described
+MIN_POINTS = 4
+GAP_SECONDS = 0.8           # a hand unseen this long starts a new path
+WOBBLE = 0.2                # bends smaller than this many body sizes are ignored
+MIN_REACH = 0.8             # paths that stay within this many body sizes are not described
+VAGUE_REACH = 1.2           # ... and shapes without a clear form need this much
+STROKE = 0.4                # a zigzag has at least three strokes this long
+STOPPED_REACH = 0.15        # the hand has stopped when its last few positions are this close
+SMALL, WIDE = 1.0, 2.0      # reach in body sizes
+SLOW, FAST = 1.0, 3.0       # body sizes per second
