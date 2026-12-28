@@ -17,3 +17,24 @@ MODELS = ROOT / "models"
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
+def main() -> None:
+    from ultralytics import YOLO, YOLOE
+
+    build = MODELS / "build"
+    build.mkdir(parents=True, exist_ok=True)
+    os.chdir(build)     # ultralytics downloads into the current folder
+    if not pathlib.Path("yolo11n-pose.pt").exists() and (ROOT / "yolo11n-pose.pt").exists():
+        shutil.copy(ROOT / "yolo11n-pose.pt", ".")
+
+    objects = YOLOE("yoloe-26s-seg.pt")
+    objects.set_classes(list(vocabulary.PROMPTS))
+    for name, model in (("objects", objects), ("pose", YOLO("yolo11n-pose.pt"))):
+        exported = pathlib.Path(model.export(format="openvino", imgsz=SIZE, verbose=False))
+        target = MODELS / f"{name}_openvino_model"
+        shutil.rmtree(target, ignore_errors=True)
+        shutil.move(str(exported), target)
+        print("Ready:", target)
+
+
+if __name__ == "__main__":
+    main()
