@@ -67,3 +67,12 @@ def work_at(point: np.ndarray, things: List[str], objects: list, room: Optional[
         for group, words in KITCHEN_WORK:
             if touched & group:
                 return words
+        return "working in the kitchen" if room else None
+    if "whiteboard" in touched:
+        return "busy at the whiteboard"
+    return "busy at the washing machine" if "washing machine" in touched else None
+
+
+class Touch:
+    """What one person's hands have been on lately."""
+
