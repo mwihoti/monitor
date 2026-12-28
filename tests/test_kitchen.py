@@ -165,3 +165,13 @@ class WorkTests(unittest.TestCase):
         d = doing.Doing()
         for i in range(160):
             busy = SINK_WORK if i < 60 else None
+            d.update(busy or "standing", i / 4, busy)
+        self.assertEqual(d.name, "standing")
+
+    def test_work_while_sitting_is_something_else(self):
+        self.assertNotEqual(doing.name(State("sitting"), [], None, SINK_WORK), SINK_WORK)
+
+
+class HiddenTests(unittest.TestCase):
+    def test_hand_of_a_hidden_person_is_described(self):
+        who = Behaviour()
