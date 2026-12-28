@@ -205,3 +205,13 @@ class Behaviour:
 
     # --- moving ----------------------------------------------------------------------------
 
+    def _moving(self, size: float) -> Optional[str]:
+        necks = [n for _, n, _ in self.track if n is not None]
+        if len(necks) < 3:
+            return None
+        # Averaging both ends keeps one misplaced keypoint from looking like a step.
+        travel = float(np.linalg.norm(np.mean(necks[-2:], axis=0) - np.mean(necks[:2], axis=0))) / size
+        if travel >= WALK_TRAVEL:
+            return "walking"
+        return "shifting position" if travel >= SHIFT_TRAVEL else None
+
