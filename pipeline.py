@@ -325,7 +325,6 @@ class Pipeline:
                 "attention": s.state.attention, "hands": s.state.hands,
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
-                "action_confidence": round(s.action_conf, 2) if s.action else None,
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
             } for s in confirmed + unverified],
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
@@ -344,7 +343,7 @@ class Pipeline:
                               alert="POSSIBLE FALL" if now < self.alert_until else None)
         for s in self._confirmed(now):
             annotate.draw_person(drawn, s.box, s.number,
-                                 actions.describe(s.posture, s.action, s.walking), s.keypoints)
+                                 s.state.text(), s.keypoints)
         return drawn
 
     def _housekeeping(self, now: float) -> None:
