@@ -27,3 +27,11 @@ MAX_PHOTOS = 3000           # the oldest are deleted beyond this, about half a g
 QUALITY = 85
 
 
+def file_name(now: float, person: int, activity: str) -> str:
+    words = re.sub(r"[^a-z0-9]+", "-", activity.lower()).strip("-")
+    return f"activity_{time.strftime('%Y%m%d_%H%M%S', time.localtime(now))}_p{person}_{words}.jpg"
+
+
+def describe(name: str) -> Optional[dict]:
+    """What a file name says, or None when it isn't one of our photos."""
+    match = NAME.fullmatch(name)
