@@ -63,3 +63,10 @@ class PhotoTests(unittest.TestCase):
         other.write_bytes(b"x")
         for p in (path, other):
             os.utime(p, (NOON, NOON))
+        retention.prune(path.parent, 7, NOON + 8 * 86400, photos.GLOB)
+        self.assertFalse(path.exists())
+        self.assertTrue(other.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
