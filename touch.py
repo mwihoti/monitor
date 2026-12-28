@@ -25,3 +25,10 @@ KITCHEN_WORK = [
 ]
 
 
+def hand_at(wrist: Optional[np.ndarray], elbow: Optional[np.ndarray]) -> Optional[np.ndarray]:
+    """The middle of the hand, a little beyond the wrist."""
+    if wrist is None:
+        return None
+    return wrist if elbow is None else wrist + REACH * (wrist - elbow)
+
+
