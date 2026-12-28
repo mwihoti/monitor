@@ -72,3 +72,5 @@ class ConditionTests(unittest.TestCase):
 class RestlessTests(unittest.TestCase):
     """A screen that plays in an empty room must not count as activity."""
 
+    def play(self, frames, empty):
+        motion, rng = memory.MotionMap(), np.random.default_rng(1)
