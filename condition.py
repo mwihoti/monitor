@@ -66,3 +66,6 @@ class RoomCondition:
             ends.append(mean / np.linalg.norm(mean))
         return ends[1] - ends[0]
 
+    def start(self, frame: np.ndarray) -> None:
+        self.waiting, self.partial = [s.copy() for s in sections(frame)], []
+
