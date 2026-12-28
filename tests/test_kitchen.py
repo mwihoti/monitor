@@ -50,3 +50,13 @@ class Watcher:
         for _ in range(frames):
             self.see(room(screen=screen() if screen else None), True)
 
+    def see(self, frame, empty=False):
+        self.motion.update(frame, empty)
+        return self.empty.look(frame, self.motion.active(), empty)
+
+
+class ShapeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.watcher = Watcher()
+
