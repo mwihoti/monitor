@@ -21,3 +21,10 @@ ARMS_UP, RESTING = "holding the arms up", "resting with the head on the table"
 PHONE, READING, HOLDING = "using a phone", "reading papers", "looking at something in the hand"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
+CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING}
+
+# Moving hands next to one of these. "Busy" because the camera can't tell more than that.
+BUSY_AT = [({"stove", "pot", "pan"}, "busy at the stove"), ({"sink", "tap", "dish rack"}, "busy at the sink"),
+           ({"microwave", "oven"}, "using the oven or microwave"), ({"refrigerator"}, "busy at the fridge"),
+           ({"whiteboard"}, "busy at the whiteboard"), ({"washing machine"}, "busy at the washing machine")]
+
