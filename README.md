@@ -55,21 +55,19 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 
 ## Design
 
-- `ingest.py` reads the RTSP stream and reconnects when it drops.
-- `detector.py` runs YOLO11n detection and ByteTrack tracking. The `yolo-world` backend
-  accepts any list of object names.
-- `scene.py` labels the room with CLIP zero-shot classification. Labels are the majority vote of
-  the last 12 predictions (about a minute), so the banner doesn't flicker. A label is shown only
-  when the model is at least 50% confident, otherwise the room is 'unknown'. Object counts act as a
-  cross-check.
-- `pose.py` runs the YOLO pose model: each person gets a tracking ID, a box and 17 body keypoints.
-- `activities.py` labels each person standing, sitting, lying or unknown from the keypoints, using
-  torso angle and knee position. A label is the majority of the last five frames. A fall is
-  reported when a person goes from upright to lying within two seconds. The thresholds are
-  constants at the top of the file, to be tuned on real footage.
-- `annotate.py` draws the boxes, skeletons, labels and banners.
-- `pipeline.py` ties the stages together and writes the video and events.
-- `config.py` builds the camera URL from `.env`. Credentials are never printed.
+- `ingest.py` reads the stream in a thread, turns it upright and keeps only the newest frame, so
+  slow detection never delays the picture. It reconnects when the stream drops.
+- `orientation.py` works out which way up the picture is by comparing how much the detector
+  recognises each way, and turns it if the camera is flipped. `CAMERA_ROTATE` can fix it instead.
+- `detector.py` finds objects with YOLOE-26s, limited to the names in `vocabulary.py`.
+- `pose.py` finds people and 17 body keypoints with YOLO11n-pose, and tracks them with ByteTrack.
+- `memory.py` turns flickering detections into a steady list, and measures movement.
+- `activities.py` labels posture (standing, sitting, lying) from keypoints and detects falls.
+- `actions.py` reads each person's activity with CLIP and writes the sentences.
+- `scene.py` labels the room with CLIP; below 50% confidence the room is unknown.
+- `pipeline.py` ties it together. When nothing moves, the models run much less often.
+- `recorder.py` and `storage.py` write the video and choose where it goes.
+- `dashboard.py` and `static/index.html` are the live screen.
 
 ## Tests
 
