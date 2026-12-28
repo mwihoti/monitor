@@ -329,10 +329,15 @@ class Pipeline:
         try:
             for frame in frames:
                 now = time.time()
-                fps = 1.0 / max(now - last, 1e-6)
-                last = now
-                self.process(frame, now, fps=fps)
-                self._housekeeping(now)
+                if frame is None:       # camera offline: say so, keep the last known state
+                    if self.publish:
+                        self.publish({"t": now, "online": False, "events": list(self.recent)})
+                else:
+                    self.speed.append(now)
+                    self.process(frame, now)
+                    self._housekeeping(now)
+                    if self.publish:
+                        self.publish(self.snapshot(now, (frame.shape[1], frame.shape[0])))
                 if max_seconds is not None and now - start >= max_seconds:
                     break
         finally:
