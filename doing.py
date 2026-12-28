@@ -88,9 +88,16 @@ class Doing:
             totals[vote] = totals.get(vote, 0) + (STRONG if vote in CLEAR else 1)
         best = max(totals, key=totals.get)
         busy = self._busy(t)
-        if best != self.name and totals[best] > totals.get(self.name, 0):
+        if busy and best not in CLEAR:
+            if busy != self.name:
+                self.name, self.since = busy, t
+        elif best != self.name and totals[best] > totals.get(self.name, 0):
             self.name, self.since = best, t
         return self.name
+
+    def _busy(self, t: float) -> Optional[str]:
+        """The work seen most, when there was enough of it and it isn't over."""
+        done = [(at, w) for at, w in self.work if w]
 
     def text(self, t: float) -> str:
         """The activity with how long it has lasted, once that is worth mentioning."""
