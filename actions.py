@@ -40,14 +40,10 @@ def summary(people: List[Person], unverified: int, counts: Dict[str, int], scene
     """Plain-English description of the room right now."""
     lines = [f"{scenery}."]
     if people:
-        lines = [f"{len(people)} {'person' if len(people) == 1 else 'people'} in {where}."]
-        for number, doing, expression in people:
-            text = f"Person {number} is {doing}"
-            if expression:
-                text += f" and looks {expression}" if expression in LOOKS else f", {expression}"
-            lines.append(text + ".")
+        lines.append(f"{len(people)} {'person is' if len(people) == 1 else 'people are'} here.")
+        lines += [about(p) for p in people]
     else:
-        lines = [f"Nobody is confirmed in {where}."]
+        lines.append("Nobody is confirmed in it.")
     if unverified:
         lines.append("Something person-shaped is not moving." if unverified == 1
                      else f"{unverified} person-shaped things are not moving.")
