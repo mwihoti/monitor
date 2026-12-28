@@ -29,3 +29,11 @@ CLOSE = 0.25                # a shape this large is a body in front of the camer
 TIP_SHARE = 0.04            # the hand is the outermost part of an arm: this share of it
 
 
+@dataclass
+class Shape:
+    box: tuple              # x1, y1, x2, y2 in the full picture
+    area: float             # share of the picture
+    moving: bool
+    tip: np.ndarray         # the end that reaches furthest into the picture
+
+
