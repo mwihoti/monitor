@@ -95,3 +95,6 @@ class PostureTests(unittest.TestCase):
         k[11] = k[12] = (*at, 0.9)
         return k
 
+    def test_shoulders_below_the_chair_back_is_sitting(self):
+        self.assertEqual(play(lambda t: person()).posture, "sitting")
+
