@@ -56,7 +56,6 @@ class State:
     hands: List[str] = field(default_factory=list)
     heading: Optional[str] = None       # to the left, to the right (while walking)
     motions: List[str] = field(default_factory=list)    # how each hand moves
-    near: List[str] = field(default_factory=list)       # objects next to a hand
 
     def body(self) -> str:
         """Posture and movement, e.g. 'walking to the left'."""
@@ -188,6 +187,7 @@ class Behaviour:
         self.posture = Steady(1.5)
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
         self.paths = motion.Hands()
+        self.hidden = False                         # only a shape was seen last time
         self.motions: Tuple[float, List[str]] = (-1e9, [])      # since when, words shown
         self.state = State()
 
@@ -195,6 +195,9 @@ class Behaviour:
                posture: str = activities.UNKNOWN,
                changing: Optional[Callable[[np.ndarray, float], bool]] = None) -> State:
         """`changing(point, radius)` tells whether the picture is changing around a point."""
+        if self.hidden:
+            self.paths.clear()
+            self.hidden = False
         body = Body(keypoints)
         size = body.size()
         if size:
