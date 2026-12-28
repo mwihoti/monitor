@@ -163,3 +163,8 @@ class HandTests(unittest.TestCase):
         state = play(lambda t: person(elbows=((-60, 150), (190, 10)), wrists=((60, 170), (310, 15))))
         self.assertIn("reaching out", state.hands)
 
+    def test_gestures_end(self):
+        state = play(lambda t: person(wrists=((0, -190), (60, -200))) if t < 3 else person(), 7)
+        self.assertEqual(state.hands, [])
+
+
