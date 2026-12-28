@@ -134,3 +134,13 @@ class SummaryTests(unittest.TestCase):
                                "with a cup at hand. I can see: chair ×2.")
 
 
+class DashboardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class Camera:
+            def latest(self, after, timeout=5.0):
+                return after + 2, np.zeros((36, 64, 3), np.uint8)
+
+        cls.board = dashboard.Dashboard(Camera(), 0)
+        cls.port = cls.board.server.server_address[1]
+
