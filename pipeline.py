@@ -12,18 +12,29 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional
 
-import cv2
 import numpy as np
 
+import actions
 import activities
 import annotate
 import detector as det
+import memory
+import orientation
 import pose as posemod
+import recorder
 import retention
 import scene
 import status as statusfile
+import storage
 
 log = logging.getLogger(__name__)
+
+ACTIVE_LEVEL = 0.002        # share of the picture that must change to count as activity
+ACTIVE_SECONDS = 8.0        # stay at full speed this long after the last movement
+LEFT_SECONDS = 12.0         # a person unseen this long has left
+WALK_SHARE = 0.3            # moving this share of their own height in WALK_SECONDS => walking
+WALK_SECONDS = 1.5
+POSTURE_HOLD_SECONDS = 20.0
 
 
 @dataclass
