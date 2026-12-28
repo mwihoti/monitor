@@ -110,3 +110,19 @@ class FaceReader:
         return Face(box=(int(low[0]), int(low[1]), int(high[0]), int(high[1])), yaw=yaw, pitch=pitch,
                     measures={k: float(np.mean([values[i] for i in at])) for k, at in MEASURES.items()})
 
+    def _find(self, frame, head, size, light):
+        """Locate the face: (centre, width of square to read, tilt in radians) or None."""
+        crop, back = cut(frame, np.array(head, np.float32), size, 0.0, 128)
+        boxes, scores = self.finder(crop[None] ** light * 2 - 1).values()
+        if boxes.shape[-1] != 16:
+            boxes, scores = scores, boxes
+        scores = 1 / (1 + np.exp(-np.clip(scores[0, :, 0], -50, 50)))
+        best = int(scores.argmax())
+        if scores[best] < MIN_FACE_SCORE:
+            return None
+        raw, anchor = boxes[0, best], self.anchors[best] * 128
+        eyes = [apply(back, raw[i:i + 2] + anchor) for i in (4, 6)]
+        tilt = math.atan2(eyes[1][1] - eyes[0][1], eyes[1][0] - eyes[0][0])
+        return (apply(back, raw[:2] + anchor), float(max(raw[2:4])) * size / 128 * FACE_MARGIN,
+                tilt if abs(tilt) < 1.0 else 0.0)
+
