@@ -39,11 +39,10 @@ POSTURE_HOLD_SECONDS = 20.0
 
 @dataclass
 class PipelineConfig:
-    out_dir: pathlib.Path = pathlib.Path("output")
-    segment_seconds: float = 60.0      # new video file every N seconds
-    scene_every: float = 5.0           # run room classifier every N seconds
-    fps: float = 3.0                   # output frame rate
-    detector: det.DetectorConfig = None
+    out_dir: pathlib.Path = pathlib.Path("output")     # event log and status file
+    segment_seconds: float = 300.0
+    fps: float = 4.0
+    detector: det.DetectorConfig = field(default_factory=det.DetectorConfig)
     room_model: str = "openai/clip-vit-base-patch32"
     room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE  # below this the room is unknown
     pose: bool = True                  # track people and their activities
