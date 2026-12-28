@@ -111,3 +111,15 @@ class MotionMap:
         self.changed: Optional[np.ndarray] = None
         self.level = 1.0        # share of the whole picture that changed
 
+    def update(self, frame: np.ndarray) -> float:
+        small = cv2.resize(frame, None, fx=1 / self.SCALE, fy=1 / self.SCALE,
+                           interpolation=cv2.INTER_AREA)
+        grey = cv2.GaussianBlur(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), (5, 5), 0)
+        if self.previous is None or self.previous.shape != grey.shape:
+            self.changed, self.level = np.zeros(grey.shape, bool), 1.0
+        else:
+            self.changed = cv2.absdiff(grey, self.previous) > PIXEL_CHANGE
+            self.level = float(self.changed.mean())
+        self.previous = grey
+        return self.level
+
