@@ -14,3 +14,6 @@ import numpy as np
 
 CHECK_SECONDS = 120.0       # start a new check this often
 CHECKS = 3                  # checks averaged
+MAX_COVERED = 0.3           # don't judge while people cover more of the picture than this
+
+ORDER = (["a tidy, organized room"], ["a messy, cluttered room"])
