@@ -307,6 +307,9 @@ class Pipeline:
         if self.condition is None:
             return
         people = sum((s.box[2] - s.box[0]) * (s.box[3] - s.box[1]) for s in self._confirmed(now))
+        if people < condition.MAX_COVERED * frame.shape[0] * frame.shape[1] \
+                and self._is_due("condition", now, condition.CHECK_SECONDS):
+            self.condition.start(frame)
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
