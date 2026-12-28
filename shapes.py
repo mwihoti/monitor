@@ -142,3 +142,7 @@ class EmptyRoom:
 def tip_of(part: np.ndarray) -> np.ndarray:
     """Where the hand is on an arm that reaches into the picture: the points furthest from
     the side it comes from, which is the side of the picture it is closest to."""
+    ys, xs = np.nonzero(part)
+    from_left = xs.min() <= part.shape[1] - 1 - xs.max()
+    order = np.argsort(-xs if from_left else xs)[:max(int(len(xs) * TIP_SHARE), 5)]
+    return np.array([xs[order].mean(), ys[order].mean()])
