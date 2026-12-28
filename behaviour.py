@@ -179,7 +179,7 @@ class Behaviour:
     """Follows one person over time."""
 
     def __init__(self):
-        self.track: deque = deque()                 # (t, neck, wrists) over WINDOW
+        self.track: deque = deque()                 # (t, neck) over WINDOW
         self.sizes: deque = deque(maxlen=60)
         self.seat_heights: deque = deque(maxlen=240)
         self.low_since: Optional[float] = None
@@ -187,10 +187,14 @@ class Behaviour:
         self.attention = Steady(1.0)
         self.posture = Steady(1.5)
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
+        self.paths = motion.Hands()
+        self.motions: Tuple[float, List[str]] = (-1e9, [])      # since when, words shown
         self.state = State()
 
     def update(self, keypoints: np.ndarray, box: tuple, objects: list, t: float,
-               posture: str = activities.UNKNOWN) -> State:
+               posture: str = activities.UNKNOWN,
+               changing: Optional[Callable[[np.ndarray, float], bool]] = None) -> State:
+        """`changing(point, radius)` tells whether the picture is changing around a point."""
         body = Body(keypoints)
         size = body.size()
         if size:
