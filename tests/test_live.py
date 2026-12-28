@@ -129,6 +129,10 @@ class StorageTests(unittest.TestCase):
 
 class SummaryTests(unittest.TestCase):
     def test_reads_like_a_sentence(self):
+        text = actions.summary([(1, "sitting, focused on the screen", "calm")], 0, {"chair": 2}, "office")
+        self.assertEqual(text, "1 person in the office. Person 1 is sitting, focused on the screen "
+                               "and looks calm. I can see: chair ×2.")
+
         text = actions.summary([(1, "sitting, using a computer", ["cup"])], 0, {"chair": 2}, "office")
         self.assertEqual(text, "1 person in the office. Person 1 is sitting, using a computer, "
                                "with a cup at hand. I can see: chair ×2.")
