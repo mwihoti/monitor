@@ -48,3 +48,8 @@ def under(point: np.ndarray, objects: list, reach: float) -> List[str]:
 
 def at_sink(point: np.ndarray, objects: list) -> bool:
     """The detector finds taps more easily than sinks; a sink is below and beside its tap."""
+    for o in objects:
+        x1, y1, x2, y2 = o.box
+        w, h = x2 - x1, y2 - y1
+        if o.label == "tap" and x1 - 1.5 * w <= point[0] <= x2 + 1.5 * w and y1 <= point[1] <= y2 + 2 * h:
+            return True
