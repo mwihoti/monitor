@@ -61,3 +61,9 @@ def at_sink(point: np.ndarray, objects: list) -> bool:
 def work_at(point: np.ndarray, things: List[str], objects: list, room: Optional[str]) -> Optional[str]:
     """What moving hands at this place are most likely busy with."""
     touched = set(things)
+    if room == "kitchen" or room is None:
+        if at_sink(point, objects):
+            return "washing or tidying up at the sink"
+        for group, words in KITCHEN_WORK:
+            if touched & group:
+                return words
