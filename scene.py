@@ -40,6 +40,14 @@ class RoomClassifier:
         self.text_emb = self.embed_text([f"a photo of {lbl}" for lbl in self.labels])
         self.history: deque = deque(maxlen=window)
 
+    def embed_text(self, prompts: Sequence[str]):
+        """Turn descriptions into vectors that pictures can be compared with."""
+        with self.torch.no_grad():
+            inputs = self.processor(text=list(prompts), return_tensors="pt", padding=True)
+            emb = _embedding(self.model.get_text_features(**inputs))
+            return emb / emb.norm(dim=-1, keepdim=True)
+
+
     def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
         """Return (label, confidence) for one frame, before smoothing."""
         from PIL import Image
