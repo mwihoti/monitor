@@ -58,3 +58,6 @@ class RoomCondition:
         self.partial: List[np.ndarray] = []
         self.checks: deque = deque(maxlen=CHECKS)       # (order, cleanliness) of each check
 
+    def _axis(self, good: List[str], bad: List[str]) -> np.ndarray:
+        """The direction from good to bad among CLIP's vectors."""
+        ends = []
