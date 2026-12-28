@@ -154,7 +154,7 @@ class Pipeline:
 
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
-        present = bool(self._confirmed(now))
+        present = any(s.skeletons >= 3 for s in self._confirmed(now, LEFT_SECONDS))
         if self.motion.update(frame, empty=not present) >= ACTIVE_LEVEL or present:
             self.last_motion_t = now
         active = now - self.last_motion_t < ACTIVE_SECONDS
@@ -165,6 +165,7 @@ class Pipeline:
 
         if self.pose and (active or self._is_due("people", now, self.cfg.people_every_still)):
             self._see_people(frame, now)
+        self._see_shapes(frame, now, empty=not present)
         if self._is_due("objects", now, self.cfg.objects_every) if active else \
                 self._is_due("objects_still", now, self.cfg.objects_every_still):
             self._see_objects(frame, now)
@@ -174,6 +175,7 @@ class Pipeline:
         self._read_hands(frame, now)
         self._read_faces(frame, now)
         self._log_activities(now)
+        self._take_photos(frame, now)
         if self.recorder:
             self.recorder.write(self._draw(frame, now), now)
 
@@ -184,6 +186,7 @@ class Pipeline:
         self.turn()
         self.motion, self.objects = memory.MotionMap(), memory.ObjectMemory()
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
+        self.empty_room, self.gone = shapes.EmptyRoom(), {}
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
         return True
 
