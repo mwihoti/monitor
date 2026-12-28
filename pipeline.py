@@ -1,10 +1,16 @@
-"""Glue: frames -> detection -> room label -> annotated video and event log."""
+"""Glue: frames -> objects, people, activities, room -> dashboard, recording and event log.
+
+To stay light, each model runs only as often as it is useful: people are followed on every
+frame while something is moving and once a second when the room is still, objects are looked up
+every second or two, and the room and activity model runs every few seconds.
+"""
 import json
 import logging
 import pathlib
 import time
-from dataclasses import dataclass
-from typing import Iterable, Optional
+from collections import deque
+from dataclasses import dataclass, field
+from typing import Callable, Dict, Iterable, List, Optional
 
 import cv2
 import numpy as np
