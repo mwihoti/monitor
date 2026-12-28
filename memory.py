@@ -105,6 +105,13 @@ class ObjectMemory:
         self.items = keep
         return appeared, left
 
+    @staticmethod
+    def _patience(it: Item) -> float:
+        """How long something may go unseen before it is taken to be gone."""
+        if not it.announced:
+            return FORGET_SECONDS / 3
+        return FIXED_SECONDS if it.label in FIXED else FORGET_SECONDS
+
     def visible(self) -> List[Item]:
         """Announced objects, without parts that carry the same name as a larger whole."""
         shown: List[Item] = []
