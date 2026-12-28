@@ -329,6 +329,15 @@ class Behaviour:
                 self.hands["reaching out"] = t
             if self.paths.paths[side].travel(WINDOW) > HAND_TRAVEL:
                 self.hands["moving hands"] = t
+        left, right = body.wrists
+        if left is not None and right is not None and body.neck is not None \
+                and abs(left[0] - right[0]) > SPREAD * size \
+                and min(left[0], right[0]) < body.neck[0] < max(left[0], right[0]) \
+                and max(left[1], right[1]) < body.neck[1] + size:
+            self.hands["arms spread wide"] = t
+        if on_head or raised:       # the arms are somewhere new: drop where they were before
+            for old in ("hand on head", "hands on head", "arm raised", "both arms raised"):
+                self.hands.pop(old, None)
         if on_head:
             self.hands["hands on head" if on_head == 2 else "hand on head"] = t
         if raised:
