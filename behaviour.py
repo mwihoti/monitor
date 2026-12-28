@@ -83,3 +83,6 @@ class Steady:
         return self.value
 
 
+class Body:
+    """Positions read from one set of keypoints, or None where they aren't visible."""
+
