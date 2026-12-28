@@ -195,7 +195,7 @@ class Pipeline:
         for i, p in enumerate(found):
             number = self.numbers.get(p.track_id)
             if number not in self.people:
-                number = self._same_place(p.box, seen) or self.next_number
+                number = self._same_person(p.box, seen, now) or self.next_number
                 if number == self.next_number:
                     self.next_number += 1
                 self.numbers[p.track_id] = number
