@@ -203,3 +203,7 @@ class ExpressionTests(unittest.TestCase):
         self.assertLess(face.brightening(dark, (100, 100), 100), 0.5)
         self.assertEqual(face.brightening(light, (100, 100), 100), 1.0)
 
+    def test_nothing_is_said_about_a_face_turned_away(self):
+        self.assertIsNone(self.word(None, None, None))
+        self.assertIsNone(self.word(*[reading(yaw=80, smile=0.9)] * 3))
+
