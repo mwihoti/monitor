@@ -324,6 +324,12 @@ class Pipeline:
         for wrist, elbow in zip(body.wrists, body.elbows):
             at = touch.hand_at(wrist, elbow)
             # A hand that swings past things while walking doesn't touch them.
+            if at is not None and s.state.moving != "walking":
+                hands.append((at, self.motion.near(at, behaviour.HAND_AREA * size) >= memory.HAND_CHANGE))
+        s.touch.update(hands, self.objects.visible(), 0.2 * size, now, self._room_name())
+
+    def _room_name(self) -> Optional[str]:
+        return scene.pretty(self.known_room) if self.known_room else None
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
@@ -333,7 +339,7 @@ class Pipeline:
 
         kept: List[posemod.Person] = []
         for p in sorted(found, key=known, reverse=True):
-            if all(memory.iou(p.box, k.box) < 0.7 for k in kept):
+            if not any(memory.iou(p.box, k.box) >= 0.7 or posemod.same_body(p, k) for k in kept):
                 kept.append(p)
         return kept
 
