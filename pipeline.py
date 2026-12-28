@@ -234,6 +234,15 @@ class Pipeline:
                             room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
         self.room, self.room_conf = room, (conf if room else None)
 
+    def _read_actions(self, frame: np.ndarray, now: float) -> None:
+        """Read one person's activity per frame at most, so the picture never stalls."""
+        if self.reader is None:
+            return
+        for s in self._confirmed(now):
+            if s.last_seen == now and self._is_due(f"action{s.number}", now, self.cfg.action_every):
+                s.action, s.action_conf = self.reader.update(s.number, frame, s.box)
+                return
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
