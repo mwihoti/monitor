@@ -17,3 +17,13 @@ import storage
 
 log = logging.getLogger(__name__)
 
+FOLDER = "activity_photos"
+GLOB = "activity_*.jpg"
+NAME = re.compile(r"activity_(\d{8}_\d{6})_p(\d+)_([a-z0-9-]+)\.jpg")
+AGAIN_SECONDS = 60.0        # another photo when the same activity goes on this long
+GAP_SECONDS = 5.0           # never more often than this for one person
+SHOWN = 12                  # newest photos on the dashboard
+MAX_PHOTOS = 3000           # the oldest are deleted beyond this, about half a gigabyte
+QUALITY = 85
+
+
