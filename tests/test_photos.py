@@ -51,3 +51,11 @@ class PhotoTests(unittest.TestCase):
         names = [self.photos.save(PICTURE, NOON + i, 1, WORK) for i in range(3)]
         self.assertEqual([p["name"] for p in self.photos.newest()], names[::-1])
 
+    def test_only_own_photos_are_handed_out(self):
+        (self.root / "secret.txt").write_text("x")
+        self.photos.save(PICTURE, NOON, 1, WORK)
+        for name in ("../secret.txt", "secret.txt", "", "/etc/passwd"):
+            self.assertIsNone(self.photos.find(name))
+
+    def test_old_photos_are_deleted_and_other_files_kept(self):
+        path = self.photos.find(self.photos.save(PICTURE, NOON, 1, WORK))
