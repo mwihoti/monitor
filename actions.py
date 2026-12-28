@@ -10,3 +10,20 @@ import numpy as np
 
 import scene
 
+ACTIONS = {
+    "a person writing on paper at a desk": "working on papers",
+    "a person using a laptop or computer": "using a computer",
+    "a person looking at a phone": "looking at a phone",
+    "a person talking on the phone": "talking on the phone",
+    "a person eating food": "eating",
+    "a person drinking from a cup": "drinking",
+    "a person reading a book": "reading",
+    "a person sleeping": "sleeping",
+    "a person talking into a microphone": "talking into a microphone",
+    "a person cleaning a room": "cleaning",
+    "a person lifting or carrying something": "carrying something",
+    "a person getting dressed": "getting dressed",
+    "a person walking": None,           # known, but movement is measured directly
+    "a person sitting and doing nothing": None,
+    "a person standing": None,
+}
