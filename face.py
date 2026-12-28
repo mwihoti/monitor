@@ -139,3 +139,13 @@ class FaceReader:
         return np.column_stack([placed, points[:, 2] * width / 256])
 
 
+def brightening(frame: np.ndarray, head, size: float) -> float:
+    """Exponent that brings a dark face to medium brightness; 1 leaves the picture as it is."""
+    x, y, r = int(head[0]), int(head[1]), max(int(size / 4), 1)
+    area = frame[max(y - r, 0):y + r, max(x - r, 0):x + r]
+    if area.size == 0:
+        return 1.0
+    mean = min(max(float(area.mean()) / 255, 0.02), 0.98)
+    return min(max(math.log(0.5) / math.log(mean), 0.4), 1.0)
+
+
