@@ -277,3 +277,32 @@ class Behaviour:
 
     # --- hands -----------------------------------------------------------------------------
 
+    def _hands(self, body: Body, objects: list, size: float, t: float) -> List[str]:
+        on_head = raised = 0
+        for side in (0, 1):
+            wrist, elbow, shoulder = body.wrists[side], body.elbows[side], body.shoulders[side]
+            if wrist is None or body.head is None:
+                continue
+            offset = wrist - body.head
+            gap = float(np.linalg.norm(offset))
+            if offset[1] < -1.2 * size:
+                raised += 1
+            elif gap < 1.1 * size and offset[1] < 0.05 * size:
+                on_head += 1
+            elif gap < 0.95 * size:
+                drink = any(o.label in DRINKS and near(wrist, o.box, 0.3 * size) for o in objects)
+                self.hands["drinking" if drink else "hand at face"] = t
+            elif (elbow is not None and shoulder is not None
+                    and angle_at(shoulder, elbow, wrist) > ARM_STRAIGHT
+                    and wrist[1] < shoulder[1] + 0.5 * size
+                    and abs(wrist[0] - shoulder[0]) > 1.3 * size):
+                self.hands["reaching out"] = t
+            if self._wrist_path(side) > HAND_TRAVEL * size:
+                self.hands["moving hands"] = t
+        if on_head:
+            self.hands["hands on head" if on_head == 2 else "hand on head"] = t
+        if raised:
+            self.hands["both arms raised" if raised == 2 else "arm raised"] = t
+        self.hands = {k: seen for k, seen in self.hands.items() if t - seen <= 1.0}
+        return sorted(self.hands, key=lambda k: (k == "moving hands", k))
+
