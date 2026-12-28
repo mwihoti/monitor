@@ -135,6 +135,18 @@ class Pipeline:
         if self.recorder:
             self.recorder.write(self._draw(frame, now), now)
 
+    def _check_upright(self, frame: np.ndarray, now: float) -> bool:
+        """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
+        if not self.upright.check(frame):
+            return False
+        self.turn()
+        self.motion, self.objects = memory.MotionMap(), memory.ObjectMemory()
+        self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
+        if self.reader:
+            self.reader.history.clear()
+        self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
+        return True
+
     def process(self, frame: np.ndarray, now: float, fps: Optional[float] = None) -> np.ndarray:
         dets = self.detector.detect(frame)
         people = self.pose.track(frame) if self.pose else []
