@@ -89,3 +89,9 @@ class Touch:
         for point, moving in hands:
             if not moving:
                 continue
+            things = under(point, objects, reach)
+            names += things
+            self.work = self.work or work_at(point, things, objects, room)
+        self.frames.append((t, set(names)))
+        while t - self.frames[0][0] > HOLD_SECONDS:
+            self.frames.popleft()
