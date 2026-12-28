@@ -72,7 +72,7 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
   `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
   not plugged in. The drive is tried again at each new file.
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
-  `condition`, `activity`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
+  `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
 - `output/status.json`: the current state, rewritten every five seconds.
 
 Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when they pass
@@ -112,6 +112,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `activities.py` labels posture (standing, sitting, lying) from keypoints and detects falls.
 - `behaviour.py` works out movement, attention and gestures from how the body moves over the
   last few seconds.
+- `shapes.py` learns the empty room and finds people the pose model can't make out.
+- `touch.py` works out what the hands touch and what work that is.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
 - `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
 - `face.py` reads the face with three small MediaPipe networks run by OpenVINO.
@@ -121,6 +123,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   room is unknown.
 - `pipeline.py` ties it together. When nothing moves, the models run much less
   often; a television or screen in view is learned and ignored.
+- `photos.py` keeps photos of what people do.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen.
 
