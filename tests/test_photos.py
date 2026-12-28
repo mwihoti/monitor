@@ -37,3 +37,9 @@ class PhotoTests(unittest.TestCase):
         due = photos.ActivityPhotos.due
         self.assertTrue(due(WORK, NOON, None))
         self.assertFalse(due(WORK, NOON + 30, (WORK, NOON)))
+        self.assertTrue(due(WORK, NOON + 60, (WORK, NOON)))
+        self.assertFalse(due("standing", NOON + 2, (WORK, NOON)))
+        self.assertTrue(due("standing", NOON + 6, (WORK, NOON)))
+
+    def test_saved_and_found_again_after_a_restart(self):
+        name = self.photos.save(PICTURE, NOON, 1, WORK)
