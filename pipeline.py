@@ -140,7 +140,7 @@ class Pipeline:
             self._see_objects(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
-        self._read_actions(frame, now)
+        self._read_faces(frame, now)
         self._log_activities(now)
         if self.recorder:
             self.recorder.write(self._draw(frame, now), now)
@@ -152,8 +152,6 @@ class Pipeline:
         self.turn()
         self.motion, self.objects = memory.MotionMap(), memory.ObjectMemory()
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
-        if self.reader:
-            self.reader.history.clear()
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
         return True
 
