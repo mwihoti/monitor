@@ -118,3 +118,12 @@ class StorageTests(unittest.TestCase):
         store = storage.Storage(self.dir / "out", usb_uuid="no-such-drive", min_free_gb=0)
         self.assertEqual(store.choose(), (self.dir / "out", "laptop"))
 
+    def test_oldest_recordings_go_first_and_other_files_stay(self):
+        for name in ("room_1.mp4", "room_2.mp4", "room_3.mp4", "holiday.mp4"):
+            (self.dir / name).write_bytes(b"x" * 1000)
+        with mock.patch.object(storage, "GB", 1000):
+            storage.make_room(self.dir, 2, 0)
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()),
+                         ["holiday.mp4", "room_2.mp4", "room_3.mp4"])
+
+
