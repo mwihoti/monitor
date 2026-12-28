@@ -133,3 +133,11 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(d.name, doing.COMPUTER)
         self.assertEqual(d.since, 0.0)
 
+    def test_duration(self):
+        d = doing.Doing()
+        d.update(doing.COMPUTER, 0.0)
+        self.assertEqual(d.text(30), "using the computer")
+        self.assertEqual(d.text(250), "using the computer for 4 min")
+        self.assertEqual(d.text(3900), "using the computer for 1 h 5 min")
+
+
