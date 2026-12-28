@@ -6,6 +6,19 @@ Everything runs locally on the laptop's CPU; no video leaves your network.
 
 ## The live screen
 
+```bash
+deploy/open-dashboard.sh        # or open http://127.0.0.1:8088 in a browser
+```
+
+It shows the camera picture with a box around every person and object, a panel for each person
+(posture, activity, what is at hand), the list of objects, a sentence describing the room, and
+a running log. The page is only reachable from this computer.
+
+A person counts once they have been seen to move. Person-shaped things that never move, such as
+clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
+for five minutes also turns grey until they move again. A shape whose face is inside a hat has to walk
+before it counts, because a chair with clothes on it can be nudged.
+
 - `output/room_<timestamp>.mp4`: annotated video, one file per segment (default 60 s).
   Each frame has a box and tracking ID for every detected object, and a banner with the room
   label and its confidence.
