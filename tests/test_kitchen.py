@@ -132,3 +132,7 @@ class TouchTests(unittest.TestCase):
             t.update([(at, True)], [CUP], 10, i / 4, "kitchen")
         self.assertEqual(t.current(2.0), [])
 
+    def test_touching(self):
+        t = touch.Touch()
+        for i in range(6):
+            t.update([(np.array([350.0, 410.0]), True)], [CUP, DESK], 10, i / 4, "kitchen")
