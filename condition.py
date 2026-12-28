@@ -48,3 +48,6 @@ def left_out(counts: Dict[str, int]) -> List[str]:
     return [k if n == 1 else f"{k} ×{n}" for n, k in loose]
 
 
+class RoomCondition:
+    """Checks the room bit by bit: one section per call, so the live picture never stalls."""
+
