@@ -103,3 +103,6 @@ def sentence(order: Optional[str], clean: Optional[str], things: List[str]) -> s
     if order is None:
         return ""
     text = f"It looks {order}" + (f" and {clean}." if clean else "; whether it is clean is not clear.")
+    if things and order in ("a bit untidy", "messy"):
+        text += f" Left out: {', '.join(things)}."
+    return text
