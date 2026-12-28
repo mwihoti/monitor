@@ -54,3 +54,22 @@ class Dashboard:
             self._version += 1
             self._cond.notify_all()
 
+    def _serve(self, req: BaseHTTPRequestHandler) -> None:
+        # Only pages opened directly on this machine may use the camera, not other websites.
+        host = (req.headers.get("Host") or "").rsplit(":", 1)[0]
+        if host not in ("127.0.0.1", "localhost") or req.headers.get("Sec-Fetch-Site") == "cross-site":
+            req.send_error(403)
+            return
+        path = req.path.split("?", 1)[0]
+        try:
+            if path == "/":
+                self._page(req)
+            elif path == "/state":
+                self._stream_state(req)
+            elif path == "/live.mjpg":
+                self._stream_video(req)
+            else:
+                req.send_error(404)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
