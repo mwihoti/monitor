@@ -142,7 +142,7 @@ class Pipeline:
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
         present = bool(self._confirmed(now))
-        if self.motion.update(frame) >= ACTIVE_LEVEL:
+        if self.motion.update(frame, empty=not present) >= ACTIVE_LEVEL or present:
             self.last_motion_t = now
         active = now - self.last_motion_t < ACTIVE_SECONDS
 
@@ -157,6 +157,7 @@ class Pipeline:
             self._see_objects(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
+        self._judge_room(frame, now)
         self._read_hands(frame, now)
         self._read_faces(frame, now)
         self._log_activities(now)
