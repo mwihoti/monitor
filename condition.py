@@ -81,3 +81,6 @@ class RoomCondition:
 
     def reset(self) -> None:
         """Forget everything, because the camera looks at another room."""
+        self.waiting, self.partial = [], []
+        self.checks.clear()
+
