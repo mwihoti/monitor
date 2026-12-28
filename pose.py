@@ -25,6 +25,9 @@ def same_body(a: Person, b: Person) -> bool:
     both = (a.keypoints[5:13, 2] >= 0.4) & (b.keypoints[5:13, 2] >= 0.4)
     if both.sum() < 3:
         return False
+    apart = np.linalg.norm(a.keypoints[5:13, :2] - b.keypoints[5:13, :2], axis=1)[both]
+    height = min(a.box[3] - a.box[1], b.box[3] - b.box[1])
+    return bool(np.median(apart) < 0.08 * height)
 
 
 class PoseEstimator:
