@@ -61,20 +61,17 @@ class Detector:
             raise ValueError(f"unknown backend: {cfg.backend}")
 
     def detect(self, frame: np.ndarray) -> List[Detection]:
-        """Run detection and tracking on one BGR frame."""
-        results = self.model.track(
-            frame,
-            persist=True,
-            tracker="bytetrack.yaml",
-            conf=self.cfg.conf,
-            imgsz=self.cfg.imgsz,
-            verbose=False,
-        )
-        out: List[Detection] = []
-        for r in results:
-            names = r.names
-            boxes = r.boxes
-            if boxes is None or len(boxes) == 0:
+        """Find objects in one BGR frame. Tracking over time is done by memory.ObjectMemory."""
+        size = (384, 640) if self.cfg.backend == "openvino" else self.cfg.imgsz
+        result = self.model.predict(frame, conf=self.cfg.conf, imgsz=size, verbose=False)[0]
+        found: List[Detection] = []
+        area = frame.shape[0] * frame.shape[1]
+        for xyxy, conf, cls in zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist(),
+                                   result.boxes.cls.int().tolist()):
+            name = result.names[cls]
+            x1, y1, x2, y2 = box = tuple(int(v) for v in xyxy)
+            label = self.names.get(name, name)
+            if label in FLAT_THINGS and y2 - y1 > 1.5 * (x2 - x1):
                 continue
             ids = boxes.id.int().tolist() if boxes.id is not None else [None] * len(boxes)
             for xyxy, conf, cls, tid in zip(
