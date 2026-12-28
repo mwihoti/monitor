@@ -41,16 +41,15 @@ cp .env.example .env                         # camera address, credentials, USB 
 .venv/bin/python export_models.py            # downloads and builds the models, once
 ```
 
-The first run downloads the detector and CLIP weights.
+To change what the system looks for, edit `vocabulary.py` and run `export_models.py` again.
 
 ## Usage
 
 ```bash
-.venv/bin/python run.py                              # live camera from .env
+.venv/bin/python run.py                              # live camera and dashboard
+.venv/bin/python run.py --no-record                  # watch only, save no video
 .venv/bin/python run.py --source clip.mp4            # a recorded file, for testing
-.venv/bin/python run.py --max-seconds 300            # stop after 5 minutes
-.venv/bin/python run.py --backend yolo-world         # open vocabulary (slower)
-.venv/bin/python run.py --no-pose                    # objects and room only, no activities
+.venv/bin/python run.py --no-pose                    # objects and room only
 .venv/bin/python snapshot.py 3                       # save 3 frames to check the connection
 ```
 
