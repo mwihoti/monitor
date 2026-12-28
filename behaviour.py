@@ -104,3 +104,13 @@ class Body:
         points = [self.k[i, :2] for i in ids if self.k[i, 2] >= SEEN]
         return np.mean(points, axis=0) if points else None
 
+    def size(self) -> Optional[float]:
+        """A length that stays similar when the person turns: shoulder width from the front,
+        head depth from the side."""
+        found = []
+        if self.shoulders[0] is not None and self.shoulders[1] is not None:
+            found.append(abs(self.shoulders[0][0] - self.shoulders[1][0]))
+        if self.nose is not None and self.ears is not None:
+            found.append(1.8 * float(np.linalg.norm(self.nose - self.ears)))
+        return max(found) if found else None
+
