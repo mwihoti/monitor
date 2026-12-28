@@ -1,7 +1,8 @@
 """Object detection and tracking with Ultralytics.
 
-Two backends:
-- "yolo11n": COCO's 80 classes. Fastest; the default.
+Three backends:
+- "openvino": YOLOE-26s with the names in vocabulary.py, built by export_models.py. The default.
+- "yolo11n": COCO's 80 classes.
 - "yolo-world": open vocabulary. Set ROOM_VOCAB to any list of names.
 """
 from dataclasses import dataclass, field
@@ -18,6 +19,11 @@ DEFAULT_VOCAB = [
 ]
 
 
+FLAT_THINGS = {"laptop", "keyboard"}    # never much taller than wide
+SMALL_THINGS = {"phone", "mouse", "pen", "watch", "cup"}
+SMALL_SHARE = 0.04                      # and these never fill more of the picture than this
+
+
 @dataclass
 class Detection:
     label: str
@@ -28,8 +34,8 @@ class Detection:
 
 @dataclass
 class DetectorConfig:
-    backend: str = "yolo11n"
-    weights: str = "yolo11n.pt"
+    backend: str = "openvino"
+    weights: str = "models/objects_openvino_model"
     conf: float = 0.3
     imgsz: int = 640
     vocab: List[str] = field(default_factory=lambda: list(DEFAULT_VOCAB))
