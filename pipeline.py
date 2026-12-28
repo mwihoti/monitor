@@ -224,11 +224,20 @@ class Pipeline:
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
 
-    def _same_place(self, box: tuple, seen: set) -> Optional[int]:
-        """A person the tracker lost for a moment and gave a new ID: keep their number."""
-        best = max(((memory.iou(box, s.box), n) for n, s in self.people.items() if n not in seen),
-                   default=(0.0, None))
-        return best[1] if best[0] >= 0.4 else None
+    def _same_person(self, box: tuple, seen: set, now: float) -> Optional[int]:
+        """The tracker gives someone a new ID after losing them for a moment, for example when
+        they walk quickly. Give them their old number if they are close to where they were."""
+        width, height = box[2] - box[0], box[3] - box[1]
+        best = (1.0, None)
+        for number, s in self.people.items():
+            if number in seen or s.hits < 2 or s.hat_votes >= 3:
+                continue
+            if memory.iou(box, s.box) >= 0.4:
+                return number
+            gap = abs((box[0] + box[2]) - (s.box[0] + s.box[2])) / 2 / max(width, 0.5 * height)
+            if now - s.last_seen <= 3.0 and gap < best[0]:
+                best = (gap, number)
+        return best[1]
 
     def _looks_fallen(self, p: posemod.Person) -> bool:
         """Second opinion before a fall alarm: a wide body shape, a clearly seen torso, and a
