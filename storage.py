@@ -26,3 +26,17 @@ class Storage:
     local_max_gb: float = 3.0      # and this much of the laptop
     min_free_gb: float = 2.0       # always leave this much free on either
 
+    def usb_mount(self) -> Optional[pathlib.Path]:
+        """Mount point of the drive, mounting it if needed; None when it isn't available."""
+        if not self.usb_uuid:
+            return None
+        device = pathlib.Path("/dev/disk/by-uuid") / self.usb_uuid
+        if not device.exists():
+            return None
+        mount = _mount_point(device)
+        if mount is None:
+            subprocess.run(["udisksctl", "mount", "--no-user-interaction", "-b", str(device)],
+                           capture_output=True, timeout=20, check=False)
+            mount = _mount_point(device)
+        return mount if mount and os.access(mount, os.W_OK) else None
+
