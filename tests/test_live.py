@@ -40,3 +40,15 @@ class ObjectMemoryTests(unittest.TestCase):
         self.assertEqual(m.update([], 10)[1], [])
         self.assertEqual(m.update([], 40)[1], ["cup"])
 
+    def test_name_is_a_vote(self):
+        m = memory.ObjectMemory()
+        for t, name in enumerate(["papers", "papers", "papers", "laptop"]):
+            m.update([Detection(name, 0.5, BOX)], t)
+        self.assertEqual([i.label for i in m.visible()], ["papers"])
+
+    def test_duplicates(self):
+        dets = [Detection("chair", 0.7, (0, 0, 100, 200)), Detection("chair", 0.4, (0, 0, 50, 100)),
+                Detection("hat", 0.5, (0, 0, 50, 40)), Detection("couch", 0.3, (0, 0, 100, 195))]
+        self.assertEqual([d.label for d in drop_duplicates(dets)], ["chair", "hat"])
+
+
