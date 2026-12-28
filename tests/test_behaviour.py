@@ -102,3 +102,7 @@ class PostureTests(unittest.TestCase):
         low_chair = SimpleNamespace(label="chair", box=(300, 520, 480, 720))
         self.assertEqual(play(lambda t: person(), objects=[low_chair]).posture, "standing")
 
+    def test_leaning_on_the_table_is_not_lying(self):
+        state = play(lambda t: self.with_hips((200, 640)))
+        self.assertEqual(state.posture, b.LEANING)
+
