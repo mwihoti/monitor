@@ -310,6 +310,15 @@ class Pipeline:
         if s.hits < 3:
             return
         s.last_moved = now
+        if first and s.said is None:
+            self._log_event(now, "arrived", f"Person {s.number} detected, partly hidden", person=s.number)
+        reach = 0.03 * frame.shape[1]
+        at_hand = shape.area < shapes.CLOSE and self.motion.near(shape.tip, 2 * reach) >= memory.HAND_CHANGE / 2
+        s.behaviour.update_hidden(shape.tip, shape.box, at_hand, now)
+        s.touch.update([(shape.tip, at_hand)], self.objects.visible(), reach, now, self._room_name())
+
+    def _follow_touch(self, s: memory.Subject, now: float) -> None:
+        body = behaviour.Body(s.keypoints)
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
