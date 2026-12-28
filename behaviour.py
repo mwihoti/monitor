@@ -86,3 +86,14 @@ class Steady:
 class Body:
     """Positions read from one set of keypoints, or None where they aren't visible."""
 
+    def __init__(self, k: np.ndarray):
+        self.k = k
+        self.nose = self._point(NOSE)
+        self.neck = self._mean(SHOULDERS)
+        self.hips = self._mean(HIPS)
+        self.ears = self._mean(EARS)
+        self.head = self._mean((NOSE, *EYES, *EARS))
+        self.wrists = [self._point(i) for i in WRISTS]
+        self.elbows = [self._point(i) for i in ELBOWS]
+        self.shoulders = [self._point(i) for i in SHOULDERS]
+
