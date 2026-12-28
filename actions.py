@@ -76,3 +76,15 @@ def near_hands(keypoints: np.ndarray, box: tuple, objects: list) -> List[str]:
     return sorted(set(found))
 
 
+def describe(posture: str, action: Optional[str], walking: bool) -> str:
+    """Short activity text, e.g. 'sitting, using a computer'."""
+    parts = []
+    if walking:
+        parts.append("moving around")
+    elif posture != "unknown":
+        parts.append(posture)
+    if action:
+        parts.append(action)
+    return ", ".join(parts) or "present"
+
+
