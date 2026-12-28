@@ -43,3 +43,10 @@ MEASURES = {
 }
 
 
+@dataclass
+class Face:
+    box: Tuple[int, int, int, int]      # in the full picture
+    yaw: float      # degrees; 0 faces the camera, positive faces the right of the picture
+    pitch: float    # degrees; positive looks down
+    measures: Dict[str, float] = field(default_factory=dict)
+
