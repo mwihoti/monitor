@@ -123,3 +123,21 @@ class MotionMap:
         self.previous = grey
         return self.level
 
+    def inside(self, box: tuple, others: List[tuple]) -> float:
+        """Share of `box` that changed, ignoring parts covered by the `others` boxes."""
+        if self.changed is None:
+            return 0.0
+        s = self.SCALE
+        x1, y1, x2, y2 = (max(int(v) // s, 0) for v in box)
+        mask = np.ones_like(self.changed)
+        for o in others:
+            pad = 0.06 * (o[2] - o[0])      # moving people spill slightly past their box
+            ox1, oy1, ox2, oy2 = (max(int(v) // s, 0) for v in
+                                  (o[0] - pad, o[1] - pad, o[2] + pad, o[3] + pad))
+            mask[oy1:oy2, ox1:ox2] = False
+        usable = mask[y1:y2, x1:x2]
+        if usable.sum() < 50:
+            return 0.0
+        return float(self.changed[y1:y2, x1:x2][usable].mean())
+
+
