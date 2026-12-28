@@ -16,6 +16,9 @@ import vocabulary
 
 ROOT = pathlib.Path(__file__).resolve().parent
 MODELS = ROOT / "models"
+FACE_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/"
+            "float16/1/face_landmarker.task")
+FACE_PARTS = ("face_detector.tflite", "face_landmarks_detector.tflite", "face_blendshapes.tflite")
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
