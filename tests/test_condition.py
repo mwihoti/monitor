@@ -101,3 +101,8 @@ class SentenceTests(unittest.TestCase):
 
     def test_unclear(self):
         self.assertIn("not clear", c.sentence("messy", None, []))
+        self.assertEqual(c.sentence(None, None, ["cup"]), "")
+
+
+if __name__ == "__main__":
+    unittest.main()
