@@ -243,6 +243,16 @@ class Pipeline:
                 s.action, s.action_conf = self.reader.update(s.number, frame, s.box)
                 return
 
+    def _log_activities(self, now: float) -> None:
+        for s in self._confirmed(now):
+            doing = actions.describe(s.posture, s.action, s.walking)
+            if doing != s.said and self._is_due(f"say{s.number}", now, 3.0):
+                s.said = doing
+                self._log_event(now, "activity", f"Person {s.number}: {doing}",
+                                person=s.number, activity=s.posture, action=s.action)
+
+    # --- what we know ----------------------------------------------------------------------
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
