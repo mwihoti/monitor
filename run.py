@@ -60,8 +60,9 @@ def main() -> None:
     p.add_argument("--weights", default=None, help="detector weights (defaults by backend)")
     p.add_argument("--conf", type=float, default=0.3)
     p.add_argument("--no-pose", action="store_true", help="skip people tracking and activities")
+    p.add_argument("--no-faces", action="store_true", help="don't read facial expressions")
     p.add_argument("--room-model", default=config.room_model(),
-                   help="CLIP model for rooms and activities; 'none' uses object cues only")
+                   help="CLIP model for room labels; 'none' uses object cues only")
     args = p.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -75,6 +76,7 @@ def main() -> None:
         detector=det.DetectorConfig(backend=args.backend, weights=weights, conf=args.conf),
         room_model=args.room_model,
         pose=not args.no_pose,
+        faces=not args.no_faces,
         retention_days=args.retention_days,
         record=not args.no_record,
         live=not args.source,
