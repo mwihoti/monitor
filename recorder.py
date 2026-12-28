@@ -61,3 +61,23 @@ class Recorder:
         self.size, self.started = size, now
         log.info("Recording %s", self.path)
 
+    def close(self, wait: bool = True) -> None:
+        proc, self.proc = self.proc, None
+        if proc is None:
+            return
+
+        def finish():
+            try:
+                proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+
+        if wait:
+            finish()
+        else:
+            threading.Thread(target=finish, daemon=True).start()
