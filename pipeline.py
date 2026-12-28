@@ -324,9 +324,8 @@ class Pipeline:
             for folder in folders:
                 retention.prune(folder, self.cfg.retention_days, now=time.time())
 
-    def run(self, frames: Iterable[np.ndarray], max_seconds: Optional[float] = None) -> None:
+    def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
-        last = start
         try:
             for frame in frames:
                 now = time.time()
