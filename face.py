@@ -37,3 +37,9 @@ EXPRESSION_POINTS = [
     473, 474, 475, 476, 477]
 
 # Positions of the measurements we use in the expression network's output of 52 values.
+MEASURES = {
+    "smile": (44, 45), "frown": (30, 31), "jaw_open": (25,), "eyes_closed": (9, 10),
+    "brow_down": (1, 2), "brow_up": (3,), "eyes_wide": (21, 22), "pucker": (38,),
+}
+
+
