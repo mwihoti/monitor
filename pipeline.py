@@ -259,6 +259,30 @@ class Pipeline:
     def counts(self) -> Dict[str, int]:
         return det.summarize(self.objects.visible())
 
+    def snapshot(self, now: float, size: tuple) -> dict:
+        confirmed = self._confirmed(now)
+        ids = {s.number for s in confirmed}
+        unverified = [s for s in self.people.values() if s.hits >= 3 and s.number not in ids]
+        room = scene.pretty(self.room) if self.room else None
+        doing = {s.number: actions.describe(s.posture, s.action, s.walking) for s in confirmed}
+        return {
+            "t": now, "size": size, "online": True, "room": room,
+            "room_confidence": self.room_conf, "motion": round(self.motion.level, 4),
+            "fps": round(self.rate(), 1), "alert": "Possible fall" if now < self.alert_until else None,
+            "summary": actions.summary([(s.number, doing[s.number], s.near) for s in confirmed],
+                                       len(unverified), self.counts(), room),
+            "people": [{
+                "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
+                "posture": s.posture, "action": s.action, "walking": s.walking, "near": s.near,
+                "doing": doing.get(s.number, "not moving, may be an object"),
+                "action_confidence": round(s.action_conf, 2) if s.action else None,
+                "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
+            } for s in confirmed + unverified],
+            "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
+                         "conf": round(o.conf, 2)} for o in self.objects.visible()],
+            "events": list(self.recent), "recording": self.disk,
+        }
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
