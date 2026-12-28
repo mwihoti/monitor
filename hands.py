@@ -97,3 +97,32 @@ class HandReader:
             core.compile_model(str(folder / f"{name}.tflite"), "CPU", small)
             for name in ("hand_landmarks_detector", "gesture_embedder", "canned_gesture_classifier"))
 
+    def read(self, frame: np.ndarray, wrist, elbow, head_size: float) -> Optional[Hand]:
+        """Read the hand beyond `wrist`, on the line from `elbow`."""
+        arm = np.asarray(wrist, np.float32) - np.asarray(elbow, np.float32)
+        arm /= np.linalg.norm(arm) + 1e-6
+        length, angle = HAND_LENGTH * head_size, math.atan2(arm[0], -arm[1])    # fingers up
+        start = np.asarray(wrist, np.float32)
+        light = brightening(frame, start + arm * length * 0.5, 4 * length)
+        best = None
+        for past, room in LOOKS:
+            look = self._look(frame, start + arm * length * past, room * length, angle, light)
+            if best is None or look.presence > best.presence:
+                best = look
+            if best.presence >= 0.9:
+                break
+        # The second look is centred on the points from the first.
+        again = self._look(frame, *best.next_square(), light)
+        if again.presence >= best.presence or again.presence >= MIN_PRESENCE:
+            best = again
+        if best.presence < MIN_PRESENCE:
+            return None
+        points, depth, world, right = best.points, best.depth, best.world, best.right
+        sign, confidence = self._sign(np.column_stack([points, depth]), world, right)
+        if is_ok_sign(points):
+            sign, confidence = "OK sign", max(confidence, MIN_SIGN)
+        elif sign is None or confidence < MIN_SIGN:
+            sign = COUNTED.get(tuple(straight(points)))
+            confidence = MIN_SIGN if sign else confidence
+        return Hand(points, sign if confidence >= MIN_SIGN else None, confidence)
+
