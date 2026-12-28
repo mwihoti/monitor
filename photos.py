@@ -76,3 +76,13 @@ class ActivityPhotos:
                 old.unlink(missing_ok=True)
         except OSError as exc:      # drive unplugged or disk full
             log.warning("Photo not saved (%s)", exc)
+            return None
+        self.recent.append(path)
+        return path.name
+
+    def find(self, name: str) -> Optional[pathlib.Path]:
+        """The file for a name shown on the dashboard. Other files are never handed out."""
+        return next((p for p in list(self.recent) if p.name == name), None)
+
+    def newest(self) -> List[dict]:
+        return [d for d in (describe(p.name) for p in reversed(self.recent)) if d]
