@@ -207,17 +207,12 @@ class Pipeline:
                    default=(0.0, None))
         return best[1] if best[0] >= 0.4 else None
 
-        for person in people:
-            if person.track_id is None:
-                continue
-            upd = self.acts.update(person.track_id, now, person.keypoints)
-            if self.person_activity.get(person.track_id) != upd.activity:
-                self._log_event("activity", person=person.track_id, activity=upd.activity)
-                self.person_activity[person.track_id] = upd.activity
-            if upd.fall:
-                self._log_event("fall", person=person.track_id)
-                self.alert_until = now + 5.0
-                log.warning("Possible fall: person #%s", person.track_id)
+    def _looks_fallen(self, p: posemod.Person) -> bool:
+        """Second opinion before a fall alarm: a wide body shape, a clearly seen torso, and a
+        picture known to be the right way up."""
+        x1, y1, x2, y2 = p.box
+        torso = p.keypoints[[5, 6, 11, 12], 2].mean()
+        return x2 - x1 >= 0.9 * (y2 - y1) and torso >= 0.5 and (not self.turn or self.upright.settled)
 
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
