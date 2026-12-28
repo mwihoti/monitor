@@ -43,3 +43,21 @@ class Recorder:
             self.close()
             self.retry_at = now + 5.0
 
+    def _open(self, size: tuple, now: float) -> None:
+        self.close(wait=False)
+        folder, self.where = self.store.choose()
+        self.path = folder / f"room_{time.strftime('%Y%m%d_%H%M%S', time.localtime(now))}.mp4"
+        # For the live camera, frames are stamped as they arrive, so playback speed is right
+        # even when detection runs slower than the nominal rate.
+        clock = ["-use_wallclock_as_timestamps", "1"] if self.live else []
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", *clock,
+             "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{size[0]}x{size[1]}",
+             "-framerate", str(self.fps), "-i", "pipe:0", "-an", "-fps_mode", "vfr", "-vf", "format=yuv420p",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-threads", "2",
+             "-g", str(max(int(self.fps * 10), 1)),
+             "-movflags", "+frag_keyframe+empty_moov+default_base_moof", str(self.path)],
+            stdin=subprocess.PIPE, start_new_session=True)
+        self.size, self.started = size, now
+        log.info("Recording %s", self.path)
+
