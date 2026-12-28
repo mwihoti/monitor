@@ -156,3 +156,8 @@ class Body:
         return ("right" if dx > 0 else "left"), math.degrees(math.atan2(dy, abs(dx) + 1e-6))
 
 
+def near(point: np.ndarray, box: tuple, reach: float) -> bool:
+    return (box[0] - reach <= point[0] <= box[2] + reach
+            and box[1] - reach <= point[1] <= box[3] + reach)
+
+
