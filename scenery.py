@@ -52,3 +52,17 @@ class RoomView:
         self.times: Counter = Counter()
         self.lighting: Optional[str] = None
 
+    def update(self, counts: Dict[str, int], frame: np.ndarray, t: float) -> None:
+        self.seen.update({label: t for label in counts})
+        self.times.update(set(counts))
+        self._keep({k for k, at in self.seen.items() if t - at <= REMEMBER_SECONDS})
+        self.lighting = light(frame)
+
+    def forget(self, counts: Dict[str, int]) -> None:
+        """Keep only what is in view now, because this is a different room."""
+        self._keep(set(counts))
+
+    def _keep(self, labels: Set[str]) -> None:
+        self.seen = {k: at for k, at in self.seen.items() if k in labels}
+        self.times = Counter({k: n for k, n in self.times.items() if k in labels})
+
