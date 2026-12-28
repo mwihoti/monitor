@@ -26,8 +26,17 @@ before it counts, because a chair with clothes on it can be nudged.
 | Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, busy at the stove, sink, fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
 | Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
-| Hands | moving hands, hand at face, hand(s) on head, arm(s) raised, reaching out, drinking | wrists compared with the head and shoulders |
+| Hands | hand at face, hand(s) on head, arm(s) raised, arms spread wide, reaching out, drinking | wrists compared with the head and shoulders |
+| Hands (signs) | open palm, fist, thumbs up, thumbs down, pointing up, victory, OK, love-you, rock, two or three fingers | 21 points on each hand held at chest height or above |
+| Movement | which hand moves, the shape (straight line, zigzag, circle, curve, side to side, up and down, there and back), the direction, wide or small, slowly or quickly; hands moving apart or together | the path of each wrist over the last 3 seconds |
 | Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
+
+Activities are an interpretation of the measurements: "using the computer" means sitting and
+facing the screen. Left, right, up and down are as seen in the picture; the hands are the person's
+own left and right, which the body model can mix up when it sees someone from the side.
+
+The room line gives the kind of room, the light, and what the room is equipped for, from the
+objects seen in the last ten minutes.
 
 The face line describes what the face shows, not what the person feels. It needs a view of the
 face: when it is turned more than about 60 degrees from the camera the panel says "turned away"
