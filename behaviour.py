@@ -161,3 +161,10 @@ def near(point: np.ndarray, box: tuple, reach: float) -> bool:
             and box[1] - reach <= point[1] <= box[3] + reach)
 
 
+def angle_at(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
+    """Angle in degrees at b between a and c."""
+    u, v = a - b, c - b
+    cos = np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v) + 1e-6)
+    return math.degrees(math.acos(max(-1.0, min(1.0, float(cos)))))
+
+
