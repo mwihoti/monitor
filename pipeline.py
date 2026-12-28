@@ -268,6 +268,13 @@ class Pipeline:
     def _new_number(self, now: float) -> int:
         """A number for somebody who just appeared. When exactly one person left a moment ago and
         nobody else is here, it is taken to be them again."""
+        self.gone = {n: s for n, s in self.gone.items() if now - s.last_seen <= BACK_SECONDS}
+        if len(self.gone) == 1 and not self._shown(now):
+            number, s = self.gone.popitem()
+            self.people[number] = s
+            s.last_seen = s.last_moved = now
+            s.said = s.said or "back"
+            self._log_event(now, "arrived", f"Person {number} is back", person=number)
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
