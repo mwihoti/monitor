@@ -103,3 +103,9 @@ class EmptyRoom:
         now_spread = np.sqrt(np.maximum(blur(now * now) - now_mid ** 2, 0))
         room_spread = np.sqrt(np.maximum(blur(room * room) - room_mid ** 2, 0))
         match = (blur(now * room) - now_mid * room_mid) / (now_spread * room_spread + 1.0)
+        detail = room_spread >= DETAIL
+        return detail, detail & (match < SAME)
+
+    def _learn(self, small: np.ndarray, apart: np.ndarray, where: np.ndarray) -> None:
+        """Update the empty room. Somebody who stands still must not become part of it, so parts
+        that are covered wait; a thing that was put down is accepted in the end."""
