@@ -152,6 +152,7 @@ class Pipeline:
             self._see_objects(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
+        self._read_hands(frame, now)
         self._read_faces(frame, now)
         self._log_activities(now)
         if self.recorder:
@@ -200,7 +201,7 @@ class Pipeline:
                 s.last_seen = now
 
     def _see_people(self, frame: np.ndarray, now: float) -> None:
-        found = [p for p in self.pose.track(frame) if p.track_id is not None]
+        found = self._without_doubles([p for p in self.pose.track(frame) if p.track_id is not None])
         boxes = [p.box for p in found]
         hats = [o.box for o in self.objects.visible() if o.label == "hat"]
         seen = {self.numbers.get(p.track_id) for p in found}
@@ -220,7 +221,8 @@ class Pipeline:
             if s.hits > 1 and self.motion.inside(p.box, boxes[:i] + boxes[i + 1:]) >= memory.AREA_CHANGE:
                 s.last_moved = now
             update = self.acts.update(number, now, p.keypoints)
-            s.behaviour.update(p.keypoints, p.box, self.objects.visible(), now, update.activity)
+            s.behaviour.update(p.keypoints, p.box, self.objects.visible(), now, update.activity,
+                               lambda at, reach: self.motion.near(at, reach) >= memory.HAND_CHANGE)
             if s.state.moving == "walking":
                 s.last_walked = now
             if not was_verified and s.verified(now) and s.said is None:
