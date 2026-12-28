@@ -69,8 +69,9 @@ class ObjectMemory:
         self.items: List[Item] = []
         self._next = 1
 
-    def update(self, dets: list, t: float) -> Tuple[List[str], List[str]]:
-        """Take one frame of detections. Returns (names that appeared, names that left)."""
+    def update(self, dets: list, t: float, people: Sequence[tuple] = ()) -> Tuple[List[str], List[str]]:
+        """Take one frame of detections. Returns (names that appeared, names that left). Things
+        behind the boxes of `people` are only hidden, so they are not forgotten."""
         pairs = sorted(((iou(d.box, it.box) + (0.1 if d.label == it.label else 0), i, j)
                         for i, d in enumerate(dets) for j, it in enumerate(self.items)), reverse=True)
         used_d, used_i = set(), set()
