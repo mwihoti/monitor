@@ -40,6 +40,10 @@ objects seen in the last ten minutes.
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
+loose things that were left out. This is an impression from the picture, tuned on 29 photos: order is
+judged fairly well, cleanliness only when it is obvious. Dust, smells and stains too small to
+see are missed.
+
 The face line describes what the face shows, not what the person feels. It needs a view of the
 face: when it is turned more than about 60 degrees from the camera the panel says "turned away"
 instead of guessing. "Talking" means the jaw is seen moving; no sound is recorded.
