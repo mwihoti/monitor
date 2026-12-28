@@ -25,3 +25,12 @@ def move(*stops, seconds=2.5, fps=4, wobble=0.04):
     return m.describe(times, points)
 
 
+def round_path(degrees, radius=0.8, n=24):
+    a = np.radians(np.linspace(0, degrees, n))
+    return np.column_stack([np.cos(a), np.sin(a)]) * radius
+
+
+class ShapeTests(unittest.TestCase):
+    def test_still_hand(self):
+        self.assertIsNone(move((0, 0), (0.1, 0.1)))
+
