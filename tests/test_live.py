@@ -19,3 +19,17 @@ import orientation  # noqa: E402
 import storage  # noqa: E402
 from detector import Detection, drop_duplicates  # noqa: E402
 
+BOX = (100, 100, 200, 200)
+
+
+class ObjectMemoryTests(unittest.TestCase):
+    def test_announced_once_after_several_sightings(self):
+        m = memory.ObjectMemory()
+        seen = [m.update([Detection("cup", 0.6, BOX)], t)[0] for t in range(5)]
+        self.assertEqual(seen, [[], [], ["cup"], [], []])
+
+    def test_flicker_is_not_reported(self):
+        m = memory.ObjectMemory()
+        events = [m.update([Detection("cup", 0.6, BOX)] if t % 2 else [], t) for t in range(40)]
+        self.assertEqual(sum(len(a) + len(b) for a, b in events), 1)
+
