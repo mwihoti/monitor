@@ -76,3 +76,7 @@ class RestlessTests(unittest.TestCase):
         motion, rng = memory.MotionMap(), np.random.default_rng(1)
         for i in range(frames):
             frame = np.full((360, 640, 3), 90, np.uint8)
+            frame[:, :120] = rng.integers(0, 255)
+            motion.update(frame, empty)
+        return motion
+
