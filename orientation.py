@@ -13,3 +13,14 @@ import numpy as np
 
 log = logging.getLogger(__name__)
 
+MIN_SCORE = 1.5     # total confidence needed before a comparison means anything
+MARGIN = 1.25       # the better way up has to win by this factor
+VOTES = 3           # wins in a row needed to turn the picture
+
+
+class UprightCheck:
+    def __init__(self, score: Callable[[np.ndarray], float]):
+        self.score = score
+        self.against = 0        # results in a row saying the picture is upside down
+        self.settled = False    # True once the picture is known to be the right way up
+
