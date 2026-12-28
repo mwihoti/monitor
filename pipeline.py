@@ -20,12 +20,14 @@ import annotate
 import behaviour
 import detector as det
 import face as facemod
+import hands as handsmod
 import memory
 import orientation
 import pose as posemod
 import recorder
 import retention
 import scene
+import scenery
 import status as statusfile
 import storage
 
@@ -35,6 +37,7 @@ ACTIVE_LEVEL = 0.002        # share of the picture that must change to count as 
 ACTIVE_SECONDS = 8.0        # stay at full speed this long after the last movement
 LEFT_SECONDS = 12.0         # a person unseen this long has left
 GESTURE_GAP = 10.0          # log the same gesture again only after this long
+MOTION_GAP = 3.0            # log at most one hand movement per person this often
 SHOWN_SECONDS = 2.0         # stop drawing a person this long after they were last seen
 FACE_SEARCH = 1.8           # look for the face in a square this many head sizes wide
 SURE_HAT = 0.55             # hats less certain than this may just be hair
@@ -51,6 +54,7 @@ class PipelineConfig:
     room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE
     pose: bool = True
     faces: bool = True
+    hands: bool = True
     pose_weights: str = "models/pose_openvino_model"
     retention_days: float = 7.0
     record: bool = True
@@ -62,6 +66,7 @@ class PipelineConfig:
     objects_every_still: float = 5.0
     people_every_still: float = 1.0
     face_every: float = 0.7
+    hands_every: float = 0.3
     upright_every: float = 20.0
 
 
