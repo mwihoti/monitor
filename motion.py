@@ -182,3 +182,22 @@ class Hands:
         for path in self.paths:
             path.points.clear()
 
+    def add(self, t: float, left: Optional[np.ndarray], right: Optional[np.ndarray],
+            moving: Tuple[bool, bool]) -> None:
+        wrists = [(left, moving[0]), (right, moving[1])]
+        last = [p.points[-1][1] if p.points else None for p in self.paths]
+
+        def cost(order) -> float:
+            return sum(float(np.linalg.norm(w[0] - at)) for w, at in zip(order, last)
+                       if w[0] is not None and at is not None)
+
+        swapped = cost(wrists[::-1]) + 0.1 < cost(wrists) \
+            and all(at is not None for at in last)
+        if left is not None and right is not None:
+            self.agree = max(-20, min(20, self.agree + (-1 if swapped else 1)))
+        for path, (wrist, moves) in zip(self.paths, wrists[::-1] if swapped else wrists):
+            if wrist is not None and not moves and path.points:
+                path.hold(t)
+            else:
+                path.add(t, wrist)
+
