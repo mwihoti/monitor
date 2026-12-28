@@ -253,6 +253,12 @@ class Pipeline:
 
     # --- what we know ----------------------------------------------------------------------
 
+    def _confirmed(self, now: float) -> List[memory.Subject]:
+        return [s for s in self.people.values() if s.hits >= 3 and s.verified(now)]
+
+    def counts(self) -> Dict[str, int]:
+        return det.summarize(self.objects.visible())
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
