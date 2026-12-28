@@ -100,3 +100,7 @@ class Body:
     def _point(self, i: int) -> Optional[np.ndarray]:
         return self.k[i, :2] if self.k[i, 2] >= SEEN else None
 
+    def _mean(self, ids) -> Optional[np.ndarray]:
+        points = [self.k[i, :2] for i in ids if self.k[i, 2] >= SEEN]
+        return np.mean(points, axis=0) if points else None
+
