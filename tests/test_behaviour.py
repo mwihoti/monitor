@@ -61,3 +61,15 @@ class MovingTests(unittest.TestCase):
     def test_sitting_still_is_not_moving(self):
         self.assertIsNone(play(lambda t: person()).moving)
 
+    def test_keypoint_jitter_is_not_moving(self):
+        rng = np.random.default_rng(1)
+
+        def shaky(t):
+            k = person()
+            k[:, :2] += rng.normal(0, 5, (17, 2))
+            return k
+
+        state = play(shaky)
+        self.assertIsNone(state.moving)
+        self.assertEqual(state.hands, [])
+
