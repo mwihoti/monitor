@@ -291,6 +291,22 @@ class Pipeline:
                             room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
         self.room, self.room_conf = room, (conf if room else None)
 
+    def _read_hands(self, frame: np.ndarray, now: float) -> None:
+        """Look for signs in hands held up at chest height or above. Hands resting on the desk
+        are skipped, which also keeps this cheap."""
+        if self.hands is None:
+            return
+        for s in self._confirmed(now):
+            if s.last_seen != now or not self._is_due(f"hands{s.number}", now, self.cfg.hands_every):
+                continue
+            body = behaviour.Body(s.keypoints)
+            head = body.head_size()
+            if head is None or body.neck is None:
+                continue
+            for wrist, elbow in zip(body.wrists, body.elbows):
+                if wrist is not None and elbow is not None and wrist[1] < body.neck[1] + 0.8 * head:
+                    s.signs.add(self.hands.read(frame, wrist, elbow, head), now)
+
     def _read_faces(self, frame: np.ndarray, now: float) -> None:
         """Read one person's face per frame at most, so the picture never stalls."""
         if self.faces is None:
