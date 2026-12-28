@@ -14,3 +14,14 @@ import scenery  # noqa: E402
 from behaviour import State  # noqa: E402
 
 
+def move(*stops, seconds=2.5, fps=4, wobble=0.04):
+    """A hand going through `stops` at a steady pace, seen at `fps` with some wobble."""
+    stops = np.array(stops, float)
+    lengths = np.r_[0, np.cumsum(np.linalg.norm(np.diff(stops, axis=0), axis=1))]
+    times = np.arange(0, seconds + 1e-6, 1 / fps)
+    at = times / seconds * lengths[-1]
+    points = np.column_stack([np.interp(at, lengths, stops[:, i]) for i in (0, 1)])
+    points += np.random.default_rng(1).normal(0, wobble, points.shape)
+    return m.describe(times, points)
+
+
