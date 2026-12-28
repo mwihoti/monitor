@@ -169,13 +169,27 @@ class Subject:
     hat_votes: int = 0      # recent frames where the "face" was really a hat
     behaviour: Behaviour = field(default_factory=Behaviour)
     expression: Expression = field(default_factory=Expression)
+    signs: SignMemory = field(default_factory=SignMemory)
+    activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
+    moved: List[str] = field(default_factory=list)      # hand movement last logged
     looked: Optional[str] = None    # expression last written to the log
     said: Optional[str] = None      # activity text last written to the log
 
     @property
     def state(self) -> State:
         return self.behaviour.state
+
+    def hand_words(self, t: float) -> List[str]:
+        """Hand signs first, then what the arms are doing."""
+        return self.signs.current(t) + self.state.hands
+
+    def update_activity(self, t: float) -> None:
+        self.activity.update(name(self.state, self.signs.current(t), self.face_word()), t)
+
+    def doing(self, t: float) -> str:
+        """Short text for the label on the picture."""
+        return replace(self.state, hands=self.hand_words(t)).text()
 
     def face_word(self) -> Optional[str]:
         """Expression to show, with talking added when the mouth keeps moving."""
