@@ -34,3 +34,8 @@ def room(arm=None, light=1.0, screen=None):
     """A picture of a room, with an arm reaching in from the left up to x = `arm`."""
     frame = NOISE[RNG.integers(len(NOISE))] + 150
     frame[:, ::80] = frame[::80] = 90        # tiles: the detail that a person hides
+    frame[:, 1::80] = frame[1::80] = 90
+    frame[:, 2::80] = frame[2::80] = 90
+    frame[400:, 600:900] = 60
+    if screen is not None:
+        frame[:, :200] = screen
