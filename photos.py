@@ -51,3 +51,8 @@ class ActivityPhotos:
         except OSError as exc:
             log.warning("Earlier photos can't be read (%s)", exc)
 
+    def _folder(self) -> pathlib.Path:
+        folder = self.store.choose()[0] / FOLDER
+        folder.mkdir(exist_ok=True)
+        return folder
+
