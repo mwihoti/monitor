@@ -83,3 +83,8 @@ class Dashboard:
             req.send_header("Content-Length", str(length))
         req.end_headers()
 
+    def _page(self, req) -> None:
+        body = PAGE.read_bytes()
+        self._headers(req, "text/html; charset=utf-8", len(body))
+        req.wfile.write(body)
+
