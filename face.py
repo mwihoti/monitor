@@ -198,3 +198,20 @@ class Expression:
     def _average(self, name: str) -> float:
         return float(np.mean([m[name] for _, m in self.readings]))
 
+    def word(self) -> Optional[str]:
+        """The expression, or None when the face hasn't been seen well enough to say."""
+        if len(self.readings) < MIN_READINGS:
+            return None
+        jaw = self._average("jaw_open")
+        if self.smiling:
+            return "laughing" if jaw >= LAUGH_JAW else "smiling"
+        if jaw >= YAWN_JAW:
+            return "yawning"
+        if self._average("eyes_closed") >= CLOSED_EYES:
+            return "eyes closed"
+        if self._average("eyes_wide") >= SURPRISE_EYES and self._average("brow_up") >= 0.3:
+            return "surprised"
+        if self._average("frown") >= FROWN:
+            return "frowning"
+        return "calm"
+
