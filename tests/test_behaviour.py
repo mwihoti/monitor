@@ -49,3 +49,9 @@ def play(pose_at, seconds=6.0, objects=DESK, fps=4):
     return who.state
 
 
+class MovingTests(unittest.TestCase):
+    def test_walking(self):
+        state = play(lambda t: person(x=200 + 160 * t), 4)
+        self.assertEqual(state.moving, "walking")
+        self.assertTrue(state.text().startswith("walking"))
+
