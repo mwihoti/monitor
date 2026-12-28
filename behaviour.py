@@ -121,3 +121,10 @@ class Body:
             return None
         return float(np.linalg.norm(np.ptp(points, axis=0)))
 
+    def tilt(self) -> float:
+        """Degrees the torso is tipped from upright; 0 when the hips can't be seen."""
+        if self.neck is None or self.hips is None:
+            return 0.0
+        dx, dy = np.abs(self.hips - self.neck)
+        return math.degrees(math.atan2(dx, dy + 1e-6))
+
