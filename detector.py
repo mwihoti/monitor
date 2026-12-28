@@ -73,19 +73,23 @@ class Detector:
             label = self.names.get(name, name)
             if label in FLAT_THINGS and y2 - y1 > 1.5 * (x2 - x1):
                 continue
-            ids = boxes.id.int().tolist() if boxes.id is not None else [None] * len(boxes)
-            for xyxy, conf, cls, tid in zip(
-                boxes.xyxy.tolist(), boxes.conf.tolist(), boxes.cls.int().tolist(), ids
-            ):
-                out.append(
-                    Detection(
-                        label=names[cls],
-                        conf=float(conf),
-                        box=tuple(int(v) for v in xyxy),
-                        track_id=tid,
-                    )
-                )
-        return out
+            if label in SMALL_THINGS and (x2 - x1) * (y2 - y1) > SMALL_SHARE * area:
+                continue
+            found.append(Detection(label=label, conf=float(conf), box=box))
+        return drop_duplicates(found)
+
+
+def drop_duplicates(dets: List[Detection], overlap: float = 0.7) -> List[Detection]:
+    """Keep only the most confident name when several boxes cover the same thing, and drop a
+    part that carries the same name as the whole (a chair's back inside the chair)."""
+    from memory import inside, iou
+
+    kept: List[Detection] = []
+    for d in sorted(dets, key=lambda d: -d.conf):
+        if all(iou(d.box, k.box) < overlap and not (d.label == k.label and inside(d.box, k.box) > 0.8)
+               for k in kept):
+            kept.append(d)
+    return kept
 
 
 def summarize(dets: List[Detection]) -> dict:
