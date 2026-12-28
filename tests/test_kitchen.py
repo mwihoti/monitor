@@ -195,3 +195,8 @@ class HiddenTests(unittest.TestCase):
             gone = []
             for t in range(4, 60):
                 gone += m.update([], float(t), people)[1]
+            self.assertEqual(gone, left)
+
+
+if __name__ == "__main__":
+    unittest.main()
