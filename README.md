@@ -36,8 +36,9 @@ Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when th
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env    # fill in the camera address and credentials
+.venv/bin/pip install -r requirements.txt    # ffmpeg must be installed too
+cp .env.example .env                         # camera address, credentials, USB drive
+.venv/bin/python export_models.py            # downloads and builds the models, once
 ```
 
 The first run downloads the detector and CLIP weights.
