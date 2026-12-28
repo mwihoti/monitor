@@ -2,7 +2,7 @@
 
 To stay light, each model runs only as often as it is useful: people are followed on every
 frame while something is moving and once a second when the room is still, objects are looked up
-every second or two, and the room and activity model runs every few seconds.
+every second or two, faces about once a second, and the room a few times a minute.
 """
 import json
 import logging
@@ -17,7 +17,9 @@ import numpy as np
 import actions
 import activities
 import annotate
+import behaviour
 import detector as det
+import face as facemod
 import memory
 import orientation
 import pose as posemod
