@@ -283,6 +283,12 @@ class Pipeline:
         """Follow people the pose model can't make out, such as an arm at the edge."""
         found = self.empty_room.look(frame, self.motion.active(), empty)
         moving = [f for f in found if f.moving]
+        bodies = [s.box for s in self.people.values() if s.last_seen == now]
+        # Parts of somebody who is already followed don't count.
+        moving = [f for f in moving if all(memory.inside(f.box, b) < 0.3 for b in bodies)]
+        if not moving:
+            return
+        self.shape_times.append(now)
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
