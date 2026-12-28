@@ -136,9 +136,9 @@ class SummaryTests(unittest.TestCase):
                                "(sitting, focused on the screen). Left hand moving in a zigzag. "
                                "Hands: arm raised. The face looks calm. I can see: chair ×2.")
 
-    def test_face_not_seen_is_left_out(self):
-        text = actions.summary([(2, "walking", None)], 0, {}, None)
-        self.assertEqual(text, "1 person in the room. Person 2 is walking.")
+    def test_unknown_things_are_left_out(self):
+        text = actions.summary([actions.Person(2, "walking around")], 0, {}, "A dark room")
+        self.assertEqual(text, "A dark room. 1 person is here. Person 2 is walking around.")
 
 
 class DashboardTests(unittest.TestCase):
