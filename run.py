@@ -54,14 +54,14 @@ def main() -> None:
     p.add_argument("--no-record", action="store_true", help="don't save video")
     p.add_argument("--retention-days", type=float, default=float(env("RETENTION_DAYS", "7")),
                    help="delete recordings older than N days (0 keeps everything)")
-    p.add_argument("--fps", type=float, default=3.0, help="frames per second to process")
+    p.add_argument("--fps", type=float, default=4.0, help="frames per second to process")
     p.add_argument("--max-seconds", type=float, default=None, help="stop after N seconds")
-    p.add_argument("--backend", default="yolo11n", choices=["yolo11n", "yolo-world"])
+    p.add_argument("--backend", default="openvino", choices=list(DEFAULT_WEIGHTS))
     p.add_argument("--weights", default=None, help="detector weights (defaults by backend)")
     p.add_argument("--conf", type=float, default=0.3)
     p.add_argument("--no-pose", action="store_true", help="skip people tracking and activities")
     p.add_argument("--room-model", default=config.room_model(),
-                   help="CLIP model for room labels; 'none' uses object cues only")
+                   help="CLIP model for rooms and activities; 'none' uses object cues only")
     args = p.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
