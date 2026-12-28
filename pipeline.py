@@ -290,7 +290,7 @@ class Pipeline:
         else:
             room, conf = hint, None
         if room != self.room:
-            if room and self.room:      # the camera was moved: forget what the last room held
+            if room and self.known_room not in (None, room):        # the camera was moved: forget what the last room held
                 self.view.forget(self.counts())
             name = scene.pretty(room) if room else "unknown"
             self._log_event(now, "room", f"Room identified: {name}" if room else "Room not recognised",
