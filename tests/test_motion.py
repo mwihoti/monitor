@@ -45,3 +45,14 @@ class ShapeTests(unittest.TestCase):
     def test_diagonal_line(self):
         self.assertEqual(move((0, 0), (-1, 1)).direction, "down and to the left")
 
+    def test_zigzag(self):
+        got = move((0, 0), (0.6, -1), (1.2, 0), (1.8, -1), (2.4, 0))
+        self.assertEqual((got.shape, got.direction), (m.ZIGZAG, "to the right"))
+        self.assertIn("in a wide zigzag to the right", got.text())
+
+    def test_side_to_side(self):
+        self.assertEqual(move((0, 0), (1.2, 0), (0, 0), (1.2, 0)).shape, m.SIDEWAYS)
+
+    def test_up_and_down(self):
+        self.assertEqual(move((0, 0), (0, 1.2), (0, 0), (0, 1.2)).shape, m.UP_DOWN)
+
