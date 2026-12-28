@@ -9,8 +9,9 @@ log = logging.getLogger(__name__)
 SEGMENT_GLOB = "room_*.mp4"
 
 
-def prune(out_dir: pathlib.Path, days: float, now: Optional[float] = None) -> List[pathlib.Path]:
-    """Remove recording segments whose file age is over `days`. Returns the removed paths."""
+def prune(out_dir: pathlib.Path, days: float, now: Optional[float] = None,
+          pattern: str = SEGMENT_GLOB) -> List[pathlib.Path]:
+    """Remove files, normally recording segments, whose file age is over `days`. Returns the removed paths."""
     if days <= 0:
         return []
     now = time.time() if now is None else now
