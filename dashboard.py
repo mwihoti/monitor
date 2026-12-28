@@ -47,3 +47,10 @@ class Dashboard:
         threading.Thread(target=self.server.serve_forever, name="dashboard", daemon=True).start()
         log.info("Dashboard: http://127.0.0.1:%d", port)
 
+    def publish(self, state: dict) -> None:
+        data = json.dumps(state, default=float).encode()
+        with self._cond:
+            self._state = data
+            self._version += 1
+            self._cond.notify_all()
+
