@@ -1,0 +1,22 @@
+"""What a person is doing, measured from how their body moves.
+
+Everything here comes from the body keypoints over the last few seconds and the positions of
+nearby objects: how far the shoulders travelled, what the wrists did, where the head points.
+Nothing is guessed from the look of the room, so a microphone on the desk no longer means
+"talking".
+
+Distances are compared with the person's own size in the picture, so the rules work near the
+camera and far from it. The thresholds were set on real footage from the room.
+"""
+import math
+from collections import deque
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+
+import activities
+
+NOSE, EYES, EARS = 0, (1, 2), (3, 4)
+SHOULDERS, ELBOWS, WRISTS, HIPS = (5, 6), (7, 8), (9, 10), (11, 12)
+
