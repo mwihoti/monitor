@@ -195,3 +195,6 @@ class Expression:
         else:
             self.smiling = self._average("smile") >= (SMILE_ENDS if self.smiling else SMILE)
 
+    def _average(self, name: str) -> float:
+        return float(np.mean([m[name] for _, m in self.readings]))
+
