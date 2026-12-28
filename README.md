@@ -11,7 +11,7 @@ deploy/open-dashboard.sh        # or open http://127.0.0.1:8088 in a browser
 ```
 
 It shows the camera picture with a box around every person and object, a panel for each person
-(posture, activity, what is at hand), the list of objects, a sentence describing the room, and
+(body, attention, hands and face), the list of objects, a sentence describing the room, and
 a running log. The page is only reachable from this computer.
 
 A person counts once they have been seen to move. Person-shaped things that never move, such as
