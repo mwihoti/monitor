@@ -294,10 +294,14 @@ class Pipeline:
                 self.view.forget(self.counts())
                 if self.condition:
                     self.condition.reset()
+                    self.due.pop("condition", None)
+                    self.judged = (None, None)
             name = scene.pretty(room) if room else "unknown"
             self._log_event(now, "room", f"Room identified: {name}" if room else "Room not recognised",
                             room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
         self.room, self.room_conf = room, (conf if room else None)
+        self.known_room = room or self.known_room
+
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
