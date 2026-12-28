@@ -94,3 +94,8 @@ class RestlessTests(unittest.TestCase):
 class SentenceTests(unittest.TestCase):
     def test_untidy(self):
         text = c.sentence("a bit untidy", "in need of cleaning", c.left_out({"cup": 1, "bottle": 2, "oven": 1}))
+        self.assertEqual(text, "It looks a bit untidy and in need of cleaning. Left out: bottle ×2, cup.")
+
+    def test_organized_does_not_list_things(self):
+        self.assertEqual(c.sentence("organized", "clean", ["cup"]), "It looks organized and clean.")
+
