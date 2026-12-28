@@ -238,6 +238,18 @@ class Pipeline:
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
 
+    def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
+        """The pose model sometimes returns one person twice. Keep the one known longest."""
+        def known(p: posemod.Person) -> int:
+            s = self.people.get(self.numbers.get(p.track_id))
+            return s.hits if s else 0
+
+        kept: List[posemod.Person] = []
+        for p in sorted(found, key=known, reverse=True):
+            if all(memory.iou(p.box, k.box) < 0.7 for k in kept):
+                kept.append(p)
+        return kept
+
     def _same_person(self, box: tuple, seen: set, now: float) -> Optional[int]:
         """The tracker gives someone a new ID after losing them for a moment, for example when
         they walk quickly. Give them their old number if they are close to where they were."""
