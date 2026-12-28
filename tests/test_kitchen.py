@@ -98,3 +98,10 @@ class ShapeTests(unittest.TestCase):
         watcher = Watcher()
         watcher.see(room(arm=400))
         self.assertTrue(watcher.see(room(arm=520)))
+        watcher.empty.accept((0, 280, 560, 400), room(arm=520))
+        self.assertEqual(watcher.see(room(arm=520)), [])
+
+
+class SameBodyTests(unittest.TestCase):
+    def body(self, dx):
+        k = np.full((17, 3), 0.9)
