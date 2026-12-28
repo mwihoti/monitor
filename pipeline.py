@@ -18,6 +18,7 @@ import actions
 import activities
 import annotate
 import behaviour
+import condition
 import detector as det
 import face as facemod
 import hands as handsmod
@@ -99,6 +100,7 @@ class Pipeline:
                 self.rooms = scene.RoomClassifier(cfg.room_model)
             except Exception as exc:  # no network or model cache: fall back to object cues
                 log.warning("Room model unavailable (%s); using object cues only", exc)
+        self.condition = condition.RoomCondition(self.rooms) if self.rooms else None
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
                          if cfg.record else None)
         self.upright = orientation.UprightCheck(
