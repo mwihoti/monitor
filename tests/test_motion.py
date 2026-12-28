@@ -34,3 +34,14 @@ class ShapeTests(unittest.TestCase):
     def test_still_hand(self):
         self.assertIsNone(move((0, 0), (0.1, 0.1)))
 
+    def test_straight_line(self):
+        got = move((0, 0), (0, -1.6))
+        self.assertEqual((got.shape, got.direction), (m.STRAIGHT, "up"))
+        self.assertEqual(got.text(), "in a straight line up, slowly")
+
+    def test_long_straight_line(self):
+        self.assertIn("long straight line to the right", move((0, 0), (2.6, 0)).text())
+
+    def test_diagonal_line(self):
+        self.assertEqual(move((0, 0), (-1, 1)).direction, "down and to the left")
+
