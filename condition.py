@@ -61,3 +61,5 @@ class RoomCondition:
     def _axis(self, good: List[str], bad: List[str]) -> np.ndarray:
         """The direction from good to bad among CLIP's vectors."""
         ends = []
+        for prompts in (good, bad):
+            mean = np.asarray(self.clip.embed_text(prompts)).mean(axis=0)
