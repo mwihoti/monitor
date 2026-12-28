@@ -36,3 +36,4 @@ EXPRESSION_POINTS = [
     386, 387, 388, 389, 390, 397, 398, 400, 402, 405, 409, 415, 454, 466, 468, 469, 470, 471, 472,
     473, 474, 475, 476, 477]
 
+# Positions of the measurements we use in the expression network's output of 52 values.
