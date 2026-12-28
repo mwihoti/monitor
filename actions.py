@@ -1,7 +1,6 @@
 """Put what was measured into words: the sentences on the dashboard and in the log."""
 from typing import Dict, List, Optional, Tuple
 
-import numpy as np
 
 import scene
 
