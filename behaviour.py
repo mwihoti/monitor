@@ -168,3 +168,6 @@ def angle_at(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
     return math.degrees(math.acos(max(-1.0, min(1.0, float(cos)))))
 
 
+class Behaviour:
+    """Follows one person over time."""
+
