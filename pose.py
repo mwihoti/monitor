@@ -3,10 +3,13 @@
 Each person comes back with a tracking ID, a box, and 17 COCO keypoints
 (x, y, confidence). The activity rules in activities.py read these keypoints.
 """
+import pathlib
 from dataclasses import dataclass
 from typing import List, Optional
 
 import numpy as np
+
+TRACKER = str(pathlib.Path(__file__).with_name("tracker.yaml"))
 
 
 @dataclass
@@ -17,10 +20,11 @@ class Person:
 
 
 class PoseEstimator:
-    def __init__(self, weights: str = "yolo11n-pose.pt", conf: float = 0.4, imgsz: int = 640):
+    def __init__(self, weights: str = "models/pose_openvino_model", conf: float = 0.4,
+                 imgsz: tuple = (384, 640)):
         from ultralytics import YOLO
 
-        self.model = YOLO(weights)
+        self.model = YOLO(weights, task="pose")
         self.conf = conf
         self.imgsz = imgsz
 
@@ -29,7 +33,7 @@ class PoseEstimator:
         results = self.model.track(
             frame,
             persist=True,
-            tracker="bytetrack.yaml",
+            tracker=TRACKER,
             conf=self.conf,
             imgsz=self.imgsz,
             verbose=False,
