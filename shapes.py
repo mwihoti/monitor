@@ -67,3 +67,9 @@ class EmptyRoom:
         self.mean[y1:y2, x1:x2] = small[y1:y2, x1:x2]
         self.variance[y1:y2, x1:x2] = 80.0 ** 2
 
+    def look(self, frame: np.ndarray, changed: Optional[np.ndarray], empty: bool) -> List[Shape]:
+        """Shapes that don't belong to the room. `changed` marks where the picture differs from the
+        frame before; the room is only learned while it is `empty`."""
+        small = self._small(frame)
+        if self.mean is None or self.mean.shape != small.shape:
+            self.mean, self.frames = small.copy(), 0
