@@ -54,3 +54,16 @@ class Look:
     world: np.ndarray
     right: np.ndarray
 
+    def next_square(self) -> Tuple[np.ndarray, float, float]:
+        """(centre, width, angle) of a square fitted to these points, fingers up."""
+        p = self.points
+        along = (p[INDEX_BASE] + 2 * p[MIDDLE_BASE] + p[RING_BASE]) / 4 - p[WRIST]
+        angle = math.atan2(along[0], -along[1])
+        c, s = math.cos(angle), math.sin(angle)
+        upright = p @ np.array([[c, -s], [s, c]])
+        low, high = upright.min(axis=0), upright.max(axis=0)
+        width = float((high - low).max())
+        middle = (low + high) / 2 - (0, 0.1 * width)
+        return np.array([[c, -s], [s, c]]) @ middle, 2.0 * width, angle
+
+
