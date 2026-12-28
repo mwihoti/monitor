@@ -18,3 +18,15 @@ import storage
 log = logging.getLogger(__name__)
 
 
+class Recorder:
+    def __init__(self, store: storage.Storage, fps: float, segment_seconds: float, live: bool = True):
+        self.store, self.fps, self.segment_seconds, self.live = store, fps, segment_seconds, live
+        self.proc: Optional[subprocess.Popen] = None
+        self.path: Optional[pathlib.Path] = None
+        self.where: Optional[str] = None
+        self.size = None
+        self.started = 0.0
+        self.retry_at = 0.0
+        if not shutil.which("ffmpeg"):
+            raise RuntimeError("ffmpeg is needed for recording (use --no-record to run without it)")
+
