@@ -98,3 +98,14 @@ class Dashboard:
             req.wfile.write(b"data: " + data + b"\n\n" if fresh and data else b": waiting\n\n")
             req.wfile.flush()
 
+    def _encode(self, seq: int, frame) -> bytes:
+        """JPEG for a frame, made once however many screens are open."""
+        with self._jpeg_lock:
+            if self._jpeg[0] != seq:
+                h, w = frame.shape[:2]
+                if w > VIDEO_WIDTH:
+                    frame = cv2.resize(frame, (VIDEO_WIDTH, h * VIDEO_WIDTH // w))
+                ok, data = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
+                self._jpeg = (seq, data.tobytes() if ok else b"")
+            return self._jpeg[1]
+
