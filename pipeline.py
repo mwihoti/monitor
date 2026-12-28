@@ -50,6 +50,7 @@ class PipelineConfig:
     room_model: str = "openai/clip-vit-base-patch32"
     room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE
     pose: bool = True
+    faces: bool = True
     pose_weights: str = "models/pose_openvino_model"
     retention_days: float = 7.0
     record: bool = True
@@ -60,7 +61,7 @@ class PipelineConfig:
     objects_every: float = 1.5
     objects_every_still: float = 5.0
     people_every_still: float = 1.0
-    action_every: float = 4.0
+    face_every: float = 0.7
     upright_every: float = 20.0
 
 
