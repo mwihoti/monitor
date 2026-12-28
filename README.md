@@ -97,12 +97,13 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `behaviour.py` works out movement, attention and gestures from how the body moves over the
   last few seconds.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
-- `scenery.py` describes the room.
+- `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
 - `face.py` reads the face with three small MediaPipe networks run by OpenVINO.
 - `hands.py` reads hand signs with the MediaPipe Gesture Recognizer networks, run by OpenVINO.
 - `actions.py` writes the sentences.
 - `scene.py` labels the room with CLIP, helped by the objects in it; below 50% confidence the
   room is unknown.
+- `pipeline.py` ties it together. When nothing moves, the models run much less
 - `pipeline.py` ties it together. When nothing moves, the models run much less often.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen.
