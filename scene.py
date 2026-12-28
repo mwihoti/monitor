@@ -83,6 +83,11 @@ def weigh(labels: Sequence[str], scores: np.ndarray, hint: Optional[str]) -> np.
     return scores * weights / (scores * weights).sum()
 
 
+def strongest(labels: Sequence[str], history) -> Tuple[str, float]:
+    """The label with the highest average score over the readings, and that score."""
+    average = np.mean(list(history), axis=0)
+    best = int(average.argmax())
+    return labels[best], float(average[best])
 
 
 def smooth(history) -> str:
@@ -97,7 +102,7 @@ def smooth(history) -> str:
     return history[-1]
 
 
-def room_from_objects(counts: dict) -> Optional[str]:
+def room_from_objects(counts: Collection[str]) -> Optional[str]:
     """Cheap cross-check: infer a room from detected objects, or None."""
     hints = [
         ({"bed"}, "bedroom"),
