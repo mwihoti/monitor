@@ -53,3 +53,5 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual([c.word(s, c.ORDER_WORDS) for s in (-2, 0, 1, 2)],
                          ["organized", "fairly organized", "a bit untidy", "messy"])
 
+    def test_nothing_known_before_the_first_check(self):
+        room = c.RoomCondition(FakeClip())
