@@ -147,3 +147,11 @@ function corners(x,y,w,h,color,strong){
     g.moveTo(px+dx*c,py);g.lineTo(px,py);g.lineTo(px,py+dy*c)}
   g.stroke();
 }
+function label(text,x,y,color,size,placed,W,H){
+  g.font=`600 ${size}px "JetBrainsMono Nerd Font","JetBrains Mono",monospace`;
+  const w=g.measureText(text).width+12,h=size+9;
+  x=Math.max(0,Math.min(x,W-w));y=Math.max(0,y-h);
+  for(let i=0;i<12&&placed.some(p=>x<p[0]+p[2]&&x+w>p[0]&&y<p[1]+p[3]&&y+h>p[1]);i++)y+=h+1;
+  y=Math.min(y,H-h);placed.push([x,y,w,h]);
+  g.fillStyle='#04101acc';g.fillRect(x,y,w,h);g.fillStyle=color;g.fillRect(x,y,3,h);g.fillText(text,x+8,y+size+2);
+}
