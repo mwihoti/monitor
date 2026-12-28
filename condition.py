@@ -87,3 +87,6 @@ class RoomCondition:
     def scores(self) -> Optional[Tuple[float, float]]:
         if not self.checks:
             return None
+        order, clean = np.mean(list(self.checks), axis=0)
+        return round(float(order), 2), round(float(clean), 2)
+
