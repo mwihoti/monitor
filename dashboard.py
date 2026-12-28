@@ -24,3 +24,26 @@ VIDEO_WIDTH = 1280
 JPEG_QUALITY = 75
 
 
+class Dashboard:
+    def __init__(self, camera, port: int = 8088):
+        self.camera = camera
+        self.port = port
+        self._state: Optional[bytes] = None
+        self._version = 0
+        self._cond = threading.Condition()
+        self._jpeg = (0, b"")
+        self._jpeg_lock = threading.Lock()
+        board = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                board._serve(self)
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        self.server.daemon_threads = True
+        threading.Thread(target=self.server.serve_forever, name="dashboard", daemon=True).start()
+        log.info("Dashboard: http://127.0.0.1:%d", port)
+
