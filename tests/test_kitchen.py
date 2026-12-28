@@ -94,3 +94,7 @@ class ShapeTests(unittest.TestCase):
         lit[:, :700] = lit[:, :700] * (0.9, 0.95, 1.25) + 15
         self.assertEqual(self.watcher.see(np.clip(lit, 0, 255).astype(np.uint8)), [])
 
+    def test_something_accepted_is_part_of_the_room(self):
+        watcher = Watcher()
+        watcher.see(room(arm=400))
+        self.assertTrue(watcher.see(room(arm=520)))
