@@ -55,6 +55,7 @@ class RoomClassifier:
         image = Image.fromarray(np.ascontiguousarray(image_bgr[:, :, ::-1]))
         with self.torch.no_grad():
             inputs = self.processor(images=image, return_tensors="pt")
+            emb = _embedding(self.model.get_image_features(**inputs))[0].numpy()
             emb = _embedding(self.model.get_image_features(**inputs))
             emb = emb / emb.norm(dim=-1, keepdim=True)
             return (100.0 * emb @ text_emb.T).softmax(dim=-1)[0].numpy()
