@@ -37,13 +37,7 @@ class RoomClassifier:
         self.labels = list(labels)
         self.model = CLIPModel.from_pretrained(model_id).eval()
         self.processor = CLIPProcessor.from_pretrained(model_id)
-        with torch.no_grad():
-            inputs = self.processor(
-                text=[f"a photo of {lbl}" for lbl in self.labels],
-                return_tensors="pt", padding=True,
-            )
-            self.text_emb = _embedding(self.model.get_text_features(**inputs))
-            self.text_emb = self.text_emb / self.text_emb.norm(dim=-1, keepdim=True)
+        self.text_emb = self.embed_text([f"a photo of {lbl}" for lbl in self.labels])
         self.history: deque = deque(maxlen=window)
 
     def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
