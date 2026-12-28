@@ -248,13 +248,6 @@ class Pipeline:
             return False
         return x2 - x1 >= 0.9 * (y2 - y1) and torso >= 0.5 and (not self.turn or self.upright.settled)
 
-    @staticmethod
-    def _is_walking(s: memory.Subject, now: float) -> bool:
-        x1, y1, x2, y2 = s.box
-        s.path.append((now, (x1 + x2) / 2))
-        s.path = [p for p in s.path if now - p[0] <= WALK_SECONDS]
-        return len(s.path) >= 3 and abs(s.path[-1][1] - s.path[0][1]) > WALK_SHARE * (y2 - y1)
-
     def _see_room(self, frame: np.ndarray, now: float) -> None:
         hint = scene.room_from_objects(self.counts())
         if self.rooms is not None:
