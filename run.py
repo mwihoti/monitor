@@ -23,7 +23,7 @@ DEFAULT_WEIGHTS = {"openvino": "models/objects_openvino_model", "yolo11n": "yolo
                    "yolo-world": "yolov8s-worldv2.pt"}
 
 
-def frames_from_file(path: str, fps: float):
+def frames_from_file(path: str, fps: float, rotate: int = 0):
     import cv2
 
     cap = cv2.VideoCapture(path)
@@ -37,12 +37,13 @@ def frames_from_file(path: str, fps: float):
         if not ok:
             break
         if i % step == 0:
-            yield frame
+            yield ingest.orient(frame, rotate)
         i += 1
     cap.release()
 
 
 def main() -> None:
+    env = os.environ.get
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--source", help="video file to read instead of the camera")
     p.add_argument("--out", default=os.environ.get("ROOM_OUT", "output"), help="output folder")
