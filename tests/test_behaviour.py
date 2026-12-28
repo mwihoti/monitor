@@ -114,3 +114,6 @@ class AttentionTests(unittest.TestCase):
     def test_focused_on_the_screen(self):
         self.assertEqual(play(lambda t: person()).attention, "focused on the screen")
 
+    def test_a_microphone_does_not_mean_talking(self):
+        self.assertNotIn("talk", play(lambda t: person(), objects=[MICROPHONE]).text())
+
