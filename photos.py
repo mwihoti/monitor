@@ -56,3 +56,10 @@ class ActivityPhotos:
         folder.mkdir(exist_ok=True)
         return folder
 
+    @staticmethod
+    def due(activity: str, now: float, last: Optional[tuple]) -> bool:
+        """`last` is (activity, time) of this person's previous photo."""
+        if last is None:
+            return True
+        return now - last[1] >= (GAP_SECONDS if activity != last[0] else AGAIN_SECONDS)
+
