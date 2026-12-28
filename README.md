@@ -23,11 +23,12 @@ before it counts, because a chair with clothes on it can be nudged.
 
 | Panel line | Values | How |
 |---|---|---|
-| Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, busy at the stove, sink, fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds |
+| Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
 | Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
 | Hands | hand at face, hand(s) on head, arm(s) raised, arms spread wide, reaching out, drinking | wrists compared with the head and shoulders |
 | Hands (signs) | open palm, fist, thumbs up, thumbs down, pointing up, victory, OK, love-you, rock, two or three fingers | 21 points on each hand held at chest height or above |
+| Touching | names of the things under a moving hand | the hand is over the thing for a moment |
 | Movement | which hand moves, the shape (straight line, zigzag, circle, curve, side to side, up and down, there and back), the direction, wide or small, slowly or quickly; hands moving apart or together | the path of each wrist over the last 3 seconds |
 | Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
 
@@ -37,6 +38,9 @@ own left and right, which the body model can mix up when it sees someone from th
 
 The room line gives the kind of room, the light, and what the room is equipped for, from the
 objects seen in the last ten minutes.
+
+The camera sees no depth, so a hand in front of a thing counts as touching it. Work is judged over
+the last 20 seconds, so a short pause doesn't end it. "Washing or tidying up at the sink" means
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
