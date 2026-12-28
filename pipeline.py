@@ -207,8 +207,9 @@ class Pipeline:
             s.hat_votes = min(max(s.hat_votes + (1 if is_hat else -1), 0), 10)
             if s.hits > 1 and self.motion.inside(p.box, boxes[:i] + boxes[i + 1:]) >= memory.AREA_CHANGE:
                 s.last_moved = now
-            s.walking = self._is_walking(s, now)
-            if s.walking:
+            update = self.acts.update(number, now, p.keypoints)
+            s.behaviour.update(p.keypoints, p.box, self.objects.visible(), now, update.activity)
+            if s.state.moving == "walking":
                 s.last_walked = now
             if not was_verified and s.verified(now) and s.said is None:
                 self._log_event(now, "arrived", f"Person {number} detected", person=number)
