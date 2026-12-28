@@ -116,3 +116,13 @@ class SwappedHandsTests(unittest.TestCase):
         self.assertEqual(both.words(), [])
 
 
+class ActivityTests(unittest.TestCase):
+    def test_names(self):
+        for state, signs, look, expected in (
+                (State("sitting", attention="focused on the screen"), [], None, doing.COMPUTER),
+                (State("standing", moving="walking"), [], None, doing.WALKING),
+                (State("sitting", motions=["left hand moving"]), [], "talking", doing.TALKING_HANDS),
+                (State("sitting", attention="focused on the screen"), ["fist"], None, doing.SIGNING),
+                (State("standing", attention="looking to the left"), [], None, "standing, looking around")):
+            self.assertEqual(doing.name(state, signs, look), expected)
+
