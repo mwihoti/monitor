@@ -136,3 +136,9 @@ def describe(times: np.ndarray, points: np.ndarray) -> Optional[Movement]:
                     float(steps[moving].sum()) / max(seconds, 1e-3))
 
 
+class HandPath:
+    """The recent path of one hand."""
+
+    def __init__(self):
+        self.points: deque = deque()
+
