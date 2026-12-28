@@ -185,3 +185,13 @@ class Expression:
         self.turned_away = True
         self.smiling = False
 
+    def add(self, face: Optional[Face], t: float) -> None:
+        self.readings = [r for r in self.readings if t - r[0] <= KEEP_SECONDS]
+        self.turned_away = face is None or not face.readable
+        if not self.turned_away:
+            self.readings.append((t, face.measures))
+        if len(self.readings) < MIN_READINGS:
+            self.smiling = False
+        else:
+            self.smiling = self._average("smile") >= (SMILE_ENDS if self.smiling else SMILE)
+
