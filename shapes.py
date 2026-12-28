@@ -15,3 +15,11 @@ import numpy as np
 WIDTH = 320                 # the picture is made this small first
 WARM_UP = 60                # frames of empty room needed before anything is reported
 LEARN = 1 / 400             # how quickly the empty room is updated (about 100 s at 4 fps)
+CHANGE = 26.0               # smallest colour difference that counts (0 to 255)
+SPREADS = 3.5               # and it has to be this many times the usual variation
+MIN_AREA = 0.012            # a shape covers at least this share of the picture
+ACCEPT = 1000               # frames after which something that covers the room belongs to it
+WINDOW = 11                 # detail is compared in squares this wide (in the small picture)
+DETAIL = 5.0                # brightness variation that counts as detail
+SAME = 0.6                  # detail that matches the empty room this well is not covered
+COVERED = 0.5               # share of the detail in a shape that has to be hidden
