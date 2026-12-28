@@ -9,3 +9,13 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import doing  # noqa: E402
+import memory  # noqa: E402
+import pose  # noqa: E402
+import shapes  # noqa: E402
+import touch  # noqa: E402
+from behaviour import Behaviour, State  # noqa: E402
+
+RNG = np.random.default_rng(2)
+NOISE = [RNG.normal(0, 3, (720, 1280, 3)).astype(np.float32) for _ in range(4)]
+
+
