@@ -55,3 +55,9 @@ h2 span{color:var(--dim);font-weight:400}
 #entries .fall{color:var(--red);font-weight:600}
 #entries .activity,#entries .arrived{color:var(--amber)}
 .empty{color:var(--dim)}
+@media(max-width:1250px){body{height:auto;grid-template:none;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"top" "feed" "people" "log" "objects"}
+  #feed{aspect-ratio:16/9} #log{max-height:44vh} #people{max-height:30vh}}
+</style>
+</head>
+<body>
