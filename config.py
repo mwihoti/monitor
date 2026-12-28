@@ -1,5 +1,6 @@
 """Runtime configuration. Secrets and the camera address come from .env, never from code."""
 import os
+from typing import Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -25,6 +26,17 @@ def redacted(url: str) -> str:
         return url
     scheme, rest = url.split("://", 1)
     return f"{scheme}://***@{rest.split('@', 1)[1]}"
+
+
+def camera_rotation() -> Optional[int]:
+    """Clockwise degrees that turn the picture the right way up, or None to detect it."""
+    text = os.environ.get("CAMERA_ROTATE", "auto").strip().lower()
+    if text in ("", "auto"):
+        return None
+    degrees = int(text) if text.isdigit() else -1
+    if degrees not in (0, 90, 180, 270):
+        raise RuntimeError("CAMERA_ROTATE must be auto, 0, 90, 180 or 270")
+    return degrees
 
 
 def room_model() -> str:
