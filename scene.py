@@ -47,6 +47,16 @@ class RoomClassifier:
             emb = _embedding(self.model.get_text_features(**inputs))
             return emb / emb.norm(dim=-1, keepdim=True)
 
+    def score(self, image_bgr: np.ndarray, text_emb) -> np.ndarray:
+        """How well each description fits the picture, as probabilities."""
+        from PIL import Image
+
+        image = Image.fromarray(np.ascontiguousarray(image_bgr[:, :, ::-1]))
+        with self.torch.no_grad():
+            inputs = self.processor(images=image, return_tensors="pt")
+            emb = _embedding(self.model.get_image_features(**inputs))
+            emb = emb / emb.norm(dim=-1, keepdim=True)
+            return (100.0 * emb @ text_emb.T).softmax(dim=-1)[0].numpy()
 
     def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
         """Return (label, confidence) for one frame, before smoothing."""
