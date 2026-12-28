@@ -98,3 +98,11 @@ class BothHandsTests(unittest.TestCase):
         self.assertEqual(len(path.points), 1)
 
 
+class SwappedHandsTests(unittest.TestCase):
+    def follow(self, swap):
+        both, near, far = m.Hands(), np.array([0.5, 1.0]), np.array([1.6, 1.0])
+        for i in range(12):
+            pair = (far, near) if swap(i) else (near, far)
+            both.add(i / 4, *pair, (True, True))
+        return both
+
