@@ -125,3 +125,7 @@ class EmptyRoom:
         found = []
         for i in range(1, count):
             x, y, w, h, area = stats[i]
+            if area < MIN_AREA * mask.size:
+                continue
+            part = labels == i
+            seen = detail[part].sum()
