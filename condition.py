@@ -7,3 +7,8 @@ easily lost in a view of the whole room.
 The limits come from 29 labelled photos of rooms. Order separated well: 12 of 14 messy rooms scored
 above every tidy one. Cleanliness overlapped, so anything but a strong score is "not clear".
 """
+from collections import deque
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+
