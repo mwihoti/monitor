@@ -64,3 +64,11 @@ class MotionTests(unittest.TestCase):
         # A still shape overlapping a moving person is not credited with their movement.
         self.assertEqual(m.inside((200, 100, 500, 300), [(100, 100, 300, 300)]), 0.0)
 
+    def test_a_shape_that_never_moves_is_not_verified(self):
+        s = memory.Subject(1, BOX, 0, 0)
+        self.assertFalse(s.verified(10))
+        s.last_moved = 10
+        self.assertTrue(s.verified(20))
+        self.assertFalse(s.verified(10 + memory.STILL_SECONDS + 1))
+
+
