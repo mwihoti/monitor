@@ -1,10 +1,10 @@
 # room-monitor
 
-Watches a room through a network camera (RTSP). It detects the objects and people in view,
-labels the room (bedroom, kitchen, living room, ...), and writes an annotated video plus an
-event log. Everything runs locally; no video leaves your network.
+Watches a room through a network camera (RTSP) and shows, live, who is there, what they are
+doing and what objects are around. It also records annotated video and keeps an event log.
+Everything runs locally on the laptop's CPU; no video leaves your network.
 
-## What it outputs
+## The live screen
 
 - `output/room_<timestamp>.mp4`: annotated video, one file per segment (default 60 s).
   Each frame has a box and tracking ID for every detected object, and a banner with the room
