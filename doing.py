@@ -38,3 +38,35 @@ AT_REST = {
 }
 
 
+def name(state: State, signs: List[str], face: Optional[str]) -> str:
+    """The activity in one frame; the first rule that fits decides."""
+    if state.moving == "walking":
+        return WALKING
+    if state.posture == activities.LYING:
+        return LYING
+    if "drinking" in state.hands:
+        return DRINKING
+    if "both arms raised" in state.hands:
+        return ARMS_UP
+    talking = bool(face and "talking" in face)
+    if signs:
+        return SIGNING
+    if "moving hands" in state.hands and state.posture != activities.SITTING:
+        for things, words in BUSY_AT:
+            if things & set(state.near):
+                return words
+    if state.motions:
+        return TALKING_HANDS if talking else GESTURING
+    if state.attention in BY_ATTENTION:
+        return BY_ATTENTION[state.attention]
+    if talking:
+        return TALKING
+    if state.posture == LEANING:
+        return LEANING_OVER
+    if state.attention == "focused on the screen":
+        return COMPUTER_STANDING if state.posture == activities.STANDING else COMPUTER
+    posture = state.posture if state.posture != activities.UNKNOWN else "in the room"
+    rest = AT_REST.get(state.attention or "", "looking around" if state.attention else "")
+    return f"{posture}, {rest}" if rest else posture
+
+
