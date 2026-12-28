@@ -231,6 +231,14 @@ class Behaviour:
             return "walking"
         return "shifting position" if travel >= SHIFT_TRAVEL else None
 
+    def _heading(self, size: float) -> Optional[str]:
+        """Which way a walking person goes in the picture, None when it is mostly towards it."""
+        necks = [n for _, n in self.track if n is not None]
+        across = float(necks[-1][0] - necks[0][0]) / size if len(necks) > 1 else 0.0
+        if abs(across) < WALK_TRAVEL / 2:
+            return None
+        return "to the right" if across > 0 else "to the left"
+
     def _posture(self, body: Body, box: tuple, objects: list, size: float, seen: str) -> str:
         """Posture from the torso, the chair and shoulder height. The desk usually hides the
         legs, so they are only used when nothing else can tell."""
