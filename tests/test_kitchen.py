@@ -65,3 +65,9 @@ class ShapeTests(unittest.TestCase):
 
     def test_arm_is_seen_with_its_hand(self):
         self.watcher.see(room(arm=400))
+        found = self.watcher.see(room(arm=520))
+        self.assertEqual(len(found), 1)
+        self.assertTrue(found[0].moving)
+        self.assertAlmostEqual(found[0].tip[0], 510, delta=25)
+        self.assertAlmostEqual(found[0].tip[1], 340, delta=25)
+
