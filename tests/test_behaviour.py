@@ -163,6 +163,14 @@ class HandTests(unittest.TestCase):
         self.assertIn("both arms raised", state.hands)
         self.assertNotIn("hands on head", state.hands)
 
+    def test_new_arm_position_replaces_the_old_one(self):
+        def lift(t):
+            return person(wrists=((-130, -180), (230, -170) if t > 2 else (70, 300)))
+
+        state = play(lift)
+        self.assertIn("both arms raised", state.hands)
+        self.assertNotIn("arm raised", state.hands)
+
     def test_hand_at_face(self):
         self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
 
