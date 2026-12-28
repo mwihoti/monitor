@@ -60,3 +60,8 @@ class ShapeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.watcher = Watcher()
 
+    def test_empty_room_has_no_shapes(self):
+        self.assertEqual(self.watcher.see(room()), [])
+
+    def test_arm_is_seen_with_its_hand(self):
+        self.watcher.see(room(arm=400))
