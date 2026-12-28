@@ -34,6 +34,10 @@ log = logging.getLogger(__name__)
 ACTIVE_LEVEL = 0.002        # share of the picture that must change to count as activity
 ACTIVE_SECONDS = 8.0        # stay at full speed this long after the last movement
 LEFT_SECONDS = 12.0         # a person unseen this long has left
+GESTURE_GAP = 10.0          # log the same gesture again only after this long
+SHOWN_SECONDS = 2.0         # stop drawing a person this long after they were last seen
+FACE_SEARCH = 1.8           # look for the face in a square this many head sizes wide
+SURE_HAT = 0.55             # hats less certain than this may just be hair
 WALK_SHARE = 0.3            # moving this share of their own height in WALK_SECONDS => walking
 WALK_SECONDS = 1.5
 POSTURE_HOLD_SECONDS = 20.0
