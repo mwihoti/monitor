@@ -73,3 +73,6 @@ class MovingTests(unittest.TestCase):
         self.assertIsNone(state.moving)
         self.assertEqual(state.hands, [])
 
+    def test_leaning_is_shifting_position(self):
+        self.assertEqual(play(lambda t: person(x=500 + 50 * t), 3).moving, "shifting position")
+
