@@ -93,8 +93,19 @@ def main() -> None:
     if args.source:
         frames = frames_from_file(args.source, args.fps, args.source_rotate)
     else:
-        frames = ingest.frames(config.camera_url(), fps=args.fps)
-    pipe.run(frames, max_seconds=args.max_seconds)
+        fixed, saved = config.camera_rotation(), out / "orientation"
+        camera = ingest.Camera(config.camera_url(), orientation.load(saved) if fixed is None else fixed,
+                               config.camera_clock_box())
+        if fixed is None:
+            def turn():
+                camera.rotate = 180 - camera.rotate
+                orientation.save(saved, camera.rotate)
+        frames = camera.frames(args.fps)
+        if args.port:
+            import dashboard
+
+            publish = dashboard.Dashboard(camera, args.port).publish
+    pl.Pipeline(cfg, publish, turn).run(frames, max_seconds=args.max_seconds)
 
 
 if __name__ == "__main__":
