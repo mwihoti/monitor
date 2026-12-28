@@ -158,7 +158,8 @@ class Pipeline:
     def _see_objects(self, frame: np.ndarray, now: float) -> None:
         dets = self.detector.detect(frame)
         if self.pose:       # people come from the pose model, which also gives keypoints
-            dets = [d for d in dets if d.label != "person"]
+            self._vouch([d.box for d in dets if d.label == "person"], now)
+            dets = [d for d in dets if d.label != "person" and not self._is_hair(d)]
         appeared, left = self.objects.update(dets, now)
         if appeared or left:
             text = "; ".join(filter(None, [
