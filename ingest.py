@@ -74,10 +74,9 @@ class Camera:
                 return after, None
             return self._seq, self._frame
 
-            time.sleep(retry_seconds)
-            continue
-        log.info("Stream connected")
-        last_yield = 0.0
+    def frames(self, fps: float) -> Iterator[Optional[np.ndarray]]:
+        """Yield the newest frame at up to `fps`. Yields None while the camera is offline."""
+        seq, due = -1, time.monotonic()
         while True:
             ok, frame = cap.read()
             if not ok:
