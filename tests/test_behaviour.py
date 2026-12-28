@@ -175,3 +175,7 @@ class SteadyTests(unittest.TestCase):
         self.assertEqual(got, [None, "a", "a", "a", "a", "b"])
 
 
+def reading(yaw=0.0, **measures):
+    return face.Face((0, 0, 10, 10), yaw, 0.0, {**{k: 0.0 for k in face.MEASURES}, **measures})
+
+
