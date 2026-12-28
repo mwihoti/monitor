@@ -11,11 +11,12 @@ camera and far from it. The thresholds were set on real footage from the room.
 import math
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
 import activities
+import motion
 
 NOSE, EYES, EARS = 0, (1, 2), (3, 4)
 SHOULDERS, ELBOWS, WRISTS, HIPS = (5, 6), (7, 8), (9, 10), (11, 12)
@@ -23,11 +24,12 @@ SHOULDERS, ELBOWS, WRISTS, HIPS = (5, 6), (7, 8), (9, 10), (11, 12)
 LEANING = "leaning on the table"
 
 SEEN = 0.4                  # keypoints below this confidence are ignored
+SURE = 0.55                 # wrists have to be this certain before their path is described
 WINDOW = 1.5                # seconds of movement looked at
 
 WALK_TRAVEL = 0.9           # shoulders moved this many body sizes within WINDOW => walking
 SHIFT_TRAVEL = 0.35         # ... and this many => shifting position
-HAND_TRAVEL = 1.1           # path of a wrist relative to the shoulders => moving hands
+HAND_TRAVEL = 0.85          # path of a wrist relative to the shoulders => moving hands
 LOOK_DOWN = 32.0            # nose this many degrees below the ear => looking down
 SCREEN_PITCH = 28.0         # looking at a screen allows this much up or down
 HEAD_LOW = 0.05             # nose this close above the shoulder line (or below) => head down
@@ -35,6 +37,8 @@ REST_SECONDS = 4.0          # head down and still this long => resting on the ta
 STAND_RISE = 1.0            # shoulders this far above their usual seated height => standing
 LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => leaning
 HOLD_ANGLE = 50.0           # a hand this close to the line of sight => looking at what it holds
+RAISED_GAP = 1.25           # a high hand this many head sizes from the head => raised, not on the head
+SPREAD = 2.6                # wrists this many body sizes apart => arms spread wide
 ARM_STRAIGHT = 150.0        # elbow angle of a stretched-out arm
 
 SCREENS = {"screen", "tv", "laptop", "tablet"}
