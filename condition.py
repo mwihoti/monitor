@@ -79,3 +79,5 @@ class RoomCondition:
         self.checks.append(np.mean(self.partial, axis=0))
         return True
 
+    def reset(self) -> None:
+        """Forget everything, because the camera looks at another room."""
