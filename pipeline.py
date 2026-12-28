@@ -43,8 +43,9 @@ BACK_SECONDS = 120.0        # someone alone who returns within this keeps their 
 SHAPE_HITS = 6              # a shape is a new person when seen this often within SHAPE_SECONDS
 SHAPE_SECONDS = 3.0
 NO_BODY_SECONDS = 45.0      # a shape that never shows a body for this long is not a person
-LEFT_SECONDS = 12.0         # a person unseen this long has left
+LEFT_SECONDS = 15.0         # a person unseen this long has left
 GESTURE_GAP = 10.0          # log the same gesture again only after this long
+TOUCH_GAP = 20.0            # log touching the same thing again only after this long
 MOTION_GAP = 3.0            # log at most one hand movement per person this often
 SHOWN_SECONDS = 2.0         # stop drawing a person this long after they were last seen
 FACE_SEARCH = 1.8           # look for the face in a square this many head sizes wide
@@ -66,6 +67,7 @@ class PipelineConfig:
     pose_weights: str = "models/pose_openvino_model"
     retention_days: float = 7.0
     record: bool = True
+    photos: bool = True         # keep photos of what people do
     storage: Optional[storage.Storage] = None
     live: bool = True
     status_every: float = 5.0
@@ -112,10 +114,14 @@ class Pipeline:
         self.known_room: Optional[str] = None       # the last room that was recognised
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
                          if cfg.record else None)
+        self.photos = photos.ActivityPhotos(self.store) if cfg.photos else None
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
         self.objects = memory.ObjectMemory()
+        self.empty_room = shapes.EmptyRoom()
+        self.shape_times: deque = deque()       # when unexplained shapes were seen
+        self.gone: Dict[int, memory.Subject] = {}       # people who left lately
         self.acts = activities.ActivityTracker()
         self.people: Dict[int, memory.Subject] = {}     # by our own number
         self.numbers: Dict[int, int] = {}               # tracker ID -> our number
