@@ -18,3 +18,9 @@ import cv2
 
 log = logging.getLogger(__name__)
 
+PAGE = pathlib.Path(__file__).with_name("static") / "index.html"
+VIDEO_FPS = 12
+VIDEO_WIDTH = 1280
+JPEG_QUALITY = 75
+
+
