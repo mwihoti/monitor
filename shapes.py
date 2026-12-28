@@ -93,3 +93,9 @@ class EmptyRoom:
             self.light = np.clip(ratio, 0.4, 2.5).astype(np.float32)
         return self.light
 
+    def _hidden(self, small: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """(where the empty room has detail, where that detail is hidden now)."""
+        def blur(image: np.ndarray) -> np.ndarray:
+            return cv2.blur(image, (WINDOW, WINDOW))
+
+        now, room = small.mean(axis=2), self.mean.mean(axis=2)
