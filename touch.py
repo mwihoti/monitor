@@ -95,3 +95,10 @@ class Touch:
         self.frames.append((t, set(names)))
         while t - self.frames[0][0] > HOLD_SECONDS:
             self.frames.popleft()
+        if len(self.frames) >= 3:
+            for name in set(names):
+                if sum(name in seen for _, seen in self.frames) >= MIN_SHARE * len(self.frames):
+                    self.last[name] = t
+
+    def current(self, t: float) -> List[str]:
+        return sorted(k for k, at in self.last.items() if t - at <= KEEP_SECONDS)
