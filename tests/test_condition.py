@@ -14,3 +14,5 @@ import memory  # noqa: E402
 class FakeClip:
     """Two made-up directions: order and cleanliness. A picture is described by its colour."""
 
+    def embed_text(self, prompts):
+        bad = prompts in (c.ORDER[1], c.CLEAN[1])
