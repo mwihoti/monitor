@@ -235,6 +235,7 @@ class Pipeline:
                 seen.add(number)
             s = self.people.setdefault(number, memory.Subject(number, p.box, now, now))
             s.box, s.keypoints, s.last_seen, s.hits = p.box, p.keypoints, now, s.hits + 1
+            s.skeletons, s.hidden = s.skeletons + 1, False
             was_verified = s.verified(now)
             is_hat = memory.face_is_hat(p.keypoints, hats)
             s.hat_votes = min(max(s.hat_votes + (1 if is_hat else -1), 0), 10)
@@ -247,10 +248,14 @@ class Pipeline:
                 s.last_walked = now
             if not was_verified and s.verified(now) and s.said is None:
                 self._log_event(now, "arrived", f"Person {number} detected", person=number)
+            self._follow_touch(s, now)
             if update.fall and s.verified(now) and self._looks_fallen(p):
                 self._log_event(now, "fall", f"Possible fall: person {number}", person=number)
                 self.alert_until = now + 15.0
                 log.warning("Possible fall: person %d", number)
+        self._forget_people(now)
+
+    def _forget_people(self, now: float) -> None:
         for number, s in list(self.people.items()):
             if now - s.last_seen > LEFT_SECONDS:
                 del self.people[number]
