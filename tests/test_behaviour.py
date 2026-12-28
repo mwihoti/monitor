@@ -15,3 +15,7 @@ CHAIR = SimpleNamespace(label="chair", box=(300, 300, 480, 720))
 SCREEN = SimpleNamespace(label="screen", box=(860, 260, 1120, 710))
 MICROPHONE = SimpleNamespace(label="microphone", box=(640, 300, 720, 420))
 PAPERS = SimpleNamespace(label="papers", box=(520, 600, 760, 710))
+PHONE = SimpleNamespace(label="phone", box=(560, 560, 600, 620))
+DESK = [CHAIR, SCREEN, MICROPHONE, PAPERS]
+
+
