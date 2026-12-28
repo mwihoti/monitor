@@ -128,8 +128,11 @@ class MotionMap:
         grey = cv2.GaussianBlur(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), (5, 5), 0)
         if self.previous is None or self.previous.shape != grey.shape:
             self.changed, self.level = np.zeros(grey.shape, bool), 1.0
+            self.restless = np.zeros(grey.shape, np.float32)
         else:
             self.changed = cv2.absdiff(grey, self.previous) > PIXEL_CHANGE
+            if empty:
+                spread = cv2.dilate(self.changed.astype(np.float32), np.ones((9, 9)))
             self.level = float(self.changed.mean())
         self.previous = grey
         return self.level
