@@ -226,3 +226,16 @@ class ExpressionTests(unittest.TestCase):
         self.assertFalse(still.talking())
 
 
+class HeadAngleTests(unittest.TestCase):
+    def test_facing_the_camera_and_turned(self):
+        points = np.zeros((478, 3))
+        points[face.CHEEK_A], points[face.CHEEK_B] = (-1, 0, 0), (1, 0, 0)
+        points[face.FOREHEAD], points[face.CHIN] = (0, -1, 0), (0, 1, 0)
+        self.assertAlmostEqual(face.head_angles(points)[0], 0.0)
+        a = np.radians(40)      # turned to the right of the picture
+        points[face.CHEEK_A], points[face.CHEEK_B] = (-np.cos(a), 0, -np.sin(a)), (np.cos(a), 0, np.sin(a))
+        self.assertAlmostEqual(face.head_angles(points)[0], 40.0, places=3)
+
+
+if __name__ == "__main__":
+    unittest.main()
