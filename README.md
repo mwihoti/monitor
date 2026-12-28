@@ -41,6 +41,12 @@ objects seen in the last ten minutes.
 
 The camera sees no depth, so a hand in front of a thing counts as touching it. Work is judged over
 the last 20 seconds, so a short pause doesn't end it. "Washing or tidying up at the sink" means
+busy hands around the tap; which of the two it is can't be told apart.
+
+People who are partly hidden are followed too. The monitor learns what the empty room looks like
+(this takes a few minutes after a start) and notices when something moving hides part of it, such as an
+arm reaching in or somebody right in front of the camera. This needs a camera that stays in place.
+Somebody alone who comes back within two minutes keeps their number; the monitor doesn't
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
