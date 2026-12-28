@@ -126,3 +126,10 @@ class ActivityTests(unittest.TestCase):
                 (State("standing", attention="looking to the left"), [], None, "standing, looking around")):
             self.assertEqual(doing.name(state, signs, look), expected)
 
+    def test_a_glance_does_not_change_the_activity(self):
+        d = doing.Doing()
+        for i in range(40):
+            d.update(doing.HOLDING if 20 <= i < 26 else doing.COMPUTER, i / 4)
+        self.assertEqual(d.name, doing.COMPUTER)
+        self.assertEqual(d.since, 0.0)
+
