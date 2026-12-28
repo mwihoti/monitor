@@ -55,3 +55,6 @@ class RoomCondition:
         self.clip = clip
         self.axes = np.stack([self._axis(*ORDER), self._axis(*CLEAN)])
         self.waiting: List[np.ndarray] = []
+        self.partial: List[np.ndarray] = []
+        self.checks: deque = deque(maxlen=CHECKS)       # (order, cleanliness) of each check
+
