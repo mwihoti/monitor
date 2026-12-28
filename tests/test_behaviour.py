@@ -55,3 +55,6 @@ class MovingTests(unittest.TestCase):
         self.assertEqual(state.moving, "walking")
         self.assertTrue(state.text().startswith("walking"))
 
+    def test_walking_says_nothing_about_the_desk(self):
+        self.assertNotIn("screen", play(lambda t: person(x=200 + 160 * t), 4).text())
+
