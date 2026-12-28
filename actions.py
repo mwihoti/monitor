@@ -39,7 +39,7 @@ def about(person: Person) -> str:
 def summary(people: List[Person], unverified: int, counts: Dict[str, int], scenery: str,
             condition: str = "") -> str:
     """Plain-English description of the room right now."""
-    lines = [f"{scenery}."]
+    lines = [f"{scenery}."] + ([condition] if condition else [])
     if people:
         lines.append(f"{len(people)} {'person is' if len(people) == 1 else 'people are'} here.")
         lines += [about(p) for p in people]
