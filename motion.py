@@ -77,3 +77,14 @@ def turns(path: np.ndarray) -> np.ndarray:
     return (np.diff(heading) + 180) % 360 - 180
 
 
+def direction(step: np.ndarray) -> str:
+    """Where a step leads, as seen in the picture: 'up', 'down and to the left', ..."""
+    x, y = step
+    parts = []
+    if abs(y) > 0.4 * abs(x):
+        parts.append("down" if y > 0 else "up")
+    if abs(x) > 0.4 * abs(y):
+        parts.append("to the right" if x > 0 else "to the left")
+    return " and ".join(parts)
+
+
