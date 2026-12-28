@@ -101,6 +101,8 @@ class Pipeline:
             except Exception as exc:  # no network or model cache: fall back to object cues
                 log.warning("Room model unavailable (%s); using object cues only", exc)
         self.condition = condition.RoomCondition(self.rooms) if self.rooms else None
+        self.judged = (None, None)      # how organized and how clean the room looks
+        self.known_room: Optional[str] = None       # the last room that was recognised
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
                          if cfg.record else None)
         self.upright = orientation.UprightCheck(
@@ -139,6 +141,7 @@ class Pipeline:
 
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
+        present = bool(self._confirmed(now))
         if self.motion.update(frame) >= ACTIVE_LEVEL:
             self.last_motion_t = now
         active = now - self.last_motion_t < ACTIVE_SECONDS
