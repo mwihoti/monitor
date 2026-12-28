@@ -201,3 +201,16 @@ class Hands:
             else:
                 path.add(t, wrist)
 
+    def words(self) -> List[str]:
+        left, right = self.paths if self.agree >= 0 else self.paths[::-1]
+        return together(left.movement(), right.movement(), self._opening())
+
+    def _opening(self) -> float:
+        """How much further apart the hands are than at the start of their movement."""
+        ends = [(p.points[0][1], p.points[-1][1]) for p in self.paths if p.points]
+        if len(ends) < 2:
+            return 0.0
+        (l0, l1), (r0, r1) = ends
+        return float(np.linalg.norm(l1 - r1) - np.linalg.norm(l0 - r0))
+
+
