@@ -106,3 +106,7 @@ class PostureTests(unittest.TestCase):
         state = play(lambda t: self.with_hips((200, 640)))
         self.assertEqual(state.posture, b.LEANING)
 
+    def test_flat_is_lying(self):
+        self.assertEqual(play(lambda t: self.with_hips((150, 480)), objects=[]).posture, "lying")
+
+
