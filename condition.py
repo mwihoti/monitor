@@ -90,3 +90,6 @@ class RoomCondition:
         order, clean = np.mean(list(self.checks), axis=0)
         return round(float(order), 2), round(float(clean), 2)
 
+    def words(self) -> Tuple[Optional[str], Optional[str]]:
+        """(order, cleanliness); None for what isn't known."""
+        scores = self.scores()
