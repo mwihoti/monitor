@@ -19,6 +19,14 @@ class Person:
     keypoints: np.ndarray   # shape (17, 3): x, y, confidence
 
 
+def same_body(a: Person, b: Person) -> bool:
+    """True when two results have their arms and shoulders in the same places. Somebody who is
+    half hidden is sometimes found twice, once as a whole and once in part."""
+    both = (a.keypoints[5:13, 2] >= 0.4) & (b.keypoints[5:13, 2] >= 0.4)
+    if both.sum() < 3:
+        return False
+
+
 class PoseEstimator:
     def __init__(self, weights: str = "models/pose_openvino_model", conf: float = 0.2,
                  imgsz: tuple = (384, 640)):
