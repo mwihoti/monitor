@@ -161,3 +161,7 @@ class WorkTests(unittest.TestCase):
             d.update(busy or "standing, looking around", i / 4, busy)
         self.assertEqual(d.name, SINK_WORK)
 
+    def test_work_ends(self):
+        d = doing.Doing()
+        for i in range(160):
+            busy = SINK_WORK if i < 60 else None
