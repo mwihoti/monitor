@@ -41,3 +41,13 @@ class UprightCheck:
         return False
 
 
+def load(path: pathlib.Path) -> int:
+    """The rotation in use when the monitor last ran, so a restart begins the right way up."""
+    try:
+        return 180 if path.read_text(encoding="utf-8").strip() == "180" else 0
+    except OSError:
+        return 0
+
+
+def save(path: pathlib.Path, degrees: int) -> None:
+    path.write_text(f"{degrees}\n", encoding="utf-8")
