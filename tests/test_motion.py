@@ -141,3 +141,10 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(d.text(3900), "using the computer for 1 h 5 min")
 
 
+class RoomTests(unittest.TestCase):
+    def test_objects_settle_an_unclear_room(self):
+        labels = ["a kitchen", "a laundry room", "an office"]
+        scores = np.array([0.35, 0.6, 0.05])
+        self.assertEqual(int(scene.weigh(labels, scores, None).argmax()), 1)
+        self.assertEqual(int(scene.weigh(labels, scores, "kitchen").argmax()), 0)
+
