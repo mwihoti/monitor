@@ -87,3 +87,26 @@ class FaceReader:
             for name in ("face_detector", "face_landmarks_detector", "face_blendshapes"))
         self.anchors = anchors()
 
+    def read(self, frame: np.ndarray, head: Tuple[float, float], size: float) -> Optional[Face]:
+        """Read the face near `head` (x, y), searching a square `size` pixels wide."""
+        light = brightening(frame, head, size)
+        found = self._find(frame, head, size, light)
+        if found is None:
+            return None
+        centre, width, angle = found
+        points = None
+        for _ in range(2):      # the second pass is centred on the points from the first
+            points = self._points(frame, centre, width, angle, light)
+            if points is None:
+                return None
+            low, high = points[:, :2].min(axis=0), points[:, :2].max(axis=0)
+            centre, width = (low + high) / 2, float((high - low).max()) * FACE_MARGIN
+            eyes = points[EYE_B, :2] - points[EYE_A, :2]
+            # In profile the eye corners nearly coincide, so their angle means nothing.
+            if np.hypot(*eyes) > 0.25 * width / FACE_MARGIN:
+                angle = math.atan2(eyes[1], eyes[0])
+        yaw, pitch = head_angles(points)
+        values = self.expression(points[EXPRESSION_POINTS, :2][None].astype(np.float32))[0].ravel()
+        return Face(box=(int(low[0]), int(low[1]), int(high[0]), int(high[1])), yaw=yaw, pitch=pitch,
+                    measures={k: float(np.mean([values[i] for i in at])) for k, at in MEASURES.items()})
+
