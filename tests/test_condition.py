@@ -30,3 +30,5 @@ def picture(order, clean):
     return np.full((60, 100, 3), (100 + order * 50, 100 + clean * 50, 0), np.uint8)
 
 
+def judge(*frames):
+    room = c.RoomCondition(FakeClip())
