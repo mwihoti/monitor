@@ -46,7 +46,13 @@ class Detector:
         from ultralytics import YOLO, YOLOWorld
 
         self.cfg = cfg
-        if cfg.backend == "yolo-world":
+        self.names = {}
+        if cfg.backend == "openvino":
+            import vocabulary
+
+            self.names = vocabulary.PROMPTS
+            self.model = YOLO(cfg.weights, task="segment")
+        elif cfg.backend == "yolo-world":
             self.model = YOLOWorld(cfg.weights)
             self.model.set_classes(cfg.vocab)
         elif cfg.backend == "yolo11n":
