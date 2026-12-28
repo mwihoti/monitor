@@ -75,7 +75,13 @@ class Pipeline:
         self.store = cfg.storage or storage.Storage(cfg.out_dir)
         self.detector = det.Detector(cfg.detector)
         self.pose = posemod.PoseEstimator(cfg.pose_weights) if cfg.pose else None
-        self.rooms = self.reader = None
+        self.faces = None
+        if cfg.pose and cfg.faces:
+            try:
+                self.faces = facemod.FaceReader()
+            except Exception as exc:
+                log.warning("Face model unavailable (%s); no expressions", exc)
+        self.rooms = None
         if cfg.room_model and cfg.room_model.lower() != "none":
             try:
                 self.rooms = scene.RoomClassifier(cfg.room_model)
