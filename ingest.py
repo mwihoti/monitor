@@ -63,6 +63,17 @@ class Camera:
                         self._cond.notify_all()
             self.online = False
             cap.release()
+            log.warning("No camera stream; retrying in %.0fs", self.retry_seconds)
+            time.sleep(self.retry_seconds)
+
+    def latest(self, after: int = -1, timeout: float = 5.0) -> Tuple[int, Optional[np.ndarray]]:
+        """Newest (sequence, frame) after sequence `after`; the frame is None on timeout.
+        Callers must not modify the frame: it is shared."""
+        with self._cond:
+            if not self._cond.wait_for(lambda: self._seq > max(after, 0), timeout):
+                return after, None
+            return self._seq, self._frame
+
             time.sleep(retry_seconds)
             continue
         log.info("Stream connected")
