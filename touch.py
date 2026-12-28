@@ -10,3 +10,12 @@ import numpy as np
 
 HOLD_SECONDS = 1.5          # things are counted over this long
 MIN_SHARE = 0.4             # and have to be under a hand in this share of the frames
+KEEP_SECONDS = 3.0          # still shown this long after the hand left
+REACH = 0.35                # the hand is this much further than the wrist, in forearm lengths
+
+# Too large, or part of the room: only named when nothing smaller is there.
+LARGE = {"desk", "table", "shelf", "cabinet", "door", "window", "curtain", "whiteboard", "bed", "couch",
+         "chair", "refrigerator", "lamp", "neon light", "picture", "clock", "washing machine"}
+NOT_TOUCHED = {"person", "cat", "dog", "hat", "jacket", "headphones", "watch", "shoe"}  # or worn
+
+DISHES = {"plate", "bowl", "cup", "dish rack", "knife", "food"}
