@@ -305,6 +305,11 @@ class Pipeline:
         s.keypoints = np.zeros((17, 3), np.float32)
         if not s.skeletons and now - s.first_seen > NO_BODY_SECONDS:
             self.empty_room.accept(shape.box, frame)
+            del self.people[s.number]
+            return
+        if s.hits < 3:
+            return
+        s.last_moved = now
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
