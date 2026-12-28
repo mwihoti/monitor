@@ -36,8 +36,9 @@ AT_REST = {
 }
 
 
-def name(state: State, signs: List[str], face: Optional[str]) -> str:
-    """The activity in one frame; the first rule that fits decides."""
+def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None) -> str:
+    """The activity in one frame; the first rule that fits decides. `work` is what the hands are
+    busy with, from touch.py."""
     if state.moving == "walking":
         return WALKING
     if state.posture == activities.LYING:
