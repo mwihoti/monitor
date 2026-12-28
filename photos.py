@@ -68,3 +68,11 @@ class ActivityPhotos:
         ok, data = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, QUALITY])
         if not ok:
             return None
+        try:
+            folder = self._folder()
+            path = folder / file_name(now, person, activity)
+            path.write_bytes(data.tobytes())
+            for old in sorted(folder.glob(GLOB))[:-MAX_PHOTOS]:
+                old.unlink(missing_ok=True)
+        except OSError as exc:      # drive unplugged or disk full
+            log.warning("Photo not saved (%s)", exc)
