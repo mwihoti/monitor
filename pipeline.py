@@ -221,6 +221,19 @@ class Pipeline:
         s.path = [p for p in s.path if now - p[0] <= WALK_SECONDS]
         return len(s.path) >= 3 and abs(s.path[-1][1] - s.path[0][1]) > WALK_SHARE * (y2 - y1)
 
+    def _see_room(self, frame: np.ndarray, now: float) -> None:
+        hint = scene.room_from_objects(self.counts())
+        if self.rooms is not None:
+            room, conf = self.rooms.update(frame)
+            room = scene.accept_room(room, conf, self.cfg.room_min_confidence)
+        else:
+            room, conf = hint, None
+        if room != self.room:
+            name = scene.pretty(room) if room else "unknown"
+            self._log_event(now, "room", f"Room identified: {name}" if room else "Room not recognised",
+                            room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
+        self.room, self.room_conf = room, (conf if room else None)
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
