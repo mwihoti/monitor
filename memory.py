@@ -162,6 +162,11 @@ class Subject:
     looked: Optional[str] = None    # expression last written to the log
     said: Optional[str] = None      # activity text last written to the log
 
+    @property
+    def state(self) -> State:
+        return self.behaviour.state
+
+
     def verified(self, t: float) -> bool:
         """True once real movement was seen. Clothes on a chair can look like a person to the
         model, but they don't move by themselves. When the face is a hat, the chair may just have
