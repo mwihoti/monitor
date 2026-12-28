@@ -147,6 +147,12 @@ function render(s){
   const names=(s.photos||[]).map(p=>p.name).join();
   if(s.photos&&names!==lastPhotos){
     lastPhotos=names;
+    $('pics').replaceChildren(...(s.photos.length?s.photos.map(p=>{
+      const a=el('a'),i=el('img'),text=el('span','',`Person ${p.person}: ${p.activity} `);
+      a.href=i.src='/photos/'+p.name;a.target='_blank';i.alt=`Person ${p.person}, ${p.activity}`;
+      text.append(el('time','',time(p.t)));a.append(i,text);return a
+    }):[el('div','empty','A photo appears here when somebody does something')]));
+  }
   const last=s.events.length?s.events[s.events.length-1].id:0;
   if(last!==lastEvent){
     lastEvent=last;
