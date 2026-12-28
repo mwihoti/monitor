@@ -173,3 +173,13 @@ class SceneryTests(unittest.TestCase):
         self.assertEqual(view.text("office"),
                          "A well lit office with a computer desk and a whiteboard for planning")
 
+    def test_hidden_things_are_remembered_for_a_while(self):
+        view, dark = scenery.RoomView(), np.zeros((80, 80, 3), np.uint8)
+        view.update({"bed": 1}, dark, 0.0)
+        self.assertEqual(view.text(None), "A dark room")        # seen once: may be a mistake
+        view.update({"bed": 1}, dark, 15.0)
+        view.update({}, dark, 100.0)
+        self.assertEqual(view.text(None), "A dark room with a bed")
+        view.update({}, dark, 1000.0)
+        self.assertEqual(view.text(None), "A dark room")
+
