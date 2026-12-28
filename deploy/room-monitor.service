@@ -2,7 +2,7 @@
 # Install:  deploy/install.sh   (see README)
 
 [Unit]
-Description=Room monitor (camera detection, activities and room labels)
+Description=Room monitor (camera, activities, recordings and live dashboard)
 After=network-online.target
 Wants=network-online.target
 
@@ -13,6 +13,7 @@ Environment=ROOM_MODEL=%h/models/clip-vit-b32
 Environment=ROOM_OUT=%h/room-monitor/output
 Environment=RETENTION_DAYS=7
 ExecStart=%h/room-monitor/.venv/bin/python run.py
+Nice=5
 Restart=always
 RestartSec=10
 TimeoutStopSec=30
