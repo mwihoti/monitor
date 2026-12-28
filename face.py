@@ -76,3 +76,14 @@ def head_angles(points: np.ndarray) -> Tuple[float, float]:
     return math.degrees(math.atan2(x, -z)), math.degrees(math.asin(y / length))
 
 
+class FaceReader:
+    def __init__(self, folder: pathlib.Path = MODELS):
+        import openvino as ov
+
+        core = ov.Core()
+        small = {"PERFORMANCE_HINT": "LATENCY", "INFERENCE_NUM_THREADS": 2}
+        self.finder, self.pointer, self.expression = (
+            core.compile_model(str(folder / f"{name}.tflite"), "CPU", small)
+            for name in ("face_detector", "face_landmarks_detector", "face_blendshapes"))
+        self.anchors = anchors()
+
