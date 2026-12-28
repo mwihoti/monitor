@@ -360,10 +360,14 @@ class Behaviour:
         left, right = ((w - body.neck) / size if w is not None else None for w in clear)
         self.paths.add(t, left, right, moves)
 
-    def _wrist_path(self, side: int) -> float:
-        """How far a wrist travelled within WINDOW, not counting movement of the whole body."""
-        steps = [w[side] - n for _, n, w in self.track if n is not None and w[side] is not None]
-        if len(steps) < 4:
-            return 0.0
-        smooth = [(a + b) / 2 for a, b in zip(steps, steps[1:])]
-        return float(sum(np.linalg.norm(b - a) for a, b in zip(smooth, smooth[1:])))
+    def _motions(self, t: float) -> List[str]:
+        """How the hands move, in words that stay long enough to be read."""
+        words = self.paths.words()
+        since, shown = self.motions
+        if self.moving.value == "walking":
+            self.motions = (-1e9, [])
+        elif words and (not shown or t - since >= MOTION_HOLD):
+            self.motions = (t, words)
+        elif t - since > MOTION_HOLD:
+            self.motions = (t, [])
+        return self.motions[1]
