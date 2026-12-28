@@ -217,10 +217,15 @@ class Behaviour:
         self._follow_hands(body, size, t, changing)
         state.hands = self._hands(body, objects, size, t)
         state.motions = self._motions(t)
-        state.near = sorted({o.label for o in objects for w in body.wrists
-                             if w is not None and near(w, o.box, 0.25 * size)})
         self.state = state
         return state
+
+    def update_hidden(self, hand: np.ndarray, box: tuple, moving: bool, t: float) -> State:
+        """The same for somebody of whom only a shape is seen, with one hand sticking out."""
+        if not self.hidden:
+            self.paths.clear()
+            self.track.clear()
+            self.hidden = True
 
     # --- moving ----------------------------------------------------------------------------
 
