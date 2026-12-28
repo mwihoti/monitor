@@ -56,3 +56,7 @@ class ActionReader:
         conf = float(probs[best])
         return (ACTIONS[self.prompts[best]] if conf >= MIN_ACTION_CONFIDENCE else None), conf
 
+    def forget(self, number: int) -> None:
+        self.history.pop(number, None)
+
+
