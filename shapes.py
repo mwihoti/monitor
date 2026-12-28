@@ -129,3 +129,8 @@ class EmptyRoom:
                 continue
             part = labels == i
             seen = detail[part].sum()
+            if seen < MIN_DETAIL * area or hidden[part].sum() < COVERED * seen:
+                continue
+            covered |= part
+            moves = changed is not None and changed.shape == mask.shape \
+                and float(changed[part].mean()) >= MOVING
