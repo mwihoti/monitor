@@ -113,6 +113,28 @@ class Pipeline:
 
     # --- one frame -------------------------------------------------------------------------
 
+    def process(self, frame: np.ndarray, now: float) -> None:
+        self.last_frame_t = now
+        if self.motion.update(frame) >= ACTIVE_LEVEL:
+            self.last_motion_t = now
+        active = now - self.last_motion_t < ACTIVE_SECONDS
+
+        if self.turn and self._is_due("upright", now, self.cfg.upright_every if self.upright.settled
+                                      else 1.5) and self._check_upright(frame, now):
+            return
+
+        if self.pose and (active or self._is_due("people", now, self.cfg.people_every_still)):
+            self._see_people(frame, now)
+        if self._is_due("objects", now, self.cfg.objects_every) if active else \
+                self._is_due("objects_still", now, self.cfg.objects_every_still):
+            self._see_objects(frame, now)
+        if self._is_due("room", now, self.cfg.scene_every):
+            self._see_room(frame, now)
+        self._read_actions(frame, now)
+        self._log_activities(now)
+        if self.recorder:
+            self.recorder.write(self._draw(frame, now), now)
+
     def process(self, frame: np.ndarray, now: float, fps: Optional[float] = None) -> np.ndarray:
         dets = self.detector.detect(frame)
         people = self.pose.track(frame) if self.pose else []
