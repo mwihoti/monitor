@@ -21,6 +21,8 @@ MATCH_IOU = 0.45
 
 STILL_SECONDS = 300.0   # a "person" with no movement this long is no longer verified
 PIXEL_CHANGE = 14       # brightness change that counts as movement (0-255, after blurring)
+RESTLESS = 0.04         # parts changing in this share of the frames, with nobody there, are ignored
+RESTLESS_FRAMES = 240   # frames over which that is learned (a minute at 4 fps)
 HAND_CHANGE = 0.2       # share of the square around a wrist that has to change
 AREA_CHANGE = 0.012     # share of the box that has to move
 
@@ -115,6 +117,7 @@ class MotionMap:
     def __init__(self):
         self.previous: Optional[np.ndarray] = None
         self.changed: Optional[np.ndarray] = None
+        self.level = 1.0        # share of the picture that changed, without its restless parts
         self.level = 1.0        # share of the whole picture that changed
 
     def update(self, frame: np.ndarray) -> float:
