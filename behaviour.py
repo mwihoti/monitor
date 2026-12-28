@@ -97,3 +97,6 @@ class Body:
         self.elbows = [self._point(i) for i in ELBOWS]
         self.shoulders = [self._point(i) for i in SHOULDERS]
 
+    def _point(self, i: int) -> Optional[np.ndarray]:
+        return self.k[i, :2] if self.k[i, 2] >= SEEN else None
+
