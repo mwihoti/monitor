@@ -304,6 +304,9 @@ class Pipeline:
 
     def _judge_room(self, frame: np.ndarray, now: float) -> None:
         """Is the room organized and clean? Checked now and then, when people don't block it."""
+        if self.condition is None:
+            return
+        people = sum((s.box[2] - s.box[0]) * (s.box[3] - s.box[1]) for s in self._confirmed(now))
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
