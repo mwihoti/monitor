@@ -83,3 +83,18 @@ class BothHandsTests(unittest.TestCase):
         self.assertEqual(m.together(self.LINE, self.OTHER, 2.0), ["hands moving apart"])
         self.assertEqual(m.together(self.LINE, self.OTHER, -2.0), ["hands coming together"])
 
+    def test_same_movement_is_said_once(self):
+        self.assertEqual(m.together(self.LINE, self.LINE, 0.0),
+                         ["both hands moving in a straight line to the left"])
+
+    def test_one_hand(self):
+        self.assertEqual(m.together(None, self.LINE, 0.0),
+                         ["right hand moving in a straight line to the left"])
+
+    def test_hidden_hand_starts_again(self):
+        path = m.HandPath()
+        path.add(0.0, np.zeros(2))
+        path.add(2.0, np.ones(2))
+        self.assertEqual(len(path.points), 1)
+
+
