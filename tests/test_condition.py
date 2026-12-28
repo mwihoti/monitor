@@ -8,3 +8,9 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import condition as c  # noqa: E402
+import memory  # noqa: E402
+
+
+class FakeClip:
+    """Two made-up directions: order and cleanliness. A picture is described by its colour."""
+
