@@ -69,3 +69,5 @@ class RoomCondition:
     def start(self, frame: np.ndarray) -> None:
         self.waiting, self.partial = [s.copy() for s in sections(frame)], []
 
+    def step(self) -> bool:
+        """Score one waiting section. True when that completed a check."""
