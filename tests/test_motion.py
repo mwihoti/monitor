@@ -63,3 +63,15 @@ class ShapeTests(unittest.TestCase):
         self.assertEqual(move(*round_path(360)).shape, m.CIRCLE)
         self.assertEqual(move(*round_path(-360)).shape, m.CIRCLE)
 
+    def test_curve(self):
+        self.assertEqual(move(*round_path(130, radius=1.2)).shape, m.CURVE)
+
+    def test_speed(self):
+        self.assertTrue(move((0, 0), (0, 3), (0, 0), (0, 3)).text().endswith("quickly"))
+
+    def test_waiting_first_is_not_slow(self):
+        times = np.arange(0, 3, 0.25)
+        points = np.array([(0, 0)] * 8 + [(0.6, 0), (1.2, 0), (1.8, 0), (2.4, 0)], float)
+        self.assertGreater(m.describe(times, points).speed, m.SLOW)
+
+
