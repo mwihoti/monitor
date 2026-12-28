@@ -30,3 +30,7 @@ DESK = thing("desk", 200, 300, 900, 700)
 SINK_WORK = "washing or tidying up at the sink"
 
 
+def room(arm=None, light=1.0, screen=None):
+    """A picture of a room, with an arm reaching in from the left up to x = `arm`."""
+    frame = NOISE[RNG.integers(len(NOISE))] + 150
+    frame[:, ::80] = frame[::80] = 90        # tiles: the detail that a person hides
