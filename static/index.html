@@ -93,7 +93,7 @@ h2 span{color:var(--dim);font-weight:400}
 <script>
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
-let state=null, lastEvent=-1, shown=new Map(), lastMessage=0;
+let state=null, lastEvent=-1,lastPhotos=null, shown=new Map(), lastMessage=0;
 
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const time=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
@@ -125,8 +125,9 @@ function render(s){
       d.append(el('strong','',p.verified?`Person ${p.id}`:'Unverified shape'),el('div','doing',p.verified?p.activity[0].toUpperCase()+p.activity.slice(1):p.doing));
       if(p.verified){
         const row=(name,value,cls)=>{const r=el('div','fact'+(cls?' '+cls:''));r.append(el('span','',name),el('b','',value));d.append(r)};
-        row('Body',p.body||'not clear');
+        row('Body',[p.hidden&&'partly hidden',p.body].filter(Boolean).join(', ')||'not clear');
         row('Attention',p.attention||'not clear');
+        row('Touching',p.touching.join(', ')||'nothing noticed',p.touching.length?'live':'');
         const held=p.hands.filter(h=>h!=='moving hands');
         row('Hands',held.join(', ')||'nothing special',held.length?'live':'');
         row('Movement',p.motions.join('; ')||(p.hands.includes('moving hands')?'hands moving a little':'hands still'),p.motions.length?'live':'');
@@ -143,6 +144,9 @@ function render(s){
     }):[el('div','empty','No objects recognised yet')]));
     state=s;
   }else{status(false,'Camera offline');cover('No picture from the camera. Reconnecting…');state=null}
+  const names=(s.photos||[]).map(p=>p.name).join();
+  if(s.photos&&names!==lastPhotos){
+    lastPhotos=names;
   const last=s.events.length?s.events[s.events.length-1].id:0;
   if(last!==lastEvent){
     lastEvent=last;
