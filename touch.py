@@ -53,3 +53,11 @@ def at_sink(point: np.ndarray, objects: list) -> bool:
         w, h = x2 - x1, y2 - y1
         if o.label == "tap" and x1 - 1.5 * w <= point[0] <= x2 + 1.5 * w and y1 <= point[1] <= y2 + 2 * h:
             return True
+        if o.label == "sink" and distance(point, o.box) <= 0.2 * h:
+            return True
+    return False
+
+
+def work_at(point: np.ndarray, things: List[str], objects: list, room: Optional[str]) -> Optional[str]:
+    """What moving hands at this place are most likely busy with."""
+    touched = set(things)
