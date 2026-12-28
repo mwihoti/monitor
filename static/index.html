@@ -70,6 +70,7 @@ h2 span{color:var(--dim);font-weight:400}
   <div><span class="dot" id="dot"></span><b id="status">Connecting</b></div>
   <div>Analysis <b id="fps">–</b></div>
   <div>Movement <b id="motion">–</b></div>
+  <div>Room looks <b id="condition">–</b></div>
   <div>Recording <b id="rec">–</b></div>
   <div id="clock"></div>
 </header>
@@ -102,6 +103,7 @@ function render(s){
     $('room').textContent=s.room?`${s.room} (${Math.round(s.room_confidence*100)}%)`:'Room not recognised';
     $('fps').textContent=s.fps.toFixed(1)+' fps';
     $('motion').textContent=s.motion>=.05?'high':s.motion>=.002?'some':'still';
+    $('condition').textContent=s.order?`${s.order}, ${s.cleanliness||'cleanliness not clear'}`:'checking…';
     const r=s.recording||{};
     $('rec').textContent=r.on?`${r.where==='usb'?'USB drive':'laptop'}${r.free_gb!=null?`, ${r.free_gb} GB free`:''}`:'off';
     $('summary').textContent=s.summary;
