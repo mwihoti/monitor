@@ -142,3 +142,12 @@ class HandPath:
     def __init__(self):
         self.points: deque = deque()
 
+    def add(self, t: float, offset: Optional[np.ndarray]) -> None:
+        """`offset` is the wrist measured from the shoulders in body sizes, None when unseen."""
+        if self.points and t - self.points[-1][0] > GAP_SECONDS:
+            self.points.clear()
+        if offset is not None:
+            self.points.append((t, offset))
+        while self.points and t - self.points[0][0] > PATH_SECONDS:
+            self.points.popleft()
+
