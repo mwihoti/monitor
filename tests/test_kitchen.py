@@ -184,3 +184,9 @@ class HiddenTests(unittest.TestCase):
         m = memory.ObjectMemory()
         for i in range(4):
             m.update([SimpleNamespace(label="tap", box=TAP.box, conf=0.8)], float(i))
+        self.assertEqual(m.update([], 300.0)[1], [])
+        self.assertEqual(m.update([], 700.0)[1], ["tap"])
+
+    def test_covered_things_are_not_forgotten(self):
+        for people, left in (([(250, 300, 600, 700)], []), ([], ["cup"])):
+            m = memory.ObjectMemory()
