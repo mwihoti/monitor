@@ -60,15 +60,7 @@ class RoomClassifier:
 
     def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
         """Return (label, confidence) for one frame, before smoothing."""
-        from PIL import Image
-
-        rgb = frame_bgr[:, :, ::-1]
-        image = Image.fromarray(np.ascontiguousarray(rgb))
-        with self.torch.no_grad():
-            inputs = self.processor(images=image, return_tensors="pt")
-            img_emb = _embedding(self.model.get_image_features(**inputs))
-            img_emb = img_emb / img_emb.norm(dim=-1, keepdim=True)
-            probs = (100.0 * img_emb @ self.text_emb.T).softmax(dim=-1)[0]
+        probs = self.score(frame_bgr, self.text_emb)
         idx = int(probs.argmax())
         return self.labels[idx], float(probs[idx])
 
@@ -109,6 +101,7 @@ def room_from_objects(counts: dict) -> Optional[str]:
         ({"refrigerator", "oven"}, "kitchen"),
         ({"dining table", "chair"}, "dining room"),
         ({"couch", "tv"}, "living room"),
+        ({"couch", "screen"}, "living room"),
         ({"laptop", "keyboard", "desk"}, "office"),
     ]
     for needed, room in hints:
