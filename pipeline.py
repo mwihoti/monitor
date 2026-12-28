@@ -86,6 +86,13 @@ class Pipeline:
                 self.faces = facemod.FaceReader()
             except Exception as exc:
                 log.warning("Face model unavailable (%s); no expressions", exc)
+        self.hands = None
+        if cfg.pose and cfg.hands:
+            try:
+                self.hands = handsmod.HandReader()
+            except Exception as exc:
+                log.warning("Hand model unavailable (%s); no hand signs", exc)
+        self.view = scenery.RoomView()
         self.rooms = None
         if cfg.room_model and cfg.room_model.lower() != "none":
             try:
