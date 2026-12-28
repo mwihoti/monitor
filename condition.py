@@ -53,3 +53,5 @@ class RoomCondition:
 
     def __init__(self, clip):
         self.clip = clip
+        self.axes = np.stack([self._axis(*ORDER), self._axis(*CLEAN)])
+        self.waiting: List[np.ndarray] = []
