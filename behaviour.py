@@ -34,3 +34,6 @@ HEAD_LOW = 0.05             # nose this close above the shoulder line (or below)
 REST_SECONDS = 4.0          # head down and still this long => resting on the table
 STAND_RISE = 1.0            # shoulders this far above their usual seated height => standing
 LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => leaning
+HOLD_ANGLE = 50.0           # a hand this close to the line of sight => looking at what it holds
+ARM_STRAIGHT = 150.0        # elbow angle of a stretched-out arm
+
