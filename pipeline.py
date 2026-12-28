@@ -288,15 +288,13 @@ class Pipeline:
             return 0.0
         return (len(self.speed) - 1) / (self.speed[-1] - self.speed[0])
 
-        alert = "FALL DETECTED" if now < self.alert_until else None
-        drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
-                              room_conf=self.room_conf, fps=fps, alert=alert)
-        for person in people:
-            annotate.draw_person(drawn, person.box, person.track_id,
-                                 self.person_activity.get(person.track_id), person.keypoints)
-        if self.writer is None or now - self.segment_started >= self.cfg.segment_seconds:
-            self._open_segment(drawn, now)
-        self.writer.write(drawn)
+    def _draw(self, frame: np.ndarray, now: float) -> np.ndarray:
+        room = scene.pretty(self.room or "unknown")
+        drawn = annotate.draw(frame, self.objects.visible(), room=room, room_conf=self.room_conf,
+                              alert="POSSIBLE FALL" if now < self.alert_until else None)
+        for s in self._confirmed(now):
+            annotate.draw_person(drawn, s.box, s.number,
+                                 actions.describe(s.posture, s.action, s.walking), s.keypoints)
         return drawn
 
     def _housekeeping(self, now: float) -> None:
