@@ -266,9 +266,15 @@ class Pipeline:
         if self.faces is None:
             return
         for s in self._confirmed(now):
-            if s.last_seen == now and self._is_due(f"action{s.number}", now, self.cfg.action_every):
-                s.action, s.action_conf = self.reader.update(s.number, frame, s.box)
-                return
+            if s.last_seen != now or not self._is_due(f"face{s.number}", now, self.cfg.face_every):
+                continue
+            body = behaviour.Body(s.keypoints)
+            size = body.head_size()
+            if size:
+                s.expression.add(self.faces.read(frame, tuple(body.head), FACE_SEARCH * size), now)
+            else:
+                s.expression.add(None, now)
+            return
 
     def _log_activities(self, now: float) -> None:
         for s in self._confirmed(now):
