@@ -310,10 +310,12 @@ class Pipeline:
             confirmed = self._confirmed(now)
             statusfile.write_status(self.cfg.out_dir / "status.json", {
                 "room": scene.pretty(self.room) if self.room else None,
-                "room_confidence": None if self.room_conf is None else round(self.room_conf, 3),
-                "people_in_view": self.last_people,
+                "room_confidence": None if self.room_conf is None else round(float(self.room_conf), 3),
+                "people_in_view": len(confirmed),
+                "activities": {s.number: s.said for s in confirmed},
+                "objects": self.counts(),
                 "last_frame_at": self.last_frame_t,
-                "recording": str(self.segment_path) if self.writer is not None else None,
+                "recording": str(rec.path) if rec and rec.proc else None,
             }, now=now)
         if self.cfg.retention_days > 0 and now - self.last_prune_t >= 3600:
             self.last_prune_t = now
