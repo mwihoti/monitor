@@ -226,6 +226,12 @@ class Behaviour:
             self.paths.clear()
             self.track.clear()
             self.hidden = True
+        size = max(float(np.median(self.sizes)), 1.0) if self.sizes else 0.3 * (box[3] - box[1])
+        self.moving.update(None, t)
+        self.paths.add(t, None, hand / size, (False, moving))
+        words = [w.replace("left hand", "hand").replace("right hand", "hand") for w in self._motions(t)]
+        self.state = State(posture=self.posture.value or activities.UNKNOWN, motions=words)
+        return self.state
 
     # --- moving ----------------------------------------------------------------------------
 
