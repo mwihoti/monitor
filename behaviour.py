@@ -171,3 +171,14 @@ def angle_at(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
 class Behaviour:
     """Follows one person over time."""
 
+    def __init__(self):
+        self.track: deque = deque()                 # (t, neck, wrists) over WINDOW
+        self.sizes: deque = deque(maxlen=60)
+        self.seat_heights: deque = deque(maxlen=240)
+        self.low_since: Optional[float] = None
+        self.moving = Steady(0.4)
+        self.attention = Steady(1.0)
+        self.posture = Steady(1.5)
+        self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
+        self.state = State()
+
