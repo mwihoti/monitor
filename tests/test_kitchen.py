@@ -190,3 +190,8 @@ class HiddenTests(unittest.TestCase):
     def test_covered_things_are_not_forgotten(self):
         for people, left in (([(250, 300, 600, 700)], []), ([], ["cup"])):
             m = memory.ObjectMemory()
+            for i in range(4):
+                m.update([SimpleNamespace(label="cup", box=CUP.box, conf=0.8)], float(i))
+            gone = []
+            for t in range(4, 60):
+                gone += m.update([], float(t), people)[1]
