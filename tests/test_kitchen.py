@@ -127,3 +127,8 @@ class TouchTests(unittest.TestCase):
 
     def test_passing_by_is_not_touching(self):
         t = touch.Touch()
+        for i in range(8):
+            at = np.array([350.0 if i == 4 else 1000.0, 410.0])
+            t.update([(at, True)], [CUP], 10, i / 4, "kitchen")
+        self.assertEqual(t.current(2.0), [])
+
