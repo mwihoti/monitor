@@ -148,3 +148,13 @@ class RoomTests(unittest.TestCase):
         self.assertEqual(int(scene.weigh(labels, scores, None).argmax()), 1)
         self.assertEqual(int(scene.weigh(labels, scores, "kitchen").argmax()), 0)
 
+    def test_objects_that_give_a_room_away(self):
+        self.assertEqual(scene.room_from_objects({"microwave": 1, "bottle": 2}), "kitchen")
+        self.assertEqual(scene.room_from_objects({"screen": 1, "whiteboard": 1}), "office")
+
+    def test_busy_at_something(self):
+        state = State("standing", hands=["moving hands"], near=["tap"])
+        self.assertEqual(doing.name(state, [], None), "busy at the sink")
+        self.assertNotEqual(doing.name(State("standing", near=["tap"]), [], None), "busy at the sink")
+
+
