@@ -13,8 +13,8 @@ def summary(people: List[Tuple[int, str, Optional[str]]], unverified: int, count
         lines = [f"{len(people)} {'person' if len(people) == 1 else 'people'} in {where}."]
         for number, doing, expression in people:
             text = f"Person {number} is {doing}"
-            if near:
-                text += f", with {join([a(n) for n in near])} at hand"
+            if expression:
+                text += f" and looks {expression}" if expression in LOOKS else f", {expression}"
             lines.append(text + ".")
     else:
         lines = [f"Nobody is confirmed in {where}."]
