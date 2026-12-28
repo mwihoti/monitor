@@ -19,12 +19,18 @@ clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays c
 for five minutes also turns grey until they move again. A shape whose face is inside a hat has to walk
 before it counts, because a chair with clothes on it can be nudged.
 
-- `output/room_<timestamp>.mp4`: annotated video, one file per segment (default 60 s).
-  Each frame has a box and tracking ID for every detected object, and a banner with the room
-  label and its confidence.
-- `output/events.jsonl`: one JSON line per change, such as `room` (the room label changed) and
-  `objects` (the set of objects in view changed), `activity` (a person's activity changed, such
-  as standing to sitting), and `fall` (a person went from upright to lying within 2 seconds).
+## What it saves
+
+- `room_<date>_<time>.mp4`: annotated H.264 video, five minutes per file. It goes to the
+  `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
+  not plugged in. The drive is tried again at each new file.
+- `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
+  `activity`, `fall`, and `camera` (the picture was turned the right way up).
+- `output/status.json`: the current state, rewritten every five seconds.
+
+Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when they pass
+`USB_MAX_GB` (or `LOCAL_MAX_GB` on the laptop) or leave less than 2 GB free. Only files named
+`room_*.mp4` in those folders are ever deleted.
 
 ## Setup
 
