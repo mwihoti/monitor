@@ -317,9 +317,12 @@ class Pipeline:
                 "last_frame_at": self.last_frame_t,
                 "recording": str(rec.path) if rec and rec.proc else None,
             }, now=now)
-        if self.cfg.retention_days > 0 and now - self.last_prune_t >= 3600:
-            self.last_prune_t = now
-            retention.prune(self.cfg.out_dir, self.cfg.retention_days, now=time.time())
+        if self.cfg.retention_days > 0 and self._is_due("prune", now, 3600):
+            folders = {self.cfg.out_dir}
+            if self.recorder and self.recorder.path:
+                folders.add(self.recorder.path.parent)
+            for folder in folders:
+                retention.prune(folder, self.cfg.retention_days, now=time.time())
 
     def run(self, frames: Iterable[np.ndarray], max_seconds: Optional[float] = None) -> None:
         start = time.time()
