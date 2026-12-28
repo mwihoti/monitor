@@ -170,3 +170,15 @@ class HandPath:
         return describe(np.array(times), np.array(points, dtype=float))
 
 
+class Hands:
+    """The paths of both hands. From the side the body model often swaps left and right, which
+    would look like a wild movement, so each wrist is given to the path it is closest to."""
+
+    def __init__(self):
+        self.paths = (HandPath(), HandPath())
+        self.agree = 0          # below zero: the paths mostly hold the other hand
+
+    def clear(self) -> None:
+        for path in self.paths:
+            path.points.clear()
+
