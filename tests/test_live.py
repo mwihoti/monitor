@@ -91,3 +91,13 @@ class OrientationTests(unittest.TestCase):
         self.up[0, 0] = 255     # marks the top of the scene
         self.down = np.rot90(self.up, 2).copy()
 
+    def test_turns_only_after_repeated_evidence(self):
+        c = orientation.UprightCheck(lambda f: 5.0 if f[0, 0, 0] else 1.0)
+        self.assertEqual([c.check(self.down) for _ in range(3)], [False, False, True])
+        self.assertFalse(any(c.check(self.up) for _ in range(5)))
+
+    def test_blank_view_is_not_evidence(self):
+        c = orientation.UprightCheck(lambda f: 0.5 if f[0, 0, 0] else 0.0)
+        self.assertFalse(any(c.check(self.down) for _ in range(10)))
+        self.assertFalse(c.settled)
+
