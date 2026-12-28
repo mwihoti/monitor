@@ -48,3 +48,13 @@ class Item:
     votes: Dict[str, float] = field(default_factory=dict)
     announced: Optional[str] = None
 
+    @property
+    def label(self) -> str:
+        return max(self.votes, key=self.votes.get)
+
+
+class ObjectMemory:
+    def __init__(self):
+        self.items: List[Item] = []
+        self._next = 1
+
