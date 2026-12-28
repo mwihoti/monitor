@@ -63,3 +63,5 @@ class ConditionTests(unittest.TestCase):
         room.start(picture(1, 1))
         self.assertEqual([room.step() for _ in range(7)], [False] * 6 + [True])
 
+    def test_another_room_starts_again(self):
+        room = judge(picture(1, 1))
