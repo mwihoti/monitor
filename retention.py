@@ -17,7 +17,7 @@ def prune(out_dir: pathlib.Path, days: float, now: Optional[float] = None,
     now = time.time() if now is None else now
     cutoff = now - days * 86400
     removed: List[pathlib.Path] = []
-    for path in sorted(out_dir.glob(SEGMENT_GLOB)):
+    for path in sorted(out_dir.glob(pattern)):
         try:
             if path.stat().st_mtime < cutoff:
                 path.unlink()
@@ -25,5 +25,5 @@ def prune(out_dir: pathlib.Path, days: float, now: Optional[float] = None,
         except FileNotFoundError:
             continue
     if removed:
-        log.info("Retention: removed %d segment(s) older than %.1f days", len(removed), days)
+        log.info("Retention: removed %d file(s) older than %.1f days", len(removed), days)
     return removed
