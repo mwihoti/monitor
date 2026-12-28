@@ -485,6 +485,10 @@ class Pipeline:
             if not self.photos or not s.said or s.said != s.activity.name or s.last_seen < now \
                     or not self.photos.due(s.said, now, s.photo):
                 continue
+            s.photo = (s.said, now)
+            picture = frame.copy()
+            touching = s.touch.current(now)
+            words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
     # --- what we know ----------------------------------------------------------------------
 
     def _confirmed(self, now: float) -> List[memory.Subject]:
