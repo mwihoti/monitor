@@ -128,3 +128,16 @@ class Body:
         dx, dy = np.abs(self.hips - self.neck)
         return math.degrees(math.atan2(dx, dy + 1e-6))
 
+    def looks_at_hand(self, size: float) -> bool:
+        """True when a raised hand is close to the line from the ears through the nose."""
+        if self.nose is None or self.ears is None:
+            return False
+        for wrist in self.wrists:
+            if wrist is None or self.neck is None or wrist[1] > self.neck[1] + 1.0 * size:
+                continue
+            gap = float(np.linalg.norm(wrist - self.nose))
+            # angle_at gives 180 when ears, nose and wrist are in one line.
+            if 0.5 * size <= gap <= 2.2 * size and 180 - angle_at(self.ears, self.nose, wrist) <= HOLD_ANGLE:
+                return True
+        return False
+
