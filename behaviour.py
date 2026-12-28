@@ -345,6 +345,21 @@ class Behaviour:
         self.hands = {k: seen for k, seen in self.hands.items() if t - seen <= 1.0}
         return sorted(self.hands, key=lambda k: (k == "moving hands", k))
 
+    def _follow_hands(self, body: Body, size: float, t: float,
+                      changing: Optional[Callable[[np.ndarray, float], bool]]) -> None:
+        """Extend the path of each hand. Hidden hands make their keypoints jump about, so a hand
+        only counts as moved where the picture itself is changing."""
+        if self.moving.value == "walking" or body.neck is None:
+            self.paths.clear()          # arms swing while walking; that is not a gesture
+            return
+        # Forearms that are half hidden are left out: their wrists are guesses.
+        clear = [w if w is not None and e is not None and body.k[i, 2] >= SURE else None
+                 for i, w, e in zip(WRISTS, body.wrists, body.elbows)]
+        moves = tuple(w is not None and (changing is None or changing(w, HAND_AREA * size))
+                      for w in clear)
+        left, right = ((w - body.neck) / size if w is not None else None for w in clear)
+        self.paths.add(t, left, right, moves)
+
     def _wrist_path(self, side: int) -> float:
         """How far a wrist travelled within WINDOW, not counting movement of the whole body."""
         steps = [w[side] - n for _, n, w in self.track if n is not None and w[side] is not None]
