@@ -91,3 +91,13 @@ class ObjectMemory:
         self.items = keep
         return appeared, left
 
+    def visible(self) -> List[Item]:
+        """Announced objects, without parts that carry the same name as a larger whole."""
+        shown: List[Item] = []
+        for it in sorted((i for i in self.items if i.announced),
+                         key=lambda i: (i.box[0] - i.box[2]) * (i.box[3] - i.box[1])):
+            if all(it.label != s.label or inside(it.box, s.box) <= 0.8 for s in shown):
+                shown.append(it)
+        return shown
+
+
