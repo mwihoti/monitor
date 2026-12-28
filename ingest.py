@@ -17,19 +17,51 @@ log = logging.getLogger(__name__)
 ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
              270: cv2.ROTATE_90_COUNTERCLOCKWISE}
 
-def frames(url: str, fps: float = 3.0, retry_seconds: float = 5.0) -> Iterator[np.ndarray]:
-    """Yield BGR frames at roughly `fps`, reconnecting whenever the stream drops.
 
-    Activity detection does not need every frame, so frames are read continuously
-    (keeping the decoder current) and only every `interval` seconds are yielded.
-    """
-    interval = 1.0 / fps
-    while True:
-        cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
-        cap.set(cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 10_000)
-        cap.set(cv2.CAP_PROP_READ_TIMEOUT_MSEC, 10_000)
-        if not cap.isOpened():
-            log.warning("Could not open stream; retrying in %.0fs", retry_seconds)
+def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
+    """Rotate a frame clockwise. The camera prints its clock upright whatever way it is
+    mounted, so with 180 degrees the clock area (x1, y1, x2, y2) is turned back to stay readable."""
+    code = ROTATIONS[degrees]
+    if code is None:
+        return frame
+    out = cv2.rotate(frame, code)
+    if degrees == 180 and clock_box:
+        h, w = frame.shape[:2]
+        x1, y1, x2, y2 = clock_box
+        if 0 <= x1 < x2 <= w and 0 <= y1 < y2 <= h:
+            out[h - y2:h - y1, w - x2:w - x1] = frame[y1:y2, x1:x2]
+    return out
+
+
+class Camera:
+    """Reads the stream in a thread and keeps only the newest frame."""
+
+    def __init__(self, url: str, rotate: int = 0, clock_box: Optional[Tuple[int, ...]] = None,
+                 retry_seconds: float = 5.0):
+        self.url, self.rotate, self.clock_box = url, rotate, clock_box
+        self.retry_seconds = retry_seconds
+        self.online = False
+        self._frame: Optional[np.ndarray] = None
+        self._seq = 0
+        self._cond = threading.Condition()
+        threading.Thread(target=self._read, name="camera", daemon=True).start()
+
+    def _read(self) -> None:
+        while True:
+            cap = cv2.VideoCapture(self.url, cv2.CAP_FFMPEG, [
+                cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 10_000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 10_000])
+            if cap.isOpened():
+                log.info("Stream connected")
+                while True:
+                    ok, frame = cap.read()
+                    if not ok:
+                        break
+                    frame = orient(frame, self.rotate, self.clock_box)
+                    with self._cond:
+                        self._frame, self.online = frame, True
+                        self._seq += 1
+                        self._cond.notify_all()
+            self.online = False
             cap.release()
             time.sleep(retry_seconds)
             continue
