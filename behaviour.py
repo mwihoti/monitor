@@ -67,17 +67,8 @@ class State:
 
     def text(self) -> str:
         """One line for the screen, e.g. 'sitting, focused on the screen, moving hands'."""
-        parts = []
-        if self.moving == "walking":
-            parts.append("walking")
-        else:
-            if self.posture != activities.UNKNOWN:
-                parts.append(self.posture)
-            if self.moving:
-                parts.append(self.moving)
-            if self.attention:
-                parts.append(self.attention)
-        return ", ".join(parts + self.hands) or "in view"
+        looking = self.attention if self.moving != "walking" else None
+        return ", ".join(filter(None, [self.body(), looking, *self.hands])) or "in view"
 
 
 class Steady:
