@@ -19,3 +19,8 @@ MODELS = pathlib.Path(__file__).with_name("models") / "face"
 MIN_FACE_SCORE = 0.35       # below this there is no usable face in the crop
 MIN_PRESENCE = 0.5          # the point network's own check that it is looking at a face
 FACE_MARGIN = 1.5           # the point network wants this much room around the face
+MAX_YAW = 60.0              # turned further away than this, the mouth can't be read
+
+NOSE, CHIN, FOREHEAD, CHEEK_A, CHEEK_B = 1, 152, 10, 234, 454
+EYE_A, EYE_B = 33, 263      # outer eye corners
+
