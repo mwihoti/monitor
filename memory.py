@@ -118,7 +118,7 @@ class MotionMap:
         self.previous: Optional[np.ndarray] = None
         self.changed: Optional[np.ndarray] = None
         self.level = 1.0        # share of the picture that changed, without its restless parts
-        self.level = 1.0        # share of the whole picture that changed
+        self.restless: Optional[np.ndarray] = None      # how often each part changes by itself
 
     def update(self, frame: np.ndarray) -> float:
         small = cv2.resize(frame, None, fx=1 / self.SCALE, fy=1 / self.SCALE,
