@@ -19,3 +19,11 @@ NOON = time.mktime((2026, 5, 4, 12, 0, 0, 0, 0, -1))
 WORK = "washing or tidying up at the sink"
 
 
+class PhotoTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = pathlib.Path(folder.name)
+        self.store = storage.Storage(self.root)
+        self.photos = photos.ActivityPhotos(self.store)
+
