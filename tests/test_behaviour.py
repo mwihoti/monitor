@@ -120,3 +120,8 @@ class AttentionTests(unittest.TestCase):
     def test_no_screen_ahead(self):
         self.assertEqual(play(lambda t: person(), objects=[CHAIR]).attention, "looking to the right")
 
+    def test_looking_down(self):
+        down = dict(nose=(60, -50), ear=(10, -120))
+        self.assertEqual(play(lambda t: person(**down), objects=[CHAIR, SCREEN]).attention, "looking down")
+        self.assertEqual(play(lambda t: person(**down)).attention, "looking down at papers")
+
