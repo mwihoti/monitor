@@ -42,7 +42,7 @@ The face line describes what the face shows, not what the person feels. It needs
 face: when it is turned more than about 60 degrees from the camera the panel says "turned away"
 instead of guessing. "Talking" means the jaw is seen moving; no sound is recorded.
 
-The thresholds are constants at the top of `behaviour.py` and `face.py`.
+The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face.py`.
 
 ## What it saves
 
@@ -50,7 +50,7 @@ The thresholds are constants at the top of `behaviour.py` and `face.py`.
   `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
   not plugged in. The drive is tried again at each new file.
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
-  `activity`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
+  `activity`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
 - `output/status.json`: the current state, rewritten every five seconds.
 
 Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when they pass
@@ -90,9 +90,13 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `activities.py` labels posture (standing, sitting, lying) from keypoints and detects falls.
 - `behaviour.py` works out movement, attention and gestures from how the body moves over the
   last few seconds.
+- `motion.py` describes the path of each hand; `doing.py` names the activity.
+- `scenery.py` describes the room.
 - `face.py` reads the face with three small MediaPipe networks run by OpenVINO.
+- `hands.py` reads hand signs with the MediaPipe Gesture Recognizer networks, run by OpenVINO.
 - `actions.py` writes the sentences.
-- `scene.py` labels the room with CLIP; below 50% confidence the room is unknown.
+- `scene.py` labels the room with CLIP, helped by the objects in it; below 50% confidence the
+  room is unknown.
 - `pipeline.py` ties it together. When nothing moves, the models run much less often.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen.
