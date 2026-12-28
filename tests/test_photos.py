@@ -59,3 +59,7 @@ class PhotoTests(unittest.TestCase):
 
     def test_old_photos_are_deleted_and_other_files_kept(self):
         path = self.photos.find(self.photos.save(PICTURE, NOON, 1, WORK))
+        other = path.with_name("holiday.jpg")
+        other.write_bytes(b"x")
+        for p in (path, other):
+            os.utime(p, (NOON, NOON))
