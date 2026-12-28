@@ -163,3 +163,10 @@ class HandPath:
         smooth = [(a + b) / 2 for a, b in zip(recent, recent[1:])]
         return float(sum(np.linalg.norm(b - a) for a, b in zip(smooth, smooth[1:])))
 
+    def movement(self) -> Optional[Movement]:
+        if not self.points:
+            return None
+        times, points = zip(*self.points)
+        return describe(np.array(times), np.array(points, dtype=float))
+
+
