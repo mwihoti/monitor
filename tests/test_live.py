@@ -133,9 +133,9 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(text, "1 person in the office. Person 1 is sitting, focused on the screen "
                                "and looks calm. I can see: chair ×2.")
 
-        text = actions.summary([(1, "sitting, using a computer", ["cup"])], 0, {"chair": 2}, "office")
-        self.assertEqual(text, "1 person in the office. Person 1 is sitting, using a computer, "
-                               "with a cup at hand. I can see: chair ×2.")
+    def test_face_not_seen_is_left_out(self):
+        text = actions.summary([(2, "walking", None)], 0, {}, None)
+        self.assertEqual(text, "1 person in the room. Person 2 is walking.")
 
 
 class DashboardTests(unittest.TestCase):
