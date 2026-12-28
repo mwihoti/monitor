@@ -9,3 +9,22 @@ REMEMBER_SECONDS = 600.0    # objects hidden for a moment still belong to the ro
 DARK, DIM, BRIGHT = 45, 85, 170     # average brightness of the picture, 0 to 255
 
 # (any of these objects, how to say it). The first match in each line is enough.
+EQUIPMENT = [
+    ({"screen", "laptop", "keyboard"}, "a computer desk"),
+    ({"whiteboard"}, "a whiteboard for planning"),
+    ({"microphone"}, "a microphone for calls or recording"),
+    ({"bed"}, "a bed"),
+    ({"couch"}, "a couch"),
+    ({"tv"}, "a television"),
+    ({"stove", "oven", "microwave", "refrigerator"}, "cooking equipment"),
+    ({"pot", "pan", "plate", "bowl", "dish rack", "kettle"}, "pots and dishes"),
+    ({"sink", "tap"}, "a sink"),
+    ({"washing machine"}, "a washing machine"),
+    ({"toilet"}, "a toilet"),
+    ({"shelf"}, "shelves"),
+    ({"book"}, "books"),
+    ({"neon light"}, "a neon light"),
+    ({"plant"}, "plants"),
+]
+
+
