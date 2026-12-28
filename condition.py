@@ -51,3 +51,5 @@ def left_out(counts: Dict[str, int]) -> List[str]:
 class RoomCondition:
     """Checks the room bit by bit: one section per call, so the live picture never stalls."""
 
+    def __init__(self, clip):
+        self.clip = clip
