@@ -215,3 +215,7 @@ class Expression:
             return "frowning"
         return "calm"
 
+    def talking(self) -> bool:
+        """The jaw keeps opening and closing. This is seen, not heard."""
+        return (len(self.readings) >= 5
+                and float(np.std([m["jaw_open"] for _, m in self.readings])) >= TALK_CHANGE)
