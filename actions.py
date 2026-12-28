@@ -27,3 +27,18 @@ ACTIONS = {
     "a person sitting and doing nothing": None,
     "a person standing": None,
 }
+MIN_ACTION_CONFIDENCE = 0.4
+
+WRISTS = (9, 10)
+HANDHELD = {"phone", "cup", "bottle", "book", "papers", "laptop", "keyboard", "mouse", "pen",
+            "tablet", "microphone", "bag", "plate", "bowl", "food", "headphones"}
+
+
+class ActionReader:
+    def __init__(self, clip: "scene.RoomClassifier", window: int = 5):
+        self.clip = clip
+        self.prompts = list(ACTIONS)
+        self.text = clip.embed_text(self.prompts)
+        self.window = window
+        self.history: Dict[int, deque] = {}
+
