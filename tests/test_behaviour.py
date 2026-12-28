@@ -193,3 +193,8 @@ class ExpressionTests(unittest.TestCase):
             with self.subTest(want):
                 self.assertEqual(self.word(*[reading(**measures)] * 3), want)
 
+    def test_an_unsteady_smile_is_still_a_smile(self):
+        # Readings from a real smile on a dim, bowed face.
+        self.assertEqual(self.word(*[reading(smile=v) for v in (0.43, 0.01, 0.29, 0.0, 0.33, 0.04)]), "smiling")
+        self.assertEqual(self.word(*[reading(smile=v) for v in (0.01, 0.03, 0.01, 0.02, 0.0)]), "calm")
+
