@@ -289,6 +289,14 @@ class Pipeline:
         if not moving:
             return
         self.shape_times.append(now)
+        while now - self.shape_times[0] > SHAPE_SECONDS:
+            self.shape_times.popleft()
+        shape = moving[0]       # the largest; more than one can't be told apart reliably
+        lost = [s for s in self.people.values() if s.last_seen < now and s.hat_votes < 3]
+        if lost:
+            s = max(lost, key=lambda s: s.last_seen)
+        elif len(self.shape_times) < SHAPE_HITS:
+            return
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
