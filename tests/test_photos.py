@@ -33,3 +33,7 @@ class PhotoTests(unittest.TestCase):
         self.assertEqual(photos.describe(name), {"name": name, "t": NOON, "person": 2, "activity": WORK})
         self.assertIsNone(photos.describe("../.env"))
 
+    def test_when_a_photo_is_due(self):
+        due = photos.ActivityPhotos.due
+        self.assertTrue(due(WORK, NOON, None))
+        self.assertFalse(due(WORK, NOON + 30, (WORK, NOON)))
