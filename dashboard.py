@@ -3,6 +3,7 @@
   /             the page
   /live.mjpg    the camera picture
   /state        everything the system currently sees, pushed as it changes
+  /photos/...   the newest photos of what people were doing
 
 It listens on the loopback address, so the camera is not exposed to the network.
 """
@@ -12,7 +13,7 @@ import pathlib
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Optional
+from typing import Callable, Optional
 
 import cv2
 
@@ -28,6 +29,7 @@ class Dashboard:
     def __init__(self, camera, port: int = 8088):
         self.camera = camera
         self.port = port
+        self.find_photo: Callable[[str], Optional[pathlib.Path]] = lambda name: None
         self._state: Optional[bytes] = None
         self._version = 0
         self._cond = threading.Condition()
@@ -68,6 +70,8 @@ class Dashboard:
                 self._stream_state(req)
             elif path == "/live.mjpg":
                 self._stream_video(req)
+            elif path.startswith("/photos/"):
+                self._photo(req, path[len("/photos/"):])
             else:
                 req.send_error(404)
         except (BrokenPipeError, ConnectionResetError):
