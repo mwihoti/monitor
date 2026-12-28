@@ -99,15 +99,11 @@ class Pipeline:
         self.last_frame_t: Optional[float] = None
         self.events = open(cfg.out_dir / "events.jsonl", "a", encoding="utf-8")
 
-    def _open_segment(self, frame: np.ndarray, now: float) -> None:
-        self._close_segment()
-        h, w = frame.shape[:2]
-        path = self.cfg.out_dir / f"room_{time.strftime('%Y%m%d_%H%M%S', time.localtime(now))}.mp4"
-        self.writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"),
-                                      self.cfg.fps, (w, h))
-        self.segment_started = now
-        self.segment_path = path
-        log.info("Recording %s", path)
+    def _is_due(self, name: str, now: float, every: float) -> bool:
+        if now < self.due.get(name, -1e9):
+            return False
+        self.due[name] = now + every
+        return True
 
     def _close_segment(self) -> None:
         if self.writer is not None:
