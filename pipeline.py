@@ -328,10 +328,17 @@ class Pipeline:
             main = s.activity.name
             if main != s.said and self._is_due(f"say{s.number}", now, 2.0):
                 s.said = main
-                self._log_event(now, "activity", f"Person {s.number}: {main}", person=s.number,
-                                activity=s.state.posture, moving=s.state.moving,
-                                attention=s.state.attention)
-            for gesture in s.state.hands:
+                self._log_event(now, "activity", f"Person {s.number} is {main}", person=s.number,
+                                activity=main, posture=s.state.posture, moving=s.state.moving,
+                                heading=s.state.heading, attention=s.state.attention)
+            if s.state.motions and s.state.motions != s.moved \
+                    and self._is_due(f"move{s.number}", now, MOTION_GAP):
+                s.moved = s.state.motions
+                self._log_event(now, "motion", f"Person {s.number}: {'; '.join(s.moved)}",
+                                person=s.number, motions=s.moved)
+            for gesture in s.hand_words(now):
+                if gesture == "moving hands":       # described above, in more detail
+                    continue
                 if now - s.gestures.get(gesture, -1e9) >= GESTURE_GAP:
                     self._log_event(now, "gesture", f"Person {s.number}: {gesture}",
                                     person=s.number, gesture=gesture)
