@@ -22,5 +22,8 @@ PROMPTS = {
     "rubber duck": "rubber duck", "potted plant": "plant",
     "door": "door", "window": "window", "curtain": "curtain",
     "box": "box", "trash can": "bin", "refrigerator": "refrigerator", "oven": "oven",
+    "microwave oven": "microwave", "gas stove": "stove", "cooking pot": "pot", "frying pan": "pan",
+    "kettle": "kettle", "faucet": "tap", "dish rack": "dish rack", "knife": "knife",
+    "towel": "towel", "washing machine": "washing machine",
     "sink": "sink", "toilet": "toilet", "cat": "cat", "dog": "dog",
 }
