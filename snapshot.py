@@ -22,7 +22,10 @@ def main() -> None:
     logging.info("Connecting to %s", config.redacted(url))
     OUT.mkdir(exist_ok=True)
     saved = 0
-    for frame in ingest.frames(url, fps=1.0):
+    camera = ingest.Camera(url, config.camera_rotation() or 0, config.camera_clock_box())
+    for frame in camera.frames(fps=1.0):
+        if frame is None:
+            continue
         path = OUT / f"frame_{int(time.time())}.jpg"
         cv2.imwrite(str(path), frame)
         logging.info("Saved %s (%dx%d)", path, frame.shape[1], frame.shape[0])
