@@ -166,6 +166,12 @@ class Subject:
     def state(self) -> State:
         return self.behaviour.state
 
+    def face_word(self) -> Optional[str]:
+        """Expression to show, with talking added when the mouth keeps moving."""
+        word = self.expression.word()
+        if word and self.expression.talking():
+            return "talking" if word == "calm" else f"{word} and talking"
+        return word
 
     def verified(self, t: float) -> bool:
         """True once real movement was seen. Clothes on a chair can look like a person to the
