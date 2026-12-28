@@ -98,3 +98,7 @@ class PostureTests(unittest.TestCase):
     def test_shoulders_below_the_chair_back_is_sitting(self):
         self.assertEqual(play(lambda t: person()).posture, "sitting")
 
+    def test_shoulders_above_the_chair_back_is_standing(self):
+        low_chair = SimpleNamespace(label="chair", box=(300, 520, 480, 720))
+        self.assertEqual(play(lambda t: person(), objects=[low_chair]).posture, "standing")
+
