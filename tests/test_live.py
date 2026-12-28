@@ -108,3 +108,13 @@ class OrientationTests(unittest.TestCase):
         np.testing.assert_array_equal(out[0, 0], frame[-1, -1])
 
 
+class StorageTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = pathlib.Path(tmp.name)
+
+    def test_missing_drive_falls_back_to_the_laptop(self):
+        store = storage.Storage(self.dir / "out", usb_uuid="no-such-drive", min_free_gb=0)
+        self.assertEqual(store.choose(), (self.dir / "out", "laptop"))
+
