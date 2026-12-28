@@ -37,3 +37,14 @@ def inside(a: tuple, b: tuple) -> float:
     return w * h / smaller if w > 0 and h > 0 and smaller > 0 else 0.0
 
 
+@dataclass
+class Item:
+    id: int
+    box: tuple
+    first_seen: float
+    last_seen: float
+    conf: float
+    hits: int = 1
+    votes: Dict[str, float] = field(default_factory=dict)
+    announced: Optional[str] = None
+
