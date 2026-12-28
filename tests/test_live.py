@@ -129,9 +129,12 @@ class StorageTests(unittest.TestCase):
 
 class SummaryTests(unittest.TestCase):
     def test_reads_like_a_sentence(self):
-        text = actions.summary([(1, "sitting, focused on the screen", "calm")], 0, {"chair": 2}, "office")
-        self.assertEqual(text, "1 person in the office. Person 1 is sitting, focused on the screen "
-                               "and looks calm. I can see: chair ×2.")
+        who = actions.Person(1, "using the computer", "sitting, focused on the screen",
+                             ["arm raised", "moving hands"], ["left hand moving in a zigzag"], "calm")
+        text = actions.summary([who], 0, {"chair": 2}, "A well lit office")
+        self.assertEqual(text, "A well lit office. 1 person is here. Person 1 is using the computer "
+                               "(sitting, focused on the screen). Left hand moving in a zigzag. "
+                               "Hands: arm raised. The face looks calm. I can see: chair ×2.")
 
     def test_face_not_seen_is_left_out(self):
         text = actions.summary([(2, "walking", None)], 0, {}, None)
