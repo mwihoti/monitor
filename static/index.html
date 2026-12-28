@@ -50,10 +50,10 @@ h2 span{color:var(--dim);font-weight:400}
 .fact{display:grid;grid-template-columns:82px 1fr;font-size:14px;padding:2px 0}
 .fact span{color:var(--dim)} .fact b{font-weight:500}
 .fact.live b{color:var(--amber)}
-#entries .gesture{color:#c9b28f} #entries .expression{color:var(--green)}
+#entries .gesture,#entries .motion{color:#c9b28f} #entries .expression{color:var(--green)}
 .row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #12293a}
 .row i{font:13px var(--mono);color:var(--dim)}
-#summary{margin:0 0 10px;font-size:17px;line-height:1.4;max-height:4.3em;overflow-y:auto;scrollbar-width:thin}
+#summary{margin:0 0 10px;font-size:17px;line-height:1.4;max-height:5.7em;overflow-y:auto;scrollbar-width:thin}
 #entries div{display:flex;gap:14px;padding:2px 0;font-size:14px}
 #entries time{font-family:var(--mono);color:var(--dim);font-size:13px;flex:none}
 #entries .fall{color:var(--red);font-weight:600}
@@ -111,10 +111,10 @@ function render(s){
     $('npeople').textContent=sure;
     $('plist').replaceChildren(...(s.people.length?s.people.map(p=>{
       const d=el('div','person'+(p.verified?'':' unsure'));
-      d.append(el('strong','',p.verified?`Person ${p.id}`:'Unverified shape'),el('div','doing',p.doing));
+      d.append(el('strong','',p.verified?`Person ${p.id}`:'Unverified shape'),el('div','doing',p.verified?p.activity[0].toUpperCase()+p.activity.slice(1):p.doing));
       if(p.verified){
         const row=(name,value,cls)=>{const r=el('div','fact'+(cls?' '+cls:''));r.append(el('span','',name),el('b','',value));d.append(r)};
-        row('Body',[p.posture!=='unknown'&&p.posture,p.moving].filter(Boolean).join(', ')||'not clear');
+        row('Body',p.body||'not clear');
         row('Attention',p.attention||'not clear');
         row('Hands',p.hands.join(', ')||'still',p.hands.length?'live':'');
         row('Face',p.expression||(p.face_hidden?'turned away':'reading…'),p.expression&&p.expression!=='calm'?'live':'');
