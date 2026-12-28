@@ -114,3 +114,10 @@ class Body:
             found.append(1.8 * float(np.linalg.norm(self.nose - self.ears)))
         return max(found) if found else None
 
+    def head_size(self) -> Optional[float]:
+        """Distance across the visible parts of the head (ears, eyes, nose)."""
+        points = [self.k[i, :2] for i in (NOSE, *EYES, *EARS) if self.k[i, 2] >= SEEN]
+        if len(points) < 2:
+            return None
+        return float(np.linalg.norm(np.ptp(points, axis=0)))
+
