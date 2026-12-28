@@ -81,7 +81,8 @@ recorded video.
 ## Privacy
 
 Credentials stay in `.env`, which is git-ignored. Output folders (`output/`, `snapshots/`) are
-also ignored, because they contain footage of people.
+also ignored, because they contain footage of people. Recordings on the USB drive are not
+encrypted: anyone who has the drive can watch them.
 
 ## Running as a service
 
@@ -96,4 +97,3 @@ cat output/status.json                    # current room, people in view, last f
 sudo loginctl enable-linger $USER         # keep it running after you log out
 ```
 
-Recordings and `events.jsonl` go in `output/`. The status file is rewritten every five seconds.
