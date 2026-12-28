@@ -1,3 +1,10 @@
 """Tests for judging whether a room is organized and clean. CLIP is replaced by a stand-in."""
 import os
 import sys
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import condition as c  # noqa: E402
