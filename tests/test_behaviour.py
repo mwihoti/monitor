@@ -58,3 +58,6 @@ class MovingTests(unittest.TestCase):
     def test_walking_says_nothing_about_the_desk(self):
         self.assertNotIn("screen", play(lambda t: person(x=200 + 160 * t), 4).text())
 
+    def test_sitting_still_is_not_moving(self):
+        self.assertIsNone(play(lambda t: person()).moving)
+
