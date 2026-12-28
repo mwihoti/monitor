@@ -76,6 +76,14 @@ def main() -> None:
         room_model=args.room_model,
         pose=not args.no_pose,
         retention_days=args.retention_days,
+        record=not args.no_record,
+        live=not args.source,
+        storage=storage.Storage(
+            local_dir=out,
+            usb_uuid=env("USB_UUID") or None,
+            usb_max_gb=float(env("USB_MAX_GB", "20")),
+            local_max_gb=float(env("LOCAL_MAX_GB", "3")),
+        ),
     )
     # systemd stops the service with SIGTERM; turn it into a normal exit so the
     # current recording segment is closed properly.
