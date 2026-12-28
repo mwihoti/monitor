@@ -405,7 +405,7 @@ class Pipeline:
                               alert="POSSIBLE FALL" if now < self.alert_until else None)
         for s in self._confirmed(now):
             annotate.draw_person(drawn, s.box, s.number,
-                                 s.state.text(), s.keypoints)
+                                 s.doing(now), s.keypoints)
         return drawn
 
     def _housekeeping(self, now: float) -> None:
@@ -423,7 +423,9 @@ class Pipeline:
                 "room": scene.pretty(self.room) if self.room else None,
                 "room_confidence": None if self.room_conf is None else round(float(self.room_conf), 3),
                 "people_in_view": len(confirmed),
-                "activities": {s.number: s.state.text() for s in confirmed},
+                "scenery": self.view.text(scene.pretty(self.room) if self.room else None),
+                "activities": {s.number: s.activity.text(now) for s in confirmed},
+                "motions": {s.number: s.state.motions for s in confirmed},
                 "expressions": {s.number: s.face_word() for s in confirmed},
                 "objects": self.counts(),
                 "last_frame_at": self.last_frame_t,
