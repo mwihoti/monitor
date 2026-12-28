@@ -73,3 +73,13 @@ class Dashboard:
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+    @staticmethod
+    def _headers(req, content_type: str, length: Optional[int] = None) -> None:
+        req.send_response(200)
+        req.send_header("Content-Type", content_type)
+        req.send_header("Cache-Control", "no-store")
+        req.send_header("X-Frame-Options", "DENY")
+        if length is not None:
+            req.send_header("Content-Length", str(length))
+        req.end_headers()
+
