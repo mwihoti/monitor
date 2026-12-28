@@ -69,3 +69,6 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual(room.words(), (None, None))
 
 
+class RestlessTests(unittest.TestCase):
+    """A screen that plays in an empty room must not count as activity."""
+
