@@ -32,3 +32,5 @@ def picture(order, clean):
 
 def judge(*frames):
     room = c.RoomCondition(FakeClip())
+    for frame in frames:
+        room.start(frame)
