@@ -214,3 +214,14 @@ class Hands:
         return float(np.linalg.norm(l1 - r1) - np.linalg.norm(l0 - r0))
 
 
+def together(left: Optional[Movement], right: Optional[Movement], opening: float) -> List[str]:
+    """Sentences for both hands. `opening` is how much wider apart they are than before."""
+    if left and right:
+        if abs(opening) >= 0.8 and left.shape == right.shape == STRAIGHT:
+            return ["hands moving apart" if opening > 0 else "hands coming together"]
+        if left.shape == right.shape:
+            wider = left if left.reach >= right.reach else right
+            same = left.direction == right.direction or left.shape not in (STRAIGHT, ZIGZAG, CURVE)
+            if same:
+                return [f"both hands moving {wider.text()}"]
+    return [f"{side} hand moving {m.text()}" for side, m in (("left", left), ("right", right)) if m]
