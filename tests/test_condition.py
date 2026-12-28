@@ -60,3 +60,6 @@ class ConditionTests(unittest.TestCase):
 
     def test_one_section_per_step(self):
         room = c.RoomCondition(FakeClip())
+        room.start(picture(1, 1))
+        self.assertEqual([room.step() for _ in range(7)], [False] * 6 + [True])
+
