@@ -67,3 +67,15 @@ class Look:
         return np.array([[c, -s], [s, c]]) @ middle, 2.0 * width, angle
 
 
+def normalised(points: np.ndarray) -> np.ndarray:
+    """Points relative to the wrist, scaled to size 1, as the sign network expects."""
+    p = points - points[WRIST]
+    return p / (max(np.ptp(p[:, 0]), np.ptp(p[:, 1])) + 1e-5)
+
+
+def straight(points: np.ndarray) -> List[bool]:
+    """Which of the four fingers are stretched out: the tip is well beyond the middle joint."""
+    reach = np.linalg.norm(points - points[WRIST], axis=1)
+    return [bool(reach[tip] > 1.15 * reach[joint]) for _, joint, tip in FINGERS]
+
+
