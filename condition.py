@@ -22,3 +22,5 @@ CLEAN = (["a photo of a clean room", "a photo of a spotless room with clean surf
          ["a photo of a dirty room", "a photo of a room with dirty dishes and stains",
           "a photo of a filthy, unwashed room"])
 
+# (score up to this, word); higher scores are worse.
+ORDER_WORDS = [(-1.0, "organized"), (0.4, "fairly organized"), (1.5, "a bit untidy"), (np.inf, "messy")]
