@@ -59,17 +59,11 @@ class RoomClassifier:
             emb = emb / emb.norm(dim=-1, keepdim=True)
             return (100.0 * emb @ text_emb.T).softmax(dim=-1)[0].numpy()
 
-    def classify(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
-        """Return (label, confidence) for one frame, before smoothing."""
-        probs = self.score(frame_bgr, self.text_emb)
-        idx = int(probs.argmax())
-        return self.labels[idx], float(probs[idx])
-
-    def update(self, frame_bgr: np.ndarray) -> Tuple[str, float]:
-        """Classify a frame and return the smoothed (label, confidence)."""
-        label, conf = self.classify(frame_bgr)
-        self.history.append(label)
-        return smooth(self.history), conf
+    def update(self, frame_bgr: np.ndarray, hint: Optional[str] = None) -> Tuple[str, float]:
+        """Classify a frame and return the smoothed (label, confidence). `hint` is the room that
+        the objects in view point to."""
+        self.history.append(weigh(self.labels, self.score(frame_bgr, self.text_emb), hint))
+        return strongest(self.labels, self.history)
 
 
 def _embedding(out):
