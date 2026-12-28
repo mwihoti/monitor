@@ -49,3 +49,7 @@ class ConditionTests(unittest.TestCase):
     def test_unsure_about_cleanliness(self):
         self.assertEqual(judge(picture(-1, 0)).words(), ("organized", None))
 
+    def test_words_follow_the_score(self):
+        self.assertEqual([c.word(s, c.ORDER_WORDS) for s in (-2, 0, 1, 2)],
+                         ["organized", "fairly organized", "a bit untidy", "messy"])
+
