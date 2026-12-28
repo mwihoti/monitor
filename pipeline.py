@@ -180,6 +180,12 @@ class Pipeline:
                 return True
         return False
 
+    def _vouch(self, boxes: List[tuple], now: float) -> None:
+        """Keep a person who is still there but whose skeleton can't be made out, for example
+        when they are lying across the table."""
+        for s in self.people.values():
+            if now - s.last_seen >= HIDDEN_SECONDS and any(memory.iou(s.box, b) >= 0.3 for b in boxes):
+                s.last_seen = now
 
     def _see_people(self, frame: np.ndarray, now: float) -> None:
         found = [p for p in self.pose.track(frame) if p.track_id is not None]
