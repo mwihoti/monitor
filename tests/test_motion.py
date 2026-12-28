@@ -183,3 +183,10 @@ class SceneryTests(unittest.TestCase):
         view.update({}, dark, 1000.0)
         self.assertEqual(view.text(None), "A dark room")
 
+    def test_one_odd_reading_does_not_change_the_room(self):
+        readings = [np.array([0.9, 0.1])] * 3 + [np.array([0.2, 0.8])]
+        self.assertEqual(scene.strongest(["office", "garage"], readings)[0], "office")
+
+
+if __name__ == "__main__":
+    unittest.main()
