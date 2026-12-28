@@ -377,7 +377,8 @@ class Pipeline:
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
-                "attention": s.state.attention, "hands": s.state.hands,
+                "attention": s.state.attention, "hands": s.hand_words(now),
+                "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
@@ -386,6 +387,12 @@ class Pipeline:
                          "conf": round(o.conf, 2)} for o in self.objects.visible()],
             "events": list(self.recent), "recording": self.disk,
         }
+
+    @staticmethod
+    def _describe(s: memory.Subject, now: float) -> actions.Person:
+        details = ", ".join(filter(None, [s.state.body(), s.state.attention]))
+        return actions.Person(s.number, s.activity.text(now), details, s.hand_words(now),
+                              s.state.motions, s.face_word())
 
     def rate(self) -> float:
         if len(self.speed) < 2 or self.speed[-1] == self.speed[0]:
