@@ -1,0 +1,13 @@
+"""Tests for movement, attention, gestures and expressions, using made-up body positions."""
+import os
+import sys
+import unittest
+from types import SimpleNamespace
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import behaviour as b  # noqa: E402
+import face  # noqa: E402
+
