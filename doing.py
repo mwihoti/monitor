@@ -70,3 +70,11 @@ def name(state: State, signs: List[str], face: Optional[str]) -> str:
     return f"{posture}, {rest}" if rest else posture
 
 
+class Doing:
+    """The activity over the last few seconds, and since when."""
+
+    def __init__(self):
+        self.votes: deque = deque()
+        self.name: Optional[str] = None
+        self.since = 0.0
+
