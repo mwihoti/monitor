@@ -44,11 +44,20 @@ class PipelineConfig:
     fps: float = 4.0
     detector: det.DetectorConfig = field(default_factory=det.DetectorConfig)
     room_model: str = "openai/clip-vit-base-patch32"
-    room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE  # below this the room is unknown
-    pose: bool = True                  # track people and their activities
-    pose_weights: str = "yolo11n-pose.pt"
-    retention_days: float = 7.0        # delete recordings older than this (0 keeps everything)
-    status_every: float = 5.0          # rewrite the status file every N seconds
+    room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE
+    pose: bool = True
+    pose_weights: str = "models/pose_openvino_model"
+    retention_days: float = 7.0
+    record: bool = True
+    storage: Optional[storage.Storage] = None
+    live: bool = True
+    status_every: float = 5.0
+    scene_every: float = 15.0
+    objects_every: float = 1.5
+    objects_every_still: float = 5.0
+    people_every_still: float = 1.0
+    action_every: float = 4.0
+    upright_every: float = 20.0
 
 
 class Pipeline:
