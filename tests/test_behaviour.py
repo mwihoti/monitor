@@ -210,3 +210,10 @@ class ExpressionTests(unittest.TestCase):
     def test_one_reading_is_not_enough(self):
         self.assertIsNone(self.word(reading(smile=0.9)))
 
+    def test_old_readings_are_forgotten(self):
+        e = face.Expression()
+        for t in (0, 0.5, 1):
+            e.add(reading(smile=0.9), t)
+        e.add(None, 10)
+        self.assertIsNone(e.word())
+
