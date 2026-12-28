@@ -149,3 +149,13 @@ def brightening(frame: np.ndarray, head, size: float) -> float:
     return min(max(math.log(0.5) / math.log(mean), 0.4), 1.0)
 
 
+def cut(frame: np.ndarray, centre, width: float, angle: float, out: int):
+    """Cut a turned square from the picture as RGB 0-1. Also returns the matrix that maps
+    positions in the cut-out back to the picture."""
+    scale, c, s = width / out, math.cos(angle), math.sin(angle)
+    back = np.array([[c * scale, -s * scale, 0], [s * scale, c * scale, 0]], np.float32)
+    back[:, 2] = np.asarray(centre) - back[:, :2] @ np.array([out / 2, out / 2], np.float32)
+    crop = cv2.warpAffine(frame, back, (out, out), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    return crop[:, :, ::-1].astype(np.float32) / 255.0, back
+
+
