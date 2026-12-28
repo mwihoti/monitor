@@ -87,3 +87,13 @@ def is_ok_sign(points: np.ndarray) -> bool:
     return bool(touching and ring and all(straight(points)[1:]))
 
 
+class HandReader:
+    def __init__(self, folder: pathlib.Path = MODELS):
+        import openvino as ov
+
+        core = ov.Core()
+        small = {"PERFORMANCE_HINT": "LATENCY", "INFERENCE_NUM_THREADS": 2}
+        self.pointer, self.embedder, self.classifier = (
+            core.compile_model(str(folder / f"{name}.tflite"), "CPU", small)
+            for name in ("hand_landmarks_detector", "gesture_embedder", "canned_gesture_classifier"))
+
