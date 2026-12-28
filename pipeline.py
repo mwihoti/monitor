@@ -213,11 +213,6 @@ class Pipeline:
                 s.last_walked = now
             if not was_verified and s.verified(now) and s.said is None:
                 self._log_event(now, "arrived", f"Person {number} detected", person=number)
-            update = self.acts.update(number, now, p.keypoints)
-            # Legs are often hidden for a moment: keep the last clear posture for a while.
-            if update.activity != activities.UNKNOWN or now - s.posture_t > POSTURE_HOLD_SECONDS:
-                s.posture, s.posture_t = update.activity, now
-            s.near = actions.near_hands(p.keypoints, p.box, self.objects.visible())
             if update.fall and s.verified(now) and self._looks_fallen(p):
                 self._log_event(now, "fall", f"Possible fall: person {number}", person=number)
                 self.alert_until = now + 15.0
