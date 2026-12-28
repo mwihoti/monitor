@@ -43,3 +43,6 @@ class ConditionTests(unittest.TestCase):
     def test_messy_and_dirty(self):
         self.assertEqual(judge(picture(1, 1)).words(), ("messy", "in need of cleaning"))
 
+    def test_organized_and_clean(self):
+        self.assertEqual(judge(picture(-1, -1)).words(), ("organized", "clean"))
+
