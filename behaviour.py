@@ -182,3 +182,26 @@ class Behaviour:
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
         self.state = State()
 
+    def update(self, keypoints: np.ndarray, box: tuple, objects: list, t: float,
+               posture: str = activities.UNKNOWN) -> State:
+        body = Body(keypoints)
+        size = body.size()
+        if size:
+            self.sizes.append(size)
+        size = max(float(np.median(self.sizes)), 1.0) if self.sizes else 0.3 * (box[3] - box[1])
+        self.track.append((t, body.neck, body.wrists))
+        while t - self.track[0][0] > WINDOW:
+            self.track.popleft()
+
+        moving = self._moving(size)
+        self.moving.update(moving, t)
+        state = State(moving=self.moving.value)
+        state.posture = self.posture.update(self._posture(body, box, objects, size, posture), t)
+        state.posture = state.posture or activities.UNKNOWN
+        state.attention = self.attention.update(self._attention(body, objects, size, moving, t), t)
+        state.hands = self._hands(body, objects, size, t)
+        self.state = state
+        return state
+
+    # --- moving ----------------------------------------------------------------------------
+
