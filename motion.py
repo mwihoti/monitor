@@ -51,3 +51,22 @@ class Movement:
         return words.strip() + pace
 
 
+def corners(points: np.ndarray, tolerance: float = WOBBLE) -> np.ndarray:
+    """Keep the ends, the points that stick out from the line between them, and the points where
+    the hand turned back along that line."""
+    if len(points) < 3:
+        return points
+    start, line = points[0], points[-1] - points[0]
+    along = (points - start) @ line / (line @ line + 1e-9)
+    away = np.linalg.norm(points - start - np.clip(along, 0, 1)[:, None] * line, axis=1)
+    far = int(away.argmax())
+    if away[far] <= tolerance:
+        back = (np.maximum.accumulate(along) - along) * np.linalg.norm(line)
+        if back.max() <= tolerance:
+            return points[[0, -1]]
+        far = int(along[:int(back.argmax()) + 1].argmax())      # where it turned back
+        if far == 0:
+            far = int(back.argmax())
+    return np.vstack([corners(points[:far + 1], tolerance)[:-1], corners(points[far:], tolerance)])
+
+
