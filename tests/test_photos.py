@@ -43,3 +43,11 @@ class PhotoTests(unittest.TestCase):
 
     def test_saved_and_found_again_after_a_restart(self):
         name = self.photos.save(PICTURE, NOON, 1, WORK)
+        self.assertTrue((self.root / photos.FOLDER / name).exists())
+        again = photos.ActivityPhotos(self.store)
+        self.assertEqual([p["name"] for p in again.newest()], [name])
+
+    def test_newest_first(self):
+        names = [self.photos.save(PICTURE, NOON + i, 1, WORK) for i in range(3)]
+        self.assertEqual([p["name"] for p in self.photos.newest()], names[::-1])
+
