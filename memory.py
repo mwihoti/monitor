@@ -10,6 +10,9 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
+from behaviour import Behaviour, State
+from face import Expression
+
 CONFIRM_HITS = 3        # sightings before an object is announced
 FORGET_SECONDS = 20.0   # missing this long before it is reported as gone
 MATCH_IOU = 0.45
