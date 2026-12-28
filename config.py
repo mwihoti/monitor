@@ -39,6 +39,17 @@ def camera_rotation() -> Optional[int]:
     return degrees
 
 
+def camera_clock_box() -> Optional[Tuple[int, ...]]:
+    """Where the camera prints its clock in the unrotated picture (x1,y1,x2,y2), if anywhere."""
+    text = os.environ.get("CAMERA_CLOCK_BOX", "950,14,1272,48").strip()
+    if not text:
+        return None
+    box = tuple(int(v) for v in text.split(","))
+    if len(box) != 4:
+        raise RuntimeError("CAMERA_CLOCK_BOX must be x1,y1,x2,y2")
+    return box
+
+
 def room_model() -> str:
     """CLIP model used for room labels: a Hugging Face id or a local folder."""
     return os.environ.get("ROOM_MODEL", "openai/clip-vit-base-patch32")
