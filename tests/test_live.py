@@ -85,3 +85,9 @@ class MotionTests(unittest.TestCase):
         self.assertTrue(s.verified(11))
 
 
+class OrientationTests(unittest.TestCase):
+    def setUp(self):
+        self.up = np.zeros((40, 80, 3), np.uint8)
+        self.up[0, 0] = 255     # marks the top of the scene
+        self.down = np.rot90(self.up, 2).copy()
+
