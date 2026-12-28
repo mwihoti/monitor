@@ -65,3 +65,7 @@ class ConditionTests(unittest.TestCase):
 
     def test_another_room_starts_again(self):
         room = judge(picture(1, 1))
+        room.reset()
+        self.assertEqual(room.words(), (None, None))
+
+
