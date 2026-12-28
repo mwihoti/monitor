@@ -27,3 +27,7 @@ ORDER_WORDS = [(-1.0, "organized"), (0.4, "fairly organized"), (1.5, "a bit unti
 CLEAN_WORDS = [(-0.9, "clean"), (1.1, None), (np.inf, "in need of cleaning")]
 
 # Things that make a room look untidy when they stand around.
+LOOSE = {"bottle", "cup", "plate", "bowl", "food", "pot", "pan", "knife", "kettle", "towel", "bag",
+         "box", "papers", "book", "pen", "shoe", "jacket", "hat", "backpack", "suitcase", "pillow"}
+
+
