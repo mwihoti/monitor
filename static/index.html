@@ -5,3 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Room monitor</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2364dcff' stroke-width='4'/><circle cx='16' cy='16' r='4' fill='%23ffb454'/></svg>">
+<style>
+:root{
+  --bg:#050b12; --panel:#0a1622; --line:#1b3a4d; --text:#d5edf7; --dim:#83a6b8;
+  --cyan:#64dcff; --amber:#ffb454; --red:#ff5d5d; --green:#6ee7a8;
+  --mono:"JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace;
+  --sans:Inter,"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#0b1d2b,var(--bg) 70%);color:var(--text);
+  font:15px/1.45 var(--sans);display:grid;gap:12px;padding:12px;
+  grid-template:auto minmax(0,1fr) minmax(130px,24vh)/minmax(210px,19vw) minmax(0,1fr) minmax(200px,17vw);
+  grid-template-areas:"top top top" "people feed objects" "log log objects"}
+header{grid-area:top;display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--dim)}
+header b{color:var(--text);font-weight:600}
+#room{font:600 22px var(--sans);color:var(--cyan)}
+#room::first-letter{text-transform:uppercase}
+#clock{margin-left:auto;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px}
+.dot.on{background:var(--green)}
+section{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);
+  border-radius:4px;padding:12px 14px;min-height:0;display:flex;flex-direction:column}
+h2{margin:0 0 10px;font:600 13px var(--mono);color:var(--cyan);display:flex;justify-content:space-between}
+h2 span{color:var(--dim);font-weight:400}
+.scroll{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#people{grid-area:people} #objects{grid-area:objects} #log{grid-area:log}
+#feed{grid-area:feed;position:relative;padding:0;overflow:hidden;background:#02060a;border-color:#2a5a73}
+#feed img,#feed canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#feed canvas{pointer-events:none}
+#cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
+  color:var(--amber);font:600 20px var(--mono);padding:20px}
+#cover[hidden]{display:none}
+#alert{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);color:#200;
+  font:700 20px var(--mono);padding:8px 20px;border-radius:3px}
+#alert[hidden]{display:none}
+.person{border-left:3px solid var(--amber);padding:2px 0 2px 12px;margin-bottom:16px}
+.person.unsure{border-color:#51697a;color:var(--dim)}
+.person strong{font:600 15px var(--mono);color:var(--amber)}
+.person.unsure strong{color:var(--dim)}
+.person .doing{font-size:17px;line-height:1.3;margin:3px 0}
+.person .doing::first-letter{text-transform:uppercase}
+.meta{font-size:13px;color:var(--dim)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #12293a}
+.row i{font:13px var(--mono);color:var(--dim)}
+#summary{margin:0 0 10px;font-size:17px;line-height:1.4;max-height:4.3em;overflow-y:auto;scrollbar-width:thin}
+#entries div{display:flex;gap:14px;padding:2px 0;font-size:14px}
+#entries time{font-family:var(--mono);color:var(--dim);font-size:13px;flex:none}
+#entries .fall{color:var(--red);font-weight:600}
+#entries .activity,#entries .arrived{color:var(--amber)}
+.empty{color:var(--dim)}
