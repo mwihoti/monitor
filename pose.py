@@ -20,7 +20,7 @@ class Person:
 
 
 class PoseEstimator:
-    def __init__(self, weights: str = "models/pose_openvino_model", conf: float = 0.4,
+    def __init__(self, weights: str = "models/pose_openvino_model", conf: float = 0.2,
                  imgsz: tuple = (384, 640)):
         from ultralytics import YOLO
 
