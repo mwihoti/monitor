@@ -47,3 +47,9 @@ class EmptyRoom:
         self.light = np.ones(3, np.float32)
         self.frames = 0
 
+    def ready(self) -> bool:
+        return self.frames >= WARM_UP
+
+    def reset(self) -> None:
+        self.mean, self.variance, self.frames = None, None, 0
+
