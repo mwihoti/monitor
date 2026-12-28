@@ -30,3 +30,7 @@ SHIFT_TRAVEL = 0.35         # ... and this many => shifting position
 HAND_TRAVEL = 1.1           # path of a wrist relative to the shoulders => moving hands
 LOOK_DOWN = 32.0            # nose this many degrees below the ear => looking down
 SCREEN_PITCH = 28.0         # looking at a screen allows this much up or down
+HEAD_LOW = 0.05             # nose this close above the shoulder line (or below) => head down
+REST_SECONDS = 4.0          # head down and still this long => resting on the table
+STAND_RISE = 1.0            # shoulders this far above their usual seated height => standing
+LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => leaning
