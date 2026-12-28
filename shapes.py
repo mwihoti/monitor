@@ -37,3 +37,13 @@ class Shape:
     tip: np.ndarray         # the end that reaches furthest into the picture
 
 
+class EmptyRoom:
+    """What the room looks like with nobody in it."""
+
+    def __init__(self):
+        self.mean: Optional[np.ndarray] = None
+        self.variance: Optional[np.ndarray] = None
+        self.waiting: Optional[np.ndarray] = None       # how long each part has been covered
+        self.light = np.ones(3, np.float32)
+        self.frames = 0
+
