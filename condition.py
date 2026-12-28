@@ -44,3 +44,7 @@ def word(score: float, words: list) -> Optional[str]:
 
 def left_out(counts: Dict[str, int]) -> List[str]:
     """Loose things in view, the most numerous first."""
+    loose = sorted(((n, k) for k, n in counts.items() if k in LOOSE), key=lambda p: (-p[0], p[1]))
+    return [k if n == 1 else f"{k} ×{n}" for n, k in loose]
+
+
