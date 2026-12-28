@@ -1,9 +1,9 @@
 """Run the room monitor.
 
 Examples:
-  .venv/bin/python run.py                          # live camera, from .env
+  .venv/bin/python run.py                          # live camera, from .env, with the dashboard
   .venv/bin/python run.py --source clip.mp4        # recorded file, for testing
-  .venv/bin/python run.py --max-seconds 120 --backend yolo-world
+  .venv/bin/python run.py --no-record              # watch only, save no video
 """
 import argparse
 import logging
@@ -15,7 +15,12 @@ import sys
 import config
 import detector as det
 import ingest
+import orientation
 import pipeline as pl
+import storage
+
+DEFAULT_WEIGHTS = {"openvino": "models/objects_openvino_model", "yolo11n": "yolo11n.pt",
+                   "yolo-world": "yolov8s-worldv2.pt"}
 
 
 def frames_from_file(path: str, fps: float):
