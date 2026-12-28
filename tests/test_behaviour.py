@@ -226,6 +226,15 @@ def hand(*stretched, ring=False):
     return p
 
 
+class HandSignTests(unittest.TestCase):
+    def test_counting_fingers(self):
+        self.assertEqual(hands.straight(hand(0, 1)), [True, True, False, False])
+        self.assertEqual(hands.COUNTED[tuple(hands.straight(hand(0, 1, 2)))], "three fingers")
+
+    def test_ok_sign(self):
+        self.assertTrue(hands.is_ok_sign(hand(1, 2, 3, ring=True)))
+        self.assertFalse(hands.is_ok_sign(hand(0, 1, 2, 3)))
+
 
 
 def reading(yaw=0.0, **measures):
