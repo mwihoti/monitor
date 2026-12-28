@@ -109,3 +109,16 @@ class Dashboard:
                 self._jpeg = (seq, data.tobytes() if ok else b"")
             return self._jpeg[1]
 
+    def _stream_video(self, req) -> None:
+        self._headers(req, "multipart/x-mixed-replace; boundary=frame")
+        seq = -1
+        while True:
+            started = time.monotonic()
+            seq, frame = self.camera.latest(seq)
+            if frame is None:
+                continue
+            jpeg = self._encode(seq, frame)
+            req.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %d\r\n\r\n"
+                            % len(jpeg) + jpeg + b"\r\n")
+            req.wfile.flush()
+            time.sleep(max(0.0, 1 / VIDEO_FPS - (time.monotonic() - started)))
