@@ -1,0 +1,8 @@
+# ByteTrack settings for people: keep a lost person's number for about 30 s at 4 fps.
+tracker_type: bytetrack
+track_high_thresh: 0.4
+track_low_thresh: 0.1
+new_track_thresh: 0.5
+track_buffer: 120
+match_thresh: 0.85
+fuse_score: True
