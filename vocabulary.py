@@ -3,3 +3,24 @@
 Each prompt is the wording given to the model; the value is the name shown on screen, so
 several wordings can share one name.
 """
+PROMPTS = {
+    "person": "person",
+    "chair": "chair", "office chair": "chair", "stool": "stool",
+    "couch": "couch", "sofa": "couch", "bed": "bed",
+    "pillow": "pillow", "grey fabric pillow": "pillow",
+    "desk": "desk", "table": "table", "shelf": "shelf", "cabinet": "cabinet",
+    "computer monitor": "screen", "television": "screen", "laptop": "laptop",
+    "computer keyboard": "keyboard", "computer mouse": "mouse",
+    "cell phone": "phone", "tablet computer": "tablet",
+    "microphone": "microphone", "headphones": "headphones", "speaker": "speaker",
+    "stack of paper": "papers", "sheet of paper": "papers", "book": "book", "pen": "pen",
+    "whiteboard": "whiteboard", "picture frame": "picture", "clock": "clock",
+    "neon sign": "neon light", "lamp": "lamp", "fan": "fan",
+    "backpack": "backpack", "handbag": "bag", "plastic bag": "bag", "suitcase": "suitcase",
+    "hat": "hat", "jacket": "jacket", "shoe": "shoe", "wrist watch": "watch",
+    "cup": "cup", "bottle": "bottle", "plate": "plate", "bowl": "bowl", "food": "food",
+    "rubber duck": "rubber duck", "potted plant": "plant",
+    "door": "door", "window": "window", "curtain": "curtain",
+    "box": "box", "trash can": "bin", "refrigerator": "refrigerator", "oven": "oven",
+    "sink": "sink", "toilet": "toilet", "cat": "cat", "dog": "dog",
+}
