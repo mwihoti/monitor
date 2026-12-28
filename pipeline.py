@@ -105,11 +105,11 @@ class Pipeline:
         self.due[name] = now + every
         return True
 
-    def _close_segment(self) -> None:
-        if self.writer is not None:
-            self.writer.release()
-            self.writer = None
-            log.info("Closed %s", self.segment_path)
+    def _log_event(self, now: float, kind: str, text: str, **data) -> None:
+        self.events.write(json.dumps({"t": now, "kind": kind, **data}) + "\n")
+        self.events.flush()
+        self.event_id += 1
+        self.recent.append({"id": self.event_id, "t": now, "kind": kind, "text": text})
 
     def _log_event(self, kind: str, **data) -> None:
         rec = {"t": time.time(), "kind": kind, **data}
