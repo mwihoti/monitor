@@ -21,3 +21,7 @@ class FakeClip:
         vector[axis] = 1.0 if bad else -1.0
         return np.array([vector] * len(prompts))
 
+    def embed_image(self, image):
+        return (image[0, 0, :2].astype(float) - 100) / 100
+
+
