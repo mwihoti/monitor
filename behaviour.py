@@ -306,3 +306,10 @@ class Behaviour:
         self.hands = {k: seen for k, seen in self.hands.items() if t - seen <= 1.0}
         return sorted(self.hands, key=lambda k: (k == "moving hands", k))
 
+    def _wrist_path(self, side: int) -> float:
+        """How far a wrist travelled within WINDOW, not counting movement of the whole body."""
+        steps = [w[side] - n for _, n, w in self.track if n is not None and w[side] is not None]
+        if len(steps) < 4:
+            return 0.0
+        smooth = [(a + b) / 2 for a, b in zip(steps, steps[1:])]
+        return float(sum(np.linalg.norm(b - a) for a, b in zip(smooth, smooth[1:])))
