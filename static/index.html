@@ -155,3 +155,35 @@ function label(text,x,y,color,size,placed,W,H){
   y=Math.min(y,H-h);placed.push([x,y,w,h]);
   g.fillStyle='#04101acc';g.fillRect(x,y,w,h);g.fillStyle=color;g.fillRect(x,y,3,h);g.fillText(text,x+8,y+size+2);
 }
+function draw(){
+  const W=canvas.clientWidth,H=canvas.clientHeight,dpr=devicePixelRatio||1;
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(!state)return;
+  const [fw,fh]=state.size,k=Math.min(W/fw,H/fh),ox=(W-fw*k)/2,oy=(H-fh*k)/2,placed=[],live=new Set();
+  const glide=(id,box)=>{live.add(id);const old=shown.get(id);
+    const now=old&&!calm?old.map((v,i)=>v+(box[i]-v)*.35):box.slice();shown.set(id,now);
+    return [ox+now[0]*k,oy+now[1]*k,(now[2]-now[0])*k,(now[3]-now[1])*k]};
+  for(const p of state.people){
+    const color=p.verified?AMBER:GREY,[x,y,w,h]=glide('p'+p.id,p.box);
+    corners(x,y,w,h,color,p.verified);
+    if(p.verified){
+      g.strokeStyle=color;g.fillStyle=color;g.lineWidth=2;g.globalAlpha=.75;g.beginPath();
+      const at=i=>[ox+p.keypoints[i][0]*k,oy+p.keypoints[i][1]*k],ok=i=>p.keypoints[i][2]>=.4;
+      for(const [a,b] of BONES)if(ok(a)&&ok(b)){g.moveTo(...at(a));g.lineTo(...at(b))}
+      g.stroke();
+      for(let i=5;i<17;i++)if(ok(i)){const [a,b]=at(i);g.beginPath();g.arc(a,b,3.5,0,7);g.fill()}
+      g.globalAlpha=1;
+    }
+    label(p.verified?`Person ${p.id}: ${p.doing}`:'Unverified shape',x,y,color,p.verified?15:12,placed,W,H);
+  }
+  for(const o of state.objects){
+    const [x,y,w,h]=glide('o'+o.id,o.box);
+    corners(x,y,w,h,CYAN,false);label(o.label,x,y,CYAN,13,placed,W,H);
+  }
+  for(const id of shown.keys())if(!live.has(id))shown.delete(id);
+}
+setInterval(()=>{if(!document.hidden)draw()},50);
+</script>
+</body>
+</html>
