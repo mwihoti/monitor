@@ -19,6 +19,21 @@ clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays c
 for five minutes also turns grey until they move again. A shape whose face is inside a hat has to walk
 before it counts, because a chair with clothes on it can be nudged.
 
+## What it can tell
+
+| Panel line | Values | How |
+|---|---|---|
+| Body | standing, sitting, leaning on the table, lying, walking, shifting position | how far the shoulders travel, their height, the chair |
+| Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
+| Hands | moving hands, hand at face, hand(s) on head, arm(s) raised, reaching out, drinking | wrists compared with the head and shoulders |
+| Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
+
+The face line describes what the face shows, not what the person feels. It needs a view of the
+face: when it is turned more than about 60 degrees from the camera the panel says "turned away"
+instead of guessing. "Talking" means the jaw is seen moving; no sound is recorded.
+
+The thresholds are constants at the top of `behaviour.py` and `face.py`.
+
 ## What it saves
 
 - `room_<date>_<time>.mp4`: annotated H.264 video, five minutes per file. It goes to the
