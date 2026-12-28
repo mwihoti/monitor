@@ -53,3 +53,9 @@ class EmptyRoom:
     def reset(self) -> None:
         self.mean, self.variance, self.frames = None, None, 0
 
+    @staticmethod
+    def _small(frame: np.ndarray) -> np.ndarray:
+        height = round(frame.shape[0] * WIDTH / frame.shape[1])
+        small = cv2.resize(frame, (WIDTH, height), interpolation=cv2.INTER_AREA)
+        return cv2.GaussianBlur(small, (5, 5), 0).astype(np.float32)
+
