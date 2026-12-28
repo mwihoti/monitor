@@ -117,3 +117,11 @@ class EmptyRoom:
     def _shapes(self, apart: np.ndarray, changed: Optional[np.ndarray], size: tuple,
                 covered: np.ndarray, detail: np.ndarray, hidden: np.ndarray) -> List[Shape]:
         """Find the shapes, and mark in `covered` where they are."""
+        mask = apart > np.maximum(CHANGE, SPREADS * np.sqrt(self.variance))
+        mask = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
+        scale = size[1] / mask.shape[1]
+        found = []
+        for i in range(1, count):
+            x, y, w, h, area = stats[i]
