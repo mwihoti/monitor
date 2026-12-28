@@ -116,7 +116,9 @@ function render(s){
         const row=(name,value,cls)=>{const r=el('div','fact'+(cls?' '+cls:''));r.append(el('span','',name),el('b','',value));d.append(r)};
         row('Body',p.body||'not clear');
         row('Attention',p.attention||'not clear');
-        row('Hands',p.hands.join(', ')||'still',p.hands.length?'live':'');
+        const held=p.hands.filter(h=>h!=='moving hands');
+        row('Hands',held.join(', ')||'nothing special',held.length?'live':'');
+        row('Movement',p.motions.join('; ')||(p.hands.includes('moving hands')?'hands moving a little':'hands still'),p.motions.length?'live':'');
         row('Face',p.expression||(p.face_hidden?'turned away':'reading…'),p.expression&&p.expression!=='calm'?'live':'');
       }
       d.append(el('div','meta',`In view for ${ago(s.t-p.since)}`));
