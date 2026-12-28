@@ -98,16 +98,6 @@ class Pipeline:
         self.disk: dict = {}
         self.last_frame_t: Optional[float] = None
         self.events = open(cfg.out_dir / "events.jsonl", "a", encoding="utf-8")
-        self.last_kinds: frozenset = frozenset()
-        self.pose = posemod.PoseEstimator(cfg.pose_weights) if cfg.pose else None
-        self.acts = activities.ActivityTracker()
-        self.person_activity: dict = {}
-        self.alert_until = 0.0
-        self.status_path = cfg.out_dir / "status.json"
-        self.last_people = 0
-        self.last_status_t = -1e9
-        self.last_prune_t = -1e9
-        self.last_frame_t: Optional[float] = None
 
     def _open_segment(self, frame: np.ndarray, now: float) -> None:
         self._close_segment()
