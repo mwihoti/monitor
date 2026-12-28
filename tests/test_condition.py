@@ -91,3 +91,6 @@ class RestlessTests(unittest.TestCase):
         self.assertGreater(self.play(60, False).level, 0.1)
 
 
+class SentenceTests(unittest.TestCase):
+    def test_untidy(self):
+        text = c.sentence("a bit untidy", "in need of cleaning", c.left_out({"cup": 1, "bottle": 2, "oven": 1}))
