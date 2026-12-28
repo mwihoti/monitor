@@ -179,3 +179,10 @@ def reading(yaw=0.0, **measures):
     return face.Face((0, 0, 10, 10), yaw, 0.0, {**{k: 0.0 for k in face.MEASURES}, **measures})
 
 
+class ExpressionTests(unittest.TestCase):
+    def word(self, *readings):
+        e = face.Expression()
+        for i, r in enumerate(readings):
+            e.add(r, i * 0.5)
+        return e.word()
+
