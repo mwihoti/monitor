@@ -99,3 +99,5 @@ class SentenceTests(unittest.TestCase):
     def test_organized_does_not_list_things(self):
         self.assertEqual(c.sentence("organized", "clean", ["cup"]), "It looks organized and clean.")
 
+    def test_unclear(self):
+        self.assertIn("not clear", c.sentence("messy", None, []))
