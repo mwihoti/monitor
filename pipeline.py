@@ -283,6 +283,11 @@ class Pipeline:
             "events": list(self.recent), "recording": self.disk,
         }
 
+    def rate(self) -> float:
+        if len(self.speed) < 2 or self.speed[-1] == self.speed[0]:
+            return 0.0
+        return (len(self.speed) - 1) / (self.speed[-1] - self.speed[0])
+
         alert = "FALL DETECTED" if now < self.alert_until else None
         drawn = annotate.draw(frame, objects, room=scene.pretty(self.room or "unknown"),
                               room_conf=self.room_conf, fps=fps, alert=alert)
