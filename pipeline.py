@@ -489,6 +489,12 @@ class Pipeline:
             picture = frame.copy()
             touching = s.touch.current(now)
             words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
+            annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
+            name = self.photos.save(picture, now, s.number, s.said)
+            if name:
+                self._log_event(now, "photo", f"Photo of person {s.number}: {s.said}",
+                                person=s.number, activity=s.said, file=name)
+
     # --- what we know ----------------------------------------------------------------------
 
     def _confirmed(self, now: float) -> List[memory.Subject]:
