@@ -23,3 +23,9 @@ WINDOW = 11                 # detail is compared in squares this wide (in the sm
 DETAIL = 5.0                # brightness variation that counts as detail
 SAME = 0.6                  # detail that matches the empty room this well is not covered
 COVERED = 0.5               # share of the detail in a shape that has to be hidden
+MIN_DETAIL = 0.1            # and share of the shape that needs detail to judge by
+MOVING = 0.03               # share of a shape that has to change to be alive
+CLOSE = 0.25                # a shape this large is a body in front of the camera, not an arm
+TIP_SHARE = 0.04            # the hand is the outermost part of an arm: this share of it
+
+
