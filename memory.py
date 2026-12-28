@@ -120,7 +120,9 @@ class MotionMap:
         self.level = 1.0        # share of the picture that changed, without its restless parts
         self.restless: Optional[np.ndarray] = None      # how often each part changes by itself
 
-    def update(self, frame: np.ndarray) -> float:
+    def update(self, frame: np.ndarray, empty: bool = False) -> float:
+        """Compare with the previous frame. While the room is `empty`, learn which parts change
+        all the time, such as a television, so they don't count as activity."""
         small = cv2.resize(frame, None, fx=1 / self.SCALE, fy=1 / self.SCALE,
                            interpolation=cv2.INTER_AREA)
         grey = cv2.GaussianBlur(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), (5, 5), 0)
