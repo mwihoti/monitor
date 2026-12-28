@@ -85,9 +85,8 @@ class Pipeline:
         if cfg.room_model and cfg.room_model.lower() != "none":
             try:
                 self.rooms = scene.RoomClassifier(cfg.room_model)
-                self.reader = actions.ActionReader(self.rooms)
             except Exception as exc:  # no network or model cache: fall back to object cues
-                log.warning("Room model unavailable (%s); no activity details", exc)
+                log.warning("Room model unavailable (%s); using object cues only", exc)
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
                          if cfg.record else None)
         self.upright = orientation.UprightCheck(
