@@ -38,6 +38,8 @@ own left and right, which the body model can mix up when it sees someone from th
 The room line gives the kind of room, the light, and what the room is equipped for, from the
 objects seen in the last ten minutes.
 
+"Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
+whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
 The face line describes what the face shows, not what the person feels. It needs a view of the
 face: when it is turned more than about 60 degrees from the camera the panel says "turned away"
 instead of guessing. "Talking" means the jaw is seen moving; no sound is recorded.
