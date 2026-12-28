@@ -175,3 +175,8 @@ class WorkTests(unittest.TestCase):
 class HiddenTests(unittest.TestCase):
     def test_hand_of_a_hidden_person_is_described(self):
         who = Behaviour()
+        for i in range(12):
+            state = who.update_hidden(np.array([300.0 + 30 * i, 400.0]), (0, 300, 700, 600), True, i / 4)
+        self.assertTrue(state.motions[0].startswith("hand moving in a"))
+        self.assertIn("to the right", state.motions[0])
+
