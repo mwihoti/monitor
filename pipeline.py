@@ -89,9 +89,14 @@ class Pipeline:
         self.next_number = 1
         self.room: Optional[str] = None
         self.room_conf: Optional[float] = None
-        self.last_scene_t = -1e9
-        self.writer: Optional[cv2.VideoWriter] = None
-        self.segment_started = 0.0
+        self.alert_until = 0.0
+        self.due: Dict[str, float] = {}
+        self.last_motion_t = -1e9
+        self.recent: deque = deque(maxlen=60)
+        self.event_id = 0
+        self.speed: deque = deque(maxlen=20)
+        self.disk: dict = {}
+        self.last_frame_t: Optional[float] = None
         self.events = open(cfg.out_dir / "events.jsonl", "a", encoding="utf-8")
         self.last_kinds: frozenset = frozenset()
         self.pose = posemod.PoseEstimator(cfg.pose_weights) if cfg.pose else None
