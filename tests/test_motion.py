@@ -158,3 +158,11 @@ class RoomTests(unittest.TestCase):
         self.assertNotEqual(doing.name(State("standing", near=["tap"]), [], None), "busy at the sink")
 
 
+class SceneryTests(unittest.TestCase):
+    def test_new_room_forgets_the_old_one(self):
+        view, frame = scenery.RoomView(), np.full((80, 80, 3), 120, np.uint8)
+        for t in (0.0, 15.0):
+            view.update({"whiteboard": 1, "chair": 1}, frame, t)
+        view.forget({"chair": 1})
+        self.assertEqual(view.text("kitchen"), "A well lit kitchen")
+
