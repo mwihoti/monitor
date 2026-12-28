@@ -98,3 +98,5 @@ class RoomCondition:
         return word(scores[0], ORDER_WORDS), word(scores[1], CLEAN_WORDS)
 
 
+def sentence(order: Optional[str], clean: Optional[str], things: List[str]) -> str:
+    """For example 'It looks a bit untidy and in need of cleaning. Left out: bottle ×2, bag.'"""
