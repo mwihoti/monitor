@@ -28,3 +28,13 @@ BUSY_AT = [({"stove", "pot", "pan"}, "busy at the stove"), ({"sink", "tap", "dis
            ({"microwave", "oven"}, "using the oven or microwave"), ({"refrigerator"}, "busy at the fridge"),
            ({"whiteboard"}, "busy at the whiteboard"), ({"washing machine"}, "busy at the washing machine")]
 
+BY_ATTENTION = {
+    "resting head": RESTING, "looking at a phone": PHONE, "looking down at papers": READING,
+    "looking at something in hand": HOLDING,
+}
+AT_REST = {
+    "looking at the camera": "facing the camera", "facing away": "turned away from the camera",
+    "looking down": "looking down", "head down": "with the head down",
+}
+
+
