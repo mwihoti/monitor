@@ -180,3 +180,7 @@ class HiddenTests(unittest.TestCase):
         self.assertTrue(state.motions[0].startswith("hand moving in a"))
         self.assertIn("to the right", state.motions[0])
 
+    def test_tap_is_remembered(self):
+        m = memory.ObjectMemory()
+        for i in range(4):
+            m.update([SimpleNamespace(label="tap", box=TAP.box, conf=0.8)], float(i))
