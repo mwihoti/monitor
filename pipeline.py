@@ -403,7 +403,9 @@ class Pipeline:
             "room_confidence": self.room_conf, "motion": round(self.motion.level, 4),
             "fps": round(self.rate(), 1), "alert": "Possible fall" if now < self.alert_until else None,
             "scenery": self.view.text(room),
+            "order": self.judged[0], "cleanliness": self.judged[1],
             "summary": actions.summary([self._describe(s, now) for s in confirmed],
+                                       len(unverified), self.counts(), self.view.text(room),
                                        len(unverified), self.counts(), self.view.text(room)),
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
