@@ -39,3 +39,16 @@ def light(frame: np.ndarray) -> str:
         else "well lit"
 
 
+def article(room: str) -> str:
+    return f"{'an' if room[0] in 'aeiou' else 'a'} {room}"
+
+
+class RoomView:
+    """Remembers what was seen in the room lately, so the description doesn't jump around when
+    somebody stands in front of things."""
+
+    def __init__(self):
+        self.seen: Dict[str, float] = {}        # object -> when last seen
+        self.times: Counter = Counter()
+        self.lighting: Optional[str] = None
+
