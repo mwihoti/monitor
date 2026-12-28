@@ -156,3 +156,8 @@ class WorkTests(unittest.TestCase):
 
     def test_work_goes_on_through_short_pauses(self):
         d = doing.Doing()
+        for i in range(120):
+            busy = SINK_WORK if i % 16 < 6 else None
+            d.update(busy or "standing, looking around", i / 4, busy)
+        self.assertEqual(d.name, SINK_WORK)
+
