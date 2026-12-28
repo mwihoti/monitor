@@ -275,13 +275,17 @@ class Pipeline:
         return x2 - x1 >= 0.9 * (y2 - y1) and torso >= 0.5 and (not self.turn or self.upright.settled)
 
     def _see_room(self, frame: np.ndarray, now: float) -> None:
-        hint = scene.room_from_objects(self.counts())
+        self.view.update(self.counts(), frame, now)
+        hint = scene.room_from_objects(self.view.lasting() | set(self.counts()))
         if self.rooms is not None:
-            room, conf = self.rooms.update(frame)
-            room = scene.accept_room(room, conf, self.cfg.room_min_confidence)
+            room, conf = self.rooms.update(frame, hint)
+            room = scene.accept_room(room, conf, scene.KEEP_CONFIDENCE if room == self.room
+                                     else self.cfg.room_min_confidence)
         else:
             room, conf = hint, None
         if room != self.room:
+            if room and self.room:      # the camera was moved: forget what the last room held
+                self.view.forget(self.counts())
             name = scene.pretty(room) if room else "unknown"
             self._log_event(now, "room", f"Room identified: {name}" if room else "Room not recognised",
                             room=room, confidence=None if conf is None else round(conf, 3), hint=hint)
