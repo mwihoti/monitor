@@ -139,3 +139,11 @@ setInterval(()=>{$('clock').textContent=time(Date.now()/1000);
 /* Overlay: boxes glide towards their newest position, because analysis is slower than video. */
 const canvas=$('hud'),g=canvas.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function corners(x,y,w,h,color,strong){
+  const c=Math.min(24,w/4,h/4);
+  g.strokeStyle=color;g.globalAlpha=.3;g.lineWidth=1;g.strokeRect(x,y,w,h);
+  g.globalAlpha=1;g.lineWidth=strong?3:2;g.beginPath();
+  for(const [px,py,dx,dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){
+    g.moveTo(px+dx*c,py);g.lineTo(px,py);g.lineTo(px,py+dy*c)}
+  g.stroke();
+}
