@@ -12,3 +12,5 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+CHECK_SECONDS = 120.0       # start a new check this often
+CHECKS = 3                  # checks averaged
