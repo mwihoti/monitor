@@ -71,3 +71,19 @@ def free_gb(folder: pathlib.Path) -> float:
     return shutil.disk_usage(folder).free / GB
 
 
+def make_room(folder: pathlib.Path, max_gb: float, min_free_gb: float) -> List[pathlib.Path]:
+    """Delete the oldest recordings until under `max_gb` with `min_free_gb` free.
+    Only files named like our own recordings are ever touched. Returns the removed paths."""
+    segments = sorted(folder.glob(SEGMENT_GLOB))
+    sizes = {p: p.stat().st_size for p in segments}
+    total, free = sum(sizes.values()), shutil.disk_usage(folder).free
+    removed = []
+    for path in segments:
+        if total <= max_gb * GB and free >= min_free_gb * GB:
+            break
+        path.unlink()
+        total, free = total - sizes[path], free + sizes[path]
+        removed.append(path)
+    if removed:
+        log.info("Storage: removed %d oldest recording(s) from %s", len(removed), folder)
+    return removed
