@@ -42,3 +42,12 @@ def describe(name: str) -> Optional[dict]:
             "person": int(person), "activity": words.replace("-", " ")}
 
 
+class ActivityPhotos:
+    def __init__(self, store: storage.Storage):
+        self.store = store
+        self.recent: deque = deque(maxlen=SHOWN)    # paths, oldest first
+        try:
+            self.recent.extend(sorted(self._folder().glob(GLOB))[-SHOWN:])
+        except OSError as exc:
+            log.warning("Earlier photos can't be read (%s)", exc)
+
