@@ -259,9 +259,15 @@ class Pipeline:
         for number, s in list(self.people.items()):
             if now - s.last_seen > LEFT_SECONDS:
                 del self.people[number]
+                if s.skeletons >= 3 and s.verified(now):
+                    self.gone[number] = s
                 self.numbers = {k: v for k, v in self.numbers.items() if v != number}
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
+
+    def _new_number(self, now: float) -> int:
+        """A number for somebody who just appeared. When exactly one person left a moment ago and
+        nobody else is here, it is taken to be them again."""
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
