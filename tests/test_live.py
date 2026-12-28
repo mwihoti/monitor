@@ -72,3 +72,16 @@ class MotionTests(unittest.TestCase):
         self.assertFalse(s.verified(10 + memory.STILL_SECONDS + 1))
 
 
+    def test_a_hat_on_a_chair_has_to_walk_to_count(self):
+        # Positions measured on the real camera.
+        kps = np.zeros((17, 3))
+        kps[0] = (315, 251, 0.97)
+        self.assertTrue(memory.face_is_hat(kps, [(247, 166, 420, 326)]))
+        kps[0] = (315, 330, 0.97)       # a face below its hat
+        self.assertFalse(memory.face_is_hat(kps, [(247, 166, 420, 326)]))
+        s = memory.Subject(1, BOX, 0, 0, last_moved=10, hat_votes=5)
+        self.assertFalse(s.verified(11))
+        s.last_walked = 10
+        self.assertTrue(s.verified(11))
+
+
