@@ -55,3 +55,6 @@ class ConditionTests(unittest.TestCase):
 
     def test_nothing_known_before_the_first_check(self):
         room = c.RoomCondition(FakeClip())
+        self.assertEqual(room.words(), (None, None))
+        self.assertFalse(room.step())
+
