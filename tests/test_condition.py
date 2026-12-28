@@ -82,3 +82,5 @@ class RestlessTests(unittest.TestCase):
 
     def test_screen_is_learned_and_a_person_still_counts(self):
         motion = self.play(60, True)
+        self.assertLess(motion.level, 0.002)
+        frame = np.full((360, 640, 3), 90, np.uint8)
