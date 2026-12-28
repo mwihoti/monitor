@@ -144,3 +144,14 @@ class DashboardTests(unittest.TestCase):
         cls.board = dashboard.Dashboard(Camera(), 0)
         cls.port = cls.board.server.server_address[1]
 
+    @classmethod
+    def tearDownClass(cls):
+        cls.board.server.shutdown()
+        cls.board.server.server_close()
+
+    def get(self, path, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        self.addCleanup(c.close)
+        c.request("GET", path, headers=headers)
+        return c.getresponse()
+
