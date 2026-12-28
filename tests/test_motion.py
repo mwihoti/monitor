@@ -106,3 +106,13 @@ class SwappedHandsTests(unittest.TestCase):
             both.add(i / 4, *pair, (True, True))
         return both
 
+    def test_mixed_up_hands_are_not_a_movement(self):
+        self.assertEqual(self.follow(lambda i: i % 3 == 0 and i > 0).words(), [])
+
+    def test_still_hand_with_jumping_keypoint(self):
+        both = m.Hands()
+        for i in range(12):
+            both.add(i / 4, np.array([float(i % 2), 0.0]), None, (False, False))
+        self.assertEqual(both.words(), [])
+
+
