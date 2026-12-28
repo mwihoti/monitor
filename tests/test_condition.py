@@ -46,3 +46,6 @@ class ConditionTests(unittest.TestCase):
     def test_organized_and_clean(self):
         self.assertEqual(judge(picture(-1, -1)).words(), ("organized", "clean"))
 
+    def test_unsure_about_cleanliness(self):
+        self.assertEqual(judge(picture(-1, 0)).words(), ("organized", None))
+
