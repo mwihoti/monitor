@@ -136,7 +136,8 @@ class MotionMap:
                 self.restless += (spread - self.restless) / RESTLESS_FRAMES
             calm = self.restless < RESTLESS
             # When nearly everything is restless, ignoring it would mean seeing nothing.
-            self.level = float(self.changed.mean())
+            self.level = float((self.changed & calm).mean() if calm.mean() > 0.3
+                               else self.changed.mean())
         self.previous = grey
         return self.level
 
