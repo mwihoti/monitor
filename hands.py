@@ -38,3 +38,10 @@ WRIST, THUMB_TIP, INDEX_BASE, INDEX_TIP, MIDDLE_BASE, RING_BASE = 0, 4, 5, 8, 9,
 FINGERS = ((5, 6, 8), (9, 10, 12), (13, 14, 16), (17, 18, 20))      # base, middle joint, tip
 
 
+@dataclass
+class Hand:
+    points: np.ndarray      # (21, 2) in the full picture
+    sign: Optional[str]
+    confidence: float
+
+
