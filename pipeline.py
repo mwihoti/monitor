@@ -111,10 +111,7 @@ class Pipeline:
         self.event_id += 1
         self.recent.append({"id": self.event_id, "t": now, "kind": kind, "text": text})
 
-    def _log_event(self, kind: str, **data) -> None:
-        rec = {"t": time.time(), "kind": kind, **data}
-        self.events.write(json.dumps(rec) + "\n")
-        self.events.flush()
+    # --- one frame -------------------------------------------------------------------------
 
     def process(self, frame: np.ndarray, now: float, fps: Optional[float] = None) -> np.ndarray:
         dets = self.detector.detect(frame)
