@@ -20,3 +20,19 @@ STROKE = 0.4                # a zigzag has at least three strokes this long
 STOPPED_REACH = 0.15        # the hand has stopped when its last few positions are this close
 SMALL, WIDE = 1.0, 2.0      # reach in body sizes
 SLOW, FAST = 1.0, 3.0       # body sizes per second
+SHARP = 60.0                # a corner that turns the hand by more than this many degrees
+NARROW = 0.35               # a path this thin compared with its length goes back and forth
+CORNER = 130.0              # circles have no corners sharper than this
+FULL_TURN = 270.0           # total turning in one direction that makes a circle
+
+STRAIGHT, ZIGZAG, CIRCLE, CURVE = "straight", "zigzag", "circle", "curve"
+SIDEWAYS, UP_DOWN, BACK, LOOSE = "side to side", "up and down", "there and back", "in several directions"
+
+
+@dataclass(frozen=True)
+class Movement:
+    shape: str
+    direction: str          # where a straight line, curve or zigzag ends up
+    reach: float            # size of the area covered, in body sizes
+    speed: float            # body sizes per second
+
