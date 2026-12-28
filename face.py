@@ -14,3 +14,8 @@ from typing import Dict, Optional, Tuple
 import cv2
 import numpy as np
 
+MODELS = pathlib.Path(__file__).with_name("models") / "face"
+
+MIN_FACE_SCORE = 0.35       # below this there is no usable face in the crop
+MIN_PRESENCE = 0.5          # the point network's own check that it is looking at a face
+FACE_MARGIN = 1.5           # the point network wants this much room around the face
