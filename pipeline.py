@@ -341,5 +341,6 @@ class Pipeline:
                 if max_seconds is not None and now - start >= max_seconds:
                     break
         finally:
-            self._close_segment()
+            if self.recorder:
+                self.recorder.close()
             self.events.close()
