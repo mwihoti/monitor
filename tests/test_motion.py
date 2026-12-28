@@ -56,3 +56,10 @@ class ShapeTests(unittest.TestCase):
     def test_up_and_down(self):
         self.assertEqual(move((0, 0), (0, 1.2), (0, 0), (0, 1.2)).shape, m.UP_DOWN)
 
+    def test_there_and_back(self):
+        self.assertEqual(move((0, 0), (1.4, 0), (0.1, 0)).shape, m.BACK)
+
+    def test_circle_both_ways(self):
+        self.assertEqual(move(*round_path(360)).shape, m.CIRCLE)
+        self.assertEqual(move(*round_path(-360)).shape, m.CIRCLE)
+
