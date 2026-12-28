@@ -24,3 +24,5 @@ MAX_YAW = 60.0              # turned further away than this, the mouth can't be 
 NOSE, CHIN, FOREHEAD, CHEEK_A, CHEEK_B = 1, 152, 10, 234, 454
 EYE_A, EYE_B = 33, 263      # outer eye corners
 
+# Which of the 478 points the expression network takes, from MediaPipe's
+# face_blendshapes_graph.cc.
