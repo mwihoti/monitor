@@ -66,3 +66,13 @@ def anchors() -> np.ndarray:
     return np.array(out, np.float32)
 
 
+def head_angles(points: np.ndarray) -> Tuple[float, float]:
+    """(yaw, pitch) in degrees from the 3D face points. Depth is negative towards the camera."""
+    across = points[CHEEK_B] - points[CHEEK_A]
+    down = points[CHIN] - points[FOREHEAD]
+    # Points out of the front of the face, towards what the person is facing.
+    x, y, z = np.cross(down, across)
+    length = math.sqrt(x * x + y * y + z * z) or 1.0
+    return math.degrees(math.atan2(x, -z)), math.degrees(math.asin(y / length))
+
+
