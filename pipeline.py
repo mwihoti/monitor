@@ -317,7 +317,7 @@ class Pipeline:
             "t": now, "size": size, "online": True, "room": room,
             "room_confidence": self.room_conf, "motion": round(self.motion.level, 4),
             "fps": round(self.rate(), 1), "alert": "Possible fall" if now < self.alert_until else None,
-            "summary": actions.summary([(s.number, doing[s.number], s.near) for s in confirmed],
+            "summary": actions.summary([(s.number, doing[s.number], s.face_word()) for s in confirmed],
                                        len(unverified), self.counts(), room),
             "people": [{
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
