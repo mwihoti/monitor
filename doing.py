@@ -98,6 +98,12 @@ class Doing:
     def _busy(self, t: float) -> Optional[str]:
         """The work seen most, when there was enough of it and it isn't over."""
         done = [(at, w) for at, w in self.work if w]
+        if len(done) < max(WORK_SHARE * len(self.work), 4) or t - done[-1][0] > WORK_PAUSE:
+            return None
+        names = [w for _, w in done]
+        most = max(set(names), key=names.count)
+        # Keep the current name unless the other one is clearly ahead.
+        return self.name if names.count(self.name) >= 0.6 * names.count(most) else most
 
     def text(self, t: float) -> str:
         """The activity with how long it has lasted, once that is worth mentioning."""
