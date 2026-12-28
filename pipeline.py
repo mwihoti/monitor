@@ -147,7 +147,7 @@ class Pipeline:
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
         return True
 
-    def process(self, frame: np.ndarray, now: float, fps: Optional[float] = None) -> np.ndarray:
+    def _see_objects(self, frame: np.ndarray, now: float) -> None:
         dets = self.detector.detect(frame)
         people = self.pose.track(frame) if self.pose else []
         # With pose on, people come from the pose model (they carry keypoints and IDs),
