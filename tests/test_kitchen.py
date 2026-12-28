@@ -136,3 +136,8 @@ class TouchTests(unittest.TestCase):
         t = touch.Touch()
         for i in range(6):
             t.update([(np.array([350.0, 410.0]), True)], [CUP, DESK], 10, i / 4, "kitchen")
+        self.assertEqual(t.current(1.5), ["cup"])
+        self.assertEqual(t.current(9.0), [])
+
+    def test_still_hand_does_not_touch(self):
+        t = touch.Touch()
