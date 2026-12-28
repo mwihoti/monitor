@@ -33,3 +33,10 @@ class ObjectMemoryTests(unittest.TestCase):
         events = [m.update([Detection("cup", 0.6, BOX)] if t % 2 else [], t) for t in range(40)]
         self.assertEqual(sum(len(a) + len(b) for a, b in events), 1)
 
+    def test_reported_gone_after_a_while(self):
+        m = memory.ObjectMemory()
+        for t in range(3):
+            m.update([Detection("cup", 0.6, BOX)], t)
+        self.assertEqual(m.update([], 10)[1], [])
+        self.assertEqual(m.update([], 40)[1], ["cup"])
+
