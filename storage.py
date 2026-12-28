@@ -57,3 +57,17 @@ class Storage:
         return self.local_dir, "laptop"
 
 
+def _mount_point(device: pathlib.Path) -> Optional[pathlib.Path]:
+    real = os.path.realpath(device)
+    with open("/proc/self/mounts", encoding="utf-8") as f:
+        for line in f:
+            source, target = line.split()[:2]
+            if source == real:
+                return pathlib.Path(target.replace("\\040", " "))
+    return None
+
+
+def free_gb(folder: pathlib.Path) -> float:
+    return shutil.disk_usage(folder).free / GB
+
+
