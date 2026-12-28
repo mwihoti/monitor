@@ -200,24 +200,29 @@ class Behaviour:
         if size:
             self.sizes.append(size)
         size = max(float(np.median(self.sizes)), 1.0) if self.sizes else 0.3 * (box[3] - box[1])
-        self.track.append((t, body.neck, body.wrists))
+        self.track.append((t, body.neck))
         while t - self.track[0][0] > WINDOW:
             self.track.popleft()
 
         moving = self._moving(size)
         self.moving.update(moving, t)
         state = State(moving=self.moving.value)
+        state.heading = self._heading(size) if state.moving == "walking" else None
         state.posture = self.posture.update(self._posture(body, box, objects, size, posture), t)
         state.posture = state.posture or activities.UNKNOWN
         state.attention = self.attention.update(self._attention(body, objects, size, moving, t), t)
+        self._follow_hands(body, size, t, changing)
         state.hands = self._hands(body, objects, size, t)
+        state.motions = self._motions(t)
+        state.near = sorted({o.label for o in objects for w in body.wrists
+                             if w is not None and near(w, o.box, 0.25 * size)})
         self.state = state
         return state
 
     # --- moving ----------------------------------------------------------------------------
 
     def _moving(self, size: float) -> Optional[str]:
-        necks = [n for _, n, _ in self.track if n is not None]
+        necks = [n for _, n in self.track if n is not None]
         if len(necks) < 3:
             return None
         # Averaging both ends keeps one misplaced keypoint from looking like a step.
