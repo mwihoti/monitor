@@ -324,7 +324,8 @@ class Pipeline:
 
     def _log_activities(self, now: float) -> None:
         for s in self._confirmed(now):
-            main = behaviour.State(s.state.posture, s.state.moving, s.state.attention).text()
+            s.update_activity(now)
+            main = s.activity.name
             if main != s.said and self._is_due(f"say{s.number}", now, 2.0):
                 s.said = main
                 self._log_event(now, "activity", f"Person {s.number}: {main}", person=s.number,
