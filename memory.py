@@ -129,6 +129,14 @@ class MotionMap:
         self.previous = grey
         return self.level
 
+    def near(self, point: np.ndarray, radius: float) -> float:
+        """Share of the square around `point` that changed."""
+        if self.changed is None:
+            return 0.0
+        x, y, r = (float(v) / self.SCALE for v in (*point, radius))
+        part = self.changed[max(int(y - r), 0):int(y + r) + 1, max(int(x - r), 0):int(x + r) + 1]
+        return float(part.mean()) if part.size else 0.0
+
     def inside(self, box: tuple, others: List[tuple]) -> float:
         """Share of `box` that changed, ignoring parts covered by the `others` boxes."""
         if self.changed is None:
