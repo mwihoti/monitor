@@ -39,6 +39,8 @@ LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => lea
 HOLD_ANGLE = 50.0           # a hand this close to the line of sight => looking at what it holds
 RAISED_GAP = 1.25           # a high hand this many head sizes from the head => raised, not on the head
 SPREAD = 2.6                # wrists this many body sizes apart => arms spread wide
+MOTION_HOLD = 1.2           # show the description of a hand movement at least this long
+HAND_AREA = 0.4             # look for changes this many body sizes around a wrist
 ARM_STRAIGHT = 150.0        # elbow angle of a stretched-out arm
 
 SCREENS = {"screen", "tv", "laptop", "tablet"}
@@ -52,6 +54,16 @@ class State:
     moving: Optional[str] = None        # walking, shifting position
     attention: Optional[str] = None     # focused on the screen, looking down at papers, ...
     hands: List[str] = field(default_factory=list)
+    heading: Optional[str] = None       # to the left, to the right (while walking)
+    motions: List[str] = field(default_factory=list)    # how each hand moves
+    near: List[str] = field(default_factory=list)       # objects next to a hand
+
+    def body(self) -> str:
+        """Posture and movement, e.g. 'walking to the left'."""
+        if self.moving == "walking":
+            return " ".join(filter(None, ["walking", self.heading]))
+        posture = self.posture if self.posture != activities.UNKNOWN else None
+        return ", ".join(filter(None, [posture, self.moving]))
 
     def text(self) -> str:
         """One line for the screen, e.g. 'sitting, focused on the screen, moving hands'."""
