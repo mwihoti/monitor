@@ -525,6 +525,7 @@ class Pipeline:
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
                 "attention": s.state.attention, "hands": s.hand_words(now),
+                "touching": s.touch.current(now), "hidden": s.hidden,
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
@@ -532,12 +533,14 @@ class Pipeline:
             } for s in confirmed + unverified],
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
                          "conf": round(o.conf, 2)} for o in self.objects.visible()],
+            "photos": self.photos.newest() if self.photos else [],
             "events": list(self.recent), "recording": self.disk,
         }
 
     @staticmethod
     def _describe(s: memory.Subject, now: float) -> actions.Person:
-        details = ", ".join(filter(None, [s.state.body(), s.state.attention]))
+        details = ", ".join(filter(None, ["partly hidden" if s.hidden else None, s.state.body(),
+                                          s.state.attention]))
         return actions.Person(s.number, s.activity.text(now), details, s.hand_words(now),
                               s.state.motions, s.face_word())
 
