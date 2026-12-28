@@ -76,7 +76,17 @@ class Pipeline:
                 self.rooms = scene.RoomClassifier(cfg.room_model)
                 self.reader = actions.ActionReader(self.rooms)
             except Exception as exc:  # no network or model cache: fall back to object cues
-                log.warning("Room model unavailable (%s); using object cues only", exc)
+                log.warning("Room model unavailable (%s); no activity details", exc)
+        self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
+                         if cfg.record else None)
+        self.upright = orientation.UprightCheck(
+            lambda image: sum(d.conf for d in self.detector.detect(image)))
+        self.motion = memory.MotionMap()
+        self.objects = memory.ObjectMemory()
+        self.acts = activities.ActivityTracker()
+        self.people: Dict[int, memory.Subject] = {}     # by our own number
+        self.numbers: Dict[int, int] = {}               # tracker ID -> our number
+        self.next_number = 1
         self.room: Optional[str] = None
         self.room_conf: Optional[float] = None
         self.last_scene_t = -1e9
