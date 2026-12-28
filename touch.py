@@ -32,3 +32,13 @@ def hand_at(wrist: Optional[np.ndarray], elbow: Optional[np.ndarray]) -> Optiona
     return wrist if elbow is None else wrist + REACH * (wrist - elbow)
 
 
+def distance(point: np.ndarray, box: tuple) -> float:
+    dx = max(box[0] - point[0], 0, point[0] - box[2])
+    dy = max(box[1] - point[1], 0, point[1] - box[3])
+    return float(np.hypot(dx, dy))
+
+
+def under(point: np.ndarray, objects: list, reach: float) -> List[str]:
+    """Names of up to two things at a point, small ones first."""
+    near = [o for o in objects if o.label not in NOT_TOUCHED and distance(point, o.box) <= reach]
+    small = [o for o in near if o.label not in LARGE] or near
