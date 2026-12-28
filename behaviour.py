@@ -73,3 +73,13 @@ class Steady:
         self._next = None
         self._since = 0.0
 
+    def update(self, value, t: float):
+        if value == self.value:
+            self._next = None
+        elif self._next is None or value != self._next[0]:
+            self._next, self._since = (value,), t
+        elif t - self._since >= self.seconds:
+            self.value, self._next = value, None
+        return self.value
+
+
