@@ -154,6 +154,10 @@ class MotionMap:
         self.previous = grey
         return self.level
 
+    def active(self) -> Optional[np.ndarray]:
+        """Where the picture changed, without the parts that change by themselves."""
+        return None if self.changed is None else self.changed & (self.restless < RESTLESS)
+
     def near(self, point: np.ndarray, radius: float) -> float:
         """Share of the square around `point` that changed."""
         if self.changed is None:
@@ -191,6 +195,7 @@ class Subject:
     hits: int = 0
     last_moved: Optional[float] = None
     last_walked: Optional[float] = None
+    skeletons: int = 0      # frames in which the body itself was recognised
     hat_votes: int = 0      # recent frames where the "face" was really a hat
     behaviour: Behaviour = field(default_factory=Behaviour)
     expression: Expression = field(default_factory=Expression)
