@@ -73,3 +73,11 @@ class EmptyRoom:
         small = self._small(frame)
         if self.mean is None or self.mean.shape != small.shape:
             self.mean, self.frames = small.copy(), 0
+            self.variance = np.full(small.shape[:2], 20.0, np.float32)
+            self.waiting = np.zeros(small.shape[:2], np.float32)
+        detail, hidden = self._hidden(small)
+        small = small * self._light(small, detail & ~hidden)
+        apart = np.abs(small - self.mean).max(axis=2)
+        covered = np.zeros(apart.shape, bool)
+        shapes = self._shapes(apart, changed, frame.shape, covered, detail, hidden) if self.ready() else []
+        self.waiting = np.where(covered, self.waiting + 1, 0)
