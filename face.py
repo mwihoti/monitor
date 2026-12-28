@@ -165,3 +165,7 @@ def apply(matrix: np.ndarray, point) -> np.ndarray:
 
 # On a dim or bowed face, single smile readings jump between 0 and 0.5 while smiling but stay
 # below 0.05 otherwise, so the average over a few seconds is compared with a low limit.
+SMILE = 0.12
+SMILE_ENDS = 0.05           # once smiling, the average has to drop below this to end it
+MIN_READINGS = 3
+LAUGH_JAW = 0.25            # smiling with the mouth open at least this much => laughing
