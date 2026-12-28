@@ -78,7 +78,10 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `pose.py` finds people and 17 body keypoints with YOLO11n-pose, and tracks them with ByteTrack.
 - `memory.py` turns flickering detections into a steady list, and measures movement.
 - `activities.py` labels posture (standing, sitting, lying) from keypoints and detects falls.
-- `actions.py` reads each person's activity with CLIP and writes the sentences.
+- `behaviour.py` works out movement, attention and gestures from how the body moves over the
+  last few seconds.
+- `face.py` reads the face with three small MediaPipe networks run by OpenVINO.
+- `actions.py` writes the sentences.
 - `scene.py` labels the room with CLIP; below 50% confidence the room is unknown.
 - `pipeline.py` ties it together. When nothing moves, the models run much less often.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
