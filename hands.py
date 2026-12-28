@@ -126,3 +126,12 @@ class HandReader:
             confidence = MIN_SIGN if sign else confidence
         return Hand(points, sign if confidence >= MIN_SIGN else None, confidence)
 
+    def _look(self, frame, centre, width, angle, light) -> "Look":
+        crop, back = cut(frame, centre, width, angle, 224)
+        out = self.pointer(crop[None] ** light)
+        flat = out["Identity"].reshape(21, 3)
+        return Look(presence=float(out["Identity_1"].ravel()[0]),
+                    points=flat[:, :2] @ back[:, :2].T + back[:, 2], depth=flat[:, 2] * width / 224,
+                    world=turn(out["Identity_3"].reshape(21, 3), angle),
+                    right=out["Identity_2"].reshape(1, 1))
+
