@@ -30,3 +30,16 @@ class Recorder:
         if not shutil.which("ffmpeg"):
             raise RuntimeError("ffmpeg is needed for recording (use --no-record to run without it)")
 
+    def write(self, frame: np.ndarray, now: float) -> None:
+        size = (frame.shape[1], frame.shape[0])
+        if self.proc is None and now < self.retry_at:
+            return
+        try:
+            if self.proc is None or size != self.size or now - self.started >= self.segment_seconds:
+                self._open(size, now)
+            self.proc.stdin.write(frame.tobytes())
+        except OSError as exc:       # drive unplugged, disk full, or ffmpeg stopped
+            log.warning("Recording interrupted (%s); starting a new file", exc)
+            self.close()
+            self.retry_at = now + 5.0
+
