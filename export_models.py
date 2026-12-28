@@ -22,6 +22,21 @@ FACE_PARTS = ("face_detector.tflite", "face_landmarks_detector.tflite", "face_bl
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
+def fetch_face_models() -> None:
+    """Download the face networks (4 MB). OpenVINO reads them as they are."""
+    target = MODELS / "face"
+    target.mkdir(parents=True, exist_ok=True)
+    if all((target / part).exists() for part in FACE_PARTS):
+        return
+    bundle = target / "bundle.zip"
+    urllib.request.urlretrieve(FACE_URL, bundle)
+    with zipfile.ZipFile(bundle) as z:
+        for part in FACE_PARTS:
+            (target / part).write_bytes(z.read(part))
+    bundle.unlink()
+    print("Ready:", target)
+
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
