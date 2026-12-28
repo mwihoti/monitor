@@ -135,3 +135,12 @@ class HandReader:
                     world=turn(out["Identity_3"].reshape(21, 3), angle),
                     right=out["Identity_2"].reshape(1, 1))
 
+    def _sign(self, points, world, right) -> Tuple[Optional[str], float]:
+        inputs = {"hand": normalised(points), "world_hand": normalised(world)}
+        inputs = {k: v[None].astype(np.float32) for k, v in inputs.items()}
+        embedding = self.embedder({**inputs, "handedness": right.astype(np.float32)})[0]
+        scores = np.asarray(self.classifier(embedding)[0]).ravel()
+        best = int(scores.argmax())
+        return SIGNS[best], float(scores[best])
+
+
