@@ -198,3 +198,8 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(self.word(*[reading(smile=v) for v in (0.43, 0.01, 0.29, 0.0, 0.33, 0.04)]), "smiling")
         self.assertEqual(self.word(*[reading(smile=v) for v in (0.01, 0.03, 0.01, 0.02, 0.0)]), "calm")
 
+    def test_dark_faces_are_brightened(self):
+        dark, light = np.full((200, 200, 3), 40, np.uint8), np.full((200, 200, 3), 200, np.uint8)
+        self.assertLess(face.brightening(dark, (100, 100), 100), 0.5)
+        self.assertEqual(face.brightening(light, (100, 100), 100), 1.0)
+
