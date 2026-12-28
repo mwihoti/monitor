@@ -110,3 +110,7 @@ class PostureTests(unittest.TestCase):
         self.assertEqual(play(lambda t: self.with_hips((150, 480)), objects=[]).posture, "lying")
 
 
+class AttentionTests(unittest.TestCase):
+    def test_focused_on_the_screen(self):
+        self.assertEqual(play(lambda t: person()).attention, "focused on the screen")
+
