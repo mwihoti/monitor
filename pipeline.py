@@ -299,9 +299,16 @@ class Pipeline:
 
     def _housekeeping(self, now: float) -> None:
         """Write the status file, and prune old recordings about once an hour."""
-        if now - self.last_status_t >= self.cfg.status_every:
-            self.last_status_t = now
-            statusfile.write_status(self.status_path, {
+        if self._is_due("status", now, self.cfg.status_every):
+            rec = self.recorder
+            self.disk = {"on": bool(rec and rec.proc), "where": rec.where if rec else None}
+            if rec and rec.path:
+                try:
+                    self.disk["free_gb"] = round(storage.free_gb(rec.path.parent), 1)
+                except OSError:
+                    pass        # the drive was just unplugged
+            confirmed = self._confirmed(now)
+            statusfile.write_status(self.cfg.out_dir / "status.json", {
                 "room": scene.pretty(self.room) if self.room else None,
                 "room_confidence": None if self.room_conf is None else round(self.room_conf, 3),
                 "people_in_view": self.last_people,
