@@ -76,6 +76,15 @@ def accept_room(label: str, confidence: float, min_confidence: float = MIN_ROOM_
     return label if confidence >= min_confidence else None
 
 
+def weigh(labels: Sequence[str], scores: np.ndarray, hint: Optional[str]) -> np.ndarray:
+    """Raise the score of the room that fits the objects. A tiled kitchen looks like a laundry
+    room to CLIP, but not when there is a microwave in it."""
+    weights = np.array([HINT_WEIGHT if pretty(label) == hint else 1.0 for label in labels])
+    return scores * weights / (scores * weights).sum()
+
+
+
+
 def smooth(history) -> str:
     """Majority vote over recent labels; ties go to the most recent label."""
     if not history:
