@@ -76,3 +76,8 @@ def work_at(point: np.ndarray, things: List[str], objects: list, room: Optional[
 class Touch:
     """What one person's hands have been on lately."""
 
+    def __init__(self):
+        self.frames: deque = deque()                # (t, names under the hands)
+        self.last: Dict[str, float] = {}            # name -> when last touched
+        self.work: Optional[str] = None             # in this frame
+
