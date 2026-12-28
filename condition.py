@@ -42,3 +42,5 @@ def word(score: float, words: list) -> Optional[str]:
     return next(name for limit, name in words if score <= limit)
 
 
+def left_out(counts: Dict[str, int]) -> List[str]:
+    """Loose things in view, the most numerous first."""
