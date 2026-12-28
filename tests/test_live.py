@@ -101,3 +101,10 @@ class OrientationTests(unittest.TestCase):
         self.assertFalse(any(c.check(self.down) for _ in range(10)))
         self.assertFalse(c.settled)
 
+    def test_camera_clock_stays_readable(self):
+        frame = np.arange(40 * 80 * 3, dtype=np.uint16).reshape(40, 80, 3)
+        out = ingest.orient(frame, 180, (60, 0, 80, 10))
+        np.testing.assert_array_equal(out[30:40, 0:20], frame[0:10, 60:80])
+        np.testing.assert_array_equal(out[0, 0], frame[-1, -1])
+
+
