@@ -63,3 +63,6 @@ class RoomCondition:
         ends = []
         for prompts in (good, bad):
             mean = np.asarray(self.clip.embed_text(prompts)).mean(axis=0)
+            ends.append(mean / np.linalg.norm(mean))
+        return ends[1] - ends[0]
+
