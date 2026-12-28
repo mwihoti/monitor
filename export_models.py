@@ -12,3 +12,8 @@ import shutil
 
 import vocabulary
 
+ROOT = pathlib.Path(__file__).resolve().parent
+MODELS = ROOT / "models"
+SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
+
+
