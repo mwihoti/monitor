@@ -88,3 +88,13 @@ def describe(posture: str, action: Optional[str], walking: bool) -> str:
     return ", ".join(parts) or "present"
 
 
+def a(name: str) -> str:
+    if name == "papers":
+        return "papers"
+    return f"{'an' if name[0] in 'aeiou' else 'a'} {name}"
+
+
+def join(words: List[str]) -> str:
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
