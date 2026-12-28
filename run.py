@@ -65,9 +65,12 @@ def main() -> None:
     args = p.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    weights = args.weights or ("yolov8s-worldv2.pt" if args.backend == "yolo-world" else "yolo11n.pt")
+    weights = args.weights or DEFAULT_WEIGHTS[args.backend]
+    if args.backend == "openvino" and not pathlib.Path(weights).exists():
+        sys.exit("Models are missing. Run: .venv/bin/python export_models.py")
+    out = pathlib.Path(args.out)
     cfg = pl.PipelineConfig(
-        out_dir=pathlib.Path(args.out),
+        out_dir=out,
         fps=args.fps,
         detector=det.DetectorConfig(backend=args.backend, weights=weights, conf=args.conf),
         room_model=args.room_model,
