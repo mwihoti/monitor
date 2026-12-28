@@ -52,3 +52,15 @@ class ObjectMemoryTests(unittest.TestCase):
         self.assertEqual([d.label for d in drop_duplicates(dets)], ["chair", "hat"])
 
 
+class MotionTests(unittest.TestCase):
+    def test_only_the_moving_box_counts(self):
+        m, a = memory.MotionMap(), np.zeros((400, 800, 3), np.uint8)
+        m.update(a)
+        b = a.copy()
+        b[100:300, 100:300] = 200
+        m.update(b)
+        self.assertGreater(m.inside((100, 100, 300, 300), []), 0.5)
+        self.assertEqual(m.inside((500, 100, 700, 300), []), 0.0)
+        # A still shape overlapping a moving person is not credited with their movement.
+        self.assertEqual(m.inside((200, 100, 500, 300), [(100, 100, 300, 300)]), 0.0)
+
