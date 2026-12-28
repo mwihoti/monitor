@@ -31,3 +31,6 @@ LOOSE = {"bottle", "cup", "plate", "bowl", "food", "pot", "pan", "knife", "kettl
          "box", "papers", "book", "pen", "shoe", "jacket", "hat", "backpack", "suitcase", "pillow"}
 
 
+def sections(frame: np.ndarray) -> List[np.ndarray]:
+    """The whole picture and six overlapping close-ups."""
+    h, w = frame.shape[:2]
