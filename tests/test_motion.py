@@ -75,3 +75,11 @@ class ShapeTests(unittest.TestCase):
         self.assertGreater(m.describe(times, points).speed, m.SLOW)
 
 
+class BothHandsTests(unittest.TestCase):
+    LINE = m.Movement(m.STRAIGHT, "to the left", 1.5, 2.0)
+    OTHER = m.Movement(m.STRAIGHT, "to the right", 1.5, 2.0)
+
+    def test_moving_apart_and_together(self):
+        self.assertEqual(m.together(self.LINE, self.OTHER, 2.0), ["hands moving apart"])
+        self.assertEqual(m.together(self.LINE, self.OTHER, -2.0), ["hands coming together"])
+
