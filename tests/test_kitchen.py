@@ -78,3 +78,13 @@ class ShapeTests(unittest.TestCase):
 
     def test_change_of_exposure(self):
         self.watcher.see(room(light=0.85))
+        self.assertEqual(self.watcher.see(room(light=0.8)), [])
+
+    def test_nothing_before_the_room_is_known(self):
+        self.assertEqual(Watcher(frames=20).see(room(arm=500)), [])
+
+    def test_playing_screen_is_part_of_the_room(self):
+        watcher = Watcher(frames=300, screen=lambda: RNG.integers(0, 255))
+        found = [watcher.see(room(screen=RNG.integers(0, 255))) for _ in range(10)]
+        self.assertEqual(sum(len(f) for f in found), 0)
+
