@@ -50,10 +50,8 @@ def name(state: State, signs: List[str], face: Optional[str], work: Optional[str
     talking = bool(face and "talking" in face)
     if signs:
         return SIGNING
-    if "moving hands" in state.hands and state.posture != activities.SITTING:
-        for things, words in BUSY_AT:
-            if things & set(state.near):
-                return words
+    if work and state.posture != activities.SITTING:
+        return work
     if state.motions:
         return TALKING_HANDS if talking else GESTURING
     if state.attention in BY_ATTENTION:
