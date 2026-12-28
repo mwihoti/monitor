@@ -5,7 +5,7 @@ missing for a while. Its name is a running vote, so a box that is "papers" nine 
 "laptop" once stays "papers".
 """
 from dataclasses import dataclass, field, replace
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import cv2
 import numpy as np
@@ -14,9 +14,12 @@ from behaviour import Behaviour, State
 from doing import Doing, name
 from face import Expression
 from hands import SignMemory
+from touch import Touch
 
 CONFIRM_HITS = 3        # sightings before an object is announced
 FORGET_SECONDS = 20.0   # missing this long before it is reported as gone
+FIXED = {"tap", "sink"}      # these stay where they are, even when the detector loses them
+FIXED_SECONDS = 600.0
 MATCH_IOU = 0.45
 
 STILL_SECONDS = 300.0   # a "person" with no movement this long is no longer verified
