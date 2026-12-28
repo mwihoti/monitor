@@ -5,6 +5,21 @@ from typing import Dict, List, Optional
 LOOKS = {"calm", "surprised"}      # words that follow "looks"
 
 
+@dataclass
+class Person:
+    """What the sentences need to know about one person."""
+    number: int
+    activity: str
+    details: str = ""                   # posture and attention
+    hands: List[str] = field(default_factory=list)
+    motions: List[str] = field(default_factory=list)
+    expression: Optional[str] = None
+
+
+def sentence(text: str) -> str:
+    return text[0].upper() + text[1:] + "."
+
+
 def summary(people: List[Tuple[int, str, Optional[str]]], unverified: int, counts: Dict[str, int],
             room: Optional[str]) -> str:
     """Plain-English description of the room right now."""
