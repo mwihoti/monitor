@@ -133,6 +133,9 @@ class MotionMap:
             self.changed = cv2.absdiff(grey, self.previous) > PIXEL_CHANGE
             if empty:
                 spread = cv2.dilate(self.changed.astype(np.float32), np.ones((9, 9)))
+                self.restless += (spread - self.restless) / RESTLESS_FRAMES
+            calm = self.restless < RESTLESS
+            # When nearly everything is restless, ignoring it would mean seeing nothing.
             self.level = float(self.changed.mean())
         self.previous = grey
         return self.level
