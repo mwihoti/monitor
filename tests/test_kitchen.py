@@ -122,3 +122,8 @@ class TouchTests(unittest.TestCase):
 
     def test_hand_is_beyond_the_wrist(self):
         at = touch.hand_at(np.array([100.0, 100.0]), np.array([0.0, 100.0]))
+        self.assertGreater(at[0], 120)
+        self.assertIsNone(touch.hand_at(None, None))
+
+    def test_passing_by_is_not_touching(self):
+        t = touch.Touch()
