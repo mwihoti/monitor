@@ -196,12 +196,16 @@ class Subject:
     last_moved: Optional[float] = None
     last_walked: Optional[float] = None
     skeletons: int = 0      # frames in which the body itself was recognised
+    hidden: bool = False    # only a shape is seen now, such as an arm
     hat_votes: int = 0      # recent frames where the "face" was really a hat
     behaviour: Behaviour = field(default_factory=Behaviour)
     expression: Expression = field(default_factory=Expression)
     signs: SignMemory = field(default_factory=SignMemory)
+    touch: Touch = field(default_factory=Touch)
     activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
+    photo: Optional[Tuple[str, float]] = None      # (activity, time) of the last photo
+    touched: Dict[str, float] = field(default_factory=dict)     # thing -> when last logged
     moved: List[str] = field(default_factory=list)      # hand movement last logged
     looked: Optional[str] = None    # expression last written to the log
     said: Optional[str] = None      # activity text last written to the log
@@ -215,7 +219,8 @@ class Subject:
         return self.signs.current(t) + self.state.hands
 
     def update_activity(self, t: float) -> None:
-        self.activity.update(name(self.state, self.signs.current(t), self.face_word()), t)
+        work = self.touch.work
+        self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work), t, work)
 
     def doing(self, t: float) -> str:
         """Short text for the label on the picture."""
