@@ -151,3 +151,15 @@ class HandPath:
         while self.points and t - self.points[0][0] > PATH_SECONDS:
             self.points.popleft()
 
+    def hold(self, t: float) -> None:
+        """The hand is still: repeat its last position."""
+        self.add(t, self.points[-1][1] if self.points else None)
+
+    def travel(self, seconds: float) -> float:
+        """How far the hand went lately, in body sizes."""
+        recent = [p for t, p in self.points if self.points[-1][0] - t <= seconds]
+        if len(recent) < 4:
+            return 0.0
+        smooth = [(a + b) / 2 for a, b in zip(recent, recent[1:])]
+        return float(sum(np.linalg.norm(b - a) for a, b in zip(smooth, smooth[1:])))
+
