@@ -215,3 +215,29 @@ class Behaviour:
             return "walking"
         return "shifting position" if travel >= SHIFT_TRAVEL else None
 
+    def _posture(self, body: Body, box: tuple, objects: list, size: float, seen: str) -> str:
+        """Posture from the torso, the chair and shoulder height. The desk usually hides the
+        legs, so they are only used when nothing else can tell."""
+        if body.neck is None:
+            return self.posture.value or activities.UNKNOWN
+        height = float(body.neck[1])
+        if body.tilt() >= LEAN_ANGLE:
+            level = height > body.hips[1] - 0.35 * size     # shoulders no higher than the hips
+            return activities.LYING if level else LEANING
+        backs = [o.box[1] for o in objects if o.label == "chair" and near(body.neck, (
+            o.box[0], 0, o.box[2], box[3]), 1.0 * size)]
+        if backs and height < min(backs):       # shoulders above the back of the chair
+            return activities.STANDING
+        if len(self.seat_heights) >= 20 and np.median(self.seat_heights) - height > STAND_RISE * size:
+            return activities.STANDING
+        chairs = [o.box for o in objects if o.label in ("chair", "couch", "stool")]
+        seated = seen == activities.SITTING or any(near(body.neck, c, 0.8 * size) for c in chairs)
+        if seated and self.moving.value != "walking":
+            self.seat_heights.append(height)
+            return activities.SITTING
+        if seen == activities.STANDING:
+            return seen
+        return self.posture.value or activities.UNKNOWN
+
+    # --- head ------------------------------------------------------------------------------
+
