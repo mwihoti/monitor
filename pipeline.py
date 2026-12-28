@@ -275,6 +275,14 @@ class Pipeline:
             s.last_seen = s.last_moved = now
             s.said = s.said or "back"
             self._log_event(now, "arrived", f"Person {number} is back", person=number)
+            return number
+        self.next_number += 1
+        return self.next_number - 1
+
+    def _see_shapes(self, frame: np.ndarray, now: float, empty: bool) -> None:
+        """Follow people the pose model can't make out, such as an arm at the edge."""
+        found = self.empty_room.look(frame, self.motion.active(), empty)
+        moving = [f for f in found if f.moving]
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
