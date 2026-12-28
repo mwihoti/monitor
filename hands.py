@@ -144,3 +144,15 @@ class HandReader:
         return SIGNS[best], float(scores[best])
 
 
+def turn(points: np.ndarray, angle: float) -> np.ndarray:
+    """Turn points from the cut-out back to how the picture shows them."""
+    c, s = math.cos(angle), math.sin(angle)
+    return points @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]], np.float32)
+
+
+class SignMemory:
+    """Reports a sign once it has been seen more than once in a short time."""
+
+    def __init__(self):
+        self.seen: List[Tuple[float, str]] = []
+
