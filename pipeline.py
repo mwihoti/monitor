@@ -297,6 +297,14 @@ class Pipeline:
             s = max(lost, key=lambda s: s.last_seen)
         elif len(self.shape_times) < SHAPE_HITS:
             return
+        else:
+            number = self._new_number(now)
+            s = self.people.setdefault(number, memory.Subject(number, shape.box, now, now))
+        first = not s.verified(now)
+        s.box, s.hidden, s.last_seen, s.hits = shape.box, True, now, s.hits + 1
+        s.keypoints = np.zeros((17, 3), np.float32)
+        if not s.skeletons and now - s.first_seen > NO_BODY_SECONDS:
+            self.empty_room.accept(shape.box, frame)
 
     def _without_doubles(self, found: List[posemod.Person]) -> List[posemod.Person]:
         """The pose model sometimes returns one person twice. Keep the one known longest."""
