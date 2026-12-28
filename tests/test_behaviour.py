@@ -89,3 +89,9 @@ class MovingTests(unittest.TestCase):
 class PostureTests(unittest.TestCase):
     """Shoulders are at y=460; the chair back in CHAIR starts at y=300."""
 
+    @staticmethod
+    def with_hips(at, **kw):
+        k = person(**kw)
+        k[11] = k[12] = (*at, 0.9)
+        return k
+
