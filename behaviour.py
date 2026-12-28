@@ -37,3 +37,8 @@ LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => lea
 HOLD_ANGLE = 50.0           # a hand this close to the line of sight => looking at what it holds
 ARM_STRAIGHT = 150.0        # elbow angle of a stretched-out arm
 
+SCREENS = {"screen", "tv", "laptop", "tablet"}
+READING = {"papers", "book"}
+DRINKS = {"cup", "bottle"}
+
+
