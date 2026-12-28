@@ -130,3 +130,7 @@ class AttentionTests(unittest.TestCase):
         self.assertEqual(play(lambda t: person(**low), 3).attention, "head down")
         self.assertEqual(play(lambda t: person(**low), 8).attention, "resting head")
 
+    def test_looking_at_a_phone(self):
+        state = play(lambda t: person(nose=(60, -50), ear=(10, -120)), objects=[CHAIR, PHONE])
+        self.assertEqual(state.attention, "looking at a phone")
+
