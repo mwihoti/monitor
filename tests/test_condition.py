@@ -18,3 +18,6 @@ class FakeClip:
         bad = prompts in (c.ORDER[1], c.CLEAN[1])
         axis = 0 if prompts in c.ORDER else 1
         vector = np.zeros(2)
+        vector[axis] = 1.0 if bad else -1.0
+        return np.array([vector] * len(prompts))
+
