@@ -42,6 +42,21 @@ def fetch_face_models() -> None:
     print("Ready:", target)
 
 
+def fetch_hand_models() -> None:
+    """Download the hand networks (6 MB used). OpenVINO reads them as they are."""
+    target = MODELS / "hand"
+    target.mkdir(parents=True, exist_ok=True)
+    if all((target / part).exists() for parts in HAND_PARTS.values() for part in parts):
+        return
+    with urllib.request.urlopen(HAND_URL) as reply:
+        bundle = zipfile.ZipFile(io.BytesIO(reply.read()))
+    for inner, parts in HAND_PARTS.items():
+        with zipfile.ZipFile(io.BytesIO(bundle.read(inner))) as z:
+            for part in parts:
+                (target / part).write_bytes(z.read(part))
+    print("Ready:", target)
+
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
