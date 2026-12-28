@@ -217,3 +217,12 @@ class ExpressionTests(unittest.TestCase):
         e.add(None, 10)
         self.assertIsNone(e.word())
 
+    def test_talking_needs_a_moving_jaw(self):
+        moving, still = face.Expression(), face.Expression()
+        for i in range(8):
+            moving.add(reading(jaw_open=0.3 * (i % 2)), i * 0.4)
+            still.add(reading(jaw_open=0.3), i * 0.4)
+        self.assertTrue(moving.talking())
+        self.assertFalse(still.talking())
+
+
