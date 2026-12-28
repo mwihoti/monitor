@@ -126,3 +126,16 @@ class FaceReader:
         return (apply(back, raw[:2] + anchor), float(max(raw[2:4])) * size / 128 * FACE_MARGIN,
                 tilt if abs(tilt) < 1.0 else 0.0)
 
+    def _points(self, frame, centre, width, angle, light) -> Optional[np.ndarray]:
+        """The 478 face points in picture coordinates, or None when it isn't a face."""
+        crop, back = cut(frame, centre, width, angle, 256)
+        out = self.pointer(crop[None] ** light)
+        flat = [np.asarray(v).ravel() for v in out.values()]
+        points = next(v for v in flat if v.size == 1434).reshape(478, 3)
+        presence = next(v for v in flat if v.size == 1)[0]
+        if presence < MIN_PRESENCE:
+            return None
+        placed = points[:, :2] @ back[:, :2].T + back[:, 2]
+        return np.column_stack([placed, points[:, 2] * width / 256])
+
+
