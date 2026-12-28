@@ -241,3 +241,39 @@ class Behaviour:
 
     # --- head ------------------------------------------------------------------------------
 
+    def _attention(self, body: Body, objects: list, size: float, moving: Optional[str],
+                   t: float) -> Optional[str]:
+        low = (body.nose is not None and body.neck is not None
+               and body.nose[1] > body.neck[1] - HEAD_LOW * size)
+        if not low or moving:
+            self.low_since = None
+        elif self.low_since is None:
+            self.low_since = t
+        phone = any(o.label == "phone" and any(w is not None and near(w, o.box, 0.5 * size)
+                                               for w in body.wrists) for o in objects)
+        direction, pitch = body.facing()
+        if phone and (low or pitch > SCREEN_PITCH):
+            return "looking at a phone"
+        if pitch > 15 and body.looks_at_hand(size):
+            return "looking at something in hand"
+        if low:
+            rested = self.low_since is not None and t - self.low_since >= REST_SECONDS
+            return "resting head" if rested else "head down"
+        if direction is None:
+            return None
+        if pitch > LOOK_DOWN:
+            papers = any(o.label in READING and any(w is not None and near(w, o.box, 0.4 * size)
+                                                    for w in body.wrists) for o in objects)
+            return "looking down at papers" if papers else "looking down"
+        if direction in ("left", "right") and abs(pitch) <= SCREEN_PITCH:
+            for o in objects:
+                centre = (o.box[0] + o.box[2]) / 2
+                ahead = centre - body.nose[0] if direction == "right" else body.nose[0] - centre
+                level = o.box[1] - 1.5 * size <= body.nose[1] <= o.box[3]
+                if o.label in SCREENS and ahead > 0 and level:
+                    return "focused on the screen"
+        return {"camera": "looking at the camera", "away": "facing away"}.get(
+            direction, f"looking to the {direction}")
+
+    # --- hands -----------------------------------------------------------------------------
+
