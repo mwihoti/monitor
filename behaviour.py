@@ -141,3 +141,18 @@ class Body:
                 return True
         return False
 
+    def facing(self) -> Tuple[Optional[str], float]:
+        """(left, right, camera or away in the picture; degrees the head is tipped down)."""
+        ears_seen = [self.k[i, 2] >= 0.6 for i in EARS]
+        if self.nose is None:
+            return ("away" if any(ears_seen) else None), 0.0
+        if self.ears is None:
+            return "camera", 0.0
+        dx, dy = self.nose - self.ears
+        if all(ears_seen):
+            spread = abs(self.k[EARS[0], 0] - self.k[EARS[1], 0]) or 1.0
+            if abs(dx) < 0.35 * spread:
+                return "camera", math.degrees(math.atan2(dy, spread / 2))
+        return ("right" if dx > 0 else "left"), math.degrees(math.atan2(dy, abs(dx) + 1e-6))
+
+
