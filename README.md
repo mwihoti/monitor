@@ -40,7 +40,7 @@ The thresholds are constants at the top of `behaviour.py` and `face.py`.
   `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
   not plugged in. The drive is tried again at each new file.
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
-  `activity`, `fall`, and `camera` (the picture was turned the right way up).
+  `activity`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
 - `output/status.json`: the current state, rewritten every five seconds.
 
 Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when they pass
