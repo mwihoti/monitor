@@ -24,18 +24,25 @@ import face as facemod
 import hands as handsmod
 import memory
 import orientation
+import photos
 import pose as posemod
 import recorder
 import retention
 import scene
 import scenery
+import shapes
 import status as statusfile
 import storage
+import touch
 
 log = logging.getLogger(__name__)
 
 ACTIVE_LEVEL = 0.002        # share of the picture that must change to count as activity
 ACTIVE_SECONDS = 8.0        # stay at full speed this long after the last movement
+BACK_SECONDS = 120.0        # someone alone who returns within this keeps their number
+SHAPE_HITS = 6              # a shape is a new person when seen this often within SHAPE_SECONDS
+SHAPE_SECONDS = 3.0
+NO_BODY_SECONDS = 45.0      # a shape that never shows a body for this long is not a person
 LEFT_SECONDS = 12.0         # a person unseen this long has left
 GESTURE_GAP = 10.0          # log the same gesture again only after this long
 MOTION_GAP = 3.0            # log at most one hand movement per person this often
