@@ -1,13 +1,21 @@
-"""RTSP frame source with automatic reconnect."""
+"""Camera reader: reconnects by itself, and always hands out the newest frame.
+
+A background thread decodes the stream, so slow detection never makes the picture lag. The
+same frames feed the detector and the dashboard's live view. Frames are turned the right way
+up here, before anything else sees them.
+"""
 import logging
+import threading
 import time
-from typing import Iterator
+from typing import Iterator, Optional, Tuple
 
 import cv2
 import numpy as np
 
 log = logging.getLogger(__name__)
 
+ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
+             270: cv2.ROTATE_90_COUNTERCLOCKWISE}
 
 def frames(url: str, fps: float = 3.0, retry_seconds: float = 5.0) -> Iterator[np.ndarray]:
     """Yield BGR frames at roughly `fps`, reconnecting whenever the stream drops.
