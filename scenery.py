@@ -28,3 +28,14 @@ EQUIPMENT = [
 ]
 
 
+def listed(things: List[str]) -> str:
+    """'a', 'a and b', 'a, b and c'."""
+    return things[0] if len(things) == 1 else f"{', '.join(things[:-1])} and {things[-1]}" if things else ""
+
+
+def light(frame: np.ndarray) -> str:
+    level = float(frame[::8, ::8].mean())
+    return "dark" if level < DARK else "dimly lit" if level < DIM else "brightly lit" if level > BRIGHT \
+        else "well lit"
+
+
