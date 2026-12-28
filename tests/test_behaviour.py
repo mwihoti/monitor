@@ -185,6 +185,15 @@ class HandTests(unittest.TestCase):
         self.assertIn("left hand moving in a", state.motions[0])
         self.assertIn("straight line to the right", state.motions[0])
 
+    def test_walking_is_not_a_hand_movement(self):
+        state = play(lambda t: person(x=200 + 160 * t), 4)
+        self.assertEqual(state.motions, [])
+        self.assertEqual(state.body(), "walking to the right")
+
+    def test_arms_spread_wide(self):
+        state = play(lambda t: person(wrists=((-260, 20), (260, 20))))
+        self.assertIn("arms spread wide", state.hands)
+
     def test_hand_at_face(self):
         self.assertIn("hand at face", play(lambda t: person(wrists=((60, 170), (110, -70)))).hands)
 
