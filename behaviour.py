@@ -303,9 +303,14 @@ class Behaviour:
 
     def _hands(self, body: Body, objects: list, size: float, t: float) -> List[str]:
         on_head = raised = 0
+        head = body.head_size() or 0.55 * size
         for side in (0, 1):
             wrist, elbow, shoulder = body.wrists[side], body.elbows[side], body.shoulders[side]
-            if wrist is None or body.head is None:
+            if body.head is None:
+                continue
+            if wrist is None:       # the hand may be above the picture: go by the elbow
+                if elbow is not None and elbow[1] < body.head[1]:
+                    raised += 1
                 continue
             offset = wrist - body.head
             gap = float(np.linalg.norm(offset))
