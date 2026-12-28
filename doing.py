@@ -90,3 +90,11 @@ class Doing:
             self.name, self.since = best, t
         return self.name
 
+    def text(self, t: float) -> str:
+        """The activity with how long it has lasted, once that is worth mentioning."""
+        lasted = t - self.since
+        if not self.name or lasted < 60:
+            return self.name or "in view"
+        minutes = int(lasted // 60)
+        hours = f"{minutes // 60} h " if minutes >= 60 else ""
+        return f"{self.name} for {hours}{minutes % 60} min"
