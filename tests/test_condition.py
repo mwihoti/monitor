@@ -80,3 +80,5 @@ class RestlessTests(unittest.TestCase):
             motion.update(frame, empty)
         return motion
 
+    def test_screen_is_learned_and_a_person_still_counts(self):
+        motion = self.play(60, True)
