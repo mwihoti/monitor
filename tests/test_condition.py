@@ -39,3 +39,7 @@ def judge(*frames):
     return room
 
 
+class ConditionTests(unittest.TestCase):
+    def test_messy_and_dirty(self):
+        self.assertEqual(judge(picture(1, 1)).words(), ("messy", "in need of cleaning"))
+
