@@ -14,6 +14,7 @@ class Person:
     hands: List[str] = field(default_factory=list)
     motions: List[str] = field(default_factory=list)
     expression: Optional[str] = None
+    touching: List[str] = field(default_factory=list)
 
 
 def sentence(text: str) -> str:
@@ -25,6 +26,8 @@ def about(person: Person) -> str:
     lines = [f"Person {person.number} is {person.activity}"
              + (f" ({person.details})" if person.details and person.details not in person.activity
                 else "") + "."]
+    if person.touching:
+        lines.append(f"Touching: {', '.join(person.touching)}.")
     if person.motions:
         lines += [sentence(m) for m in person.motions]
     hands = [h for h in person.hands if h != "moving hands"]
