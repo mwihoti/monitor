@@ -162,3 +162,16 @@ class Subject:
     path: List[tuple] = field(default_factory=list)
     said: Optional[str] = None      # activity text last written to the log
 
+    def verified(self, t: float) -> bool:
+        """True once real movement was seen. Clothes on a chair can look like a person to the
+        model, but they don't move by themselves. When the face is a hat, the chair may just have
+        been nudged, so only walking counts."""
+        proof = self.last_walked if self.hat_votes >= 3 else self.last_moved
+        return proof is not None and t - proof < STILL_SECONDS
+
+
+def face_is_hat(keypoints: np.ndarray, hats: List[tuple]) -> bool:
+    """True when the nose is in the middle of a hat. A real face is below the hat, not in it."""
+    x, y, conf = keypoints[0]
+    return conf >= 0.3 and any(
+        x1 <= x <= x2 and y1 + 0.2 * (y2 - y1) <= y <= y1 + 0.85 * (y2 - y1) for x1, y1, x2, y2 in hats)
