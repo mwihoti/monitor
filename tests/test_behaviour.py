@@ -186,3 +186,10 @@ class ExpressionTests(unittest.TestCase):
             e.add(r, i * 0.5)
         return e.word()
 
+    def test_words(self):
+        for want, measures in (("smiling", {"smile": 0.6}), ("calm", {}),
+                               ("laughing", {"smile": 0.8, "jaw_open": 0.4}),
+                               ("yawning", {"jaw_open": 0.8}), ("eyes closed", {"eyes_closed": 0.8})):
+            with self.subTest(want):
+                self.assertEqual(self.word(*[reading(**measures)] * 3), want)
+
