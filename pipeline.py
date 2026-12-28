@@ -221,8 +221,6 @@ class Pipeline:
             if now - s.last_seen > LEFT_SECONDS:
                 del self.people[number]
                 self.numbers = {k: v for k, v in self.numbers.items() if v != number}
-                if self.reader:
-                    self.reader.forget(number)
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
 
