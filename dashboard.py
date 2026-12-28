@@ -88,3 +88,13 @@ class Dashboard:
         self._headers(req, "text/html; charset=utf-8", len(body))
         req.wfile.write(body)
 
+    def _stream_state(self, req) -> None:
+        self._headers(req, "text/event-stream")
+        seen = 0
+        while True:
+            with self._cond:
+                self._cond.wait_for(lambda: self._version > seen, timeout=10)
+                data, fresh, seen = self._state, self._version > seen, self._version
+            req.wfile.write(b"data: " + data + b"\n\n" if fresh and data else b": waiting\n\n")
+            req.wfile.flush()
+
