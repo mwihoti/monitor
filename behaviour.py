@@ -314,10 +314,11 @@ class Behaviour:
                 continue
             offset = wrist - body.head
             gap = float(np.linalg.norm(offset))
-            if offset[1] < -1.2 * size:
-                raised += 1
-            elif gap < 1.1 * size and offset[1] < 0.05 * size:
-                on_head += 1
+            if offset[1] < 0.1 * head:
+                if gap > RAISED_GAP * head:
+                    raised += 1
+                else:
+                    on_head += 1
             elif gap < 0.95 * size:
                 drink = any(o.label in DRINKS and near(wrist, o.box, 0.3 * size) for o in objects)
                 self.hands["drinking" if drink else "hand at face"] = t
@@ -326,7 +327,7 @@ class Behaviour:
                     and wrist[1] < shoulder[1] + 0.5 * size
                     and abs(wrist[0] - shoulder[0]) > 1.3 * size):
                 self.hands["reaching out"] = t
-            if self._wrist_path(side) > HAND_TRAVEL * size:
+            if self.paths.paths[side].travel(WINDOW) > HAND_TRAVEL:
                 self.hands["moving hands"] = t
         if on_head:
             self.hands["hands on head" if on_head == 2 else "hand on head"] = t
