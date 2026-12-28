@@ -100,3 +100,6 @@ class RoomCondition:
 
 def sentence(order: Optional[str], clean: Optional[str], things: List[str]) -> str:
     """For example 'It looks a bit untidy and in need of cleaning. Left out: bottle ×2, bag.'"""
+    if order is None:
+        return ""
+    text = f"It looks {order}" + (f" and {clean}." if clean else "; whether it is clean is not clear.")
