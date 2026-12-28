@@ -167,6 +167,20 @@ class Pipeline:
                 left and "No longer visible: " + ", ".join(left)]))
             self._log_event(now, "objects", text, appeared=appeared, left=left, counts=self.counts())
 
+    def _is_hair(self, d: det.Detection) -> bool:
+        """Dark hair is easily taken for a hat: an unsure hat on a real person's head is dropped."""
+        if d.label != "hat" or d.conf >= SURE_HAT:
+            return False
+        centre = ((d.box[0] + d.box[2]) / 2, (d.box[1] + d.box[3]) / 2)
+        for s in self.people.values():
+            body = behaviour.Body(s.keypoints)
+            size = body.size()
+            if s.hat_votes < 3 and size and body.head is not None \
+                    and np.hypot(*(body.head - centre)) < size:
+                return True
+        return False
+
+
     def _see_people(self, frame: np.ndarray, now: float) -> None:
         found = [p for p in self.pose.track(frame) if p.track_id is not None]
         boxes = [p.box for p in found]
