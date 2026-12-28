@@ -88,3 +88,11 @@ def direction(step: np.ndarray) -> str:
     return " and ".join(parts)
 
 
+def thinness(points: np.ndarray) -> Tuple[float, np.ndarray]:
+    """(width compared with length, the long direction) of the area a path covers."""
+    centred = points - points.mean(axis=0)
+    _, _, axes = np.linalg.svd(centred, full_matrices=False)
+    length, width = np.ptp(centred @ axes.T, axis=0)
+    return float(width / (length + 1e-9)), axes[0]
+
+
