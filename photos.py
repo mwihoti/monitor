@@ -35,3 +35,10 @@ def file_name(now: float, person: int, activity: str) -> str:
 def describe(name: str) -> Optional[dict]:
     """What a file name says, or None when it isn't one of our photos."""
     match = NAME.fullmatch(name)
+    if not match:
+        return None
+    at, person, words = match.groups()
+    return {"name": name, "t": time.mktime(time.strptime(at, "%Y%m%d_%H%M%S")),
+            "person": int(person), "activity": words.replace("-", " ")}
+
+
