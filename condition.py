@@ -76,3 +76,6 @@ class RoomCondition:
         self.partial.append(100 * self.axes @ self.clip.embed_image(self.waiting.pop()))
         if self.waiting:
             return False
+        self.checks.append(np.mean(self.partial, axis=0))
+        return True
+
