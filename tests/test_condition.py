@@ -87,3 +87,7 @@ class RestlessTests(unittest.TestCase):
         frame[100:300, 300:400] = 200
         self.assertGreater(motion.update(frame, True), 0.05)
 
+    def test_nothing_is_learned_while_people_are_there(self):
+        self.assertGreater(self.play(60, False).level, 0.1)
+
+
