@@ -36,7 +36,8 @@ def about(person: Person) -> str:
     return " ".join(lines)
 
 
-def summary(people: List[Person], unverified: int, counts: Dict[str, int], scenery: str) -> str:
+def summary(people: List[Person], unverified: int, counts: Dict[str, int], scenery: str,
+            condition: str = "") -> str:
     """Plain-English description of the room right now."""
     lines = [f"{scenery}."]
     if people:
