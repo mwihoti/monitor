@@ -156,13 +156,10 @@ class Subject:
     last_moved: Optional[float] = None
     last_walked: Optional[float] = None
     hat_votes: int = 0      # recent frames where the "face" was really a hat
-    posture: str = "unknown"
-    posture_t: float = 0.0          # when the posture was last clearly seen
-    action: Optional[str] = None
-    action_conf: float = 0.0
-    walking: bool = False
-    near: List[str] = field(default_factory=list)
-    path: List[tuple] = field(default_factory=list)
+    behaviour: Behaviour = field(default_factory=Behaviour)
+    expression: Expression = field(default_factory=Expression)
+    gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
+    looked: Optional[str] = None    # expression last written to the log
     said: Optional[str] = None      # activity text last written to the log
 
     def verified(self, t: float) -> bool:
