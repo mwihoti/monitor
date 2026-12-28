@@ -44,3 +44,9 @@ def room(arm=None, light=1.0, screen=None):
     return np.clip(frame * np.float32(light), 0, 255).astype(np.uint8)
 
 
+class Watcher:
+    def __init__(self, frames=shapes.WARM_UP + 5, screen=None):
+        self.empty, self.motion = shapes.EmptyRoom(), memory.MotionMap()
+        for _ in range(frames):
+            self.see(room(screen=screen() if screen else None), True)
+
