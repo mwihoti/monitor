@@ -81,3 +81,10 @@ class EmptyRoom:
         covered = np.zeros(apart.shape, bool)
         shapes = self._shapes(apart, changed, frame.shape, covered, detail, hidden) if self.ready() else []
         self.waiting = np.where(covered, self.waiting + 1, 0)
+        if empty and not any(s.moving for s in shapes):
+            self._learn(small, apart, ~covered | (self.waiting > ACCEPT))
+        return shapes
+
+    def _light(self, small: np.ndarray, visible: np.ndarray) -> np.ndarray:
+        """The camera changes its exposure and colours when somebody walks in. How much is read, for
+        each colour, from the parts of the room that are still visible."""
