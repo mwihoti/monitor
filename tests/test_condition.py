@@ -84,3 +84,6 @@ class RestlessTests(unittest.TestCase):
         motion = self.play(60, True)
         self.assertLess(motion.level, 0.002)
         frame = np.full((360, 640, 3), 90, np.uint8)
+        frame[100:300, 300:400] = 200
+        self.assertGreater(motion.update(frame, True), 0.05)
+
