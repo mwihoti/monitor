@@ -98,6 +98,10 @@ class Dashboard:
             body = path.read_bytes() if path else None
         except OSError:         # deleted, or the drive was unplugged
             body = None
+        if body is None:
+            req.send_error(404)
+            return
+        self._headers(req, "image/jpeg", len(body))
         req.wfile.write(body)
 
     def _stream_state(self, req) -> None:
