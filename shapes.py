@@ -134,3 +134,11 @@ class EmptyRoom:
             covered |= part
             moves = changed is not None and changed.shape == mask.shape \
                 and float(changed[part].mean()) >= MOVING
+            found.append(Shape(tuple(int(v * scale) for v in (x, y, x + w, y + h)),
+                               area / mask.size, moves, tip_of(part) * scale))
+        return sorted(found, key=lambda s: -s.area)
+
+
+def tip_of(part: np.ndarray) -> np.ndarray:
+    """Where the hand is on an arm that reaches into the picture: the points furthest from
+    the side it comes from, which is the side of the picture it is closest to."""
