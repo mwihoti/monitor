@@ -125,3 +125,8 @@ class AttentionTests(unittest.TestCase):
         self.assertEqual(play(lambda t: person(**down), objects=[CHAIR, SCREEN]).attention, "looking down")
         self.assertEqual(play(lambda t: person(**down)).attention, "looking down at papers")
 
+    def test_lying_on_the_table(self):
+        low = dict(nose=(110, 40), ear=(40, 30))
+        self.assertEqual(play(lambda t: person(**low), 3).attention, "head down")
+        self.assertEqual(play(lambda t: person(**low), 8).attention, "resting head")
+
