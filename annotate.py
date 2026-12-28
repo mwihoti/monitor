@@ -25,7 +25,7 @@ def draw(frame: np.ndarray, dets: List[Detection], room: Optional[str] = None,
         x1, y1, x2, y2 = d.box
         color = color_for(d.label)
         cv2.rectangle(out, (x1, y1), (x2, y2), color, 2)
-        tag = d.label if d.track_id is None else f"{d.label} #{d.track_id}"
+        tag = d.label if getattr(d, "track_id", None) is None else f"{d.label} #{d.track_id}"
         tag = f"{tag} {d.conf:.2f}"
         (tw, th), base = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
         top = max(y1 - th - base - 4, 0)
