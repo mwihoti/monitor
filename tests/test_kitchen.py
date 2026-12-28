@@ -113,3 +113,12 @@ class SameBodyTests(unittest.TestCase):
         self.assertFalse(pose.same_body(self.body(0), self.body(200)))
 
 
+class TouchTests(unittest.TestCase):
+    def test_small_things_come_first(self):
+        self.assertEqual(touch.under(np.array([350, 410]), [DESK, PLATE, CUP], 10), ["cup", "plate"])
+
+    def test_furniture_only_when_nothing_else_is_there(self):
+        self.assertEqual(touch.under(np.array([800, 600]), [DESK, PLATE], 10), ["desk"])
+
+    def test_hand_is_beyond_the_wrist(self):
+        at = touch.hand_at(np.array([100.0, 100.0]), np.array([0.0, 100.0]))
