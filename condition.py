@@ -93,3 +93,8 @@ class RoomCondition:
     def words(self) -> Tuple[Optional[str], Optional[str]]:
         """(order, cleanliness); None for what isn't known."""
         scores = self.scores()
+        if scores is None:
+            return None, None
+        return word(scores[0], ORDER_WORDS), word(scores[1], CLEAN_WORDS)
+
+
