@@ -302,6 +302,8 @@ class Pipeline:
         self.room, self.room_conf = room, (conf if room else None)
         self.known_room = room or self.known_room
 
+    def _judge_room(self, frame: np.ndarray, now: float) -> None:
+        """Is the room organized and clean? Checked now and then, when people don't block it."""
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
