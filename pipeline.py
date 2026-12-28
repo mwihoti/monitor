@@ -158,18 +158,48 @@ class Pipeline:
                 left and "No longer visible: " + ", ".join(left)]))
             self._log_event(now, "objects", text, appeared=appeared, left=left, counts=self.counts())
 
-        if now - self.last_scene_t >= self.cfg.scene_every:
-            self.last_scene_t = now
-            hint = scene.room_from_objects(counts)
-            if self.rooms is not None:
-                room, conf = self.rooms.update(frame)
-                room = scene.accept_room(room, conf, self.cfg.room_min_confidence)
-            else:
-                room, conf = hint, None
-            if room != self.room:
-                self._log_event("room", room=room, confidence=None if conf is None else round(conf, 3),
-                                hint=hint)
-            self.room, self.room_conf = room, (conf if room else None)
+    def _see_people(self, frame: np.ndarray, now: float) -> None:
+        found = [p for p in self.pose.track(frame) if p.track_id is not None]
+        boxes = [p.box for p in found]
+        hats = [o.box for o in self.objects.visible() if o.label == "hat"]
+        seen = {self.numbers.get(p.track_id) for p in found}
+        for i, p in enumerate(found):
+            number = self.numbers.get(p.track_id)
+            if number not in self.people:
+                number = self._same_place(p.box, seen) or self.next_number
+                if number == self.next_number:
+                    self.next_number += 1
+                self.numbers[p.track_id] = number
+                seen.add(number)
+            s = self.people.setdefault(number, memory.Subject(number, p.box, now, now))
+            s.box, s.keypoints, s.last_seen, s.hits = p.box, p.keypoints, now, s.hits + 1
+            was_verified = s.verified(now)
+            is_hat = memory.face_is_hat(p.keypoints, hats)
+            s.hat_votes = min(max(s.hat_votes + (1 if is_hat else -1), 0), 10)
+            if s.hits > 1 and self.motion.inside(p.box, boxes[:i] + boxes[i + 1:]) >= memory.AREA_CHANGE:
+                s.last_moved = now
+            s.walking = self._is_walking(s, now)
+            if s.walking:
+                s.last_walked = now
+            if not was_verified and s.verified(now) and s.said is None:
+                self._log_event(now, "arrived", f"Person {number} detected", person=number)
+            update = self.acts.update(number, now, p.keypoints)
+            # Legs are often hidden for a moment: keep the last clear posture for a while.
+            if update.activity != activities.UNKNOWN or now - s.posture_t > POSTURE_HOLD_SECONDS:
+                s.posture, s.posture_t = update.activity, now
+            s.near = actions.near_hands(p.keypoints, p.box, self.objects.visible())
+            if update.fall and s.verified(now) and self._looks_fallen(p):
+                self._log_event(now, "fall", f"Possible fall: person {number}", person=number)
+                self.alert_until = now + 15.0
+                log.warning("Possible fall: person %d", number)
+        for number, s in list(self.people.items()):
+            if now - s.last_seen > LEFT_SECONDS:
+                del self.people[number]
+                self.numbers = {k: v for k, v in self.numbers.items() if v != number}
+                if self.reader:
+                    self.reader.forget(number)
+                if s.said is not None:
+                    self._log_event(now, "left", f"Person {number} left the view", person=number)
 
         kinds = frozenset(counts)
         if kinds != self.last_kinds:
