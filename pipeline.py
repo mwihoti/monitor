@@ -195,7 +195,7 @@ class Pipeline:
         if self.pose:       # people come from the pose model, which also gives keypoints
             self._vouch([d.box for d in dets if d.label == "person"], now)
             dets = [d for d in dets if d.label != "person" and not self._is_hair(d)]
-        appeared, left = self.objects.update(dets, now)
+        appeared, left = self.objects.update(dets, now, [s.box for s in self._confirmed(now)])
         if appeared or left:
             text = "; ".join(filter(None, [
                 appeared and "Now visible: " + ", ".join(appeared),
@@ -230,9 +230,7 @@ class Pipeline:
         for i, p in enumerate(found):
             number = self.numbers.get(p.track_id)
             if number not in self.people:
-                number = self._same_person(p.box, seen, now) or self.next_number
-                if number == self.next_number:
-                    self.next_number += 1
+                number = self._same_person(p.box, seen, now, alone=len(found) == 1) or self._new_number(now)
                 self.numbers[p.track_id] = number
                 seen.add(number)
             s = self.people.setdefault(number, memory.Subject(number, p.box, now, now))
