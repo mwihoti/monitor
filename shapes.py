@@ -88,3 +88,8 @@ class EmptyRoom:
     def _light(self, small: np.ndarray, visible: np.ndarray) -> np.ndarray:
         """The camera changes its exposure and colours when somebody walks in. How much is read, for
         each colour, from the parts of the room that are still visible."""
+        if visible.sum() >= 0.02 * visible.size:
+            ratio = np.median((self.mean[visible] + 8) / (small[visible] + 8), axis=0)
+            self.light = np.clip(ratio, 0.4, 2.5).astype(np.float32)
+        return self.light
+
