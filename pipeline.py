@@ -201,10 +201,11 @@ class Pipeline:
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
 
-        kinds = frozenset(counts)
-        if kinds != self.last_kinds:
-            self._log_event("objects", counts=counts)
-            self.last_kinds = kinds
+    def _same_place(self, box: tuple, seen: set) -> Optional[int]:
+        """A person the tracker lost for a moment and gave a new ID: keep their number."""
+        best = max(((memory.iou(box, s.box), n) for n, s in self.people.items() if n not in seen),
+                   default=(0.0, None))
+        return best[1] if best[0] >= 0.4 else None
 
         for person in people:
             if person.track_id is None:
