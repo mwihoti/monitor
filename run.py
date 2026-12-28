@@ -46,8 +46,13 @@ def main() -> None:
     env = os.environ.get
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--source", help="video file to read instead of the camera")
-    p.add_argument("--out", default=os.environ.get("ROOM_OUT", "output"), help="output folder")
-    p.add_argument("--retention-days", type=float, default=float(os.environ.get("RETENTION_DAYS", "7")),
+    p.add_argument("--source-rotate", type=int, default=0, choices=[0, 90, 180, 270],
+                   help="turn a --source file by this many degrees")
+    p.add_argument("--out", default=env("ROOM_OUT", "output"), help="folder for the event log and status")
+    p.add_argument("--port", type=int, default=int(env("DASHBOARD_PORT", "8088")),
+                   help="dashboard port (0 turns the dashboard off)")
+    p.add_argument("--no-record", action="store_true", help="don't save video")
+    p.add_argument("--retention-days", type=float, default=float(env("RETENTION_DAYS", "7")),
                    help="delete recordings older than N days (0 keeps everything)")
     p.add_argument("--fps", type=float, default=3.0, help="frames per second to process")
     p.add_argument("--max-seconds", type=float, default=None, help="stop after N seconds")
