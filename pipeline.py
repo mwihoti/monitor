@@ -497,11 +497,11 @@ class Pipeline:
 
     # --- what we know ----------------------------------------------------------------------
 
-    def _confirmed(self, now: float) -> List[memory.Subject]:
-        return [s for s in self._shown(now) if s.verified(now)]
+    def _confirmed(self, now: float, seconds: float = SHOWN_SECONDS) -> List[memory.Subject]:
+        return [s for s in self._shown(now, seconds) if s.verified(now)]
 
-    def _shown(self, now: float) -> List[memory.Subject]:
-        return [s for s in self.people.values() if s.hits >= 3 and now - s.last_seen <= SHOWN_SECONDS]
+    def _shown(self, now: float, seconds: float = SHOWN_SECONDS) -> List[memory.Subject]:
+        return [s for s in self.people.values() if s.hits >= 3 and now - s.last_seen <= seconds]
 
     def counts(self) -> Dict[str, int]:
         return det.summarize(self.objects.visible())
