@@ -313,6 +313,8 @@ class Pipeline:
         if not self.condition.step():
             return
         words = self.condition.words()
+        if words != self.judged:
+            self.judged = words
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
         """Look for signs in hands held up at chest height or above. Hands resting on the desk
