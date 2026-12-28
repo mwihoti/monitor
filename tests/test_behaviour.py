@@ -213,6 +213,21 @@ class SteadyTests(unittest.TestCase):
         self.assertEqual(got, [None, "a", "a", "a", "a", "b"])
 
 
+def hand(*stretched, ring=False):
+    """21 points of an upright hand with the given fingers (0 index to 3 little) stretched."""
+    p = np.zeros((21, 2))
+    p[1:5] = [(-20, -20), (-35, -40), (-30, -55), (-10, -60)]
+    for f, (base, joint, tip) in enumerate(hands.FINGERS):
+        x = -30 + 20 * f
+        p[base], p[joint] = (x, -100), (x, -135)
+        p[tip] = (x, -190) if f in stretched else (x, -80)
+    if ring:
+        p[4] = p[8] = (-75, -120)
+    return p
+
+
+
+
 def reading(yaw=0.0, **measures):
     return face.Face((0, 0, 10, 10), yaw, 0.0, {**{k: 0.0 for k in face.MEASURES}, **measures})
 
