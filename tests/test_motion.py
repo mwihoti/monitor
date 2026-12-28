@@ -166,3 +166,10 @@ class SceneryTests(unittest.TestCase):
         view.forget({"chair": 1})
         self.assertEqual(view.text("kitchen"), "A well lit kitchen")
 
+    def test_description(self):
+        view = scenery.RoomView()
+        for t in (0.0, 15.0):
+            view.update({"screen": 1, "whiteboard": 1}, np.full((80, 80, 3), 120, np.uint8), t)
+        self.assertEqual(view.text("office"),
+                         "A well lit office with a computer desk and a whiteboard for planning")
+
