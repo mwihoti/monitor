@@ -9,6 +9,8 @@ The live system never needs that folder, so it can be deleted afterwards.
 import os
 import pathlib
 import shutil
+import urllib.request
+import zipfile
 
 import vocabulary
 
