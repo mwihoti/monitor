@@ -104,7 +104,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `scene.py` labels the room with CLIP, helped by the objects in it; below 50% confidence the
   room is unknown.
 - `pipeline.py` ties it together. When nothing moves, the models run much less
-- `pipeline.py` ties it together. When nothing moves, the models run much less often.
+  often; a television or screen in view is learned and ignored.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen.
 
