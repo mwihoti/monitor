@@ -149,16 +149,14 @@ class Pipeline:
 
     def _see_objects(self, frame: np.ndarray, now: float) -> None:
         dets = self.detector.detect(frame)
-        people = self.pose.track(frame) if self.pose else []
-        # With pose on, people come from the pose model (they carry keypoints and IDs),
-        # so the object detector's person boxes are dropped to avoid duplicates.
-        objects = [d for d in dets if d.label != "person"] if self.pose else dets
-        counts = det.summarize(objects)
-        self.last_people = len(people)
-        self.last_frame_t = now
-        if people:
-            counts["person"] = len(people)
-            counts = dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+        if self.pose:       # people come from the pose model, which also gives keypoints
+            dets = [d for d in dets if d.label != "person"]
+        appeared, left = self.objects.update(dets, now)
+        if appeared or left:
+            text = "; ".join(filter(None, [
+                appeared and "Now visible: " + ", ".join(appeared),
+                left and "No longer visible: " + ", ".join(left)]))
+            self._log_event(now, "objects", text, appeared=appeared, left=left, counts=self.counts())
 
         if now - self.last_scene_t >= self.cfg.scene_every:
             self.last_scene_t = now
