@@ -244,6 +244,8 @@ class Pipeline:
         picture known to be the right way up."""
         x1, y1, x2, y2 = p.box
         torso = p.keypoints[[5, 6, 11, 12], 2].mean()
+        if self.people[self.numbers[p.track_id]].state.posture == behaviour.LEANING:
+            return False
         return x2 - x1 >= 0.9 * (y2 - y1) and torso >= 0.5 and (not self.turn or self.upright.settled)
 
     @staticmethod
