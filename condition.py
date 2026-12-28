@@ -17,3 +17,8 @@ CHECKS = 3                  # checks averaged
 MAX_COVERED = 0.3           # don't judge while people cover more of the picture than this
 
 ORDER = (["a tidy, organized room"], ["a messy, cluttered room"])
+CLEAN = (["a photo of a clean room", "a photo of a spotless room with clean surfaces",
+          "a photo of a freshly cleaned room"],
+         ["a photo of a dirty room", "a photo of a room with dirty dishes and stains",
+          "a photo of a filthy, unwashed room"])
+
