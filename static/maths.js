@@ -81,3 +81,9 @@ function text(lines,x,y,color,size=12){
   return [x,y,w,h];
 }
 function cross(x,y,r){g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);g.stroke()}
+function arrow(x,y,dx,dy){
+  const a=Math.atan2(dy,dx),ex=x+dx,ey=y+dy;
+  g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);
+  for(const s of [2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(a+s),ey+9*Math.sin(a+s))}
+  g.stroke();
+}
