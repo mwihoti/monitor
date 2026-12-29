@@ -93,3 +93,7 @@ class AngleTests(unittest.TestCase):
         self.assertIsNone(geometry.angle((1, 1), (1, 1), (2, 2)))
 
 
+class JointTests(unittest.TestCase):
+    def setUp(self):
+        self.k = np.zeros((17, 3))
+
