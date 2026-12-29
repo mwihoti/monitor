@@ -166,3 +166,7 @@ class NextToCheckTests(unittest.TestCase):
     def test_settled_name_waits(self):
         self.assertIsNone(naming.next_to_check([self.item(1, looks=4, looked=5.0)], 10.0))
 
+    def test_settled_name_is_compared_again_later(self):
+        it = self.item(1, looks=4, looked=10.0 - naming.LOOK_AGAIN)
+        self.assertIs(naming.next_to_check([it], 10.0), it)
+
