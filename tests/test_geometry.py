@@ -16,3 +16,8 @@ FLAT = [[100, 100], [300, 100], [300, 150], [100, 150]]
 UPRIGHT = [[100, 100], [150, 100], [150, 300], [100, 300]]
 
 
+def circle(count=200, radius=80):
+    turn = np.linspace(0, 2 * np.pi, count, endpoint=False)
+    return np.stack([300 + radius * np.cos(turn), 200 + radius * np.sin(turn)], axis=1)
+
+
