@@ -272,3 +272,5 @@ function start(){
   setInterval(()=>readDepth(),DEPTH_EVERY);
 }
 return {start,draw,choose,show,project:(u,v)=>project(u,v,nearness(u,v)),box,
+  solid:()=>placement!==null,photo:()=>photo,mode:()=>mode};
+})();
