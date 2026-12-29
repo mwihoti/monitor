@@ -122,3 +122,6 @@ function grid(){
   const at=new Float32Array(COLS*ROWS*2),tri=new Uint32Array((COLS-1)*(ROWS-1)*6);
   let n=0;
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){at[n++]=(x+.5)/COLS;at[n++]=(y+.5)/ROWS}
+  n=0;
+  for(let y=0;y<ROWS-1;y++)for(let x=0;x<COLS-1;x++){
+    const i=y*COLS+x;
