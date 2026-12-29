@@ -239,3 +239,6 @@ function choose(name){
   reset();tell('');
   if(isSolid()){
     if(!gl)tell('3D needs WebGL, which is turned off in this browser.');
+    else{if(depthFor!==source())tell('Measuring depth…');readDepth()}
+  }
+}
