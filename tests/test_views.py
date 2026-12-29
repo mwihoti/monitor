@@ -193,3 +193,7 @@ class ScriptTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.script = (STATIC / "views.js").read_text()
+        cls.page = (STATIC / "index.html").read_text()
+
+    def test_points_match_the_depth_picture(self):
+        cols, rows = map(int, re.search(r"COLS=(\d+),ROWS=(\d+)", self.script).groups())
