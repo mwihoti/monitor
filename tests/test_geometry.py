@@ -49,3 +49,9 @@ class SimplifyTests(unittest.TestCase):
         self.assertEqual(geometry.simplify([[1, 1], [2, 2]]), [])
 
 
+class MeasureTests(unittest.TestCase):
+    def test_centre_and_area(self):
+        m = geometry.measure(FLAT, SIZE)
+        self.assertEqual(m["centre"], [200, 125])
+        self.assertEqual(m["area"], 0.02)
+
