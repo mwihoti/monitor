@@ -82,3 +82,8 @@ class ReaderTests(unittest.TestCase):
         grey = self.reader.live(self.frame)
         self.assertGreater(grey[-1, 0], grey[0, 0])
 
+    def test_two_screens_share_one_answer(self):
+        self.reader.live(self.frame)
+        self.reader.live(self.frame)
+        self.assertEqual(self.net.calls, 1)
+
