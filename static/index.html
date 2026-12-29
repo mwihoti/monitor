@@ -198,6 +198,7 @@ function render(s){
       a.type='button';a.value=p.name;a.onclick=()=>openPhoto(p);i.src='/photos/'+p.name;i.alt=`Person ${p.person}, ${p.activity}`;
       text.append(el('time','',time(p.t)));a.append(i,text);return a
     }):[el('div','empty','A photo appears here when somebody does something')]));
+    markPhoto();
   }
   const last=s.events.length?s.events[s.events.length-1].id:0;
   if(last!==lastEvent){
@@ -238,6 +239,8 @@ function draw(){
   const W=canvas.clientWidth,H=canvas.clientHeight,dpr=devicePixelRatio||1;
   if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  Views.draw();
+  if(!state||Views.photo())return;
   if(!state)return;
   const [fw,fh]=state.size,k=Math.min(W/fw,H/fh),ox=(W-fw*k)/2,oy=(H-fh*k)/2,placed=[],live=new Set();
   const glide=(id,box)=>{live.add(id);const old=shown.get(id);
