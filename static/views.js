@@ -71,3 +71,7 @@ in vec2 uv; in float near; in float gap; out vec4 color;
 uniform sampler2D picture; uniform int mode; uniform float time;
 vec3 ramp(float d){                 // far is blue, near is amber
   vec3 a=vec3(.07,.16,.42),b=vec3(.10,.55,.80),c=vec3(.39,.92,.85),e=vec3(1.,.71,.33),f=vec3(1.,.36,.30);
+  return d<.25?mix(a,b,d*4.):d<.5?mix(b,c,d*4.-1.):d<.75?mix(c,e,d*4.-2.):mix(e,f,d*4.-3.);
+}
+void main(){
+  vec3 seen=texture(picture,uv).rgb;
