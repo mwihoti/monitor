@@ -106,6 +106,12 @@ class Dashboard:
     def _live_depth(self, req) -> None:
         if not self._can_measure(req):
             return
+        frame = self.camera.latest()[1]
+        if frame is None:
+            req.send_error(404, "No picture")
+            return
+        self._grey(req, self.depth.live(frame))
+
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
