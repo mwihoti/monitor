@@ -118,3 +118,6 @@ def square(part: np.ndarray) -> np.ndarray:
                       interpolation=cv2.INTER_AREA if side > CLOSE_UP else cv2.INTER_CUBIC)
 
 
+class SecondOpinion:
+    """Compares close-ups of things with every name in the vocabulary."""
+
