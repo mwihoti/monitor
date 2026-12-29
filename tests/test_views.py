@@ -167,3 +167,7 @@ class AddressTests(unittest.TestCase):
     def test_depth_of_a_photo(self):
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder) / "a.jpg"
+            cv2.imwrite(str(path), FakeCamera.frame)
+            self.board.find_photo = {"a.jpg": path}.get
+            self.assertEqual(self.grey("/depth/a.jpg")[0, 0], 200)
+
