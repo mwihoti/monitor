@@ -1,0 +1,18 @@
+"""Decide what a thing is called, from more than one opinion.
+
+The detector always answers with the closest name it knows, so a single answer proves little: the
+corner of a sheet of paper becomes a bottle. Three kinds of evidence are therefore combined, as in
+Bayes' rule, by multiplying them:
+
+  seen      how sure the detector was of each name, averaged over all sightings
+  compared  how well each name fits a close-up, judged by CLIP, a model trained separately
+  expected  how likely the thing is in this kind of room
+
+The result is shared out over all names. A name that gets too small a share is not reported as a
+fact, but as "not sure".
+"""
+from typing import Dict, Iterable, List, Optional, Tuple
+
+import cv2
+import numpy as np
+
