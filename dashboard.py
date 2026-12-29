@@ -25,7 +25,8 @@ log = logging.getLogger(__name__)
 
 STATIC = pathlib.Path(__file__).with_name("static")
 PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
-         "/views.js": ("views.js", "text/javascript; charset=utf-8")}
+         "/views.js": ("views.js", "text/javascript; charset=utf-8"),
+         "/maths.js": ("maths.js", "text/javascript; charset=utf-8")}
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
 JPEG_QUALITY = 75
