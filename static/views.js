@@ -42,3 +42,7 @@ void main(){
   float edge=length(vec2(c+2.*f+i-a-2.*d-g,g+2.*h+i-a-2.*b-c));
   float film=pow(1.-mix(l,soft,.45),1.7)*.78+smoothstep(.15,1.8,edge)*.55;
   vec2 m=uv-.5; film*=1.-dot(m,m)*.7;
+  color=vec4(mix(vec3(.008,.03,.06),vec3(.80,.94,1.),clamp(film,0.,1.)),1.);
+}`;
+
+const SOLID_VERTEX=`#version 300 es
