@@ -16,3 +16,4 @@ const FONT='"JetBrainsMono Nerd Font","JetBrains Mono",monospace';
 const HANDS=[[9,'left hand'],[10,'right hand']];
 let small=null,corners=[],next=1,paths=new Map(),speeds=new Map(),before=null;
 
+/* ---- corners ---- */
