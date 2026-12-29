@@ -48,6 +48,39 @@ void main(){
   color=vec4(mix(was,now,max(first,mix(.12,1.,moved))),1.);
 }`;
 
+/* Step 2: enlarge along a smooth curve, calm flat parts, sharpen edges, open up the shadows. */
+const CLEAR_PIXEL=`#version 300 es
+precision highp float;
+in vec2 uv; out vec4 color;
+uniform sampler2D steady; uniform vec2 texel;
+const vec3 GREY=vec3(.299,.587,.114);
+vec3 curve(vec2 p){                 // Catmull-Rom in nine readings
+  vec2 s=p/texel,m=floor(s-.5)+.5,f=s-m;
+  vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f);
+  vec2 w=w1+w2,a=(m-1.)*texel,b=(m+w2/w)*texel,c=(m+2.)*texel;
+  return texture(steady,vec2(a.x,a.y)).rgb*w0.x*w0.y+texture(steady,vec2(b.x,a.y)).rgb*w.x*w0.y
+    +texture(steady,vec2(c.x,a.y)).rgb*w3.x*w0.y+texture(steady,vec2(a.x,b.y)).rgb*w0.x*w.y
+    +texture(steady,b).rgb*w.x*w.y+texture(steady,vec2(c.x,b.y)).rgb*w3.x*w.y
+    +texture(steady,vec2(a.x,c.y)).rgb*w0.x*w3.y+texture(steady,vec2(b.x,c.y)).rgb*w.x*w3.y
+    +texture(steady,c).rgb*w3.x*w3.y;
+}
+void main(){
+  vec3 here=curve(uv),mean=vec3(0.),low=vec3(1.),high=vec3(0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec3 v=texture(steady,uv+vec2(x,y)*texel*1.2).rgb; mean+=v; low=min(low,v); high=max(high,v);
+  }
+  mean/=9.;
+  float detail=smoothstep(.012,.055,dot(high-low,GREY));
+  vec3 calm=mix(mean,here,.35+.65*detail);
+  vec3 sharp=clamp(calm+(here-mean)*1.3*detail,low-.05,high+.05);     // no halos
+  vec3 wide=vec3(0.);
+  for(int i=0;i<12;i++){ float a=float(i)*.5236,r=mix(9.,22.,float(i&1)); wide+=texture(steady,uv+vec2(cos(a),sin(a))*r*texel).rgb; }
+  float l=dot(sharp,GREY);
+  sharp+=(l-dot(wide/12.,GREY))*.16*detail;
+  sharp*=1.+.45*(1.-smoothstep(0.,.42,l));
+  color=vec4(clamp(sharp,0.,1.),1.);
+}`;
+
 const FLAT_PIXEL=`#version 300 es
 precision highp float;
 in vec2 uv; out vec4 color;
