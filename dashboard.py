@@ -131,9 +131,7 @@ class Dashboard:
     def _grey(self, req, grey) -> None:
         """Send a depth picture. PNG, because JPEG would blur the edges of things."""
         body = cv2.imencode(".png", grey, [cv2.IMWRITE_PNG_COMPRESSION, 3])[1].tobytes()
-    def _page(self, req) -> None:
-        body = PAGE.read_bytes()
-        self._headers(req, "text/html; charset=utf-8", len(body))
+        self._headers(req, "image/png", len(body))
         req.wfile.write(body)
 
     def _photo(self, req, name: str) -> None:
