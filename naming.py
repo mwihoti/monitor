@@ -30,3 +30,7 @@ LOOKS_KEPT = 6              # older close-ups count less than this many
 MARGINS = (0.1, 0.4)        # room around the thing, in turn, as a share of its size
 COVERED = 0.45              # things behind somebody for more than this have to wait
 PLAIN = 0.58                # the detector alone has to be this sure of things that keep waiting
+MIN_SIDE = 12               # smaller things show too little to compare, in pixels
+CLOSE_UP = 224              # the size CLIP looks at
+
+# Things that belong in some rooms only.
