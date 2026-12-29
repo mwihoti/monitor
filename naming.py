@@ -63,3 +63,18 @@ def odds(sure: float) -> float:
     return sure / (1 - sure)
 
 
+def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
+            room: Optional[str] = None) -> List[Tuple[str, float]]:
+    """Share the evidence out over all names, the strongest first. Without a comparison only the
+    detector's word is left, which is then taken as it is."""
+    if not fits:
+        total = sum(seen.values())
+        shares = {k: v / total for k, v in seen.items()} if total else {}
+    else:
+        shares = {k: (odds(seen.get(k, 0.0)) + SEEN_FLOOR) * (fits.get(k, 0.0) + FIT_FLOOR) * expected(k, room)
+                  for k in set(seen) | set(fits)}
+        total = sum(shares.values())
+        shares = {k: v / total for k, v in shares.items()}
+    return sorted(shares.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
