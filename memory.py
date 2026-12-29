@@ -119,7 +119,8 @@ class ObjectMemory:
         for i, d in enumerate(dets):
             if i not in used_d:
                 self.items.append(Item(self._next, d.box, t, t, d.conf,
-                                       votes={**d.also, d.label: d.conf}))
+                                       votes={**d.also, d.label: d.conf},
+                                       outline=getattr(d, "outline", [])))
                 self._next += 1
 
         appeared, left, keep = [], [], []
