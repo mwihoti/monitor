@@ -164,3 +164,6 @@ class AddressTests(unittest.TestCase):
         picture = self.grey("/depth.png")
         self.assertEqual((picture.shape, picture[0, 0]), (depth.SIZE, 100))
 
+    def test_depth_of_a_photo(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "a.jpg"
