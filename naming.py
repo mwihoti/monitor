@@ -20,3 +20,7 @@ SURE = 0.55                 # share of the evidence a name needs before it is be
 UNSURE = 0.45               # a believed name is dropped again below this
 SEEN_FLOOR = 0.04           # odds of a name that the detector never gave
 MOST_SURE = 0.95            # the detector is never taken to be more certain than this
+FIT_FLOOR = 0.03            # what a name gets that does not fit the close-up at all
+OUT_OF_PLACE = 0.1          # weight of a thing that does not belong in this kind of room
+LOOKS = 4                   # close-ups compared before a name is settled
+LOOK_AGAIN = 300.0          # settled names are compared again this often, in seconds
