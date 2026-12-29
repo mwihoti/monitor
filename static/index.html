@@ -241,15 +241,17 @@ function draw(){
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
   Views.draw();
   if(!state||Views.photo())return;
-  if(!state)return;
+  const solid=Views.solid(),xray=Views.mode()==='xray';
   const [fw,fh]=state.size,k=Math.min(W/fw,H/fh),ox=(W-fw*k)/2,oy=(H-fh*k)/2,placed=[],live=new Set();
   const glide=(id,box)=>{live.add(id);const old=shown.get(id);
     const now=old&&!calm?old.map((v,i)=>v+(box[i]-v)*.35):box.slice();shown.set(id,now);
+    if(solid)return Views.box(now[0]/fw,now[1]/fh,now[2]/fw,now[3]/fh);
     return [ox+now[0]*k,oy+now[1]*k,(now[2]-now[0])*k,(now[3]-now[1])*k]};
   for(const p of state.people){
     const color=p.verified?AMBER:GREY,[x,y,w,h]=glide('p'+p.id,p.box);
     corners(x,y,w,h,color,p.verified);
     if(p.verified){
+      g.strokeStyle=g.fillStyle=xray?'#f2fbff':color;g.lineWidth=xray?7:2;g.lineCap='round';g.globalAlpha=.75;g.beginPath();
       g.strokeStyle=color;g.fillStyle=color;g.lineWidth=2;g.globalAlpha=.75;g.beginPath();
       const at=i=>[ox+p.keypoints[i][0]*k,oy+p.keypoints[i][1]*k],ok=i=>p.keypoints[i][2]>=.4;
       for(const [a,b] of BONES)if(ok(a)&&ok(b)){g.moveTo(...at(a));g.lineTo(...at(b))}
