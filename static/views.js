@@ -105,3 +105,8 @@ function program(vertex,pixel,names){
   }
   gl.bindAttribLocation(p,0,'at');gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  return {p,...Object.fromEntries(names.map(n=>[n,gl.getUniformLocation(p,n)]))};
+}
+function texture(unit,filter){
+  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter],
