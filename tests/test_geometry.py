@@ -32,3 +32,9 @@ class LargestPartTests(unittest.TestCase):
         self.assertEqual(len(geometry.largest_part(np.zeros((10, 10)))), 0)
 
 
+class SimplifyTests(unittest.TestCase):
+    def test_straight_edges_need_only_their_corners(self):
+        edge = [[x, 100] for x in range(100, 300)] + [[300, y] for y in range(100, 200)] \
+            + [[x, 200] for x in range(300, 100, -1)] + [[100, y] for y in range(200, 100, -1)]
+        self.assertEqual(len(geometry.simplify(np.array(edge))), 4)
+
