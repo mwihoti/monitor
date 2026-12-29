@@ -67,3 +67,6 @@ function learn(state){
   before=state;
 }
 
+/* ---- drawing ---- */
+let g,scale,ox,oy,fw,taken,width,height;
+const X=x=>ox+x*scale,Y=y=>oy+y*scale;
