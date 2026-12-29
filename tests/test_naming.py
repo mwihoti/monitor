@@ -96,3 +96,6 @@ class AverageTests(unittest.TestCase):
     def test_first_comparison_counts_fully(self):
         self.assertEqual(naming.average({}, {"cup": 0.6}, 1), {"cup": 0.6})
 
+    def test_second_comparison_counts_half(self):
+        self.assertAlmostEqual(naming.average({"cup": 0.6}, {"cup": 0.2}, 2)["cup"], 0.4)
+
