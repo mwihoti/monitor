@@ -152,3 +152,8 @@ class AddressTests(unittest.TestCase):
 
     def grey(self, path):
         kind, body = self.get(path)
+        self.assertEqual(kind, "image/png")
+        return cv2.imdecode(np.frombuffer(body, np.uint8), cv2.IMREAD_UNCHANGED)
+
+    def test_script_is_served(self):
+        kind, body = self.get("/views.js")
