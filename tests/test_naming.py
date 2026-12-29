@@ -34,3 +34,7 @@ class CombineTests(unittest.TestCase):
         name, share = naming.combine({"mouse": 0.3}, SPREAD)[0]
         self.assertFalse(naming.believed(name, share, None))
 
+    def test_comparison_settles_two_names(self):
+        seen = {"cup": 0.35, "can": 0.3}
+        self.assertEqual(naming.combine(seen, fits(can=0.6))[0][0], "can")
+
