@@ -88,3 +88,8 @@ void main(){
 /* ---- state ---- */
 let mode='real',gl=null,flat=null,solid=null,mesh=null,photo=null,canvas,video,note;
 let depth=null,target=null,depthFor=null,asking=false;
+let turn=[0,0],back=0,touched=false,drag=null,placement=null;
+
+const isSolid=()=>mode==='3d'||mode==='robot';
+const source=()=>photo||video;
+const ready=img=>img.naturalWidth>0;
