@@ -248,6 +248,7 @@ function settleDepth(){                     // shapes glide to their new place
 }
 const nearness=(u,v)=>depth[clamp(Math.floor(v*ROWS),0,ROWS-1)*COLS+clamp(Math.floor(u*COLS),0,COLS-1)]/255;
 
+/* ---- a clearer picture ---- */
 /* ---- drawing ---- */
 function draw(){
   const img=source();
