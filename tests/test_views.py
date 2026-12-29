@@ -130,3 +130,6 @@ class FakeCamera:
         return 1, self.frame
 
 
+class AddressTests(unittest.TestCase):
+    def setUp(self):
+        self.board = dashboard.Dashboard(FakeCamera(), 0)
