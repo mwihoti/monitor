@@ -201,7 +201,7 @@ class ScriptTests(unittest.TestCase):
 
     def test_all_views_are_offered(self):
         names = re.findall(r"^  \['(\w+)','", self.script, re.M)
-        self.assertEqual(names, ["real", "3d", "robot", "xray", "bw"])
+        self.assertEqual(names, ["real", "3d", "robot", "xray", "bw", "maths"])
 
     def test_page_has_what_the_script_needs(self):
         for name in re.findall(r"getElementById\('(\w+)'\)", self.script):
