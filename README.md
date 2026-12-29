@@ -24,6 +24,12 @@ The switch under the picture (or the keys 1 to 5) changes how the picture is sho
 | 3D | the picture pushed into depth; drag to look around, scroll to zoom, double-click to reset |
 | Robot | the room as points coloured by distance, from amber (near) to blue (far), like a laser scanner |
 | X-ray | a negative with glowing outlines, and the body's joints and bones drawn over people |
+| Black and white | the picture without colour |
+
+A click on an activity photo opens it in the same place, where it can be seen in every way as well;
+Escape or "Back to live" returns to the camera.
+
+The distances are estimated from the picture by Depth Anything V2 (small), about once a second and
 
 A person counts once they have been seen to move. Person-shaped things that never move, such as
 clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
