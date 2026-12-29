@@ -230,3 +230,7 @@ function box(x1,y1,x2,y2){
 
 /* ---- the switch ---- */
 function tell(text){note.textContent=text;note.hidden=!text||!isSolid()}
+function choose(name){
+  mode=MODES.some(m=>m[0]===name)?name:'real';
+  try{localStorage.setItem('view',mode)}catch{}
+  document.body.dataset.view=mode;
