@@ -128,3 +128,7 @@ class CloseUpTests(unittest.TestCase):
 class FakeClip:
     """Finds that every picture fits the first description."""
 
+    def embed_text(self, prompts):
+        self.prompts = prompts
+        return np.eye(len(prompts))
+
