@@ -37,3 +37,14 @@ function find(img){
   }
   return best.sort((a,b)=>b[2]-a[2]).slice(0,MOST);
 }
+function follow(found){             // the same corner keeps its number and glides
+  const old=corners,used=new Set();corners=[];
+  for(const [x,y] of found){
+    let near=JUMP/W,same=null;
+    for(const o of old){const d=Math.hypot(o.x-x,(o.y-y)*H/W);if(d<near&&!used.has(o)){near=d;same=o}}
+    if(same){used.add(same);same.x+=(x-same.x)*.5;same.y+=(y-same.y)*.5;same.age++;same.miss=0;corners.push(same)}
+    else corners.push({id:next++,x,y,age:0,miss:0});
+  }
+  for(const o of old)if(!used.has(o)&&o.age>5&&o.miss++<6)corners.push(o);
+}
+
