@@ -112,6 +112,9 @@ class Pipeline:
             except Exception as exc:  # no network or model cache: fall back to object cues
                 log.warning("Room model unavailable (%s); using object cues only", exc)
         self.condition = condition.RoomCondition(self.rooms) if self.rooms else None
+        self.namer = None
+        if self.rooms and cfg.second_opinion and cfg.detector.backend == "openvino":
+            self.namer = naming.SecondOpinion(self.rooms, self.detector.names)
         self.judged = (None, None)      # how organized and how clean the room looks
         self.known_room: Optional[str] = None       # the last room that was recognised
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
