@@ -111,3 +111,6 @@ class CloseUpTests(unittest.TestCase):
         self.frame = np.zeros((360, 640, 3), np.uint8)
         self.frame[100:220, 100:160] = 255
 
+    def test_is_square(self):
+        self.assertEqual(naming.close_up(self.frame, BOX, 0.1).shape, (224, 224, 3))
+
