@@ -98,3 +98,6 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---- setting up ---- */
 function program(vertex,pixel,names){
   const p=gl.createProgram();
+  for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,pixel]]){
+    const s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
