@@ -129,7 +129,11 @@ class ObjectMemory:
                 if it.announced:
                     left.append(it.announced)
                 continue
-            if it.hits >= CONFIRM_HITS and it.announced is None:
+            if self.checked:
+                it.decide(self.room)
+            if it.hits >= CONFIRM_HITS and self._named(it):
+                if it.announced is None:
+                    appeared.append(it.label)
                 it.announced = it.label
                 appeared.append(it.label)
             keep.append(it)
