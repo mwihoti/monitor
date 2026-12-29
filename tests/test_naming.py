@@ -238,3 +238,9 @@ class CheckedMemoryTests(unittest.TestCase):
     def test_small_thing_keeps_the_detectors_name(self):
         self.assertEqual(self.see("switch", None), ["switch"])
 
+    def test_without_a_second_model_nothing_changes(self):
+        m = memory.ObjectMemory()
+        names = [n for i in range(4) for n in m.update([Detection("cup", 0.4, BOX)], float(i))[0]]
+        self.assertEqual(names, ["cup"])
+
+
