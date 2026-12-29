@@ -64,6 +64,13 @@ class Item:
     hits: int = 1
     votes: Dict[str, float] = field(default_factory=dict)
     announced: Optional[str] = None
+    sightings: float = 1.0      # the number of votes, with older ones fading
+    fits: Dict[str, float] = field(default_factory=dict)    # how well names fit the close-ups
+    looks: int = 0              # close-ups compared so far
+    looked: float = -1e9        # when the last one was compared
+    name: Optional[str] = None  # the name that is believed
+    share: float = 0.0          # and how much of the evidence is for the strongest name
+    guess: Optional[str] = None     # the strongest name, believed or not
 
     @property
     def label(self) -> str:
