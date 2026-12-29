@@ -112,8 +112,7 @@ class ObjectMemory:
             used_d.add(i)
             used_i.add(j)
             d, it = dets[i], self.items[j]
-            it.votes = {k: v * 0.9 for k, v in it.votes.items()}
-            it.votes[d.label] = it.votes.get(d.label, 0.0) + d.conf
+            it.vote(d)
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
         for i, d in enumerate(dets):
             if i not in used_d:
