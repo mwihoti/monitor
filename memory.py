@@ -135,7 +135,8 @@ class ObjectMemory:
                 if it.announced is None:
                     appeared.append(it.label)
                 it.announced = it.label
-                appeared.append(it.label)
+            elif it.announced:      # it is still there, but the name was wrong
+                it.announced = None
             keep.append(it)
         self.items = keep
         return appeared, left
