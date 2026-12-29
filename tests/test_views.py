@@ -113,3 +113,9 @@ class FakeDepth:
     def __init__(self):
         self.ready = True
 
+    def available(self):
+        return self.ready
+
+    def live(self, frame):
+        return np.full(depth.SIZE, 100, np.uint8)
+
