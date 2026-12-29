@@ -60,3 +60,6 @@ class OddsTests(unittest.TestCase):
     def test_half_sure_is_one_to_one(self):
         self.assertEqual(naming.odds(0.5), 1.0)
 
+    def test_never_infinite(self):
+        self.assertAlmostEqual(naming.odds(1.0), 19.0)
+
