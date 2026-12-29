@@ -122,6 +122,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `orientation.py` works out which way up the picture is by comparing how much the detector
   recognises each way, and turns it if the camera is flipped. `CAMERA_ROTATE` can fix it instead.
 - `detector.py` finds objects with YOLOE-26s, limited to the names in `vocabulary.py`.
+- `naming.py` weighs the detector's name against CLIP's and the room, and may answer "not sure".
 - `pose.py` finds people and 17 body keypoints with YOLO11n-pose, and tracks them with ByteTrack.
 - `memory.py` turns flickering detections into a steady list, and measures movement.
 - `activities.py` labels posture (standing, sitting, lying) from keypoints and detects falls.
