@@ -181,3 +181,6 @@ class NextToCheckTests(unittest.TestCase):
         self.assertAlmostEqual(naming.covered((0, 0, 10, 10), (5, 0, 20, 20)), 0.5)
         self.assertEqual(naming.covered((0, 0, 10, 10), (20, 0, 30, 10)), 0.0)
 
+    def test_single_glimpse_is_not_compared(self):
+        self.assertIsNone(naming.next_to_check([self.item(1, hits=1)], 10.0))
+
