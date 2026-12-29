@@ -44,3 +44,8 @@ class SimplifyTests(unittest.TestCase):
         star = np.stack([300 + reach * np.cos(turn), 300 + reach * np.sin(turn)], axis=1)
         self.assertLessEqual(len(geometry.simplify(star)), geometry.MOST_CORNERS)
 
+    def test_nothing_from_nothing(self):
+        self.assertEqual(geometry.simplify([]), [])
+        self.assertEqual(geometry.simplify([[1, 1], [2, 2]]), [])
+
+
