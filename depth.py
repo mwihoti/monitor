@@ -26,3 +26,9 @@ THREADS = 3                 # leaves a core for the rest
 FRESH_SECONDS = 0.8         # a live answer younger than this is handed out again
 IDLE_SECONDS = 120.0        # the model is dropped after this long without requests
 ENDS = (1, 99)              # percentiles taken as furthest and nearest, so specks don't count
+STEADY = 0.3                # how quickly the range follows a changing live picture
+FLAT = 1e-3                 # a smaller range than this has no depth in it
+
+
+def prepare(frame: np.ndarray) -> np.ndarray:
+    """A BGR picture as the model wants it."""
