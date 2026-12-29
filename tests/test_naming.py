@@ -199,3 +199,7 @@ class CheckedMemoryTests(unittest.TestCase):
             self.m.check(self.m.items[0], fit, float(i))
         return names
 
+    def test_confirmed_thing_is_announced(self):
+        self.assertEqual(self.see("can", fits(can=0.7)), ["can"])
+        self.assertEqual(self.m.unsure(3.0), [])
+
