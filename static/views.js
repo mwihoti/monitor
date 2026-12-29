@@ -242,3 +242,8 @@ function choose(name){
     else{if(depthFor!==source())tell('Measuring depth…');readDepth()}
   }
 }
+function reset(){turn=[0,0];back=0;touched=false}
+function show(image){photo=image;reset();if(isSolid()){tell('Measuring depth…');readDepth()}}
+
+function start(){
+  canvas=document.getElementById('view');video=document.getElementById('video');note=document.getElementById('viewnote');
