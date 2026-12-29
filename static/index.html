@@ -109,7 +109,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
   <canvas id="view" hidden></canvas><canvas id="hud"></canvas>
   <div id="viewnote" role="status" hidden></div><div id="views" role="group" aria-label="Way of seeing"></div>
-  <img id="video" alt="Live camera picture"><canvas id="hud"></canvas>
+  <div id="stillbar" hidden><span id="stilltext"></span><button type="button" id="live">Back to live</button></div>
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
 </section>
 <section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll" id="olist"></div></section>
@@ -117,6 +117,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 <section id="log"><h2>What is happening</h2><p id="summary"></p><div class="scroll" id="entries"></div></section>
 <section id="photos"><h2>Activity photos</h2><div id="pics"></div></section>
 </div>
+<script src="/views.js"></script>
 <script>
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
@@ -130,6 +131,8 @@ const cover=text=>{$('cover').hidden=!text;if(text)$('cover').textContent=text};
 function startVideo(){$('video').src='/live.mjpg?'+Date.now()}
 $('video').onerror=()=>setTimeout(startVideo,3000);
 startVideo();
+Views.start();
+
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
