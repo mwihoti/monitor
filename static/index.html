@@ -106,6 +106,9 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 </header>
 <section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div></section>
 <section id="feed">
+  <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
+  <canvas id="view" hidden></canvas><canvas id="hud"></canvas>
+  <div id="viewnote" role="status" hidden></div><div id="views" role="group" aria-label="Way of seeing"></div>
   <img id="video" alt="Live camera picture"><canvas id="hud"></canvas>
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
 </section>
