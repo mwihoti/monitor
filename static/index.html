@@ -55,6 +55,10 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
 #still{background:#02060a}
 #stillbar{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:14px;
+  background:#04101ae6;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px}
+#stillbar button{margin-left:auto;border:1px solid var(--cyan);background:none;color:var(--cyan);border-radius:3px;
+  font:600 13px var(--mono);padding:5px 12px;cursor:pointer}
+#stillbar button:hover,#stillbar button:focus-visible{background:var(--cyan);color:#04202c}
 #feed canvas{pointer-events:none}
 #cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
   color:var(--amber);font:600 20px var(--mono);padding:20px}
