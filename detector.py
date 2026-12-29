@@ -82,8 +82,9 @@ class Detector:
 
 
 def drop_duplicates(dets: List[Detection], overlap: float = 0.7) -> List[Detection]:
-    """Keep only the most confident name when several boxes cover the same thing, and drop a
-    part that carries the same name as the whole (a chair's back inside the chair)."""
+    """Keep one box when several cover the same thing, under the most confident name. The other
+    names are remembered in `also`, because they are evidence too. A part that carries the same name
+    as the whole (a chair's back inside the chair) is dropped."""
     from memory import inside, iou
 
     kept: List[Detection] = []
