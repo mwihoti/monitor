@@ -235,3 +235,6 @@ class CheckedMemoryTests(unittest.TestCase):
             appeared, _ = self.m.update([Detection("can", 0.9, BOX)], float(i))
             self.assertEqual(appeared, [])
 
+    def test_small_thing_keeps_the_detectors_name(self):
+        self.assertEqual(self.see("switch", None), ["switch"])
+
