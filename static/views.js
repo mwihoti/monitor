@@ -259,3 +259,7 @@ function start(){
   });
   canvas.addEventListener('pointerdown',e=>{if(isSolid()){drag=[e.clientX,e.clientY,...turn];touched=true;canvas.setPointerCapture(e.pointerId)}});
   canvas.addEventListener('pointermove',e=>{if(drag)turn=[
+    clamp(drag[2]+(e.clientX-drag[0])/canvas.clientWidth*2,-TURN,TURN),
+    clamp(drag[3]+(e.clientY-drag[1])/canvas.clientHeight*1.5,-TILT,TILT)]});
+  for(const kind of ['pointerup','pointercancel'])canvas.addEventListener(kind,()=>drag=null);
+  canvas.addEventListener('wheel',e=>{if(isSolid()){e.preventDefault();back=clamp(back+Math.sign(e.deltaY)*.08,-.6,1.5)}},{passive:false});
