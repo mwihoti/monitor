@@ -367,7 +367,7 @@ function start(){
   c.title='Less noise, sharper edges, brighter shadows (key C)';c.onclick=()=>setClearer(!clearer);bar.append(c);
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
-    const m=MODES[+e.key-1];if(m)choose(m[0]);
+    const m=MODES[+e.key-1];if(m)choose(m[0]);else if(e.key==='c')setClearer(!clearer);
   });
   canvas.addEventListener('pointerdown',e=>{if(isSolid()){drag=[e.clientX,e.clientY,...turn];touched=true;canvas.setPointerCapture(e.pointerId)}});
   canvas.addEventListener('pointermove',e=>{if(drag)turn=[
