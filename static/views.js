@@ -207,3 +207,7 @@ function draw(){
   gl.uniform1f(solid.time,calm?-1:performance.now()/1000%1000);
   gl.uniform1i(solid.mode,mode==='robot'?1:0);
   if(mode==='robot')gl.drawArrays(gl.POINTS,0,COLS*ROWS);
+  else gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);
+}
+/* Where a place in the picture is drawn in the 3D view; the same sums as in SOLID_VERTEX. */
+function project(u,v,near){
