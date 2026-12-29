@@ -177,3 +177,7 @@ class NextToCheckTests(unittest.TestCase):
         it = self.item(1)
         self.assertIs(naming.next_to_check([it], 10.0, [(150, 90, 400, 300)]), it)
 
+    def test_covered_share(self):
+        self.assertAlmostEqual(naming.covered((0, 0, 10, 10), (5, 0, 20, 20)), 0.5)
+        self.assertEqual(naming.covered((0, 0, 10, 10), (20, 0, 30, 10)), 0.0)
+
