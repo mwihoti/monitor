@@ -251,3 +251,7 @@ function start(){
   MODES.forEach(([value,name,title],i)=>{
     const b=document.createElement('button');
     b.type='button';b.value=value;b.textContent=name;b.title=`${title} (key ${i+1})`;
+    b.onclick=()=>choose(value);bar.append(b);
+  });
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
