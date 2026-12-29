@@ -70,3 +70,13 @@ function learn(state){
 /* ---- drawing ---- */
 let g,scale,ox,oy,fw,taken,width,height;
 const X=x=>ox+x*scale,Y=y=>oy+y*scale;
+function text(lines,x,y,color,size=12){
+  g.font=`600 ${size}px ${FONT}`;
+  const w=Math.max(...lines.map(l=>g.measureText(l).width))+12,lh=size+4,h=lines.length*lh+6;
+  x=Math.max(0,Math.min(x,width-w));y=Math.max(0,Math.min(y,height-h));
+  for(let i=0;i<20&&taken.some(t=>x<t[0]+t[2]&&x+w>t[0]&&y<t[1]+t[3]&&y+h>t[1]);i++)y=y+h+8<height?y+8:0;
+  taken.push([x,y,w,h]);
+  g.fillStyle='#030b12d9';g.fillRect(x,y,w,h);g.fillStyle=color;g.fillRect(x,y,2,h);
+  lines.forEach((l,i)=>{g.fillStyle=i?WHITE:color;g.fillText(l,x+7,y+(i+1)*lh)});
+  return [x,y,w,h];
+}
