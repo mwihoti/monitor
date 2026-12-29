@@ -87,3 +87,5 @@ class ReaderTests(unittest.TestCase):
         self.reader.live(self.frame)
         self.assertEqual(self.net.calls, 1)
 
+    def test_old_answer_is_measured_again(self):
+        self.reader.live(self.frame)
