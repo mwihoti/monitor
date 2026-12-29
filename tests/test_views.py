@@ -59,3 +59,9 @@ class GreyTests(unittest.TestCase):
         self.assertTrue(1 < far < 11 and 5 < near < 15)
 
 
+class FakeNet:
+    """Finds that the lower a thing is in the picture, the nearer it is."""
+
+    def __init__(self):
+        self.calls = 0
+
