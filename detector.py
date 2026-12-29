@@ -20,7 +20,8 @@ DEFAULT_VOCAB = [
 
 
 FLAT_THINGS = {"laptop", "keyboard"}    # never much taller than wide
-SMALL_THINGS = {"phone", "mouse", "pen", "watch", "cup"}
+SMALL_THINGS = {"phone", "mouse", "pen", "watch", "cup", "can", "glass", "remote", "spoon", "fork",
+                "switch", "socket", "scissors"}
 SMALL_SHARE = 0.04                      # and these never fill more of the picture than this
 
 
@@ -30,6 +31,7 @@ class Detection:
     conf: float
     box: tuple  # x1, y1, x2, y2 in pixels
     track_id: Optional[int] = None
+    also: Dict[str, float] = field(default_factory=dict)    # other names given to the same thing
 
 
 @dataclass
