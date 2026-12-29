@@ -211,3 +211,7 @@ class CheckedMemoryTests(unittest.TestCase):
         self.see("bottle", fits(papers=0.7), conf=0.4)
         self.assertEqual(len(self.m.unsure(3.0)), 1)
 
+    def test_not_sure_is_not_kept_for_long(self):
+        self.see("bottle", fits(papers=0.7), conf=0.4)
+        self.assertEqual(self.m.unsure(3.0 + memory.UNSURE_SECONDS + 1), [])
+
