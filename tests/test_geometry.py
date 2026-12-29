@@ -97,3 +97,8 @@ class JointTests(unittest.TestCase):
     def setUp(self):
         self.k = np.zeros((17, 3))
 
+    def test_bent_elbow(self):
+        self.k[5], self.k[7], self.k[9] = (100, 100, 0.9), (100, 200, 0.9), (200, 200, 0.9)
+        self.assertEqual(geometry.joints(self.k),
+                         [{"name": "left elbow", "points": [5, 7, 9], "degrees": 90}])
+
