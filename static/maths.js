@@ -163,3 +163,17 @@ function links(people,things){      // how far each person is from what is neare
   g.setLineDash([]);
 }
 /* `at` holds the canvas, the picture's place on it, and a function for the depth at a point. */
+function draw(context,state,img,at){
+  g=context;({scale,ox,oy,fw,width,height}=at);taken=[];
+  follow(find(img));learn(state);
+  web();
+  const things=[...state.objects].sort((a,b)=>b.conf-a.conf),people=state.people.filter(p=>p.verified);
+  text(['P(name) = odds(seen)·fit·room / Σ','θ = arccos(a·b / |a||b|)',
+    `corners ${corners.length}  things ${things.length}  people ${people.length}`],10,10,CYAN,11);
+  links(people,things);
+  things.forEach((o,i)=>thing(o,i<FULL,at.near));
+  for(const o of state.unsure||[])thing(o,false);
+  people.forEach(body);
+}
+return {draw};
+})();
