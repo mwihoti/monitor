@@ -32,3 +32,8 @@ FLAT = 1e-3                 # a smaller range than this has no depth in it
 
 def prepare(frame: np.ndarray) -> np.ndarray:
     """A BGR picture as the model wants it."""
+    small = cv2.resize(frame, (SIZE[1], SIZE[0]), interpolation=cv2.INTER_AREA)
+    rgb = small[:, :, ::-1].astype(np.float32) / 255
+    return ((rgb - MEAN) / SPREAD).transpose(2, 0, 1)[None]
+
+
