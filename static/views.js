@@ -38,3 +38,7 @@ void main(){
   // Outlines glow, as bones do.
   float a=grey(uv-texel),b=grey(uv+texel*vec2(0.,-1.)),c=grey(uv+texel*vec2(1.,-1.));
   float d=grey(uv+texel*vec2(-1.,0.)),f=grey(uv+texel*vec2(1.,0.));
+  float g=grey(uv+texel*vec2(-1.,1.)),h=grey(uv+texel*vec2(0.,1.)),i=grey(uv+texel);
+  float edge=length(vec2(c+2.*f+i-a-2.*d-g,g+2.*h+i-a-2.*b-c));
+  float film=pow(1.-mix(l,soft,.45),1.7)*.78+smoothstep(.15,1.8,edge)*.55;
+  vec2 m=uv-.5; film*=1.-dot(m,m)*.7;
