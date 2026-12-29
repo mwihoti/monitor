@@ -93,3 +93,8 @@ let turn=[0,0],back=0,touched=false,drag=null,placement=null;
 const isSolid=()=>mode==='3d'||mode==='robot';
 const source=()=>photo||video;
 const ready=img=>img.naturalWidth>0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---- setting up ---- */
+function program(vertex,pixel,names){
+  const p=gl.createProgram();
