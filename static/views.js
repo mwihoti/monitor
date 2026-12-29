@@ -362,6 +362,9 @@ function start(){
     b.type='button';b.value=value;b.textContent=name;b.title=`${title} (key ${i+1})`;
     b.onclick=()=>choose(value);bar.append(b);
   });
+  const c=document.createElement('button');
+  c.type='button';c.id='clearer';c.className='extra';c.textContent='Clearer';
+  c.title='Less noise, sharper edges, brighter shadows (key C)';c.onclick=()=>setClearer(!clearer);bar.append(c);
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
     const m=MODES[+e.key-1];if(m)choose(m[0]);
