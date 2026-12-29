@@ -30,3 +30,17 @@ def largest_part(mask: np.ndarray) -> np.ndarray:
     return max(parts, key=cv2.contourArea).reshape(-1, 2).astype(np.float32)
 
 
+def simplify(outline: np.ndarray) -> List[List[int]]:
+    """The same outline with far fewer corners. Empty when it isn't an area."""
+    points = np.asarray(outline, np.float32).reshape(-1, 1, 2)
+    if len(points) < 3:
+        return []
+    allowed = DETAIL * cv2.arcLength(points, True)
+    while True:
+        fewer = cv2.approxPolyDP(points, max(allowed, 0.5), True)
+        if len(fewer) <= MOST_CORNERS:
+            break
+        allowed = max(allowed, 0.5) * 1.5
+    return fewer.reshape(-1, 2).round().astype(int).tolist() if len(fewer) >= 3 else []
+
+
