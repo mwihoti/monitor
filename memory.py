@@ -70,6 +70,7 @@ class Item:
     looked: float = -1e9        # when the last one was compared
     name: Optional[str] = None  # the name that is believed
     share: float = 0.0          # and how much of the evidence is for the strongest name
+    outline: list = field(default_factory=list)     # its edge when last seen
     guess: Optional[str] = None     # the strongest name, believed or not
 
     @property
@@ -114,6 +115,7 @@ class ObjectMemory:
             d, it = dets[i], self.items[j]
             it.vote(d)
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
+            it.outline = getattr(d, "outline", [])
         for i, d in enumerate(dets):
             if i not in used_d:
                 self.items.append(Item(self._next, d.box, t, t, d.conf,
