@@ -195,3 +195,7 @@ function draw(){
   settleDepth();
   if(!touched){                             // sway a little, which is what shows the depth
     const t=performance.now()/1000;
+    turn=calm?[.2,.06]:[.2*Math.sin(t*.5),.05+.05*Math.sin(t*.37)];
+  }
+  const aspect=iw/ih;
+  placement={fit,aspect,W,H,turn:turn.slice(),back};
