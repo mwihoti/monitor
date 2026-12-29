@@ -15,8 +15,9 @@ REACH = 0.35                # the hand is this much further than the wrist, in f
 
 # Too large, or part of the room: only named when nothing smaller is there.
 LARGE = {"desk", "table", "shelf", "cabinet", "door", "window", "curtain", "whiteboard", "bed", "couch",
-         "chair", "refrigerator", "lamp", "neon light", "picture", "clock", "washing machine"}
-NOT_TOUCHED = {"person", "cat", "dog", "hat", "jacket", "headphones", "watch", "shoe"}  # or worn
+         "chair", "refrigerator", "lamp", "neon light", "picture", "clock", "washing machine", "mirror",
+         "carpet", "bicycle"}
+NOT_TOUCHED = {"person", "cat", "dog", "hat", "jacket", "headphones", "watch", "shoe", "helmet"}  # or worn
 
 DISHES = {"plate", "bowl", "cup", "dish rack", "knife", "food"}
 KITCHEN_WORK = [
