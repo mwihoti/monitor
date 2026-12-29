@@ -43,3 +43,8 @@ def ends(raw: np.ndarray, before: Optional[Tuple[float, float]] = None) -> Tuple
     far, near = (float(v) for v in np.percentile(raw, ENDS))
     if before is None:
         return far, near
+    return (before[0] + STEADY * (far - before[0]), before[1] + STEADY * (near - before[1]))
+
+
+def to_grey(raw: np.ndarray, limits: Tuple[float, float]) -> np.ndarray:
+    """Depth as a grey picture: 0 is the furthest and 255 the nearest."""
