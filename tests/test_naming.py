@@ -159,3 +159,7 @@ class NextToCheckTests(unittest.TestCase):
     def item(self, number, **known):
         return memory.Item(number, BOX, 0.0, 10.0, 0.5, votes={"cup": 0.5}, **{"hits": 3, **known})
 
+    def test_least_compared_goes_first(self):
+        a, b = self.item(1, looks=2, looked=1.0), self.item(2)
+        self.assertIs(naming.next_to_check([a, b], 10.0), b)
+
