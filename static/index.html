@@ -252,11 +252,10 @@ function draw(){
     corners(x,y,w,h,color,p.verified);
     if(p.verified){
       g.strokeStyle=g.fillStyle=xray?'#f2fbff':color;g.lineWidth=xray?7:2;g.lineCap='round';g.globalAlpha=.75;g.beginPath();
-      g.strokeStyle=color;g.fillStyle=color;g.lineWidth=2;g.globalAlpha=.75;g.beginPath();
-      const at=i=>[ox+p.keypoints[i][0]*k,oy+p.keypoints[i][1]*k],ok=i=>p.keypoints[i][2]>=.4;
+      const at=i=>solid?Views.project(p.keypoints[i][0]/fw,p.keypoints[i][1]/fh):[ox+p.keypoints[i][0]*k,oy+p.keypoints[i][1]*k],ok=i=>p.keypoints[i][2]>=.4;
       for(const [a,b] of BONES)if(ok(a)&&ok(b)){g.moveTo(...at(a));g.lineTo(...at(b))}
       g.stroke();
-      for(let i=5;i<17;i++)if(ok(i)){const [a,b]=at(i);g.beginPath();g.arc(a,b,3.5,0,7);g.fill()}
+      for(let i=5;i<17;i++)if(ok(i)){const [a,b]=at(i);g.beginPath();g.arc(a,b,xray?7:3.5,0,7);g.fill()}
       g.globalAlpha=1;
     }
     label(p.verified?`Person ${p.id}: ${p.doing}`:'Unverified shape',x,y,color,p.verified?15:12,placed,W,H);
