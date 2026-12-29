@@ -118,3 +118,6 @@ class CloseUpTests(unittest.TestCase):
         white = naming.close_up(self.frame, BOX, 0.1)[:, :, 0] > 127
         self.assertAlmostEqual(white.any(axis=0).sum() / white.any(axis=1).sum(), 0.5, delta=0.03)
 
+    def test_edge_of_the_picture(self):
+        self.assertEqual(naming.close_up(self.frame, (0, 0, 40, 200), 0.4).shape, (224, 224, 3))
+
