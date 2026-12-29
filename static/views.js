@@ -89,6 +89,8 @@ float grey(vec2 p){ return dot(texture(picture,p).rgb,vec3(.299,.587,.114)); }
 void main(){
   float l=grey(uv);
   if(mode==0){ color=vec4(vec3(smoothstep(.02,.98,l)),1.); return; }
+  if(mode==2){ color=vec4(texture(picture,uv).rgb,1.); return; }
+  if(mode==3){ color=vec4(mix(vec3(l),texture(picture,uv).rgb,.35)*vec3(.42,.52,.58),1.); return; }
   // Soft copy of the surroundings: gives the milky look of a film.
   float soft=0.;
   for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)soft+=grey(uv+vec2(x,y)*texel*3.);
