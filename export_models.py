@@ -61,6 +61,12 @@ def fetch_hand_models() -> None:
 
 def export_depth_model() -> None:
     """Build the model behind the 3D views (50 MB, downloads 100 MB)."""
+    if depth.MODEL.exists():
+        return
+    import openvino
+    import torch
+    from transformers import AutoModelForDepthEstimation
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
