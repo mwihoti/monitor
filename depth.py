@@ -70,3 +70,7 @@ class DepthReader:
         import openvino
 
         started = time.monotonic()
+        self.net = openvino.Core().compile_model(
+            str(self.model), "CPU", {"PERFORMANCE_HINT": "LATENCY", "INFERENCE_NUM_THREADS": THREADS})
+        log.info("Depth model loaded in %.1f s", time.monotonic() - started)
+
