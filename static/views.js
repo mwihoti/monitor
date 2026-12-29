@@ -166,3 +166,7 @@ async function readDepth(){
 }
 function settleDepth(){                     // shapes glide to their new place
   const bytes=new Uint8Array(depth.length),part=calm?1:.3;
+  for(let i=0;i<depth.length;i++){depth[i]+=(target[i]-depth[i])*part;bytes[i]=depth[i]}
+  gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,COLS,ROWS,0,gl.RED,gl.UNSIGNED_BYTE,bytes);
+}
