@@ -105,3 +105,7 @@ class ReaderTests(unittest.TestCase):
         self.assertIsNone(self.reader.net)
         self.assertIsNone(self.reader.last[1])
 
+    def test_missing_model_is_reported(self):
+        self.assertFalse(depth.DepthReader(pathlib.Path("/nowhere/depth.xml")).available())
+
+
