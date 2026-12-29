@@ -171,3 +171,7 @@ class AddressTests(unittest.TestCase):
             self.board.find_photo = {"a.jpg": path}.get
             self.assertEqual(self.grey("/depth/a.jpg")[0, 0], 200)
 
+    def test_only_known_photos_are_read(self):
+        self.assertEqual(self.status("/depth/..%2f.env"), 404)
+        self.assertEqual(self.status("/depth/../.env"), 404)
+
