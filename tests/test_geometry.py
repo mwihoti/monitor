@@ -28,3 +28,7 @@ class LargestPartTests(unittest.TestCase):
         mask[80:85, 80:85] = 1
         self.assertEqual(geometry.largest_part(mask).max(), 59)
 
+    def test_empty_mask(self):
+        self.assertEqual(len(geometry.largest_part(np.zeros((10, 10)))), 0)
+
+
