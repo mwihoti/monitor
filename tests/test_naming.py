@@ -38,3 +38,9 @@ class CombineTests(unittest.TestCase):
         seen = {"cup": 0.35, "can": 0.3}
         self.assertEqual(naming.combine(seen, fits(can=0.6))[0][0], "can")
 
+    def test_detector_alone_is_taken_at_its_word(self):
+        self.assertEqual(naming.combine({"cup": 0.4}, None), [("cup", 1.0)])
+
+    def test_nothing_seen_gives_nothing(self):
+        self.assertEqual(naming.combine({}, None), [])
+
