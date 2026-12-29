@@ -125,6 +125,12 @@ class Dashboard:
     def _can_measure(self, req) -> bool:
         if self.depth is not None and self.depth.available():
             return True
+        req.send_error(503, "The depth model is missing")
+        return False
+
+    def _grey(self, req, grey) -> None:
+        """Send a depth picture. PNG, because JPEG would blur the edges of things."""
+        body = cv2.imencode(".png", grey, [cv2.IMWRITE_PNG_COMPRESSION, 3])[1].tobytes()
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
