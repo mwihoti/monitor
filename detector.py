@@ -89,8 +89,11 @@ def drop_duplicates(dets: List[Detection], overlap: float = 0.7) -> List[Detecti
 
     kept: List[Detection] = []
     for d in sorted(dets, key=lambda d: -d.conf):
-        if all(iou(d.box, k.box) < overlap and not (d.label == k.label and inside(d.box, k.box) > 0.8)
-               for k in kept):
+        same = next((k for k in kept if iou(d.box, k.box) >= overlap), None)
+        if same is not None:
+            if d.label != same.label:
+                same.also[d.label] = max(same.also.get(d.label, 0.0), d.conf)
+        elif not any(d.label == k.label and inside(d.box, k.box) > 0.8 for k in kept):
             kept.append(d)
     return kept
 
