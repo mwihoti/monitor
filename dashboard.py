@@ -29,7 +29,7 @@ PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8")}
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
-JPEG_QUALITY = 75
+JPEG_QUALITY = 92           # never leaves this computer, so it needn't be small
 
 
 class Dashboard:
