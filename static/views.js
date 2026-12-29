@@ -216,3 +216,7 @@ function project(u,v,near){
   [x,d]=[Math.cos(a)*x+Math.sin(a)*d,Math.cos(a)*d-Math.sin(a)*x];
   [y,d]=[Math.cos(b)*y-Math.sin(b)*d,Math.cos(b)*d+Math.sin(b)*y];
   d=Math.max(PIVOT+back-d,.05);
+  return [(x/(aspect*HALF)*fit[0]/d+1)/2*W,(1-y/HALF*fit[1]/d)/2*H];
+}
+/* A box in the 3D view, at the distance of what is in the middle of it. */
+function box(x1,y1,x2,y2){
