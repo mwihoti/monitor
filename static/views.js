@@ -46,3 +46,7 @@ void main(){
 }`;
 
 const SOLID_VERTEX=`#version 300 es
+in vec2 at;                         // place in the picture, 0 to 1
+uniform sampler2D depth; uniform vec2 fit,step1,turn; uniform float aspect,back,dot1;
+out vec2 uv; out float near; out float gap;
+float look(vec2 p){ return texture(depth,clamp(p,step1*.5,1.-step1*.5)).r; }
