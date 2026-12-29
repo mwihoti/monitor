@@ -89,3 +89,7 @@ class AngleTests(unittest.TestCase):
         self.assertEqual(geometry.angle((0, 0), (1, 0), (2, 0)), 180)
         self.assertEqual(geometry.angle((0, 1), (0, 0), (1, 0)), 90)
 
+    def test_points_on_top_of_each_other(self):
+        self.assertIsNone(geometry.angle((1, 1), (1, 1), (2, 2)))
+
+
