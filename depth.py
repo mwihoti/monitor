@@ -95,3 +95,8 @@ class DepthReader:
         """Depth of a single photo."""
         with self.lock:
             raw = self._measure(picture)
+            self._keep_awake()
+            return to_grey(raw, ends(raw))
+
+    def _keep_awake(self) -> None:
+        """Start the time until the model is dropped again."""
