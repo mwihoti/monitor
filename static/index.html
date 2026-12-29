@@ -138,6 +138,10 @@ function openPhoto(p){
   const img=$('still');
   img.dataset.name=p.name;img.alt=`Person ${p.person}, ${p.activity}`;img.src='/photos/'+p.name;img.hidden=false;
   $('stilltext').textContent=`Photo of person ${p.person}, ${p.activity}, ${time(p.t)}`;$('stillbar').hidden=false;
+  Views.show(img);markPhoto();
+}
+function closePhoto(){$('still').hidden=$('stillbar').hidden=true;delete $('still').dataset.name;Views.show(null);markPhoto()}
+function markPhoto(){for(const b of $('pics').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===$('still').dataset.name)}
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
