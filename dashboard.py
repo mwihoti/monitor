@@ -5,6 +5,7 @@
   /state        everything the system currently sees, pushed as it changes
   /photos/...   the newest photos of what people were doing
   /views.js     the ways of seeing the picture: 3D, robot, X-ray, black and white
+  /maths.js     the measurements drawn over it
   /depth.png    how far away everything in the live picture is, for the 3D views
   /depth/...    the same for one photo
 
