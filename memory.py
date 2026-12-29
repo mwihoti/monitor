@@ -149,6 +149,13 @@ class ObjectMemory:
             return it.hits >= UNCHECKED_HITS and max(it.seen().values()) >= naming.PLAIN
         return it.looks >= MIN_LOOKS and it.name is not None
 
+    def check(self, it: Item, fits: Optional[Dict[str, float]], t: float) -> None:
+        """Add one comparison of a close-up. `fits` is None when the thing is too small for it."""
+        it.looks, it.looked = it.looks + 1, t
+        if fits:
+            it.fits = naming.average(it.fits, fits, it.looks)
+        it.decide(self.room)
+
 
     @staticmethod
     def _patience(it: Item) -> float:
