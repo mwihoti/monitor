@@ -346,6 +346,10 @@ function choose(name){
     else{if(depthFor!==source())tell('Measuring depth…');readDepth()}
   }
 }
+function setClearer(on){
+  clearer=on;try{localStorage.setItem('clearer',on?'yes':'no')}catch{}
+  document.getElementById('clearer').setAttribute('aria-pressed',on);
+  canvas.hidden=!gl||(mode==='real'&&!clearer);
 }
 function reset(){turn=[0,0];back=0;touched=false}
 function show(image){photo=image;reset();if(isSolid()){tell('Measuring depth…');readDepth()}}
