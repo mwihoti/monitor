@@ -203,3 +203,7 @@ function draw(){
   gl.uniform2f(solid.fit,...fit);gl.uniform1i(solid.picture,0);gl.uniform1i(solid.depth,1);
   gl.uniform2f(solid.step1,1/COLS,1/ROWS);gl.uniform2f(solid.turn,...turn);
   gl.uniform1f(solid.aspect,aspect);gl.uniform1f(solid.back,back);
+  gl.uniform1f(solid.dot1,1.9*h*fit[1]/ROWS);
+  gl.uniform1f(solid.time,calm?-1:performance.now()/1000%1000);
+  gl.uniform1i(solid.mode,mode==='robot'?1:0);
+  if(mode==='robot')gl.drawArrays(gl.POINTS,0,COLS*ROWS);
