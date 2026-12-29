@@ -63,3 +63,8 @@ class OddsTests(unittest.TestCase):
     def test_never_infinite(self):
         self.assertAlmostEqual(naming.odds(1.0), 19.0)
 
+    def test_sure_detector_outweighs_a_poor_close_up(self):
+        name, share = naming.combine({"bicycle": 0.84}, fits(bicycle=0.05))[0]
+        self.assertTrue(naming.believed(name, share, None))
+
+
