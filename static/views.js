@@ -141,3 +141,8 @@ function setUp(){
     mesh=grid();
   }catch(e){console.error(e);gl=null;return}
   texture(0,gl.LINEAR);texture(1,gl.NEAREST);
+  gl.clearColor(.008,.024,.04,1);
+}
+
+/* ---- depth ---- */
+async function readDepth(){
