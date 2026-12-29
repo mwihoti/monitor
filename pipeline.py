@@ -190,7 +190,8 @@ class Pipeline:
         if not self.upright.check(frame):
             return False
         self.turn()
-        self.motion, self.objects = memory.MotionMap(), memory.ObjectMemory()
+        self.motion = memory.MotionMap()
+        self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
         self.empty_room, self.gone = shapes.EmptyRoom(), {}
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
