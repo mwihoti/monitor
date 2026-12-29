@@ -230,3 +230,8 @@ class CheckedMemoryTests(unittest.TestCase):
         for i in range(12):
             self.assertEqual(self.m.update([Detection("mouse", 0.4, BOX)], float(i))[0], [])
 
+    def test_nothing_is_said_before_the_comparison(self):
+        for i in range(6):
+            appeared, _ = self.m.update([Detection("can", 0.9, BOX)], float(i))
+            self.assertEqual(appeared, [])
+
