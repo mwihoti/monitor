@@ -59,3 +59,10 @@ class DepthReader:
         self.model = pathlib.Path(model)
         self.net = None
         self.limits: Optional[Tuple[float, float]] = None
+        self.last: Tuple[float, Optional[np.ndarray]] = (-1e9, None)     # newest live answer
+        self.lock = threading.Lock()
+        self.timer: Optional[threading.Timer] = None
+
+    def available(self) -> bool:
+        return self.model.exists()
+
