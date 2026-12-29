@@ -265,3 +265,8 @@ class OtherNamesTests(unittest.TestCase):
         self.assertAlmostEqual(m.items[0].seen()["can"], 0.5)
 
 
+class VocabularyTests(unittest.TestCase):
+    def test_can_and_bicycle_have_their_own_names(self):
+        self.assertEqual(vocabulary.PROMPTS["beer can"], "can")
+        self.assertEqual(vocabulary.PROMPTS["bicycle"], "bicycle")
+
