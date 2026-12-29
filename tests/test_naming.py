@@ -44,3 +44,7 @@ class CombineTests(unittest.TestCase):
     def test_nothing_seen_gives_nothing(self):
         self.assertEqual(naming.combine({}, None), [])
 
+    def test_shares_add_up_to_one(self):
+        shares = naming.combine({"cup": 0.4, "can": 0.2}, fits(can=0.3))
+        self.assertAlmostEqual(sum(s for _, s in shares), 1.0)
+
