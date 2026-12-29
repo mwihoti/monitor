@@ -48,3 +48,4 @@ function follow(found){             // the same corner keeps its number and glid
   for(const o of old)if(!used.has(o)&&o.age>5&&o.miss++<6)corners.push(o);
 }
 
+/* ---- speed and path of the hands, from one state to the next ---- */
