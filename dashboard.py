@@ -70,8 +70,8 @@ class Dashboard:
             return
         path = req.path.split("?", 1)[0]
         try:
-            if path == "/":
-                self._page(req)
+            if path in PAGES:
+                self._page(req, *PAGES[path])
             elif path == "/state":
                 self._stream_state(req)
             elif path == "/live.mjpg":
