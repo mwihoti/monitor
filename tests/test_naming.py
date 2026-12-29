@@ -125,3 +125,6 @@ class CloseUpTests(unittest.TestCase):
         self.assertIsNone(naming.close_up(self.frame, (10, 10, 18, 60), 0.1))
 
 
+class FakeClip:
+    """Finds that every picture fits the first description."""
+
