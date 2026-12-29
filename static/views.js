@@ -338,8 +338,8 @@ function choose(name){
   mode=MODES.some(m=>m[0]===name)?name:'real';
   try{localStorage.setItem('view',mode)}catch{}
   document.body.dataset.view=mode;
-  for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.value===mode);
-  canvas.hidden=mode==='real'||!gl;
+  for(const b of document.querySelectorAll('#views button[value]'))b.setAttribute('aria-pressed',b.value===mode);
+  canvas.hidden=!gl||(mode==='real'&&!clearer);
   reset();tell('');
   if(isSolid()){
     if(!gl)tell('3D needs WebGL, which is turned off in this browser.');
