@@ -54,3 +54,8 @@ class GreyTests(unittest.TestCase):
         self.raw[3, 3] = 900
         self.assertLess(depth.ends(self.raw)[1], 6)
 
+    def test_range_follows_slowly(self):
+        far, near = depth.ends(self.raw + 10, (1.0, 5.0))
+        self.assertTrue(1 < far < 11 and 5 < near < 15)
+
+
