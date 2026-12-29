@@ -61,3 +61,6 @@ class MeasureTests(unittest.TestCase):
     def test_circle_is_round(self):
         self.assertGreater(geometry.measure(circle(), SIZE)["round"], 0.98)
 
+    def test_long_thing_is_not_round(self):
+        self.assertLess(geometry.measure(FLAT, SIZE)["round"], 0.6)
+
