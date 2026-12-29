@@ -222,7 +222,7 @@ function setUp(){
 
 /* ---- depth ---- */
 async function readDepth(){
-  if(asking||!isSolid()||document.hidden||!gl)return;
+  if(asking||!wantsDepth()||document.hidden||!gl)return;
   const wanted=photo;
   if(wanted&&depthFor===wanted)return;      // a photo doesn't change
   asking=true;
