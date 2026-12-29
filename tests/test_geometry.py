@@ -107,3 +107,14 @@ class JointTests(unittest.TestCase):
         self.assertEqual(geometry.joints(self.k), [])
 
 
+class OutlineMemoryTests(unittest.TestCase):
+    def test_newest_outline_is_kept(self):
+        m = memory.ObjectMemory()
+        m.update([Detection("cup", 0.8, (100, 100, 300, 150), outline=FLAT)], 0.0)
+        self.assertEqual(m.items[0].outline, FLAT)
+        m.update([Detection("cup", 0.8, (100, 100, 300, 150), outline=FLAT[::-1])], 1.0)
+        self.assertEqual(m.items[0].outline, FLAT[::-1])
+
+
+if __name__ == "__main__":
+    unittest.main()
