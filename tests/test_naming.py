@@ -151,3 +151,7 @@ class SecondOpinionTests(unittest.TestCase):
     def test_people_are_left_out(self):
         self.assertNotIn("a photo of a person", self.clip.prompts)
 
+    def test_too_small_gives_nothing(self):
+        self.assertIsNone(self.opinion.compare(self.frame, (0, 0, 5, 5)))
+
+
