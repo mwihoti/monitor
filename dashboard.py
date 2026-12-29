@@ -103,6 +103,9 @@ class Dashboard:
         self._headers(req, content_type, len(body))
         req.wfile.write(body)
 
+    def _live_depth(self, req) -> None:
+        if not self._can_measure(req):
+            return
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
