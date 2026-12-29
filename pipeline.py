@@ -554,7 +554,8 @@ class Pipeline:
                          "outline": o.outline, "maths": geometry.measure(o.outline, size),
                          "conf": round(o.share if o.fits else o.conf, 2)}
                         for o in self.objects.visible()],
-            "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2)}
+            "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2),
+                        "outline": o.outline, "maths": geometry.measure(o.outline, size)}
                        for o in self.objects.unsure(now)],
             "photos": self.photos.newest() if self.photos else [],
             "events": list(self.recent), "recording": self.disk,
