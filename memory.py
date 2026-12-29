@@ -24,6 +24,9 @@ FIXED = {"tap", "sink"}      # these stay where they are, even when the detector
 FIXED_SECONDS = 600.0
 MATCH_IOU = 0.45
 FADE = 0.9              # weight of older sightings, each time a thing is seen again
+MIN_LOOKS = 2           # close-ups compared before a name is announced
+UNCHECKED_HITS = 8      # sightings needed when no close-up can be compared
+UNSURE_SECONDS = 6.0    # things without a sure name are only shown while they are really seen
 
 STILL_SECONDS = 300.0   # a "person" with no movement this long is no longer verified
 PIXEL_CHANGE = 14       # brightness change that counts as movement (0-255, after blurring)
