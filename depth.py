@@ -77,3 +77,7 @@ class DepthReader:
     def _measure(self, frame: np.ndarray) -> np.ndarray:
         if self.net is None:
             self._load()
+        return self.net(prepare(frame))[0][0]
+
+    def live(self, frame: np.ndarray) -> np.ndarray:
+        """Depth of the live picture. Several screens share one answer."""
