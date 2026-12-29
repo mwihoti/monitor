@@ -27,3 +27,10 @@ class PrepareTests(unittest.TestCase):
         red = np.zeros((720, 1280, 3), np.uint8)
         red[:, :, 2] = 255
         ready = depth.prepare(red)[0]
+        self.assertGreater(ready[0].mean(), 2)
+        self.assertLess(ready[2].mean(), 0)
+
+    def test_size_fits_the_patches(self):
+        self.assertEqual([side % 14 for side in depth.SIZE], [0, 0])
+
+
