@@ -12,6 +12,7 @@ const MODES=[
   ['robot','Robot','Distance as a machine sees it: amber is near, blue is far. Drag to look around'],
   ['xray','X-ray','An X-ray look. It is an effect: it does not see through things'],
   ['bw','Black and white','The picture without colour'],
+  ['maths','Maths','What the monitor measures: outlines, areas, angles, speeds and corners'],
 ];
 const COLS=350,ROWS=196;            // points in the 3D views, as many as the depth picture has
 const FAR=3.6;                      // the furthest things are this many times further than the nearest
