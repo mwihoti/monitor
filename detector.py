@@ -6,7 +6,7 @@ Three backends:
 - "yolo-world": open vocabulary. Set ROOM_VOCAB to any list of names.
 """
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 import numpy as np
 
