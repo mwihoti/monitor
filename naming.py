@@ -84,3 +84,11 @@ def believed(name: str, share: float, before: Optional[str]) -> bool:
     return share >= (UNSURE if name == before else SURE)
 
 
+def average(old: Optional[Dict[str, float]], new: Dict[str, float], count: int) -> Dict[str, float]:
+    """Running average of the comparisons; `count` includes the new one."""
+    if not old:
+        return dict(new)
+    part = 1.0 / min(count, LOOKS_KEPT)
+    return {k: old.get(k, 0.0) * (1 - part) + new.get(k, 0.0) * part for k in set(old) | set(new)}
+
+
