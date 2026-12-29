@@ -254,6 +254,7 @@ function pass(way,target){
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
 const put=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
+/* Loads the picture and leaves the best version of it in unit 0. */
 /* ---- drawing ---- */
 function draw(){
   const img=source();
