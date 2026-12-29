@@ -183,3 +183,10 @@ class AddressTests(unittest.TestCase):
         self.board.depth.ready = False
         self.assertEqual(self.status("/depth.png"), 503)
 
+    def test_other_files_are_not_served(self):
+        self.assertEqual(self.status("/dashboard.py"), 404)
+
+
+class ScriptTests(unittest.TestCase):
+    """The page and the depth model have to agree with each other."""
+
