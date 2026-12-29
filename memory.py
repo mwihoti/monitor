@@ -80,6 +80,13 @@ class Item:
         """How sure the detector was of each name, averaged over the sightings."""
         return {k: v / self.sightings for k, v in self.votes.items()}
 
+    def vote(self, d) -> None:
+        """Count one more sighting. Its other names count as well, for what they are worth."""
+        self.votes = {k: v * FADE for k, v in self.votes.items()}
+        self.sightings = self.sightings * FADE + 1
+        for label, conf in {**d.also, d.label: d.conf}.items():
+            self.votes[label] = self.votes.get(label, 0.0) + conf
+
         return max(self.votes, key=self.votes.get)
 
 
