@@ -141,6 +141,15 @@ class ObjectMemory:
         self.items = keep
         return appeared, left
 
+    def _named(self, it: Item) -> bool:
+        """Is the name of this thing known well enough to say it?"""
+        if not self.checked:
+            return True
+        if it.looks == 0:       # somebody is in front of it: the detector alone has to be sure
+            return it.hits >= UNCHECKED_HITS and max(it.seen().values()) >= naming.PLAIN
+        return it.looks >= MIN_LOOKS and it.name is not None
+
+
     @staticmethod
     def _patience(it: Item) -> float:
         """How long something may go unseen before it is taken to be gone."""
