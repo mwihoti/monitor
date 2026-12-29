@@ -549,7 +549,10 @@ class Pipeline:
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
             } for s in confirmed + unverified],
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
-                         "conf": round(o.conf, 2)} for o in self.objects.visible()],
+                         "conf": round(o.share if o.fits else o.conf, 2)}
+                        for o in self.objects.visible()],
+            "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2)}
+                       for o in self.objects.unsure(now)],
             "photos": self.photos.newest() if self.photos else [],
             "events": list(self.recent), "recording": self.disk,
         }
