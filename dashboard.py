@@ -23,7 +23,8 @@ import cv2
 log = logging.getLogger(__name__)
 
 STATIC = pathlib.Path(__file__).with_name("static")
-PAGE = pathlib.Path(__file__).with_name("static") / "index.html"
+PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
+         "/views.js": ("views.js", "text/javascript; charset=utf-8")}
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
 JPEG_QUALITY = 75
@@ -34,6 +35,7 @@ class Dashboard:
         self.camera = camera
         self.port = port
         self.find_photo: Callable[[str], Optional[pathlib.Path]] = lambda name: None
+        self.depth = None       # a depth.DepthReader, for the 3D views
         self._state: Optional[bytes] = None
         self._version = 0
         self._cond = threading.Condition()
