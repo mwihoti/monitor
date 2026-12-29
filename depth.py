@@ -100,3 +100,9 @@ class DepthReader:
 
     def _keep_awake(self) -> None:
         """Start the time until the model is dropped again."""
+        if self.timer:
+            self.timer.cancel()
+        self.timer = threading.Timer(IDLE_SECONDS, self.sleep)
+        self.timer.daemon = True
+        self.timer.start()
+
