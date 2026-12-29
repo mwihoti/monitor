@@ -2,7 +2,8 @@
 
 An object is announced after it has been seen a few times and removed only after it has been
 missing for a while. Its name is a running vote, so a box that is "papers" nine times and
-"laptop" once stays "papers".
+"laptop" once stays "papers". When a second model is there to compare close-ups, a name is only
+announced once both together make it likely enough; until then the thing is "not sure".
 """
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Sequence, Tuple
