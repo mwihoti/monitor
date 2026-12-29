@@ -34,3 +34,18 @@ MIN_SIDE = 12               # smaller things show too little to compare, in pixe
 CLOSE_UP = 224              # the size CLIP looks at
 
 # Things that belong in some rooms only.
+BELONGS = {
+    "toilet": {"bathroom"},
+    "bed": {"bedroom", "nursery"},
+    "washing machine": {"laundry room", "bathroom", "kitchen", "garage"},
+    "oven": {"kitchen"},
+    "stove": {"kitchen"},
+    "refrigerator": {"kitchen", "dining room", "garage"},
+    "dish rack": {"kitchen", "laundry room"},
+    "pan": {"kitchen", "dining room"},
+    "pot": {"kitchen", "dining room"},
+    "tap": {"kitchen", "bathroom", "laundry room", "garage"},
+    "sink": {"kitchen", "bathroom", "laundry room", "garage"},
+}
+
+
