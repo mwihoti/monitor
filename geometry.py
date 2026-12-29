@@ -44,3 +44,17 @@ def simplify(outline: np.ndarray) -> List[List[int]]:
     return fewer.reshape(-1, 2).round().astype(int).tolist() if len(fewer) >= 3 else []
 
 
+def tilt(outline: Sequence) -> Optional[int]:
+    """Direction of the longest axis in degrees: 0 is flat, 90 is upright. None for things that
+    are about as wide as they are long, because they have no direction."""
+    m = cv2.moments(np.asarray(outline, np.float32).reshape(-1, 1, 2))
+    if not m["m00"]:
+        return None
+    across, down, both = (m[k] / m["m00"] for k in ("mu20", "mu02", "mu11"))
+    spread = np.hypot(2 * both, across - down)
+    if spread < 0.15 * (across + down):
+        return None
+    # The picture's y axis points down, so the sign is turned round.
+    return int(round(-np.degrees(0.5 * np.arctan2(2 * both, across - down)))) % 180
+
+
