@@ -108,3 +108,13 @@ def close_up(frame: np.ndarray, box: tuple, margin: float) -> Optional[np.ndarra
     return square(part)
 
 
+def square(part: np.ndarray) -> np.ndarray:
+    """Fill up the short side with the picture's edge, and make it the size CLIP looks at."""
+    h, w = part.shape[:2]
+    side = max(h, w)
+    top, left = (side - h) // 2, (side - w) // 2
+    part = cv2.copyMakeBorder(part, top, side - h - top, left, side - w - left, cv2.BORDER_REPLICATE)
+    return cv2.resize(part, (CLOSE_UP, CLOSE_UP),
+                      interpolation=cv2.INTER_AREA if side > CLOSE_UP else cv2.INTER_CUBIC)
+
+
