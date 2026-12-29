@@ -88,3 +88,7 @@ class ExpectedTests(unittest.TestCase):
         self.assertEqual(naming.expected("stove", "kitchen"), 1.0)
         self.assertLess(naming.expected("stove", "bedroom"), 1.0)
 
+    def test_all_listed_things_are_in_the_vocabulary(self):
+        self.assertLessEqual(set(naming.BELONGS), set(vocabulary.PROMPTS.values()))
+
+
