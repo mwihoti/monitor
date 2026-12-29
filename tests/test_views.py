@@ -74,3 +74,7 @@ class FakeNet:
 class ReaderTests(unittest.TestCase):
     def setUp(self):
         self.reader = depth.DepthReader()
+        self.reader.net = self.net = FakeNet()
+        self.frame = np.zeros((720, 1280, 3), np.uint8)
+        self.addCleanup(lambda: self.reader.timer and self.reader.timer.cancel())
+
