@@ -12,3 +12,7 @@ const MODES=[
 ];
 const COLS=350,ROWS=196;            // points in the 3D views, as many as the depth picture has
 const FAR=3.6;                      // the furthest things are this many times further than the nearest
+const HALF=.55;                     // half the picture's height, at distance 1
+const PIVOT=1.7;                    // the view turns around a point at this distance
+const TURN=.55,TILT=.4;             // furthest to the side and up, in radians
+const DEPTH_EVERY=700;              // pause between two depth pictures, in milliseconds
