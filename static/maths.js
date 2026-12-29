@@ -87,3 +87,18 @@ function arrow(x,y,dx,dy){
   for(const s of [2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(a+s),ey+9*Math.sin(a+s))}
   g.stroke();
 }
+function web(){
+  const reach=LINK*fw*scale,at=corners.map(c=>[ox+c.x*fw*scale,oy+c.y*fw*scale*H/W,c]);
+  g.strokeStyle=CYAN;g.lineWidth=1;
+  at.forEach(([x,y],i)=>{
+    const near=at.map(([a,b],j)=>[j>i?Math.hypot(a-x,b-y):1e9,a,b]).sort((p,q)=>p[0]-q[0]).slice(0,2);
+    for(const [d,a,b] of near)if(d<reach){g.globalAlpha=.38*(1-d/reach);g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+  });
+  g.font=`500 9px ${FONT}`;
+  for(const [x,y,c] of at){
+    g.globalAlpha=Math.min(1,.3+c.age*.1);g.strokeStyle=WHITE;g.strokeRect(x-3,y-3,6,6);
+    if(c.id%4===0){g.globalAlpha*=.75;g.fillStyle=WHITE;
+      g.fillText(`${Math.round(c.x*fw)},${Math.round(c.y*fw*H/W)}`,x+6,y-4)}
+  }
+  g.globalAlpha=1;
+}
