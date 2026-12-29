@@ -158,3 +158,7 @@ async function readDepth(){
     small.drawImage(image,0,0,COLS,ROWS);
     const data=small.getImageData(0,0,COLS,ROWS).data;
     if(wanted!==photo)return;               // another picture was chosen meanwhile
+    target=Float32Array.from({length:COLS*ROWS},(_,i)=>data[i*4]);
+    if(depthFor!==(wanted||video)||!depth)depth=target.slice();
+    depthFor=wanted||video;tell('');
+  }catch{tell('Waiting for the monitor…')}
