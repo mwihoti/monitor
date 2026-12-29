@@ -147,3 +147,12 @@ def covered(box: tuple, other: tuple) -> float:
     return w * h / size if w > 0 and h > 0 and size > 0 else 0.0
 
 
+def next_to_check(items: Iterable, t: float, people: Iterable[tuple] = ()):
+    """The thing whose name needs a comparison most, or None. Things that somebody is in front of
+    have to wait, because the close-up would show the person."""
+    people = list(people)
+    waiting = [it for it in items
+               if it.hits >= 2 and t - it.looked >= (LOOK_GAP if it.looks < LOOKS else LOOK_AGAIN)
+               and t - it.last_seen <= SEEN_LATELY
+               and not any(covered(it.box, p) > COVERED for p in people)]
+    return min(waiting, key=lambda it: (it.looks, it.looked), default=None)
