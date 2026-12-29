@@ -16,3 +16,8 @@ const HALF=.55;                     // half the picture's height, at distance 1
 const PIVOT=1.7;                    // the view turns around a point at this distance
 const TURN=.55,TILT=.4;             // furthest to the side and up, in radians
 const DEPTH_EVERY=700;              // pause between two depth pictures, in milliseconds
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- programs for the graphics chip ---- */
+const FLAT_VERTEX=`#version 300 es
+in vec2 at; uniform vec2 fit; out vec2 uv;
