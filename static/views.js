@@ -68,3 +68,6 @@ void main(){
 const SOLID_PIXEL=`#version 300 es
 precision highp float;
 in vec2 uv; in float near; in float gap; out vec4 color;
+uniform sampler2D picture; uniform int mode; uniform float time;
+vec3 ramp(float d){                 // far is blue, near is amber
+  vec3 a=vec3(.07,.16,.42),b=vec3(.10,.55,.80),c=vec3(.39,.92,.85),e=vec3(1.,.71,.33),f=vec3(1.,.36,.30);
