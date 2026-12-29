@@ -23,6 +23,7 @@ import detector as det
 import face as facemod
 import hands as handsmod
 import memory
+import naming
 import orientation
 import photos
 import pose as posemod
@@ -63,6 +64,7 @@ class PipelineConfig:
     room_min_confidence: float = scene.MIN_ROOM_CONFIDENCE
     pose: bool = True
     faces: bool = True
+    second_opinion: bool = True     # compare close-ups of things with their names
     hands: bool = True
     pose_weights: str = "models/pose_openvino_model"
     retention_days: float = 7.0
