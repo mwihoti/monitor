@@ -50,3 +50,7 @@ in vec2 at;                         // place in the picture, 0 to 1
 uniform sampler2D depth; uniform vec2 fit,step1,turn; uniform float aspect,back,dot1;
 out vec2 uv; out float near; out float gap;
 float look(vec2 p){ return texture(depth,clamp(p,step1*.5,1.-step1*.5)).r; }
+void main(){
+  uv=at; near=look(at);
+  float l=look(at-vec2(step1.x,0.)),r=look(at+vec2(step1.x,0.)),u=look(at-vec2(0.,step1.y)),d=look(at+vec2(0.,step1.y));
+  gap=max(max(near,max(l,r)),max(u,d))-min(min(near,min(l,r)),min(u,d));
