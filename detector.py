@@ -71,8 +71,9 @@ class Detector:
         result = self.model.predict(frame, conf=self.cfg.conf, imgsz=size, verbose=False)[0]
         found: List[Detection] = []
         area = frame.shape[0] * frame.shape[1]
-        for xyxy, conf, cls in zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist(),
-                                   result.boxes.cls.int().tolist()):
+        outlines = self._outlines(result, frame.shape)
+        for xyxy, conf, cls, outline in zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist(),
+                                            result.boxes.cls.int().tolist(), outlines):
             name = result.names[cls]
             x1, y1, x2, y2 = box = tuple(int(v) for v in xyxy)
             label = self.names.get(name, name)
