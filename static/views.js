@@ -129,3 +129,7 @@ function grid(){
   }
   const vao=points(at);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW);
+  return {vao,count:tri.length};
+}
+function setUp(){
+  gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
