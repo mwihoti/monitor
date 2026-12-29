@@ -183,7 +183,7 @@ class HiddenTests(unittest.TestCase):
     def test_tap_is_remembered(self):
         m = memory.ObjectMemory()
         for i in range(4):
-            m.update([SimpleNamespace(label="tap", box=TAP.box, conf=0.8)], float(i))
+            m.update([SimpleNamespace(label="tap", box=TAP.box, conf=0.8, also={})], float(i))
         self.assertEqual(m.update([], 300.0)[1], [])
         self.assertEqual(m.update([], 700.0)[1], ["tap"])
 
@@ -191,7 +191,7 @@ class HiddenTests(unittest.TestCase):
         for people, left in (([(250, 300, 600, 700)], []), ([], ["cup"])):
             m = memory.ObjectMemory()
             for i in range(4):
-                m.update([SimpleNamespace(label="cup", box=CUP.box, conf=0.8)], float(i))
+                m.update([SimpleNamespace(label="cup", box=CUP.box, conf=0.8, also={})], float(i))
             gone = []
             for t in range(4, 60):
                 gone += m.update([], float(t), people)[1]
