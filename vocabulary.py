@@ -37,4 +37,10 @@ PROMPTS = {
     "spoon": "spoon", "fork": "fork",
     "towel": "towel", "washing machine": "washing machine",
     "sink": "sink", "toilet": "toilet", "cat": "cat", "dog": "dog",
+    "bicycle": "bicycle", "bicycle handlebar": "bicycle", "bicycle saddle": "bicycle",
+    "carved wooden door": "door", "light switch": "switch", "power socket": "socket",
+    "electric cable": "cable", "mirror": "mirror", "carpet": "carpet",
+    "broom": "broom", "bucket": "bucket", "ladder": "ladder", "umbrella": "umbrella",
+    "iron": "iron", "hair dryer": "hair dryer", "water dispenser": "water dispenser",
+    "scissors": "scissors", "coat hanger": "hanger", "guitar": "guitar", "ball": "ball",
 }
