@@ -40,3 +40,6 @@ def prepare(frame: np.ndarray) -> np.ndarray:
 def ends(raw: np.ndarray, before: Optional[Tuple[float, float]] = None) -> Tuple[float, float]:
     """The values of the furthest and the nearest parts. With the range from `before` it changes
     slowly, so that the room doesn't jump when somebody walks up to the camera."""
+    far, near = (float(v) for v in np.percentile(raw, ENDS))
+    if before is None:
+        return far, near
