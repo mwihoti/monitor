@@ -133,3 +133,8 @@ class FakeCamera:
 class AddressTests(unittest.TestCase):
     def setUp(self):
         self.board = dashboard.Dashboard(FakeCamera(), 0)
+        self.board.depth = FakeDepth()
+        self.at = f"http://127.0.0.1:{self.board.server.server_address[1]}"
+        self.addCleanup(self.board.server.server_close)
+        self.addCleanup(self.board.server.shutdown)
+
