@@ -253,3 +253,8 @@ class OtherNamesTests(unittest.TestCase):
         kept = drop_duplicates([Detection("cup", 0.4, BOX), Detection("cup", 0.5, BOX)])
         self.assertEqual(kept[0].also, {})
 
+    def test_other_names_count_in_the_vote(self):
+        m = memory.ObjectMemory()
+        m.update([Detection("can", 0.5, BOX, also={"cup": 0.4})], 0.0)
+        self.assertEqual(m.items[0].seen(), {"can": 0.5, "cup": 0.4})
+
