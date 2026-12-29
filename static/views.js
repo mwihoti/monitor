@@ -62,3 +62,9 @@ void main(){
   p=vec3(p.x,cx*p.y-sx*p.z,cx*p.z+sx*p.y);
   p.z-=${PIVOT.toFixed(1)}+back;
   gl_Position=vec4(p.x/(aspect*${HALF})*fit.x,p.y/${HALF}*fit.y,(-p.z-.1)*1.01-.1,-p.z);
+  gl_PointSize=clamp(dot1/max(-p.z,.2),1.,9.);
+}`;
+
+const SOLID_PIXEL=`#version 300 es
+precision highp float;
+in vec2 uv; in float near; in float gap; out vec4 color;
