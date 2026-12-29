@@ -6,3 +6,6 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.request
+
+import cv2
