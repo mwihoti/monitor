@@ -58,3 +58,21 @@ def tilt(outline: Sequence) -> Optional[int]:
     return int(round(-np.degrees(0.5 * np.arctan2(2 * both, across - down)))) % 180
 
 
+def measure(outline: Sequence, size: Tuple[int, int]) -> Optional[dict]:
+    """Centre, area, length of the edge, roundness and tilt. `size` is the picture's (width, height)."""
+    if len(outline) < 3:
+        return None
+    points = np.asarray(outline, np.float32).reshape(-1, 1, 2)
+    m, around = cv2.moments(points), cv2.arcLength(points, True)
+    area = abs(m["m00"])
+    if area < 1 or around < 1:
+        return None
+    return {
+        "centre": [int(round(m["m10"] / m["m00"])), int(round(m["m01"] / m["m00"]))],
+        "area": round(area / (size[0] * size[1]), 4),
+        "edge": int(round(around)),
+        "round": round(min(4 * np.pi * area / around ** 2, 1.0), 2),    # 1 is a circle
+        "tilt": tilt(outline),
+    }
+
+
