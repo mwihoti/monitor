@@ -38,3 +38,9 @@ class SimplifyTests(unittest.TestCase):
             + [[x, 200] for x in range(300, 100, -1)] + [[100, y] for y in range(200, 100, -1)]
         self.assertEqual(len(geometry.simplify(np.array(edge))), 4)
 
+    def test_jagged_outline_stays_short(self):
+        turn = np.linspace(0, 2 * np.pi, 2000, endpoint=False)
+        reach = 100 + 60 * (np.arange(2000) % 2)
+        star = np.stack([300 + reach * np.cos(turn), 300 + reach * np.sin(turn)], axis=1)
+        self.assertLessEqual(len(geometry.simplify(star)), geometry.MOST_CORNERS)
+
