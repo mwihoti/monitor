@@ -24,3 +24,7 @@ FIT_FLOOR = 0.03            # what a name gets that does not fit the close-up at
 OUT_OF_PLACE = 0.1          # weight of a thing that does not belong in this kind of room
 LOOKS = 4                   # close-ups compared before a name is settled
 LOOK_AGAIN = 300.0          # settled names are compared again this often, in seconds
+LOOK_GAP = 1.0              # at least this long between two close-ups of one thing
+SEEN_LATELY = 0.5           # the thing must have been seen this recently, or the box may be wrong
+LOOKS_KEPT = 6              # older close-ups count less than this many
+MARGINS = (0.1, 0.4)        # room around the thing, in turn, as a share of its size
