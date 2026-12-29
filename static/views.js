@@ -199,3 +199,7 @@ function draw(){
   }
   const aspect=iw/ih;
   placement={fit,aspect,W,H,turn:turn.slice(),back};
+  gl.enable(gl.DEPTH_TEST);gl.useProgram(solid.p);gl.bindVertexArray(mesh.vao);
+  gl.uniform2f(solid.fit,...fit);gl.uniform1i(solid.picture,0);gl.uniform1i(solid.depth,1);
+  gl.uniform2f(solid.step1,1/COLS,1/ROWS);gl.uniform2f(solid.turn,...turn);
+  gl.uniform1f(solid.aspect,aspect);gl.uniform1f(solid.back,back);
