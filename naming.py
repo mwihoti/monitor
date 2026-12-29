@@ -139,3 +139,11 @@ class SecondOpinion:
         return fits
 
 
+def covered(box: tuple, other: tuple) -> float:
+    """Share of `box` that lies behind the `other` one."""
+    w = min(box[2], other[2]) - max(box[0], other[0])
+    h = min(box[3], other[3]) - max(box[1], other[1])
+    size = (box[2] - box[0]) * (box[3] - box[1])
+    return w * h / size if w > 0 and h > 0 and size > 0 else 0.0
+
+
