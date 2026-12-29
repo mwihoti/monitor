@@ -65,3 +65,9 @@ class FakeNet:
     def __init__(self):
         self.calls = 0
 
+    def __call__(self, picture):
+        self.calls += 1
+        h, w = depth.SIZE
+        return [[np.repeat(np.linspace(0, 5, h)[:, None], w, axis=1)]]
+
+
