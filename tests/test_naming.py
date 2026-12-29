@@ -170,3 +170,6 @@ class NextToCheckTests(unittest.TestCase):
         it = self.item(1, looks=4, looked=10.0 - naming.LOOK_AGAIN)
         self.assertIs(naming.next_to_check([it], 10.0), it)
 
+    def test_waits_while_somebody_is_in_front(self):
+        self.assertIsNone(naming.next_to_check([self.item(1)], 10.0, [(90, 90, 170, 230)]))
+
