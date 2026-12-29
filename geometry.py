@@ -85,3 +85,13 @@ def angle(a: Sequence[float], middle: Sequence[float], b: Sequence[float]) -> Op
     return int(round(np.degrees(np.arccos(np.clip(np.dot(u, v) / size, -1, 1)))))
 
 
+def joints(keypoints: np.ndarray) -> List[dict]:
+    """The angle in every joint that can be seen. 180 is a straight arm or leg."""
+    found = []
+    for name, (a, middle, b) in JOINTS.items():
+        if min(keypoints[i][2] for i in (a, middle, b)) < SEEN:
+            continue
+        degrees = angle(keypoints[a][:2], keypoints[middle][:2], keypoints[b][:2])
+        if degrees is not None:
+            found.append({"name": name, "points": [a, middle, b], "degrees": degrees})
+    return found
