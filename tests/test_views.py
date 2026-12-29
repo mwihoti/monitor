@@ -71,3 +71,6 @@ class FakeNet:
         return [[np.repeat(np.linspace(0, 5, h)[:, None], w, axis=1)]]
 
 
+class ReaderTests(unittest.TestCase):
+    def setUp(self):
+        self.reader = depth.DepthReader()
