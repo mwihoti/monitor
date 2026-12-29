@@ -119,3 +119,10 @@ class FakeDepth:
     def live(self, frame):
         return np.full(depth.SIZE, 100, np.uint8)
 
+    def still(self, picture):
+        return np.full(depth.SIZE, 200, np.uint8)
+
+
+class FakeCamera:
+    frame = np.zeros((72, 128, 3), np.uint8)
+
