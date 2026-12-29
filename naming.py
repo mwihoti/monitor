@@ -49,3 +49,10 @@ BELONGS = {
 }
 
 
+def expected(label: str, room: Optional[str]) -> float:
+    """How well a thing fits in this kind of room, up to 1."""
+    if room is None or label not in BELONGS or room in BELONGS[label]:
+        return 1.0
+    return OUT_OF_PLACE
+
+
