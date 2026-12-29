@@ -30,6 +30,9 @@ A click on an activity photo opens it in the same place, where it can be seen in
 Escape or "Back to live" returns to the camera.
 
 The distances are estimated from the picture by Depth Anything V2 (small), about once a second and
+only while a 3D view is open. They say what is nearer, not how many metres it is. Black gaps in 3D
+are places the camera can't see, behind things. X-ray is an effect and does not see through anything; the bones
+are the 17 points of the pose model. Recordings and photos are always saved as the real picture.
 
 A person counts once they have been seen to move. Person-shaped things that never move, such as
 clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
@@ -158,6 +161,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   often; a television or screen in view is learned and ignored.
 - `photos.py` keeps photos of what people do.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
+- `dashboard.py` and `static/index.html` are the live screen; `static/views.js` draws the other ways
+  of seeing on the graphics chip.
 - `dashboard.py` and `static/index.html` are the live screen.
 
 ## Tests
