@@ -188,3 +188,7 @@ class NextToCheckTests(unittest.TestCase):
         self.assertIsNone(naming.next_to_check([self.item(1)], 12.0))
 
 
+class CheckedMemoryTests(unittest.TestCase):
+    def setUp(self):
+        self.m = memory.ObjectMemory(checked=True)
+
