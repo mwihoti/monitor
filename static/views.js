@@ -255,3 +255,7 @@ function start(){
   });
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
+    const m=MODES[+e.key-1];if(m)choose(m[0]);
+  });
+  canvas.addEventListener('pointerdown',e=>{if(isSolid()){drag=[e.clientX,e.clientY,...turn];touched=true;canvas.setPointerCapture(e.pointerId)}});
+  canvas.addEventListener('pointermove',e=>{if(drag)turn=[
