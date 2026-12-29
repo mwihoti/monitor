@@ -56,3 +56,10 @@ def expected(label: str, room: Optional[str]) -> float:
     return OUT_OF_PLACE
 
 
+def odds(sure: float) -> float:
+    """Certainty as odds: 0.5 is one to one, 0.84 is five to one. Being sure counts for much more
+    than being half sure."""
+    sure = min(sure, MOST_SURE)
+    return sure / (1 - sure)
+
+
