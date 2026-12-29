@@ -267,3 +267,5 @@ function start(){
   canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
   canvas.addEventListener('webglcontextrestored',()=>{setUp();choose(mode)});
   setUp();
+  let saved='real';try{saved=localStorage.getItem('view')||'real'}catch{}
+  choose(saved);
