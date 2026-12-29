@@ -173,3 +173,7 @@ class NextToCheckTests(unittest.TestCase):
     def test_waits_while_somebody_is_in_front(self):
         self.assertIsNone(naming.next_to_check([self.item(1)], 10.0, [(90, 90, 170, 230)]))
 
+    def test_thing_beside_somebody_does_not_wait(self):
+        it = self.item(1)
+        self.assertIs(naming.next_to_check([it], 10.0, [(150, 90, 400, 300)]), it)
+
