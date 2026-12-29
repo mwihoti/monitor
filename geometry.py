@@ -21,3 +21,12 @@ JOINTS = {
 }
 
 
+def largest_part(mask: np.ndarray) -> np.ndarray:
+    """The edge of the largest piece of a mask. A thing that is partly hidden falls into several
+    pieces, and joining those would give an outline that crosses itself."""
+    parts, _ = cv2.findContours((mask > 0.5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not parts:
+        return np.zeros((0, 2), np.float32)
+    return max(parts, key=cv2.contourArea).reshape(-1, 2).astype(np.float32)
+
+
