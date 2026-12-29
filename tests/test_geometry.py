@@ -67,3 +67,8 @@ class MeasureTests(unittest.TestCase):
     def test_direction_of_drawing_does_not_matter(self):
         self.assertEqual(geometry.measure(FLAT, SIZE), geometry.measure(FLAT[::-1], SIZE))
 
+    def test_no_outline_no_numbers(self):
+        self.assertIsNone(geometry.measure([], SIZE))
+        self.assertIsNone(geometry.measure([[1, 1], [2, 2], [3, 3]], SIZE))
+
+
