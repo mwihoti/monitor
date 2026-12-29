@@ -205,6 +205,8 @@ class ScriptTests(unittest.TestCase):
 
     def test_page_has_what_the_script_needs(self):
         for name in re.findall(r"getElementById\('(\w+)'\)", self.script):
+            self.assertTrue(f'id="{name}"' in self.page or f"id='{name}'" in self.script, name)
+
             self.assertIn(f'id="{name}"', self.page)
 
     def test_script_is_loaded_before_it_is_used(self):
