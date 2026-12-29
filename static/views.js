@@ -187,3 +187,7 @@ function draw(){
     placement=null;
     gl.disable(gl.DEPTH_TEST);gl.useProgram(flat.p);gl.bindVertexArray(flat.vao);
     gl.uniform2f(flat.fit,...fit);gl.uniform1i(flat.picture,0);
+    gl.uniform2f(flat.texel,1/iw,1/ih);gl.uniform1i(flat.mode,mode==='bw'?0:1);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    return;
+  }
