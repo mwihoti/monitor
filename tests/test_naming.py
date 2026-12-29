@@ -84,3 +84,7 @@ class ExpectedTests(unittest.TestCase):
     def test_cup_belongs_anywhere(self):
         self.assertEqual(naming.expected("cup", "garage"), 1.0)
 
+    def test_stove_belongs_in_the_kitchen(self):
+        self.assertEqual(naming.expected("stove", "kitchen"), 1.0)
+        self.assertLess(naming.expected("stove", "bedroom"), 1.0)
+
