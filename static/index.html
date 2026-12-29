@@ -59,7 +59,9 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #stillbar button{margin-left:auto;border:1px solid var(--cyan);background:none;color:var(--cyan);border-radius:3px;
   font:600 13px var(--mono);padding:5px 12px;cursor:pointer}
 #stillbar button:hover,#stillbar button:focus-visible{background:var(--cyan);color:#04202c}
-#feed canvas{pointer-events:none}
+#stillbar[hidden],#still[hidden],#view[hidden],#viewnote[hidden]{display:none}
+body[data-view="bw"] #pics img{filter:grayscale(1) contrast(1.1)}
+body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rotate(165deg) saturate(1.8) contrast(1.15)}
 #cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
   color:var(--amber);font:600 20px var(--mono);padding:20px}
 #cover[hidden]{display:none}
