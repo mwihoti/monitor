@@ -126,3 +126,7 @@ class FakeDepth:
 class FakeCamera:
     frame = np.zeros((72, 128, 3), np.uint8)
 
+    def latest(self, after=-1, timeout=5.0):
+        return 1, self.frame
+
+
