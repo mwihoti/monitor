@@ -73,3 +73,7 @@ class BelieveTests(unittest.TestCase):
         self.assertFalse(naming.believed("cup", 0.5, None))
         self.assertTrue(naming.believed("cup", 0.5, "cup"))
 
+    def test_other_name_has_to_earn_it(self):
+        self.assertFalse(naming.believed("can", 0.5, "cup"))
+
+
