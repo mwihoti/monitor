@@ -112,8 +112,10 @@ def main() -> None:
         frames = camera.frames(args.fps)
         if args.port:
             import dashboard
+            import depth
 
             board = dashboard.Dashboard(camera, args.port)
+            board.depth = depth.DepthReader()
     monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
     if board and monitor.photos:
         board.find_photo = monitor.photos.find
