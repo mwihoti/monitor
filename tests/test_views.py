@@ -42,3 +42,7 @@ class GreyTests(unittest.TestCase):
         grey = depth.to_grey(self.raw, (1, 5))
         self.assertEqual((grey[0, 0], grey[-1, -1]), (0, 255))
 
+    def test_beyond_the_range_is_cut_off(self):
+        grey = depth.to_grey(self.raw, (2, 4))
+        self.assertEqual((grey.min(), grey.max()), (0, 255))
+
