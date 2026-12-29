@@ -190,3 +190,6 @@ class AddressTests(unittest.TestCase):
 class ScriptTests(unittest.TestCase):
     """The page and the depth model have to agree with each other."""
 
+    @classmethod
+    def setUpClass(cls):
+        cls.script = (STATIC / "views.js").read_text()
