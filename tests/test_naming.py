@@ -77,3 +77,7 @@ class BelieveTests(unittest.TestCase):
         self.assertFalse(naming.believed("can", 0.5, "cup"))
 
 
+class ExpectedTests(unittest.TestCase):
+    def test_unknown_room_rules_nothing_out(self):
+        self.assertEqual(naming.expected("toilet", None), 1.0)
+
