@@ -384,6 +384,7 @@ function start(){
   choose(saved);setClearer(on);
   setInterval(()=>readDepth(),DEPTH_EVERY);
 }
-return {start,draw,choose,show,project:(u,v)=>project(u,v,nearness(u,v)),box,
+return {start,draw,choose,show,setClearer,
+  near:(w,h)=>depth&&depthFor===video?(x,y)=>nearness(x/w,y/h):null,project:(u,v)=>project(u,v,nearness(u,v)),box,
   solid:()=>placement!==null,photo:()=>photo,mode:()=>mode};
 })();
