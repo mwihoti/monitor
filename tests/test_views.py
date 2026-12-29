@@ -199,7 +199,7 @@ class ScriptTests(unittest.TestCase):
         cols, rows = map(int, re.search(r"COLS=(\d+),ROWS=(\d+)", self.script).groups())
         self.assertEqual((rows, cols), depth.SIZE)
 
-    def test_all_five_views_are_offered(self):
+    def test_all_views_are_offered(self):
         names = re.findall(r"^  \['(\w+)','", self.script, re.M)
         self.assertEqual(names, ["real", "3d", "robot", "xray", "bw"])
 
