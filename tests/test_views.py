@@ -23,3 +23,7 @@ class PrepareTests(unittest.TestCase):
     def test_shape_the_model_wants(self):
         self.assertEqual(depth.prepare(np.zeros((720, 1280, 3), np.uint8)).shape, (1, 3, *depth.SIZE))
 
+    def test_red_comes_first(self):
+        red = np.zeros((720, 1280, 3), np.uint8)
+        red[:, :, 2] = 255
+        ready = depth.prepare(red)[0]
