@@ -270,3 +270,9 @@ class VocabularyTests(unittest.TestCase):
         self.assertEqual(vocabulary.PROMPTS["beer can"], "can")
         self.assertEqual(vocabulary.PROMPTS["bicycle"], "bicycle")
 
+    def test_rubber_duck_is_gone(self):
+        self.assertNotIn("rubber duck", vocabulary.PROMPTS.values())
+
+
+if __name__ == "__main__":
+    unittest.main()
