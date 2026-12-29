@@ -106,3 +106,8 @@ class DepthReader:
         self.timer.daemon = True
         self.timer.start()
 
+    def sleep(self) -> None:
+        """Drop the model and what it knew."""
+        with self.lock:
+            self.net, self.limits, self.last = None, None, (-1e9, None)
+        log.info("Depth model dropped, nobody is looking at a 3D view")
