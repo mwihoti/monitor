@@ -160,3 +160,7 @@ class AddressTests(unittest.TestCase):
         self.assertIn("javascript", kind)
         self.assertIn(b"const Views", body)
 
+    def test_live_depth(self):
+        picture = self.grey("/depth.png")
+        self.assertEqual((picture.shape, picture[0, 0]), (depth.SIZE, 100))
+
