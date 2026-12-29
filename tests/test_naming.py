@@ -30,3 +30,7 @@ class CombineTests(unittest.TestCase):
         name, share = naming.combine({"bottle": 0.42}, fits(papers=0.71))[0]
         self.assertFalse(naming.believed(name, share, None))
 
+    def test_thing_that_fits_nothing_is_not_sure(self):
+        name, share = naming.combine({"mouse": 0.3}, SPREAD)[0]
+        self.assertFalse(naming.believed(name, share, None))
+
