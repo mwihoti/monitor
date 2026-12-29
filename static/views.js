@@ -170,3 +170,8 @@ function settleDepth(){                     // shapes glide to their new place
   gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,COLS,ROWS,0,gl.RED,gl.UNSIGNED_BYTE,bytes);
 }
+const nearness=(u,v)=>depth[clamp(Math.floor(v*ROWS),0,ROWS-1)*COLS+clamp(Math.floor(u*COLS),0,COLS-1)]/255;
+
+/* ---- drawing ---- */
+function draw(){
+  const img=source();
