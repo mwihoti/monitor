@@ -18,3 +18,7 @@ import numpy as np
 
 log = logging.getLogger(__name__)
 
+MODEL = pathlib.Path(__file__).resolve().parent / "models" / "depth" / "depth.xml"
+SIZE = (196, 350)           # height, width: multiples of 14, close to 16:9
+MEAN = np.array([0.485, 0.456, 0.406], np.float32)      # what the model was trained with
+SPREAD = np.array([0.229, 0.224, 0.225], np.float32)
