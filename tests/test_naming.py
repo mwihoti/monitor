@@ -132,3 +132,7 @@ class FakeClip:
         self.prompts = prompts
         return np.eye(len(prompts))
 
+    def score(self, image, text):
+        return np.array([0.6, 0.3] + [0.1 / (len(text) - 2)] * (len(text) - 2))
+
+
