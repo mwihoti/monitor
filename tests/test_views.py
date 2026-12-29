@@ -93,3 +93,5 @@ class ReaderTests(unittest.TestCase):
         self.reader.live(self.frame)
         self.assertEqual(self.net.calls, 2)
 
+    def test_photo_does_not_disturb_the_live_range(self):
+        self.reader.live(self.frame)
