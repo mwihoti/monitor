@@ -48,3 +48,9 @@ def ends(raw: np.ndarray, before: Optional[Tuple[float, float]] = None) -> Tuple
 
 def to_grey(raw: np.ndarray, limits: Tuple[float, float]) -> np.ndarray:
     """Depth as a grey picture: 0 is the furthest and 255 the nearest."""
+    far, near = limits
+    if near - far < FLAT:
+        return np.zeros(raw.shape, np.uint8)
+    return (np.clip((raw - far) / (near - far), 0, 1) * 255).round().astype(np.uint8)
+
+
