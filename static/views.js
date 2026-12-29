@@ -162,3 +162,7 @@ async function readDepth(){
     if(depthFor!==(wanted||video)||!depth)depth=target.slice();
     depthFor=wanted||video;tell('');
   }catch{tell('Waiting for the monitor…')}
+  finally{asking=false}
+}
+function settleDepth(){                     // shapes glide to their new place
+  const bytes=new Uint8Array(depth.length),part=calm?1:.3;
