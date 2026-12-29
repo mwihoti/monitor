@@ -155,3 +155,7 @@ class SecondOpinionTests(unittest.TestCase):
         self.assertIsNone(self.opinion.compare(self.frame, (0, 0, 5, 5)))
 
 
+class NextToCheckTests(unittest.TestCase):
+    def item(self, number, **known):
+        return memory.Item(number, BOX, 0.0, 10.0, 0.5, votes={"cup": 0.5}, **{"hits": 3, **known})
+
