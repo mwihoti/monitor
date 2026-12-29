@@ -72,6 +72,12 @@ def export_depth_model() -> None:
 
         def __init__(self):
             super().__init__()
+            self.model = AutoModelForDepthEstimation.from_pretrained(DEPTH_ID).eval()
+
+        def forward(self, picture):
+            return self.model(pixel_values=picture).predicted_depth
+
+    shape = [1, 3, *depth.SIZE]
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
