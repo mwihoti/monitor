@@ -123,7 +123,7 @@ class Pipeline:
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
-        self.objects = memory.ObjectMemory()
+        self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.empty_room = shapes.EmptyRoom()
         self.shape_times: deque = deque()       # when unexplained shapes were seen
         self.gone: Dict[int, memory.Subject] = {}       # people who left lately
@@ -174,6 +174,7 @@ class Pipeline:
         if self._is_due("objects", now, self.cfg.objects_every) if active else \
                 self._is_due("objects_still", now, self.cfg.objects_every_still):
             self._see_objects(frame, now)
+        self._check_name(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
         self._judge_room(frame, now)
