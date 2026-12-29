@@ -211,7 +211,10 @@ class ScriptTests(unittest.TestCase):
         for file in re.findall(r'<script src="(/\w+\.js)"', self.page):
             self.assertTrue((STATIC / dashboard.PAGES[file][0]).exists())
 
-            self.assertIn(f'id="{name}"', self.page)
+    def test_maths_is_drawn_from_what_the_monitor_sends(self):
+        script = (STATIC / "maths.js").read_text()
+        for name in ("outline", "maths", "joints", "keypoints"):
+            self.assertIn(f".{name}", script)
 
     def test_script_is_loaded_before_it_is_used(self):
         self.assertLess(self.page.index('src="/views.js"'), self.page.index("Views.start()"))
