@@ -26,3 +26,7 @@ void main(){ uv=vec2(at.x*.5+.5,.5-at.y*.5); gl_Position=vec4(at*fit,0.,1.); }`;
 const FLAT_PIXEL=`#version 300 es
 precision highp float;
 in vec2 uv; out vec4 color;
+uniform sampler2D picture; uniform vec2 texel; uniform int mode;
+float grey(vec2 p){ return dot(texture(picture,p).rgb,vec3(.299,.587,.114)); }
+void main(){
+  float l=grey(uv);
