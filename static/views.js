@@ -255,6 +255,28 @@ function pass(way,target){
 }
 const put=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
 /* Loads the picture and leaves the best version of it in unit 0. */
+function load(img){
+  const w=img.naturalWidth,h=img.naturalHeight;
+  put(0,raw);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  if(!clearer){last=null;return}
+  if(shape!==w+'x'+h){
+    for(const s of ways||[]){gl.deleteTexture(s.t);gl.deleteFramebuffer(s.f)}
+    const fine=!!gl.getExtension('EXT_color_buffer_float'),k=Math.max(1,Math.min(1.5,1920/w));
+    ways=[sheet(2,w,h,fine),sheet(2,w,h,fine),sheet(2,Math.round(w*k),Math.round(h*k),false)];
+    shape=w+'x'+h;last=null;
+  }
+  gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(quad);
+  put(0,raw);put(2,ways[0].t);
+  gl.useProgram(steady.p);gl.uniform1i(steady.fresh,0);gl.uniform1i(steady.old,2);
+  gl.uniform2f(steady.texel,1/w,1/h);gl.uniform1f(steady.first,last===img&&img===video?0:1);
+  pass(steady,ways[1]);
+  ways.splice(0,2,ways[1],ways[0]);last=img;          // the newest average comes first
+  put(2,ways[0].t);
+  gl.useProgram(clear.p);gl.uniform1i(clear.steady,2);gl.uniform2f(clear.texel,1/w,1/h);
+  pass(clear,ways[2]);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);put(0,ways[2].t);
+}
+
 /* ---- drawing ---- */
 function draw(){
   const img=source();
