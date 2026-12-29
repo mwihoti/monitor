@@ -54,3 +54,8 @@ def to_grey(raw: np.ndarray, limits: Tuple[float, float]) -> np.ndarray:
     return (np.clip((raw - far) / (near - far), 0, 1) * 255).round().astype(np.uint8)
 
 
+class DepthReader:
+    def __init__(self, model: pathlib.Path = MODEL):
+        self.model = pathlib.Path(model)
+        self.net = None
+        self.limits: Optional[Tuple[float, float]] = None
