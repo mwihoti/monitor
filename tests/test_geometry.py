@@ -72,3 +72,8 @@ class MeasureTests(unittest.TestCase):
         self.assertIsNone(geometry.measure([[1, 1], [2, 2], [3, 3]], SIZE))
 
 
+class TiltTests(unittest.TestCase):
+    def test_flat_and_upright(self):
+        self.assertEqual(geometry.tilt(FLAT), 0)
+        self.assertEqual(geometry.tilt(UPRIGHT), 90)
+
