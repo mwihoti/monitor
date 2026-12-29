@@ -209,7 +209,9 @@ function setUp(){
   if(!gl)return;
   try{
     flat=program(FLAT_VERTEX,FLAT_PIXEL,['fit','picture','texel','mode']);
-    flat.vao=points(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
+    steady=program(PASS_VERTEX,STEADY_PIXEL,['fresh','old','texel','first']);
+    clear=program(PASS_VERTEX,CLEAR_PIXEL,['steady','texel']);
+    quad=flat.vao=points(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
     solid=program(SOLID_VERTEX,SOLID_PIXEL,['fit','picture','depth','step1','turn','aspect','back','dot1','mode','time']);
     mesh=grid();
   }catch(e){console.error(e);gl=null;return}
