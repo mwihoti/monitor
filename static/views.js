@@ -379,8 +379,9 @@ function start(){
   canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
   canvas.addEventListener('webglcontextrestored',()=>{setUp();choose(mode)});
   setUp();
-  let saved='real';try{saved=localStorage.getItem('view')||'real'}catch{}
-  choose(saved);
+  let saved='real',on=true;
+  try{saved=localStorage.getItem('view')||'real';on=localStorage.getItem('clearer')!=='no'}catch{}
+  choose(saved);setClearer(on);
   setInterval(()=>readDepth(),DEPTH_EVERY);
 }
 return {start,draw,choose,show,project:(u,v)=>project(u,v,nearness(u,v)),box,
