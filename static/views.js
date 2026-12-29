@@ -75,3 +75,7 @@ vec3 ramp(float d){                 // far is blue, near is amber
 }
 void main(){
   vec3 seen=texture(picture,uv).rgb;
+  if(mode==0){
+    if(gap>.16)discard;             // between a thing and what is behind it there is nothing
+    color=vec4(seen*mix(.72,1.06,near),1.); return;
+  }
