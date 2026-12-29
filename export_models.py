@@ -82,9 +82,13 @@ def export_depth_model() -> None:
         model = openvino.convert_model(Plain(), example_input=torch.zeros(shape), input=shape)
     depth.MODEL.parent.mkdir(parents=True, exist_ok=True)
     openvino.save_model(model, depth.MODEL)     # as 16-bit numbers, half the size
+    print("Ready:", depth.MODEL.parent)
+
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
+    export_depth_model()
     fetch_face_models()
     fetch_hand_models()
     build = MODELS / "build"
