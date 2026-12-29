@@ -154,3 +154,7 @@ async function readDepth(){
     const reply=await fetch(wanted?'/depth/'+wanted.dataset.name:'/depth.png');
     if(!reply.ok){tell(reply.status===503?'3D needs the depth model. Run export_models.py once.':'No depth for this picture.');return}
     const image=await createImageBitmap(await reply.blob());
+    const small=new OffscreenCanvas(COLS,ROWS).getContext('2d',{willReadFrequently:true});
+    small.drawImage(image,0,0,COLS,ROWS);
+    const data=small.getImageData(0,0,COLS,ROWS).data;
+    if(wanted!==photo)return;               // another picture was chosen meanwhile
