@@ -28,3 +28,5 @@ LOOK_GAP = 1.0              # at least this long between two close-ups of one th
 SEEN_LATELY = 0.5           # the thing must have been seen this recently, or the box may be wrong
 LOOKS_KEPT = 6              # older close-ups count less than this many
 MARGINS = (0.1, 0.4)        # room around the thing, in turn, as a share of its size
+COVERED = 0.45              # things behind somebody for more than this have to wait
+PLAIN = 0.58                # the detector alone has to be this sure of things that keep waiting
