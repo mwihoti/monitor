@@ -179,3 +179,7 @@ class AddressTests(unittest.TestCase):
         self.board.camera = type("Off", (), {"latest": lambda self: (-1, None)})()
         self.assertEqual(self.status("/depth.png"), 404)
 
+    def test_missing_model_says_so(self):
+        self.board.depth.ready = False
+        self.assertEqual(self.status("/depth.png"), 503)
+
