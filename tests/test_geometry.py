@@ -64,3 +64,6 @@ class MeasureTests(unittest.TestCase):
     def test_long_thing_is_not_round(self):
         self.assertLess(geometry.measure(FLAT, SIZE)["round"], 0.6)
 
+    def test_direction_of_drawing_does_not_matter(self):
+        self.assertEqual(geometry.measure(FLAT, SIZE), geometry.measure(FLAT[::-1], SIZE))
+
