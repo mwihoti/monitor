@@ -78,6 +78,10 @@ class Dashboard:
                 self._stream_video(req)
             elif path.startswith("/photos/"):
                 self._photo(req, path[len("/photos/"):])
+            elif path == "/depth.png":
+                self._live_depth(req)
+            elif path.startswith("/depth/"):
+                self._photo_depth(req, path[len("/depth/"):])
             else:
                 req.send_error(404)
         except (BrokenPipeError, ConnectionResetError):
@@ -89,6 +93,7 @@ class Dashboard:
         req.send_header("Content-Type", content_type)
         req.send_header("Cache-Control", "no-store")
         req.send_header("X-Frame-Options", "DENY")
+        req.send_header("X-Content-Type-Options", "nosniff")
         if length is not None:
             req.send_header("Content-Length", str(length))
         req.end_headers()
