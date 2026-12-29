@@ -185,6 +185,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen; `static/views.js` draws the other ways
   of seeing on the graphics chip.
+- `geometry.py` measures outlines and joints; `static/maths.js` draws the measurements.
 - `depth.py` estimates how far away things are, for the 3D views.
 
 ## Tests
