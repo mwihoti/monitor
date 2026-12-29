@@ -56,3 +56,7 @@ class CombineTests(unittest.TestCase):
         self.assertLess(in_office, naming.UNSURE)
 
 
+class OddsTests(unittest.TestCase):
+    def test_half_sure_is_one_to_one(self):
+        self.assertEqual(naming.odds(0.5), 1.0)
+
