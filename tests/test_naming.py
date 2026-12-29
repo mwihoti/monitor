@@ -136,3 +136,10 @@ class FakeClip:
         return np.array([0.6, 0.3] + [0.1 / (len(text) - 2)] * (len(text) - 2))
 
 
+class SecondOpinionTests(unittest.TestCase):
+    def setUp(self):
+        self.clip = FakeClip()
+        prompts = {"person": "person", "beer can": "can", "soda can": "can", "cup": "cup", "mug": "cup"}
+        self.opinion = naming.SecondOpinion(self.clip, prompts)
+        self.frame = np.zeros((360, 640, 3), np.uint8)
+
