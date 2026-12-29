@@ -27,6 +27,11 @@ const FLAT_VERTEX=`#version 300 es
 in vec2 at; uniform vec2 fit; out vec2 uv;
 void main(){ uv=vec2(at.x*.5+.5,.5-at.y*.5); gl_Position=vec4(at*fit,0.,1.); }`;
 
+/* Runs over a whole texture; unlike the screen, textures are not upside down. */
+const PASS_VERTEX=`#version 300 es
+in vec2 at; out vec2 uv;
+void main(){ uv=at*.5+.5; gl_Position=vec4(at,0.,1.); }`;
+
 const FLAT_PIXEL=`#version 300 es
 precision highp float;
 in vec2 uv; out vec4 color;
