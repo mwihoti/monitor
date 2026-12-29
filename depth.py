@@ -22,3 +22,7 @@ MODEL = pathlib.Path(__file__).resolve().parent / "models" / "depth" / "depth.xm
 SIZE = (196, 350)           # height, width: multiples of 14, close to 16:9
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)      # what the model was trained with
 SPREAD = np.array([0.229, 0.224, 0.225], np.float32)
+THREADS = 3                 # leaves a core for the rest
+FRESH_SECONDS = 0.8         # a live answer younger than this is handed out again
+IDLE_SECONDS = 120.0        # the model is dropped after this long without requests
+ENDS = (1, 99)              # percentiles taken as furthest and nearest, so specks don't count
