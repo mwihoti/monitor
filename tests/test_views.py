@@ -95,3 +95,7 @@ class ReaderTests(unittest.TestCase):
 
     def test_photo_does_not_disturb_the_live_range(self):
         self.reader.live(self.frame)
+        before = self.reader.limits
+        self.reader.still(self.frame)
+        self.assertEqual(self.reader.limits, before)
+
