@@ -55,3 +55,6 @@ class MeasureTests(unittest.TestCase):
         self.assertEqual(m["centre"], [200, 125])
         self.assertEqual(m["area"], 0.02)
 
+    def test_edge_length(self):
+        self.assertEqual(geometry.measure(FLAT, SIZE)["edge"], 500)
+
