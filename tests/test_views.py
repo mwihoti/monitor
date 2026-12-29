@@ -142,3 +142,9 @@ class AddressTests(unittest.TestCase):
         with urllib.request.urlopen(self.at + path, timeout=5) as reply:
             return reply.headers["Content-Type"], reply.read()
 
+    def status(self, path):
+        try:
+            self.get(path)
+            return 200
+        except urllib.error.HTTPError as error:
+            error.close()
