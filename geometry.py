@@ -76,3 +76,12 @@ def measure(outline: Sequence, size: Tuple[int, int]) -> Optional[dict]:
     }
 
 
+def angle(a: Sequence[float], middle: Sequence[float], b: Sequence[float]) -> Optional[int]:
+    """The angle at `middle` between the lines to `a` and `b`, in degrees."""
+    u, v = np.subtract(a, middle), np.subtract(b, middle)
+    size = np.linalg.norm(u) * np.linalg.norm(v)
+    if size < 1e-6:
+        return None
+    return int(round(np.degrees(np.arccos(np.clip(np.dot(u, v) / size, -1, 1)))))
+
+
