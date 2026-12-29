@@ -183,6 +183,7 @@ function points(list){
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   return vao;
 }
+/* A texture that can be drawn into. Fine steps are needed to average many pictures. */
 }
 function grid(){
   const at=new Float32Array(COLS*ROWS*2),tri=new Uint32Array((COLS-1)*(ROWS-1)*6);
