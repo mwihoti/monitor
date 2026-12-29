@@ -67,6 +67,11 @@ def export_depth_model() -> None:
     import torch
     from transformers import AutoModelForDepthEstimation
 
+    class Plain(torch.nn.Module):
+        """Takes a picture and returns only the depth."""
+
+        def __init__(self):
+            super().__init__()
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
