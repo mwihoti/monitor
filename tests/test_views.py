@@ -175,3 +175,7 @@ class AddressTests(unittest.TestCase):
         self.assertEqual(self.status("/depth/..%2f.env"), 404)
         self.assertEqual(self.status("/depth/../.env"), 404)
 
+    def test_no_picture_from_the_camera(self):
+        self.board.camera = type("Off", (), {"latest": lambda self: (-1, None)})()
+        self.assertEqual(self.status("/depth.png"), 404)
+
