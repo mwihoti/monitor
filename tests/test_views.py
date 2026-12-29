@@ -109,3 +109,7 @@ class ReaderTests(unittest.TestCase):
         self.assertFalse(depth.DepthReader(pathlib.Path("/nowhere/depth.xml")).available())
 
 
+class FakeDepth:
+    def __init__(self):
+        self.ready = True
+
