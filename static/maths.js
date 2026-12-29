@@ -49,3 +49,21 @@ function follow(found){             // the same corner keeps its number and glid
 }
 
 /* ---- speed and path of the hands, from one state to the next ---- */
+function learn(state){
+  if(before&&state.t===before.t)return;
+  const now=performance.now();
+  for(const p of state.people)for(const [i] of HANDS){
+    const id=p.id+':'+i,[x,y,sure]=p.keypoints[i];
+    if(!p.verified||sure<.4){speeds.delete(id);continue}
+    const was=before?.people.find(q=>q.id===p.id)?.keypoints[i];
+    if(was&&was[2]>=.4&&state.t>before.t){
+      const s=speeds.get(id)||[0,0],dt=state.t-before.t;
+      speeds.set(id,[0,1].map(k=>s[k]*.5+((k?y:x)-was[k])/dt*.5));
+    }
+    if(!paths.has(id))paths.set(id,[]);
+    paths.get(id).push([x,y,now]);
+  }
+  for(const [id,path] of paths){while(path.length&&now-path[0][2]>TRAIL)path.shift();if(!path.length)paths.delete(id)}
+  before=state;
+}
+
