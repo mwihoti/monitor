@@ -215,7 +215,8 @@ function setUp(){
     solid=program(SOLID_VERTEX,SOLID_PIXEL,['fit','picture','depth','step1','turn','aspect','back','dot1','mode','time']);
     mesh=grid();
   }catch(e){console.error(e);gl=null;return}
-  texture(0,gl.LINEAR);texture(1,gl.NEAREST);
+  raw=texture(0,gl.LINEAR);texture(1,gl.NEAREST);
+  ways=null;shape='';
   gl.clearColor(.008,.024,.04,1);
 }
 
