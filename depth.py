@@ -66,3 +66,7 @@ class DepthReader:
     def available(self) -> bool:
         return self.model.exists()
 
+    def _load(self) -> None:
+        import openvino
+
+        started = time.monotonic()
