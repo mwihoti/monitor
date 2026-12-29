@@ -39,6 +39,10 @@ h2 span{color:var(--dim);font-weight:400}
 #people{grid-area:people} #objects{grid-area:objects}
 #feed{grid-area:feed;position:relative;padding:0;overflow:hidden;background:#02060a;border-color:#2a5a73}
 #feed img,#feed canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#view{cursor:default;touch-action:none}
+body[data-view="3d"] #view,body[data-view="robot"] #view{cursor:grab}
+body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:grabbing}
+#hud{pointer-events:none}
 #feed canvas{pointer-events:none}
 #cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
   color:var(--amber);font:600 20px var(--mono);padding:20px}
