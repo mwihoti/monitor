@@ -149,3 +149,16 @@ function body(p){
     }
   }
 }
+function links(people,things){      // how far each person is from what is nearest
+  g.setLineDash([2,5]);g.lineWidth=1;
+  for(const p of people){
+    const px=(p.box[0]+p.box[2])/2,py=(p.box[1]+p.box[3])/2;
+    const near=things.map(o=>{const [x,y]=o.maths?.centre||[(o.box[0]+o.box[2])/2,(o.box[1]+o.box[3])/2];
+      return [Math.hypot(x-px,y-py),x,y]}).sort((a,b)=>a[0]-b[0]).slice(0,3);
+    for(const [d,x,y] of near){
+      g.strokeStyle=AMBER;g.globalAlpha=.7;g.beginPath();g.moveTo(X(px),Y(py));g.lineTo(X(x),Y(y));g.stroke();g.globalAlpha=1;
+      text([`d=${Math.round(d)}px`],X((px+x)/2),Y((py+y)/2),AMBER,10);
+    }
+  }
+  g.setLineDash([]);
+}
