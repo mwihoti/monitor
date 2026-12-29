@@ -112,6 +112,9 @@ class Dashboard:
             return
         self._grey(req, self.depth.live(frame))
 
+    def _photo_depth(self, req, name: str) -> None:
+        if not self._can_measure(req):
+            return
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
