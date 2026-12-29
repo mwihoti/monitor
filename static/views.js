@@ -184,6 +184,12 @@ function points(list){
   return vao;
 }
 /* A texture that can be drawn into. Fine steps are needed to average many pictures. */
+function sheet(unit,w,h,fine){
+  const t=texture(unit,gl.LINEAR),f=gl.createFramebuffer();
+  gl.texImage2D(gl.TEXTURE_2D,0,fine?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,fine?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return {t,f,w,h};
 }
 function grid(){
   const at=new Float32Array(COLS*ROWS*2),tri=new Uint32Array((COLS-1)*(ROWS-1)*6);
