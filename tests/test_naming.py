@@ -106,3 +106,8 @@ class AverageTests(unittest.TestCase):
         self.assertLess(fit["cup"], 0.05)
 
 
+class CloseUpTests(unittest.TestCase):
+    def setUp(self):
+        self.frame = np.zeros((360, 640, 3), np.uint8)
+        self.frame[100:220, 100:160] = 255
+
