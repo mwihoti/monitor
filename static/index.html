@@ -144,6 +144,10 @@ function render(s){
     $('olist').replaceChildren(...(rows.length?rows.map(([k,c])=>{
       const d=el('div','row');d.append(el('span','',c.length>1?`${k} ×${c.length}`:k),el('i','',Math.round(Math.max(...c)*100)+'%'));return d
     }):[el('div','empty','No objects recognised yet')]));
+    if(s.unsure&&s.unsure.length){
+      $('olist').append(el('div','note','Not sure what these are:'),...s.unsure.map(o=>{
+        const d=el('div','row unsure');d.append(el('span','',`maybe ${o.guess}`),el('i','',Math.round(o.conf*100)+'%'));return d}));
+    }
     state=s;
   }else{status(false,'Camera offline');cover('No picture from the camera. Reconnecting…');state=null}
   const names=(s.photos||[]).map(p=>p.name).join();
