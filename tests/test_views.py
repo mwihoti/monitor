@@ -19,3 +19,7 @@ import depth  # noqa: E402
 STATIC = pathlib.Path(__file__).resolve().parents[1] / "static"
 
 
+class PrepareTests(unittest.TestCase):
+    def test_shape_the_model_wants(self):
+        self.assertEqual(depth.prepare(np.zeros((720, 1280, 3), np.uint8)).shape, (1, 3, *depth.SIZE))
+
