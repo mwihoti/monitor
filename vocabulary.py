@@ -2,10 +2,13 @@
 
 Each prompt is the wording given to the model; the value is the name shown on screen, so
 several wordings can share one name.
+
+The model always answers with the closest name it was given. Something that is common in the room
+but missing here is therefore called something else: without "beer can", a can is a cup.
 """
 PROMPTS = {
     "person": "person",
-    "chair": "chair", "office chair": "chair", "stool": "stool",
+    "chair": "chair", "office chair": "chair", "chair headrest": "chair", "stool": "stool",
     "couch": "couch", "sofa": "couch", "bed": "bed",
     "pillow": "pillow", "grey fabric pillow": "pillow",
     "desk": "desk", "table": "table", "shelf": "shelf", "cabinet": "cabinet",
