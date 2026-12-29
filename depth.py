@@ -91,3 +91,7 @@ class DepthReader:
             self._keep_awake()
             return grey
 
+    def still(self, picture: np.ndarray) -> np.ndarray:
+        """Depth of a single photo."""
+        with self.lock:
+            raw = self._measure(picture)
