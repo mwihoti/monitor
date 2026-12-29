@@ -85,3 +85,6 @@ void main(){
   color=vec4(ramp(near)*(.45+.9*l)+pulse*vec3(.35,.5,.5),1.);
 }`;
 
+/* ---- state ---- */
+let mode='real',gl=null,flat=null,solid=null,mesh=null,photo=null,canvas,video,note;
+let depth=null,target=null,depthFor=null,asking=false;
