@@ -16,7 +16,7 @@ room and what is happening in it, and a running log. The page is only reachable 
 
 ### Ways of seeing
 
-The switch under the picture (or the keys 1 to 5) changes how the picture is shown:
+The switch under the picture (or the keys 1 to 6) changes how the picture is shown:
 
 | View | Shows |
 |---|---|
