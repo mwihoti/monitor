@@ -1,7 +1,10 @@
 /* Ways of seeing the picture: real, 3D, robot, X-ray, black and white, maths.
 
    The graphics chip redraws the camera picture (or a photo) on a canvas on top of it. For the two
-   3D views every pixel is pushed back by its distance, which the monitor estimates on request. */
+   3D views every pixel is pushed back by its distance, which the monitor estimates on request.
+
+   Before that the picture is made clearer, in two steps: still parts are averaged over several
+   pictures, which removes noise, and the result is enlarged and sharpened. */
 const Views=(()=>{
 const MODES=[
   ['real','Real','What the camera sees'],
