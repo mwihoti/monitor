@@ -226,3 +226,7 @@ class CheckedMemoryTests(unittest.TestCase):
                  for n in self.m.update([Detection("whiteboard", 0.6, BOX)], float(i))[0]]
         self.assertEqual(names, ["whiteboard"])
 
+    def test_covered_thing_is_not_named_on_a_guess(self):
+        for i in range(12):
+            self.assertEqual(self.m.update([Detection("mouse", 0.4, BOX)], float(i))[0], [])
+
