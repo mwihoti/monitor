@@ -221,3 +221,8 @@ class CheckedMemoryTests(unittest.TestCase):
         self.see("cup", fits(can=0.9), 30, start=4, conf=0.3)
         self.assertEqual(self.m.visible(), [])
 
+    def test_covered_thing_is_named_when_the_detector_is_sure(self):
+        names = [n for i in range(10)
+                 for n in self.m.update([Detection("whiteboard", 0.6, BOX)], float(i))[0]]
+        self.assertEqual(names, ["whiteboard"])
+
