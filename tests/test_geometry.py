@@ -58,3 +58,6 @@ class MeasureTests(unittest.TestCase):
     def test_edge_length(self):
         self.assertEqual(geometry.measure(FLAT, SIZE)["edge"], 500)
 
+    def test_circle_is_round(self):
+        self.assertGreater(geometry.measure(circle(), SIZE)["round"], 0.98)
+
