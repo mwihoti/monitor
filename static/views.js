@@ -211,3 +211,8 @@ function draw(){
 }
 /* Where a place in the picture is drawn in the 3D view; the same sums as in SOLID_VERTEX. */
 function project(u,v,near){
+  const {fit,aspect,W,H,turn:[a,b],back}=placement,z=1/(1/FAR+(1-1/FAR)*near);
+  let x=(u-.5)*2*aspect*HALF*z,y=(.5-v)*2*HALF*z,d=PIVOT-z;
+  [x,d]=[Math.cos(a)*x+Math.sin(a)*d,Math.cos(a)*d-Math.sin(a)*x];
+  [y,d]=[Math.cos(b)*y-Math.sin(b)*d,Math.cos(b)*d+Math.sin(b)*y];
+  d=Math.max(PIVOT+back-d,.05);
