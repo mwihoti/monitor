@@ -220,6 +220,10 @@ function draw(){
     const [x,y,w,h]=glide('o'+o.id,o.box);
     corners(x,y,w,h,CYAN,false);label(o.label,x,y,CYAN,13,placed,W,H);
   }
+  for(const o of state.unsure||[]){
+    const [x,y,w,h]=glide('o'+o.id,o.box);
+    corners(x,y,w,h,GREY,false);label(`${o.guess}?`,x,y,GREY,11,placed,W,H);
+  }
   for(const id of shown.keys())if(!live.has(id))shown.delete(id);
 }
 setInterval(()=>{if(!document.hidden)draw()},50);
