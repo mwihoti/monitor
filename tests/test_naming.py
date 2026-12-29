@@ -249,3 +249,7 @@ class OtherNamesTests(unittest.TestCase):
         kept = drop_duplicates([Detection("cup", 0.4, BOX), Detection("can", 0.5, (102, 101, 161, 221))])
         self.assertEqual([(d.label, d.also) for d in kept], [("can", {"cup": 0.4})])
 
+    def test_same_name_twice_is_one_thing(self):
+        kept = drop_duplicates([Detection("cup", 0.4, BOX), Detection("cup", 0.5, BOX)])
+        self.assertEqual(kept[0].also, {})
+
