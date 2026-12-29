@@ -125,3 +125,27 @@ function thing(o,full,near){
   }
   text(lines,X(x2)+6,Y(y1),color,full?11:10);
 }
+function body(p){
+  const at=i=>[X(p.keypoints[i][0]),Y(p.keypoints[i][1])];
+  g.strokeStyle=g.fillStyle=AMBER;
+  for(const j of p.joints||[]){
+    const [a,m,b]=j.points.map(at),s=Math.atan2(a[1]-m[1],a[0]-m[0]),e=Math.atan2(b[1]-m[1],b[0]-m[0]);
+    let turn=e-s;while(turn>Math.PI)turn-=2*Math.PI;while(turn<-Math.PI)turn+=2*Math.PI;
+    g.lineWidth=1.5;g.beginPath();g.moveTo(...a);g.lineTo(...m);g.lineTo(...b);g.stroke();
+    g.beginPath();g.arc(m[0],m[1],20,s,s+turn,turn<0);g.stroke();
+    text([`${j.degrees}°`],m[0]+22,m[1]-8,AMBER,12);
+  }
+  for(const [i,name] of HANDS){
+    const id=p.id+':'+i,path=paths.get(id)||[],v=speeds.get(id);
+    g.strokeStyle=GREEN;g.lineWidth=2;
+    for(let k=1;k<path.length;k++){
+      g.globalAlpha=k/path.length;g.beginPath();g.moveTo(X(path[k-1][0]),Y(path[k-1][1]));g.lineTo(X(path[k][0]),Y(path[k][1]));g.stroke();
+    }
+    g.globalAlpha=1;
+    const speed=v?Math.hypot(...v):0;
+    if(p.keypoints[i][2]>=.4&&speed>25){
+      const [x,y]=at(i),cut=Math.min(1,320/speed)*scale*.5;
+      arrow(x,y,v[0]*cut,v[1]*cut);text([`${name} v=${Math.round(speed)} px/s`],x+10,y+14,GREEN,11);
+    }
+  }
+}
