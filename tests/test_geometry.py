@@ -77,3 +77,6 @@ class TiltTests(unittest.TestCase):
         self.assertEqual(geometry.tilt(FLAT), 0)
         self.assertEqual(geometry.tilt(UPRIGHT), 90)
 
+    def test_rising_to_the_right(self):
+        self.assertEqual(geometry.tilt([[0, 100], [100, 0], [110, 10], [10, 110]]), 45)
+
