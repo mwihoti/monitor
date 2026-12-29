@@ -78,6 +78,10 @@ def export_depth_model() -> None:
             return self.model(pixel_values=picture).predicted_depth
 
     shape = [1, 3, *depth.SIZE]
+    with torch.no_grad():
+        model = openvino.convert_model(Plain(), example_input=torch.zeros(shape), input=shape)
+    depth.MODEL.parent.mkdir(parents=True, exist_ok=True)
+    openvino.save_model(model, depth.MODEL)     # as 16-bit numbers, half the size
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
