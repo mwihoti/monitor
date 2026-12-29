@@ -34,3 +34,7 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual([side % 14 for side in depth.SIZE], [0, 0])
 
 
+class GreyTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = np.linspace(1, 5, 1000).reshape(20, 50)
+
