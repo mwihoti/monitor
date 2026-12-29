@@ -92,3 +92,19 @@ def average(old: Optional[Dict[str, float]], new: Dict[str, float], count: int) 
     return {k: old.get(k, 0.0) * (1 - part) + new.get(k, 0.0) * part for k in set(old) | set(new)}
 
 
+def close_up(frame: np.ndarray, box: tuple, margin: float) -> Optional[np.ndarray]:
+    """A square cut around a thing. It is never stretched, because a can that is made wider looks
+    like a cup."""
+    x1, y1, x2, y2 = box
+    if min(x2 - x1, y2 - y1) < MIN_SIDE:
+        return None
+    half = (0.5 + margin) * max(x2 - x1, y2 - y1)
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    h, w = frame.shape[:2]
+    part = frame[max(int(cy - half), 0):min(int(cy + half) + 1, h),
+                 max(int(cx - half), 0):min(int(cx + half) + 1, w)]
+    if not part.size:
+        return None
+    return square(part)
+
+
