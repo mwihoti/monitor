@@ -78,3 +78,9 @@ def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
     return sorted(shares.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+def believed(name: str, share: float, before: Optional[str]) -> bool:
+    """Is this share enough? A name that was believed before is kept a little longer, so that it
+    doesn't flicker."""
+    return share >= (UNSURE if name == before else SURE)
+
+
