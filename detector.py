@@ -81,7 +81,8 @@ class Detector:
                 continue
             if label in SMALL_THINGS and (x2 - x1) * (y2 - y1) > SMALL_SHARE * area:
                 continue
-            found.append(Detection(label=label, conf=float(conf), box=box))
+            found.append(Detection(label=label, conf=float(conf), box=box,
+                                   outline=geometry.simplify(outline)))
         return drop_duplicates(found)
 
 
