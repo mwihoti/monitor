@@ -88,6 +88,21 @@ cp .env.example .env                         # camera address, credentials, USB 
 .venv/bin/python export_models.py            # downloads and builds the models, once
 ```
 
+### How things get their names
+
+The object detector always answers with the closest name it knows, so on its own it calls a beer can
+a cup when "can" is missing from its list. Names are therefore only shown when enough evidence
+agrees. For every thing, three numbers are multiplied for each possible name (as in Bayes' rule):
+
+- how sure the detector was of that name, averaged over the sightings and turned into odds;
+- how well the name fits close-ups of the thing, judged by CLIP, a second model;
+- how likely such a thing is in this kind of room (a toilet in an office is not).
+
+A name that holds less than 55% of the total is not reported. The thing is then listed under "Not
+sure what these are", with the best guess, and drawn in grey. Something that stays behind a person
+can't be compared; it is named only when the detector alone is at least 58% sure.
+`--no-second-opinion` turns the comparison off.
+
 To change what the system looks for, edit `vocabulary.py` and run `export_models.py` again.
 
 ## Usage
