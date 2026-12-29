@@ -26,3 +26,7 @@ class CombineTests(unittest.TestCase):
         self.assertEqual(name, "can")
         self.assertGreater(share, 0.8)
 
+    def test_corner_of_paper_is_not_a_bottle(self):
+        name, share = naming.combine({"bottle": 0.42}, fits(papers=0.71))[0]
+        self.assertFalse(naming.believed(name, share, None))
+
