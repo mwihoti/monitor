@@ -94,7 +94,9 @@ class Item:
 
 
 class ObjectMemory:
-    def __init__(self):
+    def __init__(self, checked: bool = False):
+        self.checked = checked      # names need a second opinion before they are announced
+        self.room: Optional[str] = None     # the kind of room, which makes some things unlikely
         self.items: List[Item] = []
         self._next = 1
 
