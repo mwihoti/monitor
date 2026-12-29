@@ -118,3 +118,7 @@ function points(list){
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   return vao;
 }
+function grid(){
+  const at=new Float32Array(COLS*ROWS*2),tri=new Uint32Array((COLS-1)*(ROWS-1)*6);
+  let n=0;
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){at[n++]=(x+.5)/COLS;at[n++]=(y+.5)/ROWS}
