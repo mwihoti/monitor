@@ -99,3 +99,5 @@ class ReaderTests(unittest.TestCase):
         self.reader.still(self.frame)
         self.assertEqual(self.reader.limits, before)
 
+    def test_model_is_dropped_when_nobody_looks(self):
+        self.reader.live(self.frame)
