@@ -244,3 +244,8 @@ class CheckedMemoryTests(unittest.TestCase):
         self.assertEqual(names, ["cup"])
 
 
+class OtherNamesTests(unittest.TestCase):
+    def test_other_name_of_one_box_is_remembered(self):
+        kept = drop_duplicates([Detection("cup", 0.4, BOX), Detection("can", 0.5, (102, 101, 161, 221))])
+        self.assertEqual([(d.label, d.also) for d in kept], [("can", {"cup": 0.4})])
+
