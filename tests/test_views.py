@@ -14,3 +14,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import dashboard  # noqa: E402
+import depth  # noqa: E402
+
+STATIC = pathlib.Path(__file__).resolve().parents[1] / "static"
+
+
