@@ -10,6 +10,8 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
+import geometry
+
 DEFAULT_VOCAB = [
     "person", "chair", "couch", "bed", "dining table", "table", "desk", "tv",
     "laptop", "keyboard", "mouse", "cell phone", "book", "clock", "vase",
@@ -32,6 +34,7 @@ class Detection:
     box: tuple  # x1, y1, x2, y2 in pixels
     track_id: Optional[int] = None
     also: Dict[str, float] = field(default_factory=dict)    # other names given to the same thing
+    outline: list = field(default_factory=list)     # corners of its edge, [x, y] in pixels
 
 
 @dataclass
