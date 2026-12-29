@@ -143,3 +143,8 @@ class SecondOpinionTests(unittest.TestCase):
         self.opinion = naming.SecondOpinion(self.clip, prompts)
         self.frame = np.zeros((360, 640, 3), np.uint8)
 
+    def test_wordings_of_one_name_are_added_up(self):
+        fit = self.opinion.compare(self.frame, BOX)
+        self.assertAlmostEqual(fit["can"], 0.9)
+        self.assertAlmostEqual(fit["cup"], 0.1)
+
