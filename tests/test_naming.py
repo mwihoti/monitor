@@ -121,3 +121,7 @@ class CloseUpTests(unittest.TestCase):
     def test_edge_of_the_picture(self):
         self.assertEqual(naming.close_up(self.frame, (0, 0, 40, 200), 0.4).shape, (224, 224, 3))
 
+    def test_too_small(self):
+        self.assertIsNone(naming.close_up(self.frame, (10, 10, 18, 60), 0.1))
+
+
