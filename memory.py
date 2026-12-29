@@ -87,7 +87,10 @@ class Item:
         for label, conf in {**d.also, d.label: d.conf}.items():
             self.votes[label] = self.votes.get(label, 0.0) + conf
 
-        return max(self.votes, key=self.votes.get)
+    def decide(self, room: Optional[str]) -> None:
+        """Work out the name from everything known so far."""
+        self.guess, self.share = naming.combine(self.seen(), self.fits, room)[0]
+        self.name = self.guess if naming.believed(self.guess, self.share, self.name) else None
 
 
 class ObjectMemory:
