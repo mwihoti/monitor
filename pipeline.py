@@ -21,6 +21,7 @@ import behaviour
 import condition
 import detector as det
 import face as facemod
+import geometry
 import hands as handsmod
 import memory
 import naming
@@ -546,9 +547,11 @@ class Pipeline:
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
+                "joints": geometry.joints(s.keypoints),
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
             } for s in confirmed + unverified],
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
+                         "outline": o.outline, "maths": geometry.measure(o.outline, size),
                          "conf": round(o.share if o.fits else o.conf, 2)}
                         for o in self.objects.visible()],
             "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2)}
