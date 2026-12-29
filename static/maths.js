@@ -162,3 +162,4 @@ function links(people,things){      // how far each person is from what is neare
   }
   g.setLineDash([]);
 }
+/* `at` holds the canvas, the picture's place on it, and a function for the depth at a point. */
