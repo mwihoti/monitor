@@ -175,3 +175,7 @@ const nearness=(u,v)=>depth[clamp(Math.floor(v*ROWS),0,ROWS-1)*COLS+clamp(Math.f
 /* ---- drawing ---- */
 function draw(){
   const img=source();
+  if(mode==='real'||!gl||!ready(img)||gl.isContextLost()){placement=null;return}
+  const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(W*dpr),h=Math.round(H*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
