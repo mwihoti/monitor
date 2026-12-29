@@ -81,3 +81,7 @@ class DepthReader:
 
     def live(self, frame: np.ndarray) -> np.ndarray:
         """Depth of the live picture. Several screens share one answer."""
+        with self.lock:
+            at, grey = self.last
+            if grey is None or time.monotonic() - at > FRESH_SECONDS:
+                raw = self._measure(frame)
