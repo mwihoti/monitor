@@ -138,3 +138,7 @@ class AddressTests(unittest.TestCase):
         self.addCleanup(self.board.server.server_close)
         self.addCleanup(self.board.server.shutdown)
 
+    def get(self, path):
+        with urllib.request.urlopen(self.at + path, timeout=5) as reply:
+            return reply.headers["Content-Type"], reply.read()
+
