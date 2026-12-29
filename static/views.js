@@ -225,3 +225,8 @@ function box(x1,y1,x2,y2){
   const near=found.sort((a,b)=>a-b)[5];
   const at=[[x1,y1],[x2,y1],[x1,y2],[x2,y2]].map(p=>project(...p,near));
   const xs=at.map(p=>p[0]),ys=at.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
+  return [x,y,Math.max(...xs)-x,Math.max(...ys)-y];
+}
+
+/* ---- the switch ---- */
+function tell(text){note.textContent=text;note.hidden=!text||!isSolid()}
