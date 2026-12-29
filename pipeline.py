@@ -209,6 +209,16 @@ class Pipeline:
                 left and "No longer visible: " + ", ".join(left)]))
             self._log_event(now, "objects", text, appeared=appeared, left=left, counts=self.counts())
 
+    def _check_name(self, frame: np.ndarray, now: float) -> None:
+        """Get a second opinion on one thing. One at a time, so the live picture never stalls."""
+        if self.namer is None:
+            return
+        self.objects.room = self._room_name()
+        people = [s.box for s in self._shown(now)]
+        thing = naming.next_to_check(self.objects.items, now, people)
+        if thing is not None:
+            self.objects.check(thing, self.namer.compare(frame, thing.box, thing.looks), now)
+
     def _is_hair(self, d: det.Detection) -> bool:
         """Dark hair is easily taken for a hat: an unsure hat on a real person's head is dropped."""
         if d.label != "hat" or d.conf >= SURE_HAT:
