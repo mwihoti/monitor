@@ -157,3 +157,6 @@ class AddressTests(unittest.TestCase):
 
     def test_script_is_served(self):
         kind, body = self.get("/views.js")
+        self.assertIn("javascript", kind)
+        self.assertIn(b"const Views", body)
+
