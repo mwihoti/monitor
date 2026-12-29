@@ -80,3 +80,4 @@ function text(lines,x,y,color,size=12){
   lines.forEach((l,i)=>{g.fillStyle=i?WHITE:color;g.fillText(l,x+7,y+(i+1)*lh)});
   return [x,y,w,h];
 }
+function cross(x,y,r){g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);g.stroke()}
