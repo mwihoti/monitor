@@ -16,3 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import cv2
 import numpy as np
 
+SURE = 0.55                 # share of the evidence a name needs before it is believed
+UNSURE = 0.45               # a believed name is dropped again below this
+SEEN_FLOOR = 0.04           # odds of a name that the detector never gave
+MOST_SURE = 0.95            # the detector is never taken to be more certain than this
