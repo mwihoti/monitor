@@ -74,6 +74,12 @@ class Item:
 
     @property
     def label(self) -> str:
+        return self.name or self.guess or max(self.votes, key=self.votes.get)
+
+    def seen(self) -> Dict[str, float]:
+        """How sure the detector was of each name, averaged over the sightings."""
+        return {k: v / self.sightings for k, v in self.votes.items()}
+
         return max(self.votes, key=self.votes.get)
 
 
