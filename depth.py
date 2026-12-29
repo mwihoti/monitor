@@ -74,3 +74,6 @@ class DepthReader:
             str(self.model), "CPU", {"PERFORMANCE_HINT": "LATENCY", "INFERENCE_NUM_THREADS": THREADS})
         log.info("Depth model loaded in %.1f s", time.monotonic() - started)
 
+    def _measure(self, frame: np.ndarray) -> np.ndarray:
+        if self.net is None:
+            self._load()
