@@ -127,3 +127,15 @@ class SecondOpinion:
         self.names = [prompts[w] for w in self.words]
         self.text = np.asarray(clip.embed_text([f"a photo of a {w}" for w in self.words]))
 
+    def compare(self, frame: np.ndarray, box: tuple, look: int = 0) -> Optional[Dict[str, float]]:
+        """How well each name fits what is in the box, adding up to 1. None when it is too small.
+        Each `look` takes a wider or narrower cut than the one before."""
+        view = close_up(frame, box, MARGINS[look % len(MARGINS)])
+        if view is None:
+            return None
+        fits: Dict[str, float] = {}
+        for name, score in zip(self.names, self.clip.score(view, self.text)):   # several wordings can mean one thing
+            fits[name] = fits.get(name, 0.0) + float(score)
+        return fits
+
+
