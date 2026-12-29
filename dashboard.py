@@ -115,6 +115,10 @@ class Dashboard:
     def _photo_depth(self, req, name: str) -> None:
         if not self._can_measure(req):
             return
+        path = self.find_photo(name)
+        picture = cv2.imread(str(path)) if path else None
+        if picture is None:
+            req.send_error(404)
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
