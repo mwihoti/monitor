@@ -142,6 +142,9 @@ function openPhoto(p){
 }
 function closePhoto(){$('still').hidden=$('stillbar').hidden=true;delete $('still').dataset.name;Views.show(null);markPhoto()}
 function markPhoto(){for(const b of $('pics').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===$('still').dataset.name)}
+$('live').onclick=closePhoto;
+$('still').onerror=()=>{if(!$('still').hidden)closePhoto()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
@@ -191,6 +194,7 @@ function render(s){
   if(s.photos&&names!==lastPhotos){
     lastPhotos=names;
     $('pics').replaceChildren(...(s.photos.length?s.photos.map(p=>{
+      const a=el('button'),i=el('img'),text=el('span','',`Person ${p.person}: ${p.activity} `);
       const a=el('a'),i=el('img'),text=el('span','',`Person ${p.person}: ${p.activity} `);
       a.href=i.src='/photos/'+p.name;a.target='_blank';i.alt=`Person ${p.person}, ${p.activity}`;
       text.append(el('time','',time(p.t)));a.append(i,text);return a
