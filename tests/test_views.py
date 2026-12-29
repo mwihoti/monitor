@@ -46,3 +46,7 @@ class GreyTests(unittest.TestCase):
         grey = depth.to_grey(self.raw, (2, 4))
         self.assertEqual((grey.min(), grey.max()), (0, 255))
 
+    def test_flat_wall_has_no_depth(self):
+        flat = np.full((20, 50), 3.0)
+        self.assertEqual(depth.to_grey(flat, depth.ends(flat)).max(), 0)
+
