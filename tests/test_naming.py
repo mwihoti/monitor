@@ -92,3 +92,7 @@ class ExpectedTests(unittest.TestCase):
         self.assertLessEqual(set(naming.BELONGS), set(vocabulary.PROMPTS.values()))
 
 
+class AverageTests(unittest.TestCase):
+    def test_first_comparison_counts_fully(self):
+        self.assertEqual(naming.average({}, {"cup": 0.6}, 1), {"cup": 0.6})
+
