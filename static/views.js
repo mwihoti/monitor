@@ -54,3 +54,7 @@ void main(){
   uv=at; near=look(at);
   float l=look(at-vec2(step1.x,0.)),r=look(at+vec2(step1.x,0.)),u=look(at-vec2(0.,step1.y)),d=look(at+vec2(0.,step1.y));
   gap=max(max(near,max(l,r)),max(u,d))-min(min(near,min(l,r)),min(u,d));
+  float z=1./mix(1./${FAR.toFixed(1)},1.,near);
+  vec3 p=vec3((at.x-.5)*2.*aspect*${HALF},(.5-at.y)*2.*${HALF},-1.)*z;
+  p.z+=${PIVOT.toFixed(1)};
+  float cy=cos(turn.x),sy=sin(turn.x),cx=cos(turn.y),sx=sin(turn.y);
