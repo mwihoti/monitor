@@ -81,3 +81,6 @@ class ExpectedTests(unittest.TestCase):
     def test_unknown_room_rules_nothing_out(self):
         self.assertEqual(naming.expected("toilet", None), 1.0)
 
+    def test_cup_belongs_anywhere(self):
+        self.assertEqual(naming.expected("cup", "garage"), 1.0)
+
