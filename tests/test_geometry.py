@@ -11,3 +11,5 @@ import geometry  # noqa: E402
 import memory  # noqa: E402
 from detector import Detection  # noqa: E402
 
+SIZE = (1000, 500)
+FLAT = [[100, 100], [300, 100], [300, 150], [100, 150]]
