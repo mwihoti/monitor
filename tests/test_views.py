@@ -101,3 +101,7 @@ class ReaderTests(unittest.TestCase):
 
     def test_model_is_dropped_when_nobody_looks(self):
         self.reader.live(self.frame)
+        self.reader.sleep()
+        self.assertIsNone(self.reader.net)
+        self.assertIsNone(self.reader.last[1])
+
