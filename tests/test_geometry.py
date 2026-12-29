@@ -102,3 +102,8 @@ class JointTests(unittest.TestCase):
         self.assertEqual(geometry.joints(self.k),
                          [{"name": "left elbow", "points": [5, 7, 9], "degrees": 90}])
 
+    def test_hidden_wrist_gives_no_angle(self):
+        self.k[5], self.k[7], self.k[9] = (100, 100, 0.9), (100, 200, 0.9), (200, 200, 0.1)
+        self.assertEqual(geometry.joints(self.k), [])
+
+
