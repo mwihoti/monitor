@@ -13,3 +13,11 @@ MOST_CORNERS = 60       # outlines are simplified further until they have at mos
 SEEN = 0.4              # certainty a body point needs
 
 # The joint in the middle, between its two neighbours (numbers of the pose model's points).
+JOINTS = {
+    "left elbow": (5, 7, 9), "right elbow": (6, 8, 10),
+    "left shoulder": (7, 5, 11), "right shoulder": (8, 6, 12),
+    "left hip": (5, 11, 13), "right hip": (6, 12, 14),
+    "left knee": (11, 13, 15), "right knee": (12, 14, 16),
+}
+
+
