@@ -150,7 +150,10 @@ let mode='real',gl=null,flat=null,solid=null,mesh=null,photo=null,canvas,video,n
 let depth=null,target=null,depthFor=null,asking=false;
 let turn=[0,0],back=0,touched=false,drag=null,placement=null;
 
+let clearer=true,steady=null,clear=null,quad=null,raw=null,ways=null,shape='',last=null;
+
 const isSolid=()=>mode==='3d'||mode==='robot';
+const wantsDepth=()=>isSolid()||mode==='maths';
 const source=()=>photo||video;
 const ready=img=>img.naturalWidth>0;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
