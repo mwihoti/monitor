@@ -207,6 +207,10 @@ class ScriptTests(unittest.TestCase):
         for name in re.findall(r"getElementById\('(\w+)'\)", self.script):
             self.assertTrue(f'id="{name}"' in self.page or f"id='{name}'" in self.script, name)
 
+    def test_scripts_are_served(self):
+        for file in re.findall(r'<script src="(/\w+\.js)"', self.page):
+            self.assertTrue((STATIC / dashboard.PAGES[file][0]).exists())
+
             self.assertIn(f'id="{name}"', self.page)
 
     def test_script_is_loaded_before_it_is_used(self):
