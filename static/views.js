@@ -34,3 +34,7 @@ void main(){
   // Soft copy of the surroundings: gives the milky look of a film.
   float soft=0.;
   for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)soft+=grey(uv+vec2(x,y)*texel*3.);
+  soft/=25.;
+  // Outlines glow, as bones do.
+  float a=grey(uv-texel),b=grey(uv+texel*vec2(0.,-1.)),c=grey(uv+texel*vec2(1.,-1.));
+  float d=grey(uv+texel*vec2(-1.,0.)),f=grey(uv+texel*vec2(1.,0.));
