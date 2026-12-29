@@ -85,3 +85,9 @@ class DepthReader:
             at, grey = self.last
             if grey is None or time.monotonic() - at > FRESH_SECONDS:
                 raw = self._measure(frame)
+                self.limits = ends(raw, self.limits)
+                grey = to_grey(raw, self.limits)
+                self.last = (time.monotonic(), grey)
+            self._keep_awake()
+            return grey
+
