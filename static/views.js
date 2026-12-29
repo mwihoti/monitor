@@ -247,3 +247,7 @@ function show(image){photo=image;reset();if(isSolid()){tell('Measuring depth…'
 
 function start(){
   canvas=document.getElementById('view');video=document.getElementById('video');note=document.getElementById('viewnote');
+  const bar=document.getElementById('views');
+  MODES.forEach(([value,name,title],i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.value=value;b.textContent=name;b.title=`${title} (key ${i+1})`;
