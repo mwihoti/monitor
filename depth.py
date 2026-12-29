@@ -7,3 +7,7 @@ not how many metres that is.
 The model is only used while somebody looks at one of the 3D views. It is loaded at the first
 request and dropped again when nobody has asked for a while, because memory is short.
 """
+import logging
+import pathlib
+import threading
+import time
