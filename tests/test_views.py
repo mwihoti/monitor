@@ -50,3 +50,7 @@ class GreyTests(unittest.TestCase):
         flat = np.full((20, 50), 3.0)
         self.assertEqual(depth.to_grey(flat, depth.ends(flat)).max(), 0)
 
+    def test_one_speck_does_not_set_the_range(self):
+        self.raw[3, 3] = 900
+        self.assertLess(depth.ends(self.raw)[1], 6)
+
