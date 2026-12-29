@@ -68,3 +68,8 @@ class OddsTests(unittest.TestCase):
         self.assertTrue(naming.believed(name, share, None))
 
 
+class BelieveTests(unittest.TestCase):
+    def test_known_name_is_kept_longer(self):
+        self.assertFalse(naming.believed("cup", 0.5, None))
+        self.assertTrue(naming.believed("cup", 0.5, "cup"))
+
