@@ -133,3 +133,8 @@ function grid(){
 }
 function setUp(){
   gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
+  if(!gl)return;
+  try{
+    flat=program(FLAT_VERTEX,FLAT_PIXEL,['fit','picture','texel','mode']);
+    flat.vao=points(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
+    solid=program(SOLID_VERTEX,SOLID_PIXEL,['fit','picture','depth','step1','turn','aspect','back','dot1','mode','time']);
