@@ -148,3 +148,6 @@ class SecondOpinionTests(unittest.TestCase):
         self.assertAlmostEqual(fit["can"], 0.9)
         self.assertAlmostEqual(fit["cup"], 0.1)
 
+    def test_people_are_left_out(self):
+        self.assertNotIn("a photo of a person", self.clip.prompts)
+
