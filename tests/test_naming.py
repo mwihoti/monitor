@@ -99,3 +99,10 @@ class AverageTests(unittest.TestCase):
     def test_second_comparison_counts_half(self):
         self.assertAlmostEqual(naming.average({"cup": 0.6}, {"cup": 0.2}, 2)["cup"], 0.4)
 
+    def test_old_comparisons_fade(self):
+        fit = {"cup": 1.0}
+        for n in range(2, 40):
+            fit = naming.average(fit, {"cup": 0.0}, n)
+        self.assertLess(fit["cup"], 0.05)
+
+
