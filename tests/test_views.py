@@ -148,3 +148,7 @@ class AddressTests(unittest.TestCase):
             return 200
         except urllib.error.HTTPError as error:
             error.close()
+            return error.code
+
+    def grey(self, path):
+        kind, body = self.get(path)
