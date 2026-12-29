@@ -14,6 +14,14 @@ It shows the camera picture with a box around every person and object, a panel f
 (activity, body, attention, hands, movement and face), the list of objects, a description of the
 room and what is happening in it, and a running log. The page is only reachable from this computer.
 
+### Ways of seeing
+
+The switch under the picture (or the keys 1 to 5) changes how the picture is shown:
+
+| View | Shows |
+|---|---|
+| Real | what the camera sees |
+
 A person counts once they have been seen to move. Person-shaped things that never move, such as
 clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
 for five minutes also turns grey until they move again. A shape whose face is inside a hat has to walk
