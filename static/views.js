@@ -220,3 +220,8 @@ function project(u,v,near){
 }
 /* A box in the 3D view, at the distance of what is in the middle of it. */
 function box(x1,y1,x2,y2){
+  const found=[];
+  for(const a of [.35,.5,.65])for(const b of [.35,.5,.65])found.push(nearness(x1+(x2-x1)*a,y1+(y2-y1)*b));
+  const near=found.sort((a,b)=>a-b)[5];
+  const at=[[x1,y1],[x2,y1],[x1,y2],[x2,y2]].map(p=>project(...p,near));
+  const xs=at.map(p=>p[0]),ys=at.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
