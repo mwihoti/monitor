@@ -269,3 +269,6 @@ function start(){
   setUp();
   let saved='real';try{saved=localStorage.getItem('view')||'real'}catch{}
   choose(saved);
+  setInterval(()=>readDepth(),DEPTH_EVERY);
+}
+return {start,draw,choose,show,project:(u,v)=>project(u,v,nearness(u,v)),box,
