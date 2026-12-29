@@ -125,3 +125,7 @@ function grid(){
   n=0;
   for(let y=0;y<ROWS-1;y++)for(let x=0;x<COLS-1;x++){
     const i=y*COLS+x;
+    for(const k of [i,i+COLS,i+1,i+1,i+COLS,i+COLS+1])tri[n++]=k;
+  }
+  const vao=points(at);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW);
