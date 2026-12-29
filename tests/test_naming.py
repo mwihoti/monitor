@@ -203,3 +203,7 @@ class CheckedMemoryTests(unittest.TestCase):
         self.assertEqual(self.see("can", fits(can=0.7)), ["can"])
         self.assertEqual(self.m.unsure(3.0), [])
 
+    def test_wrong_name_is_never_announced(self):
+        self.assertEqual(self.see("bottle", fits(papers=0.7), 8, conf=0.4), [])
+        self.assertEqual(self.m.visible(), [])
+
