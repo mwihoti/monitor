@@ -4,6 +4,9 @@
   /live.mjpg    the camera picture
   /state        everything the system currently sees, pushed as it changes
   /photos/...   the newest photos of what people were doing
+  /views.js     the ways of seeing the picture: 3D, robot, X-ray, black and white
+  /depth.png    how far away everything in the live picture is, for the 3D views
+  /depth/...    the same for one photo
 
 It listens on the loopback address, so the camera is not exposed to the network.
 """
@@ -19,6 +22,7 @@ import cv2
 
 log = logging.getLogger(__name__)
 
+STATIC = pathlib.Path(__file__).with_name("static")
 PAGE = pathlib.Path(__file__).with_name("static") / "index.html"
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
