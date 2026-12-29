@@ -116,7 +116,8 @@ class ObjectMemory:
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
         for i, d in enumerate(dets):
             if i not in used_d:
-                self.items.append(Item(self._next, d.box, t, t, d.conf, votes={d.label: d.conf}))
+                self.items.append(Item(self._next, d.box, t, t, d.conf,
+                                       votes={**d.also, d.label: d.conf}))
                 self._next += 1
 
         appeared, left, keep = [], [], []
