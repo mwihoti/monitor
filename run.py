@@ -63,6 +63,8 @@ def main() -> None:
     p.add_argument("--no-pose", action="store_true", help="skip people tracking and activities")
     p.add_argument("--no-faces", action="store_true", help="don't read facial expressions")
     p.add_argument("--no-hands", action="store_true", help="don't read hand signs")
+    p.add_argument("--no-second-opinion", action="store_true",
+                   help="believe the object detector without comparing close-ups")
     p.add_argument("--room-model", default=config.room_model(),
                    help="CLIP model for room labels; 'none' uses object cues only")
     args = p.parse_args()
@@ -80,6 +82,7 @@ def main() -> None:
         pose=not args.no_pose,
         faces=not args.no_faces,
         hands=not args.no_hands,
+        second_opinion=not args.no_second_opinion,
         retention_days=args.retention_days,
         record=not args.no_record,
         photos=not args.no_photos,
