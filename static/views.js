@@ -249,6 +249,11 @@ function settleDepth(){                     // shapes glide to their new place
 const nearness=(u,v)=>depth[clamp(Math.floor(v*ROWS),0,ROWS-1)*COLS+clamp(Math.floor(u*COLS),0,COLS-1)]/255;
 
 /* ---- a clearer picture ---- */
+function pass(way,target){
+  gl.useProgram(way.p);gl.bindFramebuffer(gl.FRAMEBUFFER,target.f);gl.viewport(0,0,target.w,target.h);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+const put=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
 /* ---- drawing ---- */
 function draw(){
   const img=source();
