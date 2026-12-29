@@ -258,3 +258,10 @@ class OtherNamesTests(unittest.TestCase):
         m.update([Detection("can", 0.5, BOX, also={"cup": 0.4})], 0.0)
         self.assertEqual(m.items[0].seen(), {"can": 0.5, "cup": 0.4})
 
+    def test_seen_is_an_average(self):
+        m = memory.ObjectMemory()
+        for i in range(20):
+            m.update([Detection("can", 0.5, BOX)], float(i))
+        self.assertAlmostEqual(m.items[0].seen()["can"], 0.5)
+
+
