@@ -58,3 +58,7 @@ void main(){
   vec3 p=vec3((at.x-.5)*2.*aspect*${HALF},(.5-at.y)*2.*${HALF},-1.)*z;
   p.z+=${PIVOT.toFixed(1)};
   float cy=cos(turn.x),sy=sin(turn.x),cx=cos(turn.y),sx=sin(turn.y);
+  p=vec3(cy*p.x+sy*p.z,p.y,cy*p.z-sy*p.x);
+  p=vec3(p.x,cx*p.y-sx*p.z,cx*p.z+sx*p.y);
+  p.z-=${PIVOT.toFixed(1)}+back;
+  gl_Position=vec4(p.x/(aspect*${HALF})*fit.x,p.y/${HALF}*fit.y,(-p.z-.1)*1.01-.1,-p.z);
