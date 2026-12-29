@@ -121,3 +121,9 @@ def square(part: np.ndarray) -> np.ndarray:
 class SecondOpinion:
     """Compares close-ups of things with every name in the vocabulary."""
 
+    def __init__(self, clip, prompts: Dict[str, str]):
+        self.clip = clip
+        self.words = [w for w, name in prompts.items() if name != "person"]
+        self.names = [prompts[w] for w in self.words]
+        self.text = np.asarray(clip.embed_text([f"a photo of a {w}" for w in self.words]))
+
