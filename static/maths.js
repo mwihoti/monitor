@@ -17,3 +17,23 @@ const HANDS=[[9,'left hand'],[10,'right hand']];
 let small=null,corners=[],next=1,paths=new Map(),speeds=new Map(),before=null;
 
 /* ---- corners ---- */
+function find(img){
+  small??=new OffscreenCanvas(W,H).getContext('2d',{willReadFrequently:true});
+  small.drawImage(img,0,0,W,H);
+  const px=small.getImageData(0,0,W,H).data,l=new Float32Array(W*H);
+  for(let i=0;i<l.length;i++)l[i]=.299*px[i*4]+.587*px[i*4+1]+.114*px[i*4+2];
+  const best=[];
+  for(let cy=4;cy<H-4;cy+=CELL)for(let cx=4;cx<W-4;cx+=CELL){
+    let top=STRONG,at=null;
+    for(let y=cy;y<Math.min(cy+CELL,H-4);y+=2)for(let x=cx;x<Math.min(cx+CELL,W-4);x+=2){
+      let a=0,b=0,c=0;              // the structure tensor of a 5 by 5 patch
+      for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
+        const i=(y+v)*W+x+u,gx=l[i+1]-l[i-1],gy=l[i+W]-l[i-W];a+=gx*gx;b+=gy*gy;c+=gx*gy;
+      }
+      const weaker=(a+b)/2-Math.hypot((a-b)/2,c);   // its smaller eigenvalue (Shi and Tomasi)
+      if(weaker>top){top=weaker;at=[x/W,y/H,weaker]}
+    }
+    if(at)best.push(at);
+  }
+  return best.sort((a,b)=>b[2]-a[2]).slice(0,MOST);
+}
