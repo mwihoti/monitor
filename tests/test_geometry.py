@@ -84,3 +84,8 @@ class TiltTests(unittest.TestCase):
         self.assertIsNone(geometry.tilt(circle()))
 
 
+class AngleTests(unittest.TestCase):
+    def test_straight_and_square(self):
+        self.assertEqual(geometry.angle((0, 0), (1, 0), (2, 0)), 180)
+        self.assertEqual(geometry.angle((0, 1), (0, 0), (1, 0)), 90)
+
