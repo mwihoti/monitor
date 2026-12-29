@@ -179,3 +179,7 @@ function draw(){
   const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   const w=Math.round(W*dpr),h=Math.round(H*dpr);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.min(W/iw,H/ih),fit=[iw*k/W,ih*k/H];
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
