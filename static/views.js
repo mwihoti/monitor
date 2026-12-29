@@ -138,3 +138,6 @@ function setUp(){
     flat=program(FLAT_VERTEX,FLAT_PIXEL,['fit','picture','texel','mode']);
     flat.vao=points(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
     solid=program(SOLID_VERTEX,SOLID_PIXEL,['fit','picture','depth','step1','turn','aspect','back','dot1','mode','time']);
+    mesh=grid();
+  }catch(e){console.error(e);gl=null;return}
+  texture(0,gl.LINEAR);texture(1,gl.NEAREST);
