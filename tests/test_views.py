@@ -78,3 +78,7 @@ class ReaderTests(unittest.TestCase):
         self.frame = np.zeros((720, 1280, 3), np.uint8)
         self.addCleanup(lambda: self.reader.timer and self.reader.timer.cancel())
 
+    def test_floor_is_nearer_than_the_ceiling(self):
+        grey = self.reader.live(self.frame)
+        self.assertGreater(grey[-1, 0], grey[0, 0])
+
