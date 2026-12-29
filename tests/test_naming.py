@@ -20,3 +20,9 @@ def fits(**strong):
     return {**SPREAD, **strong}
 
 
+class CombineTests(unittest.TestCase):
+    def test_agreement_is_believed(self):
+        name, share = naming.combine({"can": 0.53}, fits(can=0.78))[0]
+        self.assertEqual(name, "can")
+        self.assertGreater(share, 0.8)
+
