@@ -79,3 +79,9 @@ void main(){
     if(gap>.16)discard;             // between a thing and what is behind it there is nothing
     color=vec4(seen*mix(.72,1.06,near),1.); return;
   }
+  vec2 r=gl_PointCoord-.5; if(dot(r,r)>.25)discard;
+  float l=dot(seen,vec3(.299,.587,.114));
+  float pulse=time<0.?0.:exp(-pow((near-(1.1-fract(time*.22)*1.3))*16.,2.));
+  color=vec4(ramp(near)*(.45+.9*l)+pulse*vec3(.35,.5,.5),1.);
+}`;
+
