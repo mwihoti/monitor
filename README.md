@@ -25,6 +25,28 @@ The switch under the picture (or the keys 1 to 6) changes how the picture is sho
 | Robot | the room as points coloured by distance, from amber (near) to blue (far), like a laser scanner |
 | X-ray | a negative with glowing outlines, and the body's joints and bones drawn over people |
 | Black and white | the picture without colour |
+| Maths | the measurements: outlines, areas, angles, distances, speeds and corners |
+
+"Clearer" (key C) works in every view. Parts that stand still are averaged over several pictures, which
+removes noise; compression blocks are smoothed, edges are sharpened and shadows are brightened. This happens on the
+graphics chip and changes only what is shown. It brings out what the camera caught, but it can't add
+detail that isn't there: a small camera stream stays the limit.
+
+In the maths view every thing has its outline and these numbers:
+
+| Number | Meaning |
+|---|---|
+| P | how much of the evidence is for this name |
+| c | the centre of the outline, in pixels from the top left |
+| A | its area, as a share of the picture |
+| L | the length of its edge |
+| θ | the direction of its longest axis: 0° is flat, 90° is upright |
+| 4πA/L² | roundness: 1 is a circle, near 0 is thin or jagged |
+| depth | 0 is the furthest and 1 the nearest thing in the picture |
+
+On people it shows the angle in each visible joint (180° is straight), the path and speed of the
+hands, and the distance to the three nearest things. The small squares are corners, the places a
+machine follows to see movement. Lengths are in pixels, not centimetres.
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
 Escape or "Back to live" returns to the camera.
