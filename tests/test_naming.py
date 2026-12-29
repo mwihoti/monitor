@@ -48,3 +48,11 @@ class CombineTests(unittest.TestCase):
         shares = naming.combine({"cup": 0.4, "can": 0.2}, fits(can=0.3))
         self.assertAlmostEqual(sum(s for _, s in shares), 1.0)
 
+    def test_toilet_in_an_office_needs_more_evidence(self):
+        seen, close = {"toilet": 0.4}, fits(toilet=0.3)
+        in_bathroom = naming.combine(seen, close, "bathroom")[0][1]
+        in_office = dict(naming.combine(seen, close, "office"))["toilet"]
+        self.assertGreater(in_bathroom, 0.6)
+        self.assertLess(in_office, naming.UNSURE)
+
+
