@@ -184,3 +184,7 @@ class NextToCheckTests(unittest.TestCase):
     def test_single_glimpse_is_not_compared(self):
         self.assertIsNone(naming.next_to_check([self.item(1, hits=1)], 10.0))
 
+    def test_needs_a_fresh_box(self):
+        self.assertIsNone(naming.next_to_check([self.item(1)], 12.0))
+
+
