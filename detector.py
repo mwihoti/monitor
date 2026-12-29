@@ -85,6 +85,16 @@ class Detector:
                                    outline=geometry.simplify(outline)))
         return drop_duplicates(found)
 
+    @staticmethod
+    def _outlines(result, shape: tuple) -> list:
+        """The edge of every thing found, in pixels of the frame."""
+        if result.masks is None:
+            return [[]] * len(result.boxes)
+        from ultralytics.utils.ops import scale_coords
+
+        masks = result.masks.data.cpu().numpy()
+        return [scale_coords(masks.shape[1:], geometry.largest_part(m), shape) for m in masks]
+
 
 def drop_duplicates(dets: List[Detection], overlap: float = 0.7) -> List[Detection]:
     """Keep one box when several cover the same thing, under the most confident name. The other
