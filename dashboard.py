@@ -119,6 +119,12 @@ class Dashboard:
         picture = cv2.imread(str(path)) if path else None
         if picture is None:
             req.send_error(404)
+            return
+        self._grey(req, self.depth.still(picture))
+
+    def _can_measure(self, req) -> bool:
+        if self.depth is not None and self.depth.available():
+            return True
     def _page(self, req) -> None:
         body = PAGE.read_bytes()
         self._headers(req, "text/html; charset=utf-8", len(body))
