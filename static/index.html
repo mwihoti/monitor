@@ -47,6 +47,10 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
   background:#04101ae6;border:1px solid #2a5a73;border-radius:4px;overflow:hidden}
 #views button{border:0;border-right:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;
   font:600 13px var(--mono);padding:9px 14px}
+#views button:last-child{border-right:0}
+#views button:hover{color:var(--text)}
+#views button:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
+#views button[aria-pressed="true"]{background:var(--cyan);color:#04202c}
 #feed canvas{pointer-events:none}
 #cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
   color:var(--amber);font:600 20px var(--mono);padding:20px}
