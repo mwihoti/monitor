@@ -21,3 +21,10 @@ def circle(count=200, radius=80):
     return np.stack([300 + radius * np.cos(turn), 200 + radius * np.sin(turn)], axis=1)
 
 
+class LargestPartTests(unittest.TestCase):
+    def test_small_pieces_are_left_out(self):
+        mask = np.zeros((100, 100))
+        mask[10:60, 10:60] = 1
+        mask[80:85, 80:85] = 1
+        self.assertEqual(geometry.largest_part(mask).max(), 59)
+
