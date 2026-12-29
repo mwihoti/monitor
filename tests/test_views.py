@@ -38,3 +38,7 @@ class GreyTests(unittest.TestCase):
     def setUp(self):
         self.raw = np.linspace(1, 5, 1000).reshape(20, 50)
 
+    def test_near_is_bright(self):
+        grey = depth.to_grey(self.raw, (1, 5))
+        self.assertEqual((grey[0, 0], grey[-1, -1]), (0, 255))
+
