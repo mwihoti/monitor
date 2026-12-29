@@ -191,3 +191,7 @@ function draw(){
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     return;
   }
+  if(!depth||depthFor!==img){placement=null;return}
+  settleDepth();
+  if(!touched){                             // sway a little, which is what shows the depth
+    const t=performance.now()/1000;
