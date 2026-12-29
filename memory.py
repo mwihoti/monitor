@@ -156,6 +156,12 @@ class ObjectMemory:
             it.fits = naming.average(it.fits, fits, it.looks)
         it.decide(self.room)
 
+    def unsure(self, t: float) -> List[Item]:
+        """Things that are there, but that no name fits well enough."""
+        named = self.visible()
+        return [it for it in self.items if not it.announced and it.hits >= CONFIRM_HITS
+                and it.looks >= MIN_LOOKS and t - it.last_seen <= UNSURE_SECONDS
+                and all(iou(it.box, n.box) < MATCH_IOU for n in named)]
 
     @staticmethod
     def _patience(it: Item) -> float:
