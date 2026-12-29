@@ -263,3 +263,7 @@ function start(){
     clamp(drag[3]+(e.clientY-drag[1])/canvas.clientHeight*1.5,-TILT,TILT)]});
   for(const kind of ['pointerup','pointercancel'])canvas.addEventListener(kind,()=>drag=null);
   canvas.addEventListener('wheel',e=>{if(isSolid()){e.preventDefault();back=clamp(back+Math.sign(e.deltaY)*.08,-.6,1.5)}},{passive:false});
+  canvas.addEventListener('dblclick',reset);
+  canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
+  canvas.addEventListener('webglcontextrestored',()=>{setUp();choose(mode)});
+  setUp();
