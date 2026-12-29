@@ -102,3 +102,26 @@ function web(){
   }
   g.globalAlpha=1;
 }
+function thing(o,full,near){
+  const color=o.label?CYAN:'#8aa2b0',m=o.maths,[x1,y1,x2,y2]=o.box;
+  g.strokeStyle=color;g.fillStyle=color;g.lineWidth=1.5;
+  if(o.outline?.length){
+    g.beginPath();o.outline.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.closePath();
+    g.globalAlpha=.1;g.fill();g.globalAlpha=1;g.stroke();
+    for(const [x,y] of o.outline)g.fillRect(X(x)-1.5,Y(y)-1.5,3,3);
+  }else g.strokeRect(X(x1),Y(y1),(x2-x1)*scale,(y2-y1)*scale);
+  const name=o.label||`${o.guess}?`,lines=[`${name}  P=${o.conf.toFixed(2)}`];
+  if(m&&full){
+    const [cx,cy]=m.centre;
+    g.lineWidth=1;cross(X(cx),Y(cy),7);
+    if(m.tilt!=null){               // the longest axis
+      const a=-m.tilt*Math.PI/180,r=Math.max(x2-x1,y2-y1)*scale*.5;
+      g.setLineDash([5,4]);g.beginPath();g.moveTo(X(cx)-r*Math.cos(a),Y(cy)-r*Math.sin(a));
+      g.lineTo(X(cx)+r*Math.cos(a),Y(cy)+r*Math.sin(a));g.stroke();g.setLineDash([]);
+    }
+    lines.push(`c=(${cx}, ${cy})`,`A=${(m.area*100).toFixed(1)}%  L=${m.edge}px`,
+      `${m.tilt==null?'θ=none':`θ=${m.tilt}°`}  4πA/L²=${m.round.toFixed(2)}`);
+    if(near)lines.push(`depth=${near(cx,cy).toFixed(2)}`);
+  }
+  text(lines,X(x2)+6,Y(y1),color,full?11:10);
+}
