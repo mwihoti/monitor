@@ -287,8 +287,6 @@ function draw(){
   const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.min(W/iw,H/ih),fit=[iw*k/W,ih*k/H];
   load(img);
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.activeTexture(gl.TEXTURE0);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
   if(!isSolid()){
     placement=null;
     gl.disable(gl.DEPTH_TEST);gl.useProgram(flat.p);gl.bindVertexArray(flat.vao);
