@@ -192,3 +192,10 @@ class CheckedMemoryTests(unittest.TestCase):
     def setUp(self):
         self.m = memory.ObjectMemory(checked=True)
 
+    def see(self, label, fit, times=4, start=0, conf=0.5):
+        names = []
+        for i in range(start, start + times):
+            names += self.m.update([Detection(label, conf, BOX)], float(i))[0]
+            self.m.check(self.m.items[0], fit, float(i))
+        return names
+
