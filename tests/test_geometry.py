@@ -80,3 +80,7 @@ class TiltTests(unittest.TestCase):
     def test_rising_to_the_right(self):
         self.assertEqual(geometry.tilt([[0, 100], [100, 0], [110, 10], [10, 110]]), 45)
 
+    def test_circle_has_no_direction(self):
+        self.assertIsNone(geometry.tilt(circle()))
+
+
