@@ -114,3 +114,7 @@ class CloseUpTests(unittest.TestCase):
     def test_is_square(self):
         self.assertEqual(naming.close_up(self.frame, BOX, 0.1).shape, (224, 224, 3))
 
+    def test_does_not_stretch(self):
+        white = naming.close_up(self.frame, BOX, 0.1)[:, :, 0] > 127
+        self.assertAlmostEqual(white.any(axis=0).sum() / white.any(axis=1).sum(), 0.5, delta=0.03)
+
