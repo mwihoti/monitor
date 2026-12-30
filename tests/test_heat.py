@@ -27,3 +27,17 @@ class CoverTests(unittest.TestCase):
         self.assertIn(row, (19, 20))        # the middle lies between these two
         self.assertAlmostEqual(float(part.max()), 1.0, delta=0.05)
 
+    def test_nothing_on_the_other_side(self):
+        self.assertEqual(heat.cover(LEFT, SIZE)[:, 40:].max(), 0)
+
+    def test_tiny_box_still_counts(self):
+        self.assertGreater(heat.cover((640, 360, 642, 362), SIZE).max(), 0.5)
+
+
+class HeatMapTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = pathlib.Path(folder.name)
+        self.map = heat.HeatMap(self.dir)
+
