@@ -112,3 +112,6 @@ class SizeTests(unittest.TestCase):
         self.assertEqual(points[0, 0], 10)
 
 
+class RecentFramesTests(unittest.TestCase):
+    def test_only_the_last_ones_are_kept(self):
+        recent = clearer.RecentFrames()
