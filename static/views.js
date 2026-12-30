@@ -258,7 +258,7 @@ const put=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTUR
 function load(img){
   const w=img.naturalWidth,h=img.naturalHeight;
   put(0,raw);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
-  if(!clearer){last=null;return}
+  if(!clearer||img!==video&&w>1280){last=null;return}     // newer photos were made clearer when they were saved
   if(shape!==w+'x'+h){
     for(const s of ways||[]){gl.deleteTexture(s.t);gl.deleteFramebuffer(s.f)}
     const fine=!!gl.getExtension('EXT_color_buffer_float'),k=Math.max(1,Math.min(1.5,1920/w));
