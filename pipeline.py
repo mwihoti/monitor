@@ -125,6 +125,10 @@ class Pipeline:
                          if cfg.record else None)
         self.photos = photos.ActivityPhotos(self.store) if cfg.photos else None
         self.frames = clearer.RecentFrames() if cfg.photos and cfg.clear_photos else None
+        self.darkroom = ThreadPoolExecutor(1, "photos")     # a clear photo takes half a second
+        self.developing: list = []      # (photo being made, what to log once it is there)
+        self.trouble: Callable[[], Optional[str]] = lambda: None        # why there is no picture
+        self.offline = False
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
