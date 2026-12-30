@@ -71,3 +71,7 @@ class StillTests(unittest.TestCase):
         self.assertEqual((weight[90, 250], weight[20, 20]), (0.0, 1.0))
 
 
+class SharpenTests(unittest.TestCase):
+    def setUp(self):
+        self.soft = cv2.GaussianBlur(room(), (0, 0), 1.5).astype(np.float32)
+
