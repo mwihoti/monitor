@@ -160,7 +160,7 @@ class RoomTests(unittest.TestCase):
 
 class SceneryTests(unittest.TestCase):
     def test_new_room_forgets_the_old_one(self):
-        view, frame = scenery.RoomView(), np.full((80, 80, 3), 120, np.uint8)
+        view, frame = scenery.RoomView(), np.full((80, 80, 3), (90, 120, 160), np.uint8)
         for t in (0.0, 15.0):
             view.update({"whiteboard": 1, "chair": 1}, frame, t)
         view.forget({"chair": 1})
@@ -169,7 +169,7 @@ class SceneryTests(unittest.TestCase):
     def test_description(self):
         view = scenery.RoomView()
         for t in (0.0, 15.0):
-            view.update({"screen": 1, "whiteboard": 1}, np.full((80, 80, 3), 120, np.uint8), t)
+            view.update({"screen": 1, "whiteboard": 1}, np.full((80, 80, 3), (90, 120, 160), np.uint8), t)
         self.assertEqual(view.text("office"),
                          "A well lit office with a computer desk and a whiteboard for planning")
 
