@@ -676,9 +676,8 @@ class Pipeline:
         try:
             for frame in frames:
                 now = time.time()
-                if frame is None:       # camera offline: say so, keep the last known state
-                    if self.publish:
-                        self.publish({"t": now, "online": False, "events": list(self.recent)})
+                if frame is None:
+                    self._without_picture(now)
                 else:
                     self.speed.append(now)
                     self.process(frame, now)
