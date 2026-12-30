@@ -217,3 +217,6 @@ class Ruler:
             log.warning("Earlier measurements can't be read (%s)", exc)
 
 
+def rounded(cm: float) -> float:
+    """No more digits than such a measurement is worth."""
+    return round(cm, 1) if cm < 10 else round(cm)
