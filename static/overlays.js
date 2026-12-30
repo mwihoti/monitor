@@ -178,3 +178,10 @@ function start(){
   $('rulerdone').onclick=()=>set('measure',false);
   setInterval(readHeat,HEAT_EVERY);
 }
+/* `at` turns a place in the camera picture into one on the screen, and `k` is the enlargement. */
+function under(g,state,at,solid){frame=state.size;if(on.heat&&!solid)drawHeat(g,at)}
+function over(g,state,at,view){
+  place=view;listMarks(state.ruler);
+  if(on.arrows)drawArrows(g,state,at,view.k);
+  if(on.ahead)drawAhead(g,state,at,view.k);
+  if(on.measure)drawRuler(g,at);
