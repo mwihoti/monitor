@@ -183,3 +183,9 @@ class Ruler:
         found = self.scale(outline, size)
         if found is None:
             return None
+        per_cm, sure = found
+        sides = sorted(cv2.minAreaRect(np.asarray(outline, np.float32))[1], reverse=True)
+        return {"long": rounded(sides[0] / per_cm), "wide": rounded(sides[1] / per_cm), "sure": sure}
+
+    def describe(self) -> dict:
+        """For the screen."""
