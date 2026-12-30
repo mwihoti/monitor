@@ -61,6 +61,10 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 .box button:hover{color:var(--text)} .box button:focus-visible{outline:2px solid var(--amber)}
 .box button[aria-pressed="true"]{background:var(--amber);color:#2b1a02;border-color:var(--amber)}
 #heatbox{right:12px;width:230px}
+#heatbox i{display:block;height:8px;margin:8px 0 3px;border-radius:2px;
+  background:linear-gradient(90deg,#14328c00,#1e5abe 12%,#3cc8c8 35%,#ffbe50 65%,#ff503c)}
+#rulerbox{left:12px;width:290px}
+#rulerbox p{margin:0 0 8px;line-height:1.35} #rulerbox .bad,#rulermoved{color:var(--red)}
 #viewnote{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
 #still{background:#02060a}
