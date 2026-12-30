@@ -133,3 +133,8 @@ class RecentFramesTests(unittest.TestCase):
         self.assertEqual(len(recent.frames), 1)
 
 
+class PhotoJobTests(unittest.TestCase):
+    """The photo is made beside the analysis and logged afterwards."""
+
+    def setUp(self):
+        self.logged = []
