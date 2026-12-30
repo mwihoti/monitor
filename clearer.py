@@ -75,3 +75,7 @@ def enlarge(picture: np.ndarray) -> np.ndarray:
 
 def sharpen(picture: np.ndarray) -> np.ndarray:
     """Make edges steeper. Flat parts are skipped, because there is only noise to sharpen."""
+    grey = cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY)
+    block = np.ones((5, 5), np.uint8)
+    contrast = cv2.GaussianBlur(cv2.dilate(grey, block) - cv2.erode(grey, block), (0, 0), 1.5)
+    detail = np.clip((contrast - FLAT) / (DETAIL - FLAT), 0, 1)[:, :, None]
