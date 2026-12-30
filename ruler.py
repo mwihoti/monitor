@@ -101,3 +101,14 @@ class Ruler:
         self.marks: List[dict] = []
         self.kept: Optional[np.ndarray] = None      # depth picture of the first measurement
         self.depth: Optional[np.ndarray] = None     # the newest one, in the same numbers
+        self.at = -1e9          # when that was
+        self.moved = False      # the camera looks somewhere else now
+        self.lock = threading.Lock()
+        self._load()
+
+    def ready(self) -> bool:
+        return bool(self.marks) and self.depth is not None and not self.moved
+
+    def add(self, a: Sequence[float], b: Sequence[float], cm: float, size: Sequence[int],
+            depth: np.ndarray, t: float) -> dict:
+        """Somebody measured the line from `a` to `b`. Raises ValueError with the reason when it can't be used."""
