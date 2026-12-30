@@ -211,6 +211,18 @@ class ScriptTests(unittest.TestCase):
         for file in re.findall(r'<script src="(/\w+\.js)"', self.page):
             self.assertTrue((STATIC / dashboard.PAGES[file][0]).exists())
 
+    def test_overlays_have_what_they_need(self):
+        script = (STATIC / "overlays.js").read_text()
+        for name in set(re.findall(r"\$\('(\w+)'\)", script)):
+            self.assertIn(f'id="{name}"', self.page)
+
+    def test_overlays_draw_what_the_monitor_sends(self):
+        script = (STATIC / "overlays.js").read_text()
+        sent = (STATIC.parent / "pipeline.py").read_text()
+        for name in ("arrows", "ahead", "prediction", "ruler"):
+            self.assertIn(f".{name}", script)
+            self.assertIn(f'"{name}": ', sent)
+
     def test_maths_is_drawn_from_what_the_monitor_sends(self):
         script = (STATIC / "maths.js").read_text()
         for name in ("outline", "maths", "joints", "keypoints"):
