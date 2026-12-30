@@ -75,6 +75,13 @@ def draw_person(frame: np.ndarray, box: tuple, track_id: Optional[int], activity
             cv2.circle(frame, (int(keypoints[i, 0]), int(keypoints[i, 1])), 3, color, -1)
 
 
+def enlarge_person(box: tuple, keypoints: np.ndarray, by: float) -> tuple:
+    """A person's box and body points, for a picture that was made `by` times larger."""
+    points = np.array(keypoints, np.float32)
+    points[:, :2] *= by
+    return tuple(int(round(v * by)) for v in box), points
+
+
 def _banner(img: np.ndarray, text: str, row: int, color: tuple = (0, 0, 0)) -> None:
     scale, thickness = 0.8, 2
     (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, thickness)
