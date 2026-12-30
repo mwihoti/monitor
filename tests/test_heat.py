@@ -61,3 +61,14 @@ class HeatMapTests(unittest.TestCase):
 
     def test_survives_a_restart(self):
         self.stay(20)
+        self.map.save(NOON + 20)
+        again = heat.HeatMap(self.dir)
+        self.stay(10, NOON + 60, map=again)
+        self.assertAlmostEqual(again.total(1, NOON)["most"], 30, delta=2)
+
+    def test_new_day_starts_empty_and_the_week_adds_up(self):
+        self.stay(20)
+        self.stay(10, NOON + DAY)
+        self.assertAlmostEqual(self.map.total(1, NOON + DAY)["most"], 10, delta=2)
+        self.assertAlmostEqual(self.map.total(7, NOON + DAY)["most"], 30, delta=3)
+
