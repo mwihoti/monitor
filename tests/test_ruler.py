@@ -48,3 +48,9 @@ class RulerTests(unittest.TestCase):
         side = cm * self.per_cm(y)
         return self.ruler.measure(square(300, y - side / 2, side), SIZE)
 
+    def test_nothing_measured_nothing_known(self):
+        self.assertIsNone(self.size_of(300, 40))
+        self.assertFalse(self.ruler.ready())
+
+    def test_same_distance_is_exact(self):
+        self.mark(300)
