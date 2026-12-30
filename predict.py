@@ -159,3 +159,10 @@ class Predictor:
 
     def forget(self, people: Sequence[int]) -> None:
         """Drop everybody who is not one of these people any more."""
+        for known in (self.last, self.waiting):
+            for key in [k for k in known if k[0] not in people]:
+                del known[key]
+
+    def paths(self, person: int, t: float) -> List[dict]:
+        """The way ahead of everything of this person that moves: for each moment the most likely
+        place, and the radius of the circle around it."""
