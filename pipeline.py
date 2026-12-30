@@ -679,6 +679,8 @@ class Pipeline:
                 if frame is None:
                     self._without_picture(now)
                 else:
+                    if self.offline:
+                        self._picture_is_back(now)
                     self.speed.append(now)
                     self.process(frame, now)
                     self._housekeeping(now)
@@ -689,4 +691,6 @@ class Pipeline:
         finally:
             if self.recorder:
                 self.recorder.close()
+            self.darkroom.shutdown()
+            self._log_photos()
             self.events.close()
