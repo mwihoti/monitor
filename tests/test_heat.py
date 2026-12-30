@@ -90,3 +90,11 @@ class HeatMapTests(unittest.TestCase):
 
     def test_old_maps_are_deleted(self):
         self.stay(5)
+        self.map.save(NOON + 5)
+        path = next(self.map.folder.glob(heat.GLOB))
+        os.utime(path, (NOON, NOON))
+        self.assertEqual(retention.prune(self.map.folder, 7, NOON + 8 * DAY, heat.GLOB), [path])
+
+
+if __name__ == "__main__":
+    unittest.main()
