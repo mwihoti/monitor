@@ -85,4 +85,4 @@ class ActivityPhotos:
         return next((p for p in list(self.recent) if p.name == name), None)
 
     def newest(self) -> List[dict]:
-        return [d for d in (describe(p.name) for p in reversed(self.recent)) if d]
+        return [d for d in (describe(p.name) for p in reversed(list(self.recent))) if d]
