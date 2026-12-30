@@ -9,7 +9,8 @@ import socket
 import subprocess
 import threading
 import time
-from typing import Iterator, Optional, Tuple
+from collections import deque
+from typing import Iterator, List, Optional, Tuple
 from urllib.parse import urlsplit
 
 import cv2
@@ -22,6 +23,8 @@ ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
 
 
 RETRY_SECONDS = 5.0
+SMALL = 4                   # pictures are kept this many times smaller for tracing movement
+TRACED = 10                 # so many of them, half a second
 LONGEST_RETRY = 60.0        # a camera that keeps failing is left alone this long between two tries
 UNREACHABLE = "unreachable"     # nothing answers at the camera's address
 SILENT = "silent"               # the camera answers but sends no picture
