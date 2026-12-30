@@ -57,3 +57,7 @@ class AverageTests(unittest.TestCase):
         np.testing.assert_array_equal(clearer.average([*dark, self.frames[-1]]), self.frames[-1])
 
 
+class StillTests(unittest.TestCase):
+    def test_same_picture_counts_fully(self):
+        self.assertEqual(clearer.still(room(), room()).min(), 1.0)
+
