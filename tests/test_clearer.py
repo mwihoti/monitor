@@ -147,3 +147,6 @@ class PhotoJobTests(unittest.TestCase):
             future.set_exception(error)
         elif result:
             future.set_result(result)
+        self.p.developing = [(future, 5.0, 1, "resting")]
+        self.p._log_photos()
+
