@@ -27,6 +27,12 @@ UNREACHABLE = "unreachable"     # nothing answers at the camera's address
 SILENT = "silent"               # the camera answers but sends no picture
 
 
+def pause_after(failures: int, first: float = RETRY_SECONDS) -> float:
+    """Seconds to wait after so many failures in a row. It doubles each time, because small cameras
+    choke on connections that are opened over and over."""
+    return min(first * 2 ** max(failures - 1, 0), LONGEST_RETRY)
+
+
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
