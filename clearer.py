@@ -84,3 +84,9 @@ def sharpen(picture: np.ndarray) -> np.ndarray:
     return np.clip(sharp, cv2.erode(picture, block) - HALO, cv2.dilate(picture, block) + HALO)
 
 
+def lift(picture: np.ndarray) -> np.ndarray:
+    """Brighten the shadows and leave the rest as it is."""
+    grey = cv2.GaussianBlur(cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY), (0, 0), 8)
+    return picture * (1 + LIFT * np.clip(1 - grey / DARK, 0, 1))[:, :, None]
+
+
