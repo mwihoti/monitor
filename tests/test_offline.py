@@ -111,3 +111,7 @@ class RoomAtNightTests(unittest.TestCase):
         p.objects, p.room, p.known_room, p.room_conf = memory.ObjectMemory(), "an office", "an office", 0.9
         p.rooms = types.SimpleNamespace(update=lambda frame, hint: ("a laundry room", conf))
         p.condition, p._log_event = None, lambda *a, **k: None
+        p.empty_room, p.judged = types.SimpleNamespace(reset=lambda: None), (None, None)
+        p._see_room(frame, 0.0)
+        return p.room
+
