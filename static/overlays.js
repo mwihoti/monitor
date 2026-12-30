@@ -49,3 +49,11 @@ function drawArrows(g,state,at,k){
 function drawAhead(g,state,at,k){
   for(const p of state.people)if(p.verified)for(const way of p.ahead||[]){
     const color=way.name==='body'?AMBER:GREEN,start=at(...way.from);
+    g.strokeStyle=g.fillStyle=color;g.lineWidth=2;
+    way.path.forEach(([x,y,r],i)=>{                       // the circle of the furthest moment is the faintest
+      const [cx,cy]=at(x,y);
+      g.globalAlpha=.6-.18*i;g.beginPath();g.arc(cx,cy,r*k,0,7);g.stroke();
+      g.globalAlpha=.09-.025*i;g.fill();
+    });
+    g.globalAlpha=.9;g.setLineDash([6,5]);g.beginPath();g.moveTo(...start);
+    for(const [x,y] of way.path)g.lineTo(...at(x,y));
