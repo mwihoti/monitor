@@ -657,6 +657,9 @@ class Pipeline:
             self._log_event(now, "camera", "No picture from the camera", why=why)
             if self.recorder:       # finish the file, so that it can be watched meanwhile
                 self.recorder.close(wait=False)
+        if self.last_frame_t is None or self._is_due("status", now, self.cfg.status_every):
+            statusfile.write_status(self.cfg.out_dir / "status.json", {
+                "online": False, "trouble": why, "last_frame_at": self.last_frame_t}, now=now)
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         try:
