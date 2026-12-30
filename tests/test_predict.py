@@ -63,3 +63,15 @@ class ExperienceTests(unittest.TestCase):
             e.add(outcome(expected, random), expected)
         return e
 
+    def test_starts_with_doubt(self):
+        self.assertEqual(predict.Experience().believed(), 0)
+
+    def test_speed_that_proves_right_is_believed(self):
+        self.assertGreater(self.learn(lambda x, r: x + r.normal(0, 5, 2)).believed(), 0.85)
+
+    def test_half_right_is_half_believed(self):
+        self.assertAlmostEqual(self.learn(lambda x, r: 0.5 * x + r.normal(0, 5, 2)).believed(), 0.5, delta=0.1)
+
+    def test_useless_speed_is_ignored(self):
+        self.assertLess(self.learn(lambda x, r: r.normal(0, 40, 2)).believed(), 0.12)
+
