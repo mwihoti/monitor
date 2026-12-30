@@ -1,0 +1,15 @@
+"""Real sizes in centimetres, once somebody has measured something in the room.
+
+A picture has no centimetres in it: something twice as far away looks half as large. The depth
+model knows what is nearer, and its numbers grow in a straight line with 1/distance, as does the
+number of pixels in a centimetre. So
+
+    pixels per centimetre = A * depth + B
+
+One measured thing gives A, when B is taken to be zero. With two or more at different
+distances both follow from the straight line through them, and sizes get better everywhere.
+
+The model's numbers mean something slightly different for every picture. The depth picture of the first
+measurement is therefore kept, and later ones are laid over it with the help of everything that
+stood still.
+"""
