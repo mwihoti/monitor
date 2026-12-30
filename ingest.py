@@ -5,9 +5,12 @@ same frames feed the detector and the dashboard's live view. Frames are turned t
 up here, before anything else sees them.
 """
 import logging
+import socket
+import subprocess
 import threading
 import time
 from typing import Iterator, Optional, Tuple
+from urllib.parse import urlsplit
 
 import cv2
 import numpy as np
@@ -16,6 +19,9 @@ log = logging.getLogger(__name__)
 
 ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
              270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+
+
+RETRY_SECONDS = 5.0
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
