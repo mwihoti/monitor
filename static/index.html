@@ -48,10 +48,10 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #views,#tools{display:flex;pointer-events:auto;background:#04101ae6;border:1px solid #2a5a73;border-radius:4px;overflow:hidden}
 #views button,#tools button{border:0;border-right:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;
   font:600 13px var(--mono);padding:9px 14px}
-#views button:last-child{border-right:0}
+#views button:last-child,#tools button:last-child{border-right:0}
 #views button.extra{border-left:3px solid var(--line)}
-#views button:hover{color:var(--text)}
-#views button:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
+#views button:hover,#tools button:hover{color:var(--text)}
+#views button:focus-visible,#tools button:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
 #views button[aria-pressed="true"]{background:var(--cyan);color:#04202c}
 #viewnote{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
