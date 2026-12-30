@@ -44,3 +44,11 @@ def line_through(marks: Sequence[dict]) -> Optional[Tuple[float, float]]:
         return None
     depth = np.array([m["depth"] for m in marks])
     per_cm = np.array([m["per_cm"] for m in marks])
+    if len(marks) >= 2 and depth.max() - depth.min() >= APART * depth.max():
+        # A mistake of a tenth counts the same near and far, so everything is divided by the size.
+        a, b = np.linalg.lstsq(np.stack([depth / per_cm, 1 / per_cm], axis=1), np.ones(len(marks)), rcond=None)[0]
+        if a > 0:
+            return float(a), float(b)
+    return float(np.exp(np.mean(np.log(per_cm / depth)))), 0.0
+
+
