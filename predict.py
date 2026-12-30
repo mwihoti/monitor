@@ -90,3 +90,12 @@ class Experience:
 
     def __init__(self):
         self.agree = 0.0        # how much of the movement went the way the speed pointed
+        self.weight = DOUBT     # starts with doubt, so a speed is believed only once it has proved itself
+        self.spread: deque = deque(maxlen=KEPT)     # misses, compared with how far it could have got
+        self.miss: deque = deque(maxlen=KEPT)       # and in pixels
+        self.stay: deque = deque(maxlen=KEPT)       # the same when it is said to stay where it is
+
+    def believed(self) -> float:
+        """The share of the speed that is used, 0 to 1."""
+        return min(max(self.agree / self.weight, 0.0), 1.0)
+
