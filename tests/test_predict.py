@@ -155,3 +155,12 @@ class KeptTests(unittest.TestCase):
             self.assertIsNone(predict.Predictor(self.path).score())
 
 
+class CameraTraceTests(unittest.TestCase):
+    """The camera hands out the pictures between two looks."""
+
+    def setUp(self):
+        self.camera = ingest.Camera.__new__(ingest.Camera)
+        self.camera._cond = ingest.threading.Condition()
+        self.frames = [np.full((72, 128, 3), 20 * i, np.uint8) for i in range(5)]
+        self.camera._small = ingest.deque((i / 20, ingest.small_grey(f)) for i, f in enumerate(self.frames))
+
