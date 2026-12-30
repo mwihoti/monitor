@@ -78,6 +78,11 @@ def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]]
     return out
 
 
+def small_grey(frame: np.ndarray) -> np.ndarray:
+    return cv2.cvtColor(cv2.resize(frame, None, fx=1 / SMALL, fy=1 / SMALL, interpolation=cv2.INTER_AREA),
+                        cv2.COLOR_BGR2GRAY)
+
+
 class Camera:
     """Reads the stream in a thread and keeps only the newest frame."""
 
@@ -89,6 +94,7 @@ class Camera:
         self.trouble: Optional[str] = None       # UNREACHABLE or SILENT while there is no picture
         self._frame: Optional[np.ndarray] = None
         self._seq = 0
+        self._small: deque = deque(maxlen=TRACED)       # (time, small grey copy) of the newest pictures
         self._cond = threading.Condition()
         threading.Thread(target=self._read, name="camera", daemon=True).start()
 
@@ -105,7 +111,9 @@ class Camera:
                         break
                     failures, self.trouble = 0, None
                     frame = orient(frame, self.rotate, self.clock_box)
+                    small = small_grey(frame)
                     with self._cond:
+                        self._small.append((time.time(), small))
                         self._frame, self.online = frame, True
                         self._seq += 1
                         self._cond.notify_all()
@@ -116,6 +124,10 @@ class Camera:
             pause = pause_after(failures, self.retry_seconds)
             log.warning("No camera stream (%s); retrying in %.0fs", self.trouble, pause)
             time.sleep(pause)
+
+    def traces(self, frame: Optional[np.ndarray] = None) -> List[Tuple[float, np.ndarray]]:
+        """Small grey copies of the last pictures with their times, the newest last. With a `frame`
+        they end at that one, even when newer ones have come in since."""
 
     def latest(self, after: int = -1, timeout: float = 5.0) -> Tuple[int, Optional[np.ndarray]]:
         """Newest (sequence, frame) after sequence `after`; the frame is None on timeout.
