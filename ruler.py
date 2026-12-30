@@ -112,3 +112,9 @@ class Ruler:
     def add(self, a: Sequence[float], b: Sequence[float], cm: float, size: Sequence[int],
             depth: np.ndarray, t: float) -> dict:
         """Somebody measured the line from `a` to `b`. Raises ValueError with the reason when it can't be used."""
+        values = [float(v) for v in (*a, *b, cm)]
+        if len(values) != 5 or not all(math.isfinite(v) for v in values):
+            raise ValueError("Draw a line and give its length.")
+        ax, ay, bx, by, cm = values
+        if not (0 <= min(ax, bx) and max(ax, bx) <= size[0] and 0 <= min(ay, by) and max(ay, by) <= size[1]):
+            raise ValueError("The line has to be inside the picture.")
