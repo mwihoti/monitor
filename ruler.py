@@ -65,3 +65,11 @@ def lay_over(depth: np.ndarray, kept: np.ndarray) -> Optional[np.ndarray]:
     for _ in range(8):
         if use.sum() < 50 or np.ptp(x[use]) < 1e-6:
             return None
+        gain, shift = np.polyfit(x[use], y[use], 1)
+        off = np.abs(gain * x + shift - y)
+        use = off <= max(2.0 * float(np.median(off)), FITS * span / 4)
+    if gain <= 0 or (off <= FITS * span).mean() < SAME_ROOM:
+        return None
+    return (gain * depth + shift).astype(np.float32)
+
+
