@@ -90,3 +90,10 @@ class HeatMap:
                 return cells.astype(np.float32)
         except FileNotFoundError:
             pass
+        except (OSError, ValueError, EOFError) as exc:
+            log.warning("Heat map %s can't be read (%s)", path.name, exc)
+        return np.zeros(CELLS[::-1], np.float32)
+
+    def total(self, days: int, now: float) -> dict:
+        """The time per cell over the last days, today included, for the room of today."""
+        cells = self.cells.copy()
