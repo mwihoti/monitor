@@ -14,3 +14,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import ingest  # noqa: E402
+import memory  # noqa: E402
+import pipeline  # noqa: E402
+import scenery  # noqa: E402
+import status  # noqa: E402
