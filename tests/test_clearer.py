@@ -79,3 +79,10 @@ class SharpenTests(unittest.TestCase):
         steepest = lambda p: np.abs(np.diff(p[60, 30:50, 0])).max()     # noqa: E731
         self.assertGreater(steepest(clearer.sharpen(self.soft)), 1.2 * steepest(self.soft))
 
+    def test_flat_wall_is_left_alone(self):
+        np.testing.assert_allclose(clearer.sharpen(self.soft)[150:, 230:], 120, atol=0.5)
+
+    def test_no_bright_halo(self):
+        self.assertLessEqual(clearer.sharpen(self.soft).max(), self.soft.max() + clearer.HALO)
+
+
