@@ -136,7 +136,10 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div class="box" id="rulerbox" hidden><p id="rulertext" role="status"></p>
     <form id="rulerform" hidden><input id="cm" type="number" min="1" max="2000" step="0.1" required aria-label="Length in centimetres">
       cm <button>Save</button></form>
-  <div id="viewnote" role="status" hidden></div><div id="views" role="group" aria-label="Way of seeing"></div>
+    <p id="rulermoved" hidden>The camera has moved. Remove these and measure again.</p>
+    <div id="marks"></div><button type="button" id="rulerdone">Done</button></div>
+  <div id="switches"><span id="aheadnote" hidden></span><div id="views" role="group" aria-label="Way of seeing"></div>
+    <div id="tools" role="group" aria-label="Drawn over the picture"></div></div>
   <div id="stillbar" hidden><span id="stilltext"></span><button type="button" id="live">Back to live</button></div>
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
 </section>
@@ -147,6 +150,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 </div>
 <script src="/views.js"></script>
 <script src="/maths.js"></script>
+<script src="/overlays.js"></script>
 <script>
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
@@ -163,14 +167,14 @@ const cover=text=>{$('cover').hidden=!text;if(text)$('cover').textContent=text};
 function startVideo(){$('video').src='/live.mjpg?'+Date.now()}
 $('video').onerror=()=>setTimeout(startVideo,3000);
 startVideo();
-Views.start();
+Views.start();Overlays.start();
 
 /* A photo opens in the place of the live picture, so that it can be seen in every way as well. */
 function openPhoto(p){
   const img=$('still');
   img.dataset.name=p.name;img.alt=`Person ${p.person}, ${p.activity}`;img.src='/photos/'+p.name;img.hidden=false;
   $('stilltext').textContent=`Photo of person ${p.person}, ${p.activity}, ${time(p.t)}`;$('stillbar').hidden=false;
-  Views.show(img);markPhoto();
+  Overlays.set('measure',false);Views.show(img);markPhoto();
 }
 function closePhoto(){$('still').hidden=$('stillbar').hidden=true;delete $('still').dataset.name;Views.show(null);markPhoto()}
 function markPhoto(){for(const b of $('pics').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===$('still').dataset.name)}
