@@ -39,3 +39,12 @@ class RulerTests(unittest.TestCase):
     def per_cm(self, y):
         return FOCUS / self.distance[int(y * 196 / 720), 0]
 
+    def mark(self, y, cm=60):
+        half = cm * self.per_cm(y) / 2
+        return self.ruler.add((640 - half, y), (640 + half, y), cm, SIZE, self.depth, 0.0)
+
+    def size_of(self, y, cm):
+        """What the ruler says about a square thing of `cm` centimetres."""
+        side = cm * self.per_cm(y)
+        return self.ruler.measure(square(300, y - side / 2, side), SIZE)
+
