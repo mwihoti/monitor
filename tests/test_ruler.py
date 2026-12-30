@@ -157,3 +157,9 @@ class AddressTests(unittest.TestCase):
     def ask(self, path, data=None, kind="application/json", **headers):
         body = None if data is None else json.dumps(data).encode()
         request = urllib.request.Request(self.at + path, body, {"Content-Type": kind, **headers})
+        try:
+            with urllib.request.urlopen(request, timeout=5) as reply:
+                return reply.status, json.loads(reply.read())
+        except urllib.error.HTTPError as error:
+            with error:
+                text = error.read()
