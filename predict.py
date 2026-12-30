@@ -141,3 +141,10 @@ class Predictor:
                 speed = (at - before[0]) / (t - before[1]) if before else (0.0, 0.0)
             speed = np.asarray(speed, float)
             self.last[key] = (at, t, speed)
+            if np.hypot(*speed) >= MOVING:
+                self.waiting.setdefault(key, deque(maxlen=40)).extend(
+                    (t + s, s, at, reach(s) * speed) for s in AHEAD)
+
+    def _compare(self, key: tuple, at: np.ndarray, t: float, before: Optional[tuple]) -> None:
+        """Look up what became of the predictions for the time between the last look and this one."""
+        later = deque(maxlen=40)
