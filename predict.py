@@ -62,3 +62,12 @@ def trace(greys: Sequence[Tuple[float, np.ndarray]], at: Sequence[float], scale:
             break
         points = points + np.median((there - points)[good], axis=0)     # they keep their arrangement
         x, y = points[0, 0] * scale
+        found.append((before_t, float(x), float(y)))
+        now = before
+    return found
+
+
+def speed_of(trail: Sequence[tuple]) -> Optional[Tuple[float, float]]:
+    """Speed along a trail in pixels per second: the straight line that fits it best."""
+    if len(trail) < 3:
+        return None
