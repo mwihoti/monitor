@@ -94,3 +94,7 @@ class LiftTests(unittest.TestCase):
         np.testing.assert_allclose(clearer.lift(np.full(SHAPE, 200, np.float32)), 200)
 
 
+class SizeTests(unittest.TestCase):
+    def test_photo_is_enlarged(self):
+        self.assertEqual(clearer.clearer([room()]).shape, (270, 480, 3))
+
