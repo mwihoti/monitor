@@ -151,6 +151,8 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
   `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right
   way up, stopped, or came back).
+- `output/heat/`: one small file per day and room for the heat map. `output/ruler.json` holds what was
+  measured, and `output/predictions.json` how good the predictions were.
 - `output/status.json`: the current state, rewritten every five seconds. `online` is false while the
   camera sends nothing.
 
@@ -224,6 +226,12 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   of seeing on the graphics chip.
 - `geometry.py` measures outlines and joints; `static/maths.js` draws the measurements.
 - `depth.py` estimates how far away things are, for the 3D views.
+- `flow.py` finds the movement arrows with dense optical flow, checked there and back.
+- `predict.py` traces hands through the camera's pictures and learns how far to trust their speed.
+- `heat.py` adds up where people spend their time.
+- `ruler.py` turns pixels into centimetres: pixels per centimetre grow in a straight line with the
+  depth model's numbers, and the measured things give that line.
+- `static/overlays.js` draws those four.
 
 ## When there is no picture
 
