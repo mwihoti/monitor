@@ -100,3 +100,7 @@ class SizeTests(unittest.TestCase):
 
     def test_never_wider_than_a_screen(self):
         wide = np.zeros((100, 1800, 3), np.float32)
+        self.assertEqual(clearer.enlarge(wide).shape[1], clearer.WIDEST)
+        large = np.zeros((100, 2560, 3), np.float32)
+        self.assertEqual(clearer.enlarge(large).shape[1], 2560)
+
