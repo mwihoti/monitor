@@ -202,3 +202,14 @@ class Predictor:
     def _load(self) -> None:
         if self.path is None or not self.path.exists():
             return
+        try:
+            for one in json.loads(self.path.read_text(encoding="utf-8")):
+                known = self.known.get((one["kind"], one["seconds"]))
+                if known:
+                    known.agree, known.weight = float(one["agree"]), max(float(one["weight"]), DOUBT)
+                    for name in ("spread", "miss", "stay"):
+                        getattr(known, name).extend(float(v) for v in one[name])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            log.warning("Earlier experience with predictions can't be read (%s)", exc)
+
+
