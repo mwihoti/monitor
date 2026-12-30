@@ -91,3 +91,11 @@ async function readHeat(){
     $('heattext').textContent=heat.most?`Longest at one spot: ${span(heat.most)}`:'Nobody has been here yet';
   }catch{$('heattext').textContent='The heat map is not available'}
 }
+function drawHeat(g,at){
+  if(!heatPicture||!heat.most)return;
+  const [x1,y1]=at(0,0),[x2,y2]=at(...frame);
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(heatPicture,x1,y1,x2-x1,y2-y1);
+}
+
+/* ---- the ruler ---- */
+function ruled(g,a,b,color,words){
