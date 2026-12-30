@@ -57,3 +57,7 @@ class OfflineTests(unittest.TestCase):
         p = self.p = pipeline.Pipeline.__new__(pipeline.Pipeline)       # without loading models
         p.cfg = pipeline.PipelineConfig(out_dir=self.dir)
         p.trouble, p.offline, p.frames, p.recorder = (lambda: ingest.SILENT), False, None, None
+        p.publish, p.last_frame_t, p.due, p.recent, p.event_id = self.told.append, 100.0, {}, [], 0
+        p.events = open(self.dir / "events.jsonl", "a", encoding="utf-8")
+        self.addCleanup(p.events.close)
+
