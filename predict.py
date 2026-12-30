@@ -46,3 +46,12 @@ RETURN = 1.0                # tracing there and back has to end within this dist
 def trace(greys: Sequence[Tuple[float, np.ndarray]], at: Sequence[float], scale: float) -> List[tuple]:
     """Where a place in the newest picture was in the pictures before: (time, x, y), newest first.
     `greys` are small copies with their times, the newest last. Stops where the trace is lost."""
+    if not greys:
+        return []
+    t, now = greys[-1]
+    start = np.float32(at) / scale
+    offsets = np.float32([(0, 0), (AROUND, 0), (-AROUND, 0), (0, AROUND), (0, -AROUND)])
+    points, found = (start + offsets)[:, None], [(t, float(at[0]), float(at[1]))]
+    for before_t, before in reversed(greys[:-1]):
+        if t - before_t > TRACED or before.shape != now.shape:
+            break
