@@ -16,3 +16,16 @@ from tests.test_flow import scene  # noqa: E402
 BOX = (100, 100, 300, 500)
 
 
+def body(x, y, sure=0.9):
+    k = np.zeros((17, 3), np.float32)
+    k[9] = (x, y, sure)
+    return k
+
+
+class TraceTests(unittest.TestCase):
+    """A square moves 2 small pixels per picture, at 20 pictures a second: 160 pixels per second."""
+
+    def setUp(self):
+        self.greys = [(i / 20, scene(100 + 2 * i)) for i in range(8)]
+        self.at = ((114 + 30) * 4, 90 * 4)
+
