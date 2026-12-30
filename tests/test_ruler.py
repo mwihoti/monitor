@@ -163,3 +163,13 @@ class AddressTests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             with error:
                 text = error.read()
+                return error.code, json.loads(text) if text.startswith(b"{") else None
+
+    LINE = {"a": [300, 300], "b": [700, 300], "cm": 100}
+
+    def test_measure_and_remove(self):
+        status, answer = self.ask("/ruler", self.LINE)
+        self.assertEqual((status, answer["ready"], answer["marks"][0]["cm"]), (200, True, 100))
+        self.assertEqual(self.ask("/ruler")[1], answer)
+        self.assertEqual(self.ask("/ruler", {"remove": 1})[1]["marks"], [])
+
