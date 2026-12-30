@@ -149,3 +149,11 @@ class AddressTests(unittest.TestCase):
                 return room()[1]
 
         self.board = dashboard.Dashboard(Camera(), 0)
+        self.board.depth, self.board.ruler = Depth(), ruler.Ruler()
+        self.at = f"http://127.0.0.1:{self.board.server.server_address[1]}"
+        self.addCleanup(self.board.server.server_close)
+        self.addCleanup(self.board.server.shutdown)
+
+    def ask(self, path, data=None, kind="application/json", **headers):
+        body = None if data is None else json.dumps(data).encode()
+        request = urllib.request.Request(self.at + path, body, {"Content-Type": kind, **headers})
