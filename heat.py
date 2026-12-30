@@ -9,3 +9,13 @@ import os
 import pathlib
 import re
 import time
+from typing import Iterable, Optional, Sequence
+
+import numpy as np
+
+log = logging.getLogger(__name__)
+
+CELLS = (64, 36)            # across and down
+LONGEST = 1.0               # a longer pause between two pictures counts as this many seconds
+SAVE_EVERY = 60.0
+FOLDER = "heat"
