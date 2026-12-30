@@ -123,3 +123,10 @@ class Ruler:
         pixels = math.hypot(bx - ax, by - ay)
         if pixels < LEAST_PIXELS:
             raise ValueError("The line is too short. Measure something larger.")
+        with self.lock:
+            if len(self.marks) >= MOST_MARKS:
+                raise ValueError(f"There are {MOST_MARKS} measurements already. Remove one first.")
+            if self.marks and self.kept is not None:
+                aligned = lay_over(depth, self.kept)
+                if aligned is None:
+                    raise ValueError("The camera has moved since the first measurement. Remove the old ones first.")
