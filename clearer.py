@@ -19,3 +19,9 @@ SCALE = 4                   # movement is looked for in a copy this many times s
 ENLARGE = 1.5
 WIDEST = 1920               # never enlarged beyond this
 FLAT, DETAIL = 3.0, 14.0    # local contrast: flat parts are left alone, detail is sharpened
+SHARPEN = 0.7
+HALO = 6.0                  # edges may go this far beyond their surroundings, not further
+LIFT = 0.30                 # how much the darkest parts are brightened
+DARK = 110.0                # parts brighter than this are not lifted
+
+
