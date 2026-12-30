@@ -45,3 +45,8 @@ def cover(box: Sequence[float], size: Sequence[int]) -> np.ndarray:
     return np.where(part < 0.05, 0, part).astype(np.float32)
 
 
+class HeatMap:
+    def __init__(self, folder: pathlib.Path):
+        self.folder = pathlib.Path(folder) / FOLDER
+        self.key: Optional[tuple] = None        # (day, room) of the map being filled
+        self.cells = np.zeros(CELLS[::-1], np.float32)
