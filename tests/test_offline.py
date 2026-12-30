@@ -1,0 +1,4 @@
+"""Tests for a camera that stops sending, and for the light going off."""
+import json
+import os
+import pathlib
