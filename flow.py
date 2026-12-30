@@ -27,3 +27,9 @@ class MovementArrows:
         self.before: Optional[tuple] = None     # (time, small grey copy) of the last picture
         self.arrows: List[list] = []        # [x, y, speed to the right, speed down], pixels and seconds
 
+    def update(self, greys: Sequence[Tuple[float, np.ndarray]], scale: float,
+               ignore: Optional[np.ndarray] = None) -> List[list]:
+        """`greys` are copies of the last pictures, made `scale` times smaller, with their times and the
+        newest last. One is enough: it is compared with the one of the last call. With more, two
+        that are close together are taken, because quick movement can't be followed over a longer
+        time. Parts to `ignore` are those that change by themselves, such as a television."""
