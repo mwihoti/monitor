@@ -122,8 +122,7 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
   `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right
   way up, stopped, or came back).
 - `output/status.json`: the current state, rewritten every five seconds. `online` is false while the
-  `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
-- `output/status.json`: the current state, rewritten every five seconds.
+  camera sends nothing.
 
 Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when they pass
 `USB_MAX_GB` (or `LOCAL_MAX_GB` on the laptop) or leave less than 2 GB free. Only files named
@@ -189,7 +188,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   room is unknown.
 - `pipeline.py` ties it together. When nothing moves, the models run much less
   often; a television or screen in view is learned and ignored.
-- `photos.py` keeps photos of what people do.
+- `photos.py` keeps photos of what people do; `clearer.py` makes them sharper than the camera's picture.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
 - `dashboard.py` and `static/index.html` are the live screen; `static/views.js` draws the other ways
   of seeing on the graphics chip.
