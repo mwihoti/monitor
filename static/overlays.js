@@ -163,3 +163,10 @@ function start(){
     let saved=false;try{saved=localStorage.getItem('show-'+value)==='yes'}catch{}
     set(value,saved&&value!=='measure');
   });
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&on.measure)return set('measure',false);
+    if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input'))return;
+    const tool=TOOLS.find(t=>t[2]===e.key);if(tool)set(tool[0],!on[tool[0]]);
+  });
+  for(const b of document.querySelectorAll('#heatbox button'))b.onclick=()=>setDays(+b.value);
+  const layer=$('ruling');let drawing=false;
