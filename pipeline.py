@@ -539,6 +539,10 @@ class Pipeline:
         """Log the photos that are finished. Done here, because only one thread may write the log."""
         waiting, self.developing = self.developing, []
         for photo, at, person, activity in waiting:
+            if not photo.done():
+                self.developing.append((photo, at, person, activity))
+            elif photo.exception():
+                log.warning("Photo failed (%s)", photo.exception())
             annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
             name = self.photos.save(picture, now, s.number, s.said)
             if name:
