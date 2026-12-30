@@ -72,7 +72,7 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #switches::before{content:'';order:1;flex-basis:100%} #aheadnote{order:0} #views,#tools{order:2}
 .box[hidden],#ruling[hidden],#rulerform[hidden],#rulermoved[hidden],#aheadnote[hidden]{display:none}
 .size{display:block;font-size:12px;color:var(--dim)}
-#viewnote{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
+#viewnote{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
 #still{background:#02060a}
 #stillbar{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:14px;
@@ -130,6 +130,12 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 <section id="feed">
   <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
   <canvas id="view" hidden></canvas><canvas id="hud"></canvas>
+  <div id="viewnote" role="status" hidden></div><div id="ruling" hidden></div>
+  <div class="box" id="heatbox" hidden><button type="button" value="1" aria-pressed="true">Today</button>
+    <button type="button" value="7" aria-pressed="false">7 days</button><i></i><span id="heattext"></span></div>
+  <div class="box" id="rulerbox" hidden><p id="rulertext" role="status"></p>
+    <form id="rulerform" hidden><input id="cm" type="number" min="1" max="2000" step="0.1" required aria-label="Length in centimetres">
+      cm <button>Save</button></form>
   <div id="viewnote" role="status" hidden></div><div id="views" role="group" aria-label="Way of seeing"></div>
   <div id="stillbar" hidden><span id="stilltext"></span><button type="button" id="live">Back to live</button></div>
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
