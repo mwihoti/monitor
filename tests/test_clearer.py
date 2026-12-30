@@ -44,3 +44,6 @@ class AverageTests(unittest.TestCase):
     def test_one_picture_stays_as_it_is(self):
         np.testing.assert_array_equal(clearer.average(self.frames[:1]), self.frames[0])
 
+    def test_moving_thing_leaves_no_ghost(self):
+        for i, frame in enumerate(self.frames):
+            cv2.circle(frame, (230 + 14 * i, 150), 12, (30, 30, 200), -1)
