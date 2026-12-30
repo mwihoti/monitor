@@ -54,3 +54,10 @@ class HeatMapTests(unittest.TestCase):
         self.map.add([LEFT], SIZE, "office", NOON + 3600)
         self.assertLessEqual(self.map.total(1, NOON)["most"], heat.LONGEST)
 
+    def test_empty_room_adds_nothing(self):
+        for i in range(20):
+            self.map.add([], SIZE, "office", NOON + i)
+        self.assertEqual(self.map.total(1, NOON)["most"], 0)
+
+    def test_survives_a_restart(self):
+        self.stay(20)
