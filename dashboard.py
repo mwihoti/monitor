@@ -76,10 +76,7 @@ class Dashboard:
             self._cond.notify_all()
 
     def _serve(self, req: BaseHTTPRequestHandler) -> None:
-        # Only pages opened directly on this machine may use the camera, not other websites.
-        host = (req.headers.get("Host") or "").rsplit(":", 1)[0]
-        if host not in ("127.0.0.1", "localhost") or req.headers.get("Sec-Fetch-Site") == "cross-site":
-            req.send_error(403)
+        if not self._allowed(req):
             return
         path = req.path.split("?", 1)[0]
         try:
@@ -91,6 +88,11 @@ class Dashboard:
                 self._stream_video(req)
             elif path.startswith("/photos/"):
                 self._photo(req, path[len("/photos/"):])
+            elif path == "/heat" and self.heat is not None:
+                days = parse_qs(urlsplit(req.path).query).get("days", ["1"])[0]
+                self._json(req, self.heat.total(7 if days == "7" else 1, time.time()))
+            elif path == "/ruler" and self.ruler is not None:
+                self._json(req, self.ruler.describe())
             elif path == "/depth.png":
                 self._live_depth(req)
             elif path.startswith("/depth/"):
