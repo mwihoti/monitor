@@ -118,3 +118,8 @@ class Ruler:
         ax, ay, bx, by, cm = values
         if not (0 <= min(ax, bx) and max(ax, bx) <= size[0] and 0 <= min(ay, by) and max(ay, by) <= size[1]):
             raise ValueError("The line has to be inside the picture.")
+        if not LIMITS[0] <= cm <= LIMITS[1]:
+            raise ValueError(f"The length has to be between {LIMITS[0]:.0f} and {LIMITS[1]:.0f} cm.")
+        pixels = math.hypot(bx - ax, by - ay)
+        if pixels < LEAST_PIXELS:
+            raise ValueError("The line is too short. Measure something larger.")
