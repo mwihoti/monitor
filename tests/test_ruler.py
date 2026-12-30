@@ -23,3 +23,19 @@ FOCUS = 900.0       # pixels: something of 100 cm at 100 cm distance is this wid
 def room(near=150.0, far=400.0):
     """A floor that comes nearer towards the bottom. Returns distances in cm and depth numbers as the
     model gives them: 1/distance, with a scale and a shift nobody knows."""
+    distance = np.repeat(np.linspace(far, near, 196)[:, None], 350, axis=1)
+    return distance, (700.0 / distance + 0.4).astype(np.float32)
+
+
+def square(x, y, side):
+    return [[x, y], [x + side, y], [x + side, y + side], [x, y + side]]
+
+
+class RulerTests(unittest.TestCase):
+    def setUp(self):
+        self.distance, self.depth = room()
+        self.ruler = ruler.Ruler()
+
+    def per_cm(self, y):
+        return FOCUS / self.distance[int(y * 196 / 720), 0]
+
