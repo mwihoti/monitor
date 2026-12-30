@@ -223,6 +223,10 @@ class MotionMap:
         """Where the picture changed, without the parts that change by themselves."""
         return None if self.changed is None else self.changed & (self.restless < RESTLESS)
 
+    def by_itself(self) -> Optional[np.ndarray]:
+        """The parts that change all the time without anybody there."""
+        return None if self.restless is None else self.restless >= RESTLESS
+
     def near(self, point: np.ndarray, radius: float) -> float:
         """Share of the square around `point` that changed."""
         if self.changed is None:
