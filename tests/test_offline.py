@@ -137,3 +137,5 @@ class SettledTests(unittest.TestCase):
         self.assertEqual(m.update([], t + 60)[1], [])
         self.assertEqual(m.update([], t + 120)[1], ["chair"])
 
+    def test_passing_thing_is_soon_gone(self):
+        m, t = self.seen(5)
