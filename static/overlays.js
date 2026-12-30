@@ -137,3 +137,11 @@ async function send(data){
     line=null;$('cm').value='';listMarks(answer);step();
   }catch{tell('The monitor does not answer.',true)}
 }
+function pointer(e){
+  if(!place)return null;
+  const b=$('ruling').getBoundingClientRect(),x=(e.clientX-b.left-place.ox)/place.k,y=(e.clientY-b.top-place.oy)/place.k;
+  return [Math.round(Math.min(frame[0],Math.max(0,x))),Math.round(Math.min(frame[1],Math.max(0,y)))];
+}
+
+/* ---- the buttons ---- */
+function set(name,value){
