@@ -132,3 +132,8 @@ class SettledTests(unittest.TestCase):
             m.update([Detection("chair", 0.6, BOX)], t)
         return m, times
 
+    def test_settled_thing_survives_a_minute_unseen(self):
+        m, t = self.seen(memory.SETTLED_HITS)
+        self.assertEqual(m.update([], t + 60)[1], [])
+        self.assertEqual(m.update([], t + 120)[1], ["chair"])
+
