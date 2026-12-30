@@ -61,3 +61,6 @@ class OfflineTests(unittest.TestCase):
         p.events = open(self.dir / "events.jsonl", "a", encoding="utf-8")
         self.addCleanup(p.events.close)
 
+    def log(self):
+        return [json.loads(line) for line in (self.dir / "events.jsonl").read_text().splitlines()]
+
