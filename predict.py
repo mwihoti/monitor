@@ -176,3 +176,10 @@ class Predictor:
                 known, far = self.known[kind(name), s], reach(s) * speed
                 place = at + known.believed() * far
                 path.append([int(place[0]), int(place[1]), int(known.width(reach(s) * size)), s])
+            found.append({"name": name, "from": [int(v) for v in at], "speed": [int(v) for v in speed],
+                          "path": path})
+        return found
+
+    def score(self, seconds: float = 0.5) -> Optional[dict]:
+        """How far off predictions for the hands were lately, in pixels, next to how far off "it stays
+        where it is" would have been. None while there are too few."""
