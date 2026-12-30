@@ -131,3 +131,9 @@ function listMarks(state){
 }
 async function send(data){
   try{
+    const reply=await fetch('/ruler',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const answer=await reply.json();
+    if(!reply.ok){tell(answer.error||'That did not work.',true);return}
+    line=null;$('cm').value='';listMarks(answer);step();
+  }catch{tell('The monitor does not answer.',true)}
+}
