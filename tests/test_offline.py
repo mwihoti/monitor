@@ -55,3 +55,5 @@ class OfflineTests(unittest.TestCase):
         self.dir = pathlib.Path(folder.name)
         self.told = []
         p = self.p = pipeline.Pipeline.__new__(pipeline.Pipeline)       # without loading models
+        p.cfg = pipeline.PipelineConfig(out_dir=self.dir)
+        p.trouble, p.offline, p.frames, p.recorder = (lambda: ingest.SILENT), False, None, None
