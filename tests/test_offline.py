@@ -74,3 +74,7 @@ class OfflineTests(unittest.TestCase):
         self.assertEqual((self.told[0]["online"], self.told[0]["trouble"], self.told[0]["last_frame_at"]),
                          (False, "silent", 100.0))
 
+    def test_status_file_says_so(self):
+        self.p._without_picture(160.0)
+        self.assertFalse(status.read_status(self.dir / "status.json")["online"])
+
