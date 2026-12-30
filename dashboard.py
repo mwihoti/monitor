@@ -151,8 +151,9 @@ class Dashboard:
         self._headers(req, "application/json", len(body), status)
         req.wfile.write(body)
 
-    def _headers(req, content_type: str, length: Optional[int] = None) -> None:
-        req.send_response(200)
+    @staticmethod
+    def _headers(req, content_type: str, length: Optional[int] = None, status: int = 200) -> None:
+        req.send_response(status)
         req.send_header("Content-Type", content_type)
         req.send_header("Cache-Control", "no-store")
         req.send_header("X-Frame-Options", "DENY")
