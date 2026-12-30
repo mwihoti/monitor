@@ -128,3 +128,7 @@ class RoomAtNightTests(unittest.TestCase):
 class SettledTests(unittest.TestCase):
     def seen(self, times):
         m = memory.ObjectMemory()
+        for t in range(times):
+            m.update([Detection("chair", 0.6, BOX)], t)
+        return m, times
+
