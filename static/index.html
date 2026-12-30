@@ -221,7 +221,7 @@ function render(s){
       const d=el('div','row'),name=el('span','',c.length>1?`${k} ×${c.length}`:k);
       const sizes=c.filter(o=>o.cm).map(o=>`${o.cm.sure?'':'about '}${o.cm.long} × ${o.cm.wide} cm`);
       if(sizes.length)name.append(el('span','size',sizes.slice(0,3).join(', ')));
-      const d=el('div','row');d.append(el('span','',c.length>1?`${k} ×${c.length}`:k),el('i','',Math.round(Math.max(...c)*100)+'%'));return d
+      d.append(name,el('i','',Math.round(Math.max(...c.map(o=>o.conf))*100)+'%'));return d
     }):[el('div','empty','No objects recognised yet')]));
     if(s.unsure&&s.unsure.length){
       $('olist').append(el('div','note','Not sure what these are:'),...s.unsure.map(o=>{
@@ -286,7 +286,11 @@ function draw(){
   if(!state||Views.photo())return;
   const solid=Views.solid(),xray=Views.mode()==='xray';
   const [fw,fh]=state.size,k=Math.min(W/fw,H/fh),ox=(W-fw*k)/2,oy=(H-fh*k)/2,placed=[],live=new Set();
-  if(Views.mode()==='maths'){Maths.draw(g,state,$('video'),{scale:k,ox,oy,fw,width:W,height:H,near:Views.near(fw,fh)});return}
+  const spot=(x,y)=>solid?Views.project(x/fw,y/fh):[ox+x*k,oy+y*k],view={ox,oy,k};
+  Overlays.under(g,state,spot,solid);
+  if(Views.mode()==='maths'){
+    Maths.draw(g,state,$('video'),{scale:k,ox,oy,fw,width:W,height:H,near:Views.near(fw,fh)});
+    Overlays.over(g,state,spot,view);return}
   const glide=(id,box)=>{live.add(id);const old=shown.get(id);
     const now=old&&!calm?old.map((v,i)=>v+(box[i]-v)*.35):box.slice();shown.set(id,now);
     if(solid)return Views.box(now[0]/fw,now[1]/fh,now[2]/fw,now[3]/fh);
@@ -313,6 +317,7 @@ function draw(){
     corners(x,y,w,h,GREY,false);label(`${o.guess}?`,x,y,GREY,11,placed,W,H);
   }
   for(const id of shown.keys())if(!live.has(id))shown.delete(id);
+  Overlays.over(g,state,spot,view);
 }
 setInterval(()=>{if(!document.hidden)draw()},50);
 </script>
