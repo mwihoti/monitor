@@ -150,3 +150,7 @@ class PhotoJobTests(unittest.TestCase):
         self.p.developing = [(future, 5.0, 1, "resting")]
         self.p._log_photos()
 
+    def test_finished_photo_is_logged_with_its_own_time(self):
+        self.job(result="a.jpg")
+        self.assertEqual((self.logged, self.p.developing), ([(5.0, "photo", "a.jpg")], []))
+
