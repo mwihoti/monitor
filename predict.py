@@ -99,3 +99,12 @@ class Experience:
         """The share of the speed that is used, 0 to 1."""
         return min(max(self.agree / self.weight, 0.0), 1.0)
 
+    def width(self, far: float) -> float:
+        """Radius of the circle that holds the outcome most of the time."""
+        ratio = float(np.quantile(self.spread, HELD)) if len(self.spread) >= FEW else 1.0
+        return max(ratio * (SMALLEST + far), SMALLEST)
+
+    def add(self, moved: np.ndarray, expected: np.ndarray) -> None:
+        """`moved` is how far it really went; `expected` is what its speed alone had said."""
+        miss = float(np.hypot(*(moved - self.believed() * expected)))
+        self.miss.append(miss)
