@@ -78,3 +78,7 @@ class OfflineTests(unittest.TestCase):
         self.p._without_picture(160.0)
         self.assertFalse(status.read_status(self.dir / "status.json")["online"])
 
+    def test_recording_is_finished(self):
+        closed = []
+        self.p.recorder = types.SimpleNamespace(close=lambda wait: closed.append(wait))
+        self.p._without_picture(105.0)
