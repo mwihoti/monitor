@@ -99,6 +99,7 @@ the recordings, for as long as the recordings, and the newest twelve are on the 
 
 Each photo is made from the last six pictures. What stood still is averaged, which removes the
 camera's noise; what moved comes from the newest picture only. The result is enlarged to 1920 pixels
+wide, sharpened, and brightened in the shadows. `--plain-photos` saves the camera's picture as it is.
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
@@ -118,6 +119,9 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
   `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
   not plugged in. The drive is tried again at each new file.
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
+  `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right
+  way up, stopped, or came back).
+- `output/status.json`: the current state, rewritten every five seconds. `online` is false while the
   `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right way up).
 - `output/status.json`: the current state, rewritten every five seconds.
 
