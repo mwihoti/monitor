@@ -75,3 +75,16 @@ class ExperienceTests(unittest.TestCase):
     def test_useless_speed_is_ignored(self):
         self.assertLess(self.learn(lambda x, r: r.normal(0, 40, 2)).believed(), 0.12)
 
+    def test_hands_that_turn_back_are_not_followed(self):
+        self.assertEqual(self.learn(lambda x, r: -0.3 * x).believed(), 0)
+
+    def test_circle_holds_four_out_of_five(self):
+        e, random = self.learn(lambda x, r: r.normal(0, 40, 2)), np.random.default_rng(9)
+        held = []
+        for _ in range(500):
+            expected = random.normal(0, 80, 2)
+            miss = random.normal(0, 40, 2) - e.believed() * expected
+            held.append(np.hypot(*miss) <= e.width(np.hypot(*expected)))
+        self.assertAlmostEqual(np.mean(held), predict.HELD, delta=0.08)
+
+
