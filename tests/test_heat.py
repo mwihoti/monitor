@@ -78,3 +78,15 @@ class HeatMapTests(unittest.TestCase):
         self.assertAlmostEqual(self.map.total(1, NOON)["most"], 5, delta=2)
         self.assertEqual(len(list((self.dir / heat.FOLDER).glob(heat.GLOB))), 1)
 
+    def test_broken_file_starts_again(self):
+        (self.dir / heat.FOLDER).mkdir()
+        (self.dir / heat.FOLDER / heat.file_name("20260504", "office")).write_bytes(b"oops")
+        with self.assertLogs("heat", "WARNING"):
+            self.stay(5)
+        self.assertAlmostEqual(self.map.total(1, NOON)["most"], 5, delta=1)
+
+    def test_name_of_the_room_cannot_leave_the_folder(self):
+        self.assertEqual(heat.file_name("20260504", "../../Living Room"), "heat_20260504_living-room.npy")
+
+    def test_old_maps_are_deleted(self):
+        self.stay(5)
