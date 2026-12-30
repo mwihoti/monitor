@@ -39,3 +39,15 @@ def typical(arrows, x, y=60):
 class ArrowTests(unittest.TestCase):
     def test_thing_moving_right(self):
         across, down = typical(arrows_between(scene(100), scene(106)), 106)
+        self.assertAlmostEqual(across, 6 * 4 / 0.25, delta=8)
+        self.assertAlmostEqual(down, 0, delta=5)
+
+    def test_thing_moving_up(self):
+        self.assertAlmostEqual(typical(arrows_between(scene(100, 60), scene(100, 55)), 100, 55)[1], -80, delta=8)
+
+    def test_arrows_are_only_where_it_moves(self):
+        for x, y, _, _ in arrows_between(scene(100), scene(106)):
+            self.assertTrue(80 * 4 <= x <= 185 * 4 and 40 * 4 <= y <= 140 * 4, (x, y))
+
+    def test_quick_hand_between_two_looks(self):
+        """1000 pixels a second, seen through pictures that are 50 ms apart."""
