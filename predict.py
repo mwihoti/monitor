@@ -85,3 +85,8 @@ def reach(seconds: float) -> float:
     return FADE * (1 - math.exp(-seconds / FADE))
 
 
+class Experience:
+    """What came of the predictions for one moment ahead."""
+
+    def __init__(self):
+        self.agree = 0.0        # how much of the movement went the way the speed pointed
