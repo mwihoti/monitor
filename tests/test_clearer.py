@@ -52,3 +52,8 @@ class AverageTests(unittest.TestCase):
         self.assertLess(np.abs(first - 120).max(), 14)
         self.assertLess(np.abs(last - (30, 30, 200)).max(), 14)
 
+    def test_light_switched_on_uses_only_the_newest(self):
+        dark = [(f * 0.3).astype(np.uint8) for f in self.frames[:-1]]
+        np.testing.assert_array_equal(clearer.average([*dark, self.frames[-1]]), self.frames[-1])
+
+
