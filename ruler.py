@@ -140,3 +140,9 @@ class Ruler:
             self._save()
         return mark
 
+    def remove(self, number: int) -> bool:
+        with self.lock:
+            left = [m for m in self.marks if m["id"] != number]
+            found, self.marks = len(left) < len(self.marks), left
+            if not left:
+                self.kept, self.depth, self.moved = None, None, False
