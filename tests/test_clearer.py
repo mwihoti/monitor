@@ -33,3 +33,6 @@ def error(picture, truth):
     return float(np.abs(picture.astype(np.float32) - truth).mean())
 
 
+class AverageTests(unittest.TestCase):
+    def setUp(self):
+        self.truth = room()
