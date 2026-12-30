@@ -65,6 +65,13 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
   background:linear-gradient(90deg,#14328c00,#1e5abe 12%,#3cc8c8 35%,#ffbe50 65%,#ff503c)}
 #rulerbox{left:12px;width:290px}
 #rulerbox p{margin:0 0 8px;line-height:1.35} #rulerbox .bad,#rulermoved{color:var(--red)}
+#rulerform{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+#cm{width:84px;background:#02060a;border:1px solid var(--cyan);border-radius:3px;color:var(--text);font:600 15px var(--mono);padding:4px 7px}
+#marks div{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);padding:3px 0}
+#aheadnote{background:#04101ae6;color:var(--green);font:500 12px var(--mono);padding:4px 10px;border-radius:3px}
+#switches::before{content:'';order:1;flex-basis:100%} #aheadnote{order:0} #views,#tools{order:2}
+.box[hidden],#ruling[hidden],#rulerform[hidden],#rulermoved[hidden],#aheadnote[hidden]{display:none}
+.size{display:block;font-size:12px;color:var(--dim)}
 #viewnote{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
 #still{background:#02060a}
