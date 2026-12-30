@@ -71,3 +71,17 @@ def speed_of(trail: Sequence[tuple]) -> Optional[Tuple[float, float]]:
     """Speed along a trail in pixels per second: the straight line that fits it best."""
     if len(trail) < 3:
         return None
+    trail = np.array(trail, float)
+    t = trail[:, 0] - trail[:, 0].mean()
+    if (t ** 2).sum() < 1e-4:
+        return None
+    vx, vy = (t @ (trail[:, 1:] - trail[:, 1:].mean(axis=0))) / (t ** 2).sum()
+    size = math.hypot(vx, vy)
+    return None if size > FASTEST else (float(vx), float(vy))
+
+
+def reach(seconds: float) -> float:
+    """How far something gets in this time per unit of speed, when the speed fades."""
+    return FADE * (1 - math.exp(-seconds / FADE))
+
+
