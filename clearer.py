@@ -69,3 +69,9 @@ def average(frames: Sequence[np.ndarray]) -> np.ndarray:
 def enlarge(picture: np.ndarray) -> np.ndarray:
     """Enlarge along smooth curves, so that writing has no steps in it."""
     by = min(ENLARGE, WIDEST / picture.shape[1])
+    return picture if by <= 1 else np.clip(cv2.resize(picture, None, fx=by, fy=by, interpolation=cv2.INTER_CUBIC),
+                                           0, 255)
+
+
+def sharpen(picture: np.ndarray) -> np.ndarray:
+    """Make edges steeper. Flat parts are skipped, because there is only noise to sharpen."""
