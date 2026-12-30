@@ -617,9 +617,18 @@ class Pipeline:
             "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2),
                         "outline": o.outline, "maths": geometry.measure(o.outline, size)}
                        for o in self.objects.unsure(now)],
+            "arrows": self.arrows.arrows, "prediction": self.predictor.score(),
+            "ruler": self.ruler.describe() if self.ruler else None,
             "photos": self.photos.newest() if self.photos else [],
             "events": list(self.recent), "recording": self.disk,
         }
+
+    def _per_cm(self, s: memory.Subject, size: tuple, now: float) -> Optional[float]:
+        """Pixels per centimetre where this person is, for the speed of the hands."""
+        if self.ruler is None:
+            return None
+        x1, y1, x2, y2 = s.box
+        middle = [[x1 + (x2 - x1) * a, y1 + (y2 - y1) * b] for a, b in ((.3, .3), (.7, .3), (.7, .7), (.3, .7))]
 
     @staticmethod
     def _describe(s: memory.Subject, now: float) -> actions.Person:
