@@ -38,3 +38,9 @@ class RetryTests(unittest.TestCase):
             port = server.getsockname()[1]
         self.assertEqual(ingest.what_is_wrong(f"rtsp://127.0.0.1:{port}/live", 1), ingest.SILENT)
 
+    def test_hanging_camera_is_found_with_a_ping(self):
+        with mock.patch.object(socket, "create_connection", side_effect=TimeoutError):
+            for answers, expected in ((True, ingest.SILENT), (False, ingest.UNREACHABLE)):
+                with mock.patch.object(ingest, "answers_ping", return_value=answers):
+                    self.assertEqual(ingest.what_is_wrong("rtsp://camera/live"), expected)
+
