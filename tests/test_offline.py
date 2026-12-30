@@ -100,3 +100,7 @@ class NightTests(unittest.TestCase):
 
     def test_colours_mean_the_light_is_on(self):
         lit = np.full((72, 128, 3), (90, 120, 160), np.uint8)
+        self.assertFalse(scenery.night_vision(lit))
+        self.assertEqual(scenery.light(lit), "well lit")
+
+
