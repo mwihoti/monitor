@@ -113,3 +113,10 @@ class PredictorTests(unittest.TestCase):
     def test_still_hand_has_no_path(self):
         for i in range(10):
             self.p.see(1, body(300, 300), BOX, i * 0.25)
+        self.assertEqual(self.p.paths(1, 2.25), [])
+
+    def test_hidden_hand_is_not_predicted(self):
+        self.p.see(1, body(100, 300), BOX, 0.0)
+        self.p.see(1, body(200, 300, sure=0.1), BOX, 0.25)
+        self.assertNotIn("left hand", [w["name"] for w in self.p.paths(1, 2.0)])
+
