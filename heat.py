@@ -97,3 +97,11 @@ class HeatMap:
     def total(self, days: int, now: float) -> dict:
         """The time per cell over the last days, today included, for the room of today."""
         cells = self.cells.copy()
+        if self.key:
+            for back in range(1, days):
+                name = file_name(day_of(now - 86400 * back), self.key[1])
+                if (self.folder / name).exists():
+                    cells += self._read(self.folder / name)
+        return {"cols": CELLS[0], "rows": CELLS[1], "days": days, "room": self.key[1] if self.key else None,
+                "most": round(float(cells.max())), "seconds": cells.round().astype(int).ravel().tolist()}
+
