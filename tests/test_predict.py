@@ -55,3 +55,11 @@ class TraceTests(unittest.TestCase):
         self.assertIsNone(predict.speed_of([(0.0, 0, 0), (0.05, 400, 0), (0.1, 800, 0)]))
 
 
+class ExperienceTests(unittest.TestCase):
+    def learn(self, outcome, times=300):
+        e, random = predict.Experience(), np.random.default_rng(3)
+        for _ in range(times):
+            expected = random.normal(0, 80, 2)
+            e.add(outcome(expected, random), expected)
+        return e
+
