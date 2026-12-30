@@ -87,3 +87,8 @@ class OfflineTests(unittest.TestCase):
 
     def test_return_is_logged_with_the_time_away(self):
         self.p._without_picture(105.0)
+        self.p._picture_is_back(100.0 + 600)
+        self.assertEqual(self.p.recent[-1]["text"], "The camera sends pictures again after 10 min")
+        self.assertFalse(self.p.offline)
+
+
