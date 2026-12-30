@@ -39,3 +39,8 @@ class RecentFrames:
     def clear(self) -> None:
         self.frames.clear()
 
+    def moment(self) -> List[np.ndarray]:
+        """The pictures as they are now, the newest last. Later ones don't change this list."""
+        return list(self.frames)
+
+
