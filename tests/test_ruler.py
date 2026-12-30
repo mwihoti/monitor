@@ -119,3 +119,11 @@ class RulerTests(unittest.TestCase):
                          ((10, 10), (500, 10), 99999), ((10, 10), (500, float("nan")), 50)):
             with self.assertRaises(ValueError):
                 self.ruler.add(a, b, cm, SIZE, self.depth, 0.0)
+        self.assertEqual(self.ruler.marks, [])
+
+    def test_removing_the_last_mark_starts_afresh(self):
+        number = self.mark(300)["id"]
+        self.assertFalse(self.ruler.remove(99))
+        self.assertTrue(self.ruler.remove(number))
+        self.assertIsNone(self.ruler.kept)
+
