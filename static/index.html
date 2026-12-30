@@ -125,6 +125,8 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
 const TROUBLE={
+  silent:'The camera is on the network but sends no video. Unplug it, wait ten seconds and plug it in again.',
+  unreachable:'The camera cannot be found on the network. Check that it has power and Wi-Fi.'};
 let state=null, lastEvent=-1,lastPhotos=null, shown=new Map(), lastMessage=0;
 
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -193,6 +195,9 @@ function render(s){
         const d=el('div','row unsure');d.append(el('span','',`maybe ${o.guess}`),el('i','',Math.round(o.conf*100)+'%'));return d}));
     }
     state=s;
+  }else{
+    status(false,'Camera offline');state=null;
+    const since=s.last_frame_at?`No picture for ${ago(s.t-s.last_frame_at)}. `:'';
   }else{status(false,'Camera offline');cover('No picture from the camera. Reconnecting…');state=null}
   const names=(s.photos||[]).map(p=>p.name).join();
   if(s.photos&&names!==lastPhotos){
