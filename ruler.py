@@ -32,3 +32,15 @@ MOST_MARKS = 12
 APART = 0.12                # depths have to differ by this share before a line is drawn through them
 CLOSE = 0.15                # sizes are good for things about as far away as a measured one
 SAME_ROOM = 0.6             # share of the picture that has to fit the kept depth picture
+FITS = 0.08                 # what counts as fitting, as a share of the range of depths
+FRESH = 5.0                 # moving things need a depth picture that is not older than this, in seconds
+SAMPLES = 7                 # every so many depths are used to lay two pictures over each other
+
+
+def line_through(marks: Sequence[dict]) -> Optional[Tuple[float, float]]:
+    """A and B from the measured things, or None without any."""
+    marks = [m for m in marks if m["depth"] > 1e-6 and m["per_cm"] > 0]
+    if not marks:
+        return None
+    depth = np.array([m["depth"] for m in marks])
+    per_cm = np.array([m["per_cm"] for m in marks])
