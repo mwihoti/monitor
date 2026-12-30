@@ -61,3 +61,8 @@ class StillTests(unittest.TestCase):
     def test_same_picture_counts_fully(self):
         self.assertEqual(clearer.still(room(), room()).min(), 1.0)
 
+    def test_noise_is_not_movement(self):
+        self.assertGreater(clearer.still(noisy(room(), 1), noisy(room(), 2)).min(), 0.9)
+
+    def test_changed_place_does_not_count(self):
+        moved = room()
