@@ -114,3 +114,8 @@ class RulerTests(unittest.TestCase):
         self.assertIsNotNone(self.ruler.scale(thing, SIZE, 2.0))
         self.assertIsNone(self.ruler.scale(thing, SIZE, 60.0))
 
+    def test_bad_lines_are_refused(self):
+        for a, b, cm in (((10, 10), (12, 10), 50), ((10, 10), (9000, 10), 50), ((10, 10), (500, 10), 0),
+                         ((10, 10), (500, 10), 99999), ((10, 10), (500, float("nan")), 50)):
+            with self.assertRaises(ValueError):
+                self.ruler.add(a, b, cm, SIZE, self.depth, 0.0)
