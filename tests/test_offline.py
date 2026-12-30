@@ -28,3 +28,8 @@ class RetryTests(unittest.TestCase):
     def test_pause_doubles_up_to_a_minute(self):
         self.assertEqual([ingest.pause_after(n) for n in range(1, 7)], [5, 10, 20, 40, 60, 60])
 
+    def test_camera_that_answers_is_silent(self):
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            url = f"rtsp://user:secret@127.0.0.1:{server.getsockname()[1]}/live"
+            self.assertEqual(ingest.what_is_wrong(url), ingest.SILENT)
+
