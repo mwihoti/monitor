@@ -133,6 +133,16 @@ class Dashboard:
                 self._measure(asked)
         except (ValueError, KeyError, TypeError) as exc:
             why = str(exc) if type(exc) is ValueError else "Draw a line and give its length."
+            self._json(req, {"error": why}, 400)
+            return
+        self._json(req, self.ruler.describe())
+
+    def _measure(self, asked: dict) -> None:
+        if self.depth is None or not self.depth.available():
+            raise ValueError("The depth model is missing. Run export_models.py once.")
+        frame = self.camera.latest()[1]
+        if frame is None:
+            raise ValueError("There is no picture from the camera.")
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
