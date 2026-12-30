@@ -107,3 +107,11 @@ function ruled(g,a,b,color,words){
   if(words){g.font=`600 13px ${FONT}`;const w=g.measureText(words).width,x=(ax+bx)/2-w/2,y=(ay+by)/2;
     g.fillStyle='#04101ae6';g.fillRect(x-6,y-11,w+12,21);g.fillStyle=color;g.fillText(words,x,y+4)}
 }
+function drawRuler(g,at){
+  for(const m of marks)ruled(g,at(...m.a),at(...m.b),CYAN,`${m.cm} cm`);
+  if(line)ruled(g,at(...line[0]),at(...line[1]),AMBER);
+}
+const long=()=>line?Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]):0;
+function tell(text,bad){$('rulertext').textContent=text;$('rulertext').classList.toggle('bad',!!bad)}
+function step(){
+  $('rulerform').hidden=long()<25;
