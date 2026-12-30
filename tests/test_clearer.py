@@ -98,3 +98,5 @@ class SizeTests(unittest.TestCase):
     def test_photo_is_enlarged(self):
         self.assertEqual(clearer.clearer([room()]).shape, (270, 480, 3))
 
+    def test_never_wider_than_a_screen(self):
+        wide = np.zeros((100, 1800, 3), np.float32)
