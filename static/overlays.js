@@ -123,3 +123,11 @@ function listMarks(state){
   if(!state)return;
   marks=state.marks;
   const key=JSON.stringify(state);if($('marks').dataset.key===key)return;$('marks').dataset.key=key;
+  $('marks').replaceChildren(...marks.map(m=>{
+    const row=document.createElement('div'),b=document.createElement('button');
+    row.textContent=`${m.cm} cm`;b.type='button';b.textContent='Remove';b.setAttribute('aria-label',`Remove ${m.cm} cm`);
+    b.onclick=()=>send({remove:m.id});row.append(b);return row}));
+  $('rulermoved').hidden=!state.moved;
+}
+async function send(data){
+  try{
