@@ -62,3 +62,11 @@ class RulerTests(unittest.TestCase):
         self.mark(100)
         self.assertFalse(self.size_of(650, 20)["sure"])
 
+    def test_two_marks_make_every_distance_right(self):
+        self.mark(80)
+        self.mark(660, 40)
+        for y in (150, 300, 450, 600):
+            size = self.size_of(y, 25)
+            self.assertAlmostEqual(size["long"], 25, delta=1.5)
+            self.assertTrue(size["sure"])
+
