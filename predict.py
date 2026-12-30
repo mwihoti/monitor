@@ -134,3 +134,10 @@ class Predictor:
             before = self.last.get(key)
             if before is not None and not 0 < t - before[1] <= GAP:
                 before = None
+                self.waiting.pop(key, None)
+            self._compare(key, at, t, before)
+            speed = speed_of(trace(greys, at, scale)) if name in WRISTS else None
+            if speed is None:
+                speed = (at - before[0]) / (t - before[1]) if before else (0.0, 0.0)
+            speed = np.asarray(speed, float)
+            self.last[key] = (at, t, speed)
