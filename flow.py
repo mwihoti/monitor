@@ -33,3 +33,10 @@ class MovementArrows:
         newest last. One is enough: it is compared with the one of the last call. With more, two
         that are close together are taken, because quick movement can't be followed over a longer
         time. Parts to `ignore` are those that change by themselves, such as a television."""
+        self.arrows = []
+        if not greys:
+            return self.arrows
+        t, now = greys[-1][0], soften(greys[-1][1])
+        earlier = [g for g in greys[:-1] if t - g[0] >= SHORTEST_GAP]
+        before = (earlier[-1][0], soften(earlier[-1][1])) if earlier else self.before
+        self.before = (t, now)
