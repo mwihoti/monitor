@@ -195,6 +195,12 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `geometry.py` measures outlines and joints; `static/maths.js` draws the measurements.
 - `depth.py` estimates how far away things are, for the 3D views.
 
+## When there is no picture
+
+The dashboard says how long the picture has been gone and what is wrong:
+
+- "on the network but sends no video": the camera's video server hangs. Unplug the camera, wait ten
+
 ## Tests
 
 ```bash
