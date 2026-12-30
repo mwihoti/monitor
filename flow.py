@@ -62,3 +62,16 @@ def soften(grey: np.ndarray) -> np.ndarray:
     return cv2.GaussianBlur(grey, (5, 5), 0)
 
 
+def consistent(there: np.ndarray, back: np.ndarray) -> np.ndarray:
+    """Where the way there and the way back cancel out. Where they don't, something came into view
+    or was covered, and its movement is a guess."""
+    h, w = there.shape[:2]
+    x, y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    returned = cv2.remap(back, x + there[:, :, 0], y + there[:, :, 1], cv2.INTER_LINEAR,
+                         borderMode=cv2.BORDER_REPLICATE)
+    return np.linalg.norm(there + returned, axis=2) <= 1 + AGREE * np.linalg.norm(there, axis=2)
+
+
+def per_cell(shift: np.ndarray, moved: np.ndarray) -> List[tuple]:
+    """One arrow for each cell in which enough moved: (x, y, shift right, shift down). It starts in
+    the middle of what moved, and one stray patch doesn't bend it, because the median is taken."""
