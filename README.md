@@ -54,7 +54,7 @@ Escape or "Back to live" returns to the camera.
 The distances are estimated from the picture by Depth Anything V2 (small), about once a second and
 only while a 3D view is open. They say what is nearer, not how many metres it is. Black gaps in 3D
 are places the camera can't see, behind things. X-ray is an effect and does not see through anything; the bones
-are the 17 points of the pose model. Recordings and photos are always saved as the real picture.
+are the 17 points of the pose model. Recordings are always saved as the real picture.
 
 A person counts once they have been seen to move. Person-shaped things that never move, such as
 clothes on a chair, are drawn in grey as "Unverified shape". Someone who stays completely still
@@ -79,6 +79,7 @@ facing the screen. Left, right, up and down are as seen in the picture; the hand
 own left and right, which the body model can mix up when it sees someone from the side.
 
 The room line gives the kind of room, the light, and what the room is equipped for, from the
+objects seen in the last ten minutes. When the light goes off the camera switches to infrared and the
 objects seen in the last ten minutes.
 
 The camera sees no depth, so a hand in front of a thing counts as touching it. Work is judged over
