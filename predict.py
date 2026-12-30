@@ -213,3 +213,5 @@ class Predictor:
             log.warning("Earlier experience with predictions can't be read (%s)", exc)
 
 
+def kind(name: str) -> str:
+    return "hand" if name in WRISTS else "body"
