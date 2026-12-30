@@ -628,7 +628,7 @@ class Pipeline:
                     pass        # the drive was just unplugged
             confirmed = self._confirmed(now)
             statusfile.write_status(self.cfg.out_dir / "status.json", {
-                "room": scene.pretty(self.room) if self.room else None,
+                "online": True, "room": scene.pretty(self.room) if self.room else None,
                 "room_confidence": None if self.room_conf is None else round(float(self.room_conf), 3),
                 "people_in_view": len(confirmed),
                 "scenery": self.view.text(scene.pretty(self.room) if self.room else None),
@@ -649,6 +649,9 @@ class Pipeline:
                 retention.prune(folder, self.cfg.retention_days, now=time.time())
                 retention.prune(folder / photos.FOLDER, self.cfg.retention_days, time.time(), photos.GLOB)
 
+    def _without_picture(self, now: float) -> None:
+        """The camera sends nothing. Say so everywhere, and keep the last known state."""
+        why = self.trouble()
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         try:
