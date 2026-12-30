@@ -125,3 +125,6 @@ class RoomAtNightTests(unittest.TestCase):
         self.assertEqual(self.see(np.full((72, 128, 3), 140, np.uint8), 0.9), "a laundry room")
 
 
+class SettledTests(unittest.TestCase):
+    def seen(self, times):
+        m = memory.ObjectMemory()
