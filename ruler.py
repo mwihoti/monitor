@@ -59,3 +59,9 @@ def lay_over(depth: np.ndarray, kept: np.ndarray) -> Optional[np.ndarray]:
         return None
     x, y = depth.ravel()[::SAMPLES].astype(np.float64), kept.ravel()[::SAMPLES].astype(np.float64)
     span = float(np.percentile(y, 98) - np.percentile(y, 2))
+    if span < 1e-6 or np.ptp(x) < 1e-6:
+        return None
+    use = np.ones(len(x), bool)
+    for _ in range(8):
+        if use.sum() < 50 or np.ptp(x[use]) < 1e-6:
+            return None
