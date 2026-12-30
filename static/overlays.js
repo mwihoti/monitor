@@ -64,3 +64,12 @@ function drawAhead(g,state,at,k){
     g.fillStyle=color;g.fillText(words,cx-w/2,cy-r*k-8);
   }
 }
+function aheadNote(state){
+  const s=state.prediction;
+  if(!s)return 'Predict: still learning how people move here';
+  const much=s.believed<.05?'following their speed does not help':`${Math.round(s.believed*100)}% of the speed is believed`;
+  return `Predict: off by ${s.miss} px after ½ s, ${s.stay} px if hands are said to stay; ${much}`;
+}
+
+/* ---- heat map ---- */
+const STOPS=[[0,[20,50,140,0]],[.12,[30,90,190,70]],[.35,[60,200,200,95]],[.65,[255,190,80,120]],[1,[255,80,60,140]]];
