@@ -13,3 +13,12 @@ const LASTS=450;                    // an arrow fades out in this time, in milli
 const AHEAD=.3;                     // an arrow is as long as the way made in this time, in seconds
 const LONGEST=110,SHORTEST=22;       // but within these lengths, in pixels of the screen
 const QUICK=700;                    // from this speed on an arrow is fully amber
+const HEAT_EVERY=5000;              // the heat map is fetched this often, in milliseconds
+const on={arrows:false,ahead:false,heat:false,measure:false};
+let arrows=[],arrowsAt=0,arrowsFor=0,heat=null,heatPicture=null,days=1,line=null,marks=[],frame=[1280,720],place=null;
+const $=id=>document.getElementById(id);
+const span=s=>s<90?`${Math.round(s)} s`:s<5400?`${Math.round(s/60)} min`:`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`;
+
+/* ---- arrows ---- */
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+function arrow(g,x,y,dx,dy,color,width){
