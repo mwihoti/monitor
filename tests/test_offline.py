@@ -104,3 +104,6 @@ class NightTests(unittest.TestCase):
         self.assertEqual(scenery.light(lit), "well lit")
 
 
+class RoomAtNightTests(unittest.TestCase):
+    def see(self, frame, conf):
+        p = pipeline.Pipeline.__new__(pipeline.Pipeline)
