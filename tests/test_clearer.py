@@ -158,3 +158,6 @@ class PhotoJobTests(unittest.TestCase):
         self.job()
         self.assertEqual((self.logged, len(self.p.developing)), ([], 1))
 
+    def test_failed_photo_does_not_stop_the_monitor(self):
+        with self.assertLogs("pipeline", "WARNING"):
+            self.job(error=ValueError("broken"))
