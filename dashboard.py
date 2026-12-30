@@ -6,6 +6,9 @@
   /photos/...   the newest photos of what people were doing
   /views.js     the ways of seeing the picture: 3D, robot, X-ray, black and white
   /maths.js     the measurements drawn over it
+  /overlays.js  arrows, predictions, the heat map and the ruler
+  /heat         where people spent their time, today or over the last week
+  /ruler        what was measured in centimetres; POST adds a measurement or removes one
   /depth.png    how far away everything in the live picture is, for the 3D views
   /depth/...    the same for one photo
 
@@ -18,6 +21,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Optional
+from urllib.parse import parse_qs, urlsplit
 
 import cv2
 
@@ -26,6 +30,7 @@ log = logging.getLogger(__name__)
 STATIC = pathlib.Path(__file__).with_name("static")
 PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
+         "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8")}
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
