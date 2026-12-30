@@ -40,3 +40,10 @@ class MovementArrows:
         earlier = [g for g in greys[:-1] if t - g[0] >= SHORTEST_GAP]
         before = (earlier[-1][0], soften(earlier[-1][1])) if earlier else self.before
         self.before = (t, now)
+        if before is None or before[1].shape != now.shape or not 0 < t - before[0] <= LONGEST_GAP:
+            return self.arrows
+        changed = cv2.absdiff(before[1], now) > CHANGE
+        if ignore is not None and ignore.shape == changed.shape:
+            changed &= ~ignore
+        if not changed.any() or changed.mean() > MOST_CHANGED:
+            return self.arrows
