@@ -122,6 +122,17 @@ class Dashboard:
         if (req.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
             req.send_error(415)
             return
+        try:
+            length = int(req.headers.get("Content-Length") or 0)
+            if not 0 < length <= LONGEST_REQUEST:
+                raise ValueError("The request is too long or empty.")
+            asked = json.loads(req.rfile.read(length))
+            if "remove" in asked:
+                self.ruler.remove(int(asked["remove"]))
+            else:
+                self._measure(asked)
+        except (ValueError, KeyError, TypeError) as exc:
+            why = str(exc) if type(exc) is ValueError else "Draw a line and give its length."
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
