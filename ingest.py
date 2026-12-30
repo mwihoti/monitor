@@ -33,6 +33,9 @@ def pause_after(failures: int, first: float = RETRY_SECONDS) -> float:
     return min(first * 2 ** max(failures - 1, 0), LONGEST_RETRY)
 
 
+def what_is_wrong(url: str, timeout: float = 4.0) -> str:
+    """Why there is no picture: does the camera answer at all? One whose video server hangs may
+    refuse connections and still answer a ping."""
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
