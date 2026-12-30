@@ -51,3 +51,12 @@ class ArrowTests(unittest.TestCase):
 
     def test_quick_hand_between_two_looks(self):
         """1000 pixels a second, seen through pictures that are 50 ms apart."""
+        greys = [(i / 20, scene(60 + int(12.5 * i))) for i in range(6)]
+        arrows = flow.MovementArrows().update(greys, 4)
+        self.assertAlmostEqual(typical(arrows, 122)[0], 1000, delta=80)
+
+    def test_one_picture_at_a_time(self):
+        m = flow.MovementArrows()
+        self.assertEqual(m.update([(0.0, scene(100))], 4), [])
+        self.assertAlmostEqual(typical(m.update([(0.25, scene(106))], 4), 106)[0], 96, delta=8)
+
