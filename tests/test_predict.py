@@ -136,3 +136,11 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual(sum(len(e.miss) for e in self.p.known.values()), 0)
 
 
+class KeptTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = pathlib.Path(folder.name) / "predictions.json"
+
+    def test_experience_survives_a_restart(self):
+        p = predict.Predictor(self.path)
