@@ -2,11 +2,14 @@
 from collections import Counter
 from typing import Dict, List, Optional, Set
 
+import cv2
 import numpy as np
 
 MIN_TIMES = 2               # one sighting can be a mistake
 REMEMBER_SECONDS = 600.0    # objects hidden for a moment still belong to the room
 DARK, DIM, BRIGHT = 45, 85, 170     # average brightness of the picture, 0 to 255
+
+COLOURLESS = 6.0            # average saturation (0-255) of a picture taken with infrared light
 
 # (any of these objects, how to say it). The first match in each line is enough.
 EQUIPMENT = [
@@ -33,6 +36,9 @@ def listed(things: List[str]) -> str:
     return things[0] if len(things) == 1 else f"{', '.join(things[:-1])} and {things[-1]}" if things else ""
 
 
+def night_vision(frame: np.ndarray) -> bool:
+    """True when the camera has switched to infrared because the light is off: the picture then has
+    no colours, however bright it looks."""
 def light(frame: np.ndarray) -> str:
     level = float(frame[::8, ::8].mean())
     return "dark" if level < DARK else "dimly lit" if level < DIM else "brightly lit" if level > BRIGHT \
