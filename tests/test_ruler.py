@@ -92,3 +92,11 @@ class RulerTests(unittest.TestCase):
         self.ruler.learn(self.depth * 1.7 - 0.9, 5.0)
         self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=1.5)
 
+    def test_somebody_in_the_picture_changes_nothing(self):
+        self.mark(300)
+        visited = self.depth.copy()
+        visited[40:196, 100:200] = 6.0
+        self.ruler.learn(visited, 5.0)
+        self.assertFalse(self.ruler.moved)
+        self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=2)
+
