@@ -71,3 +71,14 @@ class HeatMap:
         self.saved = t
         if not self.changed or self.key is None:
             return
+        try:
+            self.folder.mkdir(parents=True, exist_ok=True)
+            path = self.folder / file_name(*self.key)
+            partly = path.with_suffix(".tmp")
+            with open(partly, "wb") as file:
+                np.save(file, self.cells)
+            os.replace(partly, path)
+            self.changed = False
+        except OSError as exc:
+            log.warning("Heat map not saved (%s)", exc)
+
