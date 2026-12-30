@@ -9,6 +9,7 @@ import logging
 import pathlib
 import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional
 
@@ -18,6 +19,7 @@ import actions
 import activities
 import annotate
 import behaviour
+import clearer
 import condition
 import detector as det
 import face as facemod
@@ -71,6 +73,7 @@ class PipelineConfig:
     retention_days: float = 7.0
     record: bool = True
     photos: bool = True         # keep photos of what people do
+    clear_photos: bool = True   # make them from several pictures, so that they are sharper
     storage: Optional[storage.Storage] = None
     live: bool = True
     status_every: float = 5.0
@@ -121,6 +124,7 @@ class Pipeline:
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
                          if cfg.record else None)
         self.photos = photos.ActivityPhotos(self.store) if cfg.photos else None
+        self.frames = clearer.RecentFrames() if cfg.photos and cfg.clear_photos else None
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
