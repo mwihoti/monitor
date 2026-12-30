@@ -40,3 +40,12 @@ function drawArrows(g,state,at,k){
     const [sx,sy]=at(x,y),long=Math.min(LONGEST,Math.max(SHORTEST,speed*AHEAD*k));
     const color=`rgb(${mix([100,220,255],[255,180,84],Math.min(1,speed/QUICK))})`;
     g.shadowColor='#000';g.shadowBlur=4;
+    arrow(g,sx,sy,vx/speed*long,vy/speed*long,color,2+Math.min(2,speed/500));
+  }
+  g.shadowBlur=0;g.globalAlpha=1;
+}
+
+/* ---- predictions ---- */
+function drawAhead(g,state,at,k){
+  for(const p of state.people)if(p.verified)for(const way of p.ahead||[]){
+    const color=way.name==='body'?AMBER:GREEN,start=at(...way.from);
