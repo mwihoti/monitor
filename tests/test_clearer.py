@@ -138,3 +138,8 @@ class PhotoJobTests(unittest.TestCase):
 
     def setUp(self):
         self.logged = []
+        self.p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+        self.p._log_event = lambda t, kind, text, **data: self.logged.append((t, kind, data["file"]))
+
+    def job(self, result=None, error=None):
+        future = Future()
