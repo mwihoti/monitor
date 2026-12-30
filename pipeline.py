@@ -629,6 +629,8 @@ class Pipeline:
             return None
         x1, y1, x2, y2 = s.box
         middle = [[x1 + (x2 - x1) * a, y1 + (y2 - y1) * b] for a, b in ((.3, .3), (.7, .3), (.7, .7), (.3, .7))]
+        found = self.ruler.scale(middle, size, now)
+        return round(found[0], 3) if found else None
 
     @staticmethod
     def _describe(s: memory.Subject, now: float) -> actions.Person:
@@ -683,6 +685,8 @@ class Pipeline:
             for folder in folders:
                 retention.prune(folder, self.cfg.retention_days, now=time.time())
                 retention.prune(folder / photos.FOLDER, self.cfg.retention_days, time.time(), photos.GLOB)
+            retention.prune(self.heat.folder, self.cfg.retention_days, time.time(), heat.GLOB)
+            self.predictor.save()
 
     def _without_picture(self, now: float) -> None:
         """The camera sends nothing. Say so everywhere, and keep the last known state."""
@@ -728,4 +732,6 @@ class Pipeline:
                 self.recorder.close()
             self.darkroom.shutdown()
             self._log_photos()
+            self.heat.save(time.time())
+            self.predictor.save()
             self.events.close()
