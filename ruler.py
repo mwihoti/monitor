@@ -52,3 +52,10 @@ def line_through(marks: Sequence[dict]) -> Optional[Tuple[float, float]]:
     return float(np.exp(np.mean(np.log(per_cm / depth)))), 0.0
 
 
+def lay_over(depth: np.ndarray, kept: np.ndarray) -> Optional[np.ndarray]:
+    """`depth` in the numbers of the `kept` picture, or None when they don't show the same view. People
+    who came or left are ignored: only parts that fit are used."""
+    if depth.shape != kept.shape:
+        return None
+    x, y = depth.ravel()[::SAMPLES].astype(np.float64), kept.ravel()[::SAMPLES].astype(np.float64)
+    span = float(np.percentile(y, 98) - np.percentile(y, 2))
