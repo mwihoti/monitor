@@ -57,6 +57,18 @@ Four more buttons work together with every view:
 | Arrows | A | where everything that moves is heading; longer and more amber is faster |
 | Predict | P | where hands and people will be in ¼, ½ and 1 second |
 | Heat map | H | where people spent their time, today or over the last 7 days (not in the 3D views) |
+| Measure | M | the tool that teaches the monitor real sizes |
+
+**Predict** draws circles that should hold the hand four times out of five. A hand often turns round
+within a quarter of a second, so its speed is measured over the camera's own pictures, and the monitor
+compares every prediction with what happened. It uses only as much of the speed as has proved right. The line above the
+buttons says how far off it is, next to how far off "the hand stays where it is" would be.
+
+**Heat map** adds up the seconds that somebody covered each spot, per day and per kind of room, in
+`output/heat/`. It is deleted with the recordings, after `RETENTION_DAYS`.
+
+**Measure** gives sizes in centimetres. Measure something flat that faces the camera with a tape, press M,
+drag a line over it from edge to edge, and type its length. Sizes then appear in the
 machine follows to see movement. Lengths are in pixels, not centimetres.
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
