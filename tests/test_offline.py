@@ -33,3 +33,8 @@ class RetryTests(unittest.TestCase):
             url = f"rtsp://user:secret@127.0.0.1:{server.getsockname()[1]}/live"
             self.assertEqual(ingest.what_is_wrong(url), ingest.SILENT)
 
+    def test_camera_that_refuses_is_still_there(self):
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            port = server.getsockname()[1]
+        self.assertEqual(ingest.what_is_wrong(f"rtsp://127.0.0.1:{port}/live", 1), ingest.SILENT)
+
