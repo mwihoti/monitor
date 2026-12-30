@@ -47,3 +47,7 @@ class RecentFrames:
 def still(newest: np.ndarray, older: np.ndarray) -> np.ndarray:
     """How far each part of an older picture may be used: 1 where nothing changed, 0 where
     something moved. Looked at in a small copy, where the noise is already averaged away."""
+    small = [cv2.resize(f, None, fx=1 / SCALE, fy=1 / SCALE, interpolation=cv2.INTER_AREA).astype(np.float32)
+             for f in (newest, older)]
+    change = cv2.GaussianBlur(np.abs(small[0] - small[1]).max(axis=2), (3, 3), 0)
+    change = cv2.dilate(change, np.ones((2 * SPREAD + 1,) * 2))
