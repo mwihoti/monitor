@@ -83,3 +83,14 @@ def along(depth: np.ndarray, a: Sequence[float], b: Sequence[float], size: Seque
     return float(np.median(depth[rows, cols]))
 
 
+def within(depth: np.ndarray, outline: Sequence, size: Sequence[int]) -> Optional[float]:
+    """Typical depth inside an outline. Its edge is left out, because depth is blurred there."""
+    h, w = depth.shape
+    points = (np.asarray(outline, np.float32) * (w / size[0], h / size[1])).round().astype(np.int32)
+    mask = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(mask, [points], 1)
+    inner = cv2.erode(mask, np.ones((3, 3), np.uint8), borderValue=0)
+    values = depth[(inner if inner.any() else mask) > 0]
+    return float(np.median(values)) if values.size else None
+
+
