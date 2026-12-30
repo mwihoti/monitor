@@ -205,3 +205,15 @@ class Ruler:
         except OSError as exc:
             log.warning("Measurements not saved (%s)", exc)
 
+    def _load(self) -> None:
+        if self.file is None or not self.file.exists():
+            return
+        try:
+            marks = json.loads(self.file.read_text(encoding="utf-8"))
+            if marks:
+                self.kept = self.depth = np.load(self.kept_file, allow_pickle=False)
+                self.marks = marks
+        except (OSError, ValueError, EOFError) as exc:
+            log.warning("Earlier measurements can't be read (%s)", exc)
+
+
