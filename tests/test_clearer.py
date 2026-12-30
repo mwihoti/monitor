@@ -154,3 +154,7 @@ class PhotoJobTests(unittest.TestCase):
         self.job(result="a.jpg")
         self.assertEqual((self.logged, self.p.developing), ([(5.0, "photo", "a.jpg")], []))
 
+    def test_unfinished_photo_waits(self):
+        self.job()
+        self.assertEqual((self.logged, len(self.p.developing)), ([], 1))
+
