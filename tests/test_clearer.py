@@ -47,3 +47,8 @@ class AverageTests(unittest.TestCase):
     def test_moving_thing_leaves_no_ghost(self):
         for i, frame in enumerate(self.frames):
             cv2.circle(frame, (230 + 14 * i, 150), 12, (30, 30, 200), -1)
+        done = clearer.average(self.frames)
+        first, last = done[150, 230], done[150, 230 + 14 * (clearer.KEPT - 1)]
+        self.assertLess(np.abs(first - 120).max(), 14)
+        self.assertLess(np.abs(last - (30, 30, 200)).max(), 14)
+
