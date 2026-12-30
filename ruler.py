@@ -22,3 +22,13 @@ import threading
 from typing import List, Optional, Sequence, Tuple
 
 import cv2
+import numpy as np
+
+log = logging.getLogger(__name__)
+
+LEAST_PIXELS = 25           # a shorter line can't be measured well enough
+LIMITS = (1.0, 2000.0)      # centimetres that make sense in a room
+MOST_MARKS = 12
+APART = 0.12                # depths have to differ by this share before a line is drawn through them
+CLOSE = 0.15                # sizes are good for things about as far away as a measured one
+SAME_ROOM = 0.6             # share of the picture that has to fit the kept depth picture
