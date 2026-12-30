@@ -172,3 +172,14 @@ class Ruler:
         if here is None:
             return None
         per_cm, known = line[0] * here + line[1], [m["per_cm"] for m in marks]
+        if per_cm < 0.2 * min(known):       # far beyond what was measured, where the line is worth nothing
+            return None
+        near = min(known) * (1 - CLOSE) <= per_cm <= max(known) * (1 + CLOSE)
+        return per_cm, near and (len(known) > 1 or abs(per_cm / known[0] - 1) <= CLOSE)
+
+    def measure(self, outline: Sequence, size: Sequence[int]) -> Optional[dict]:
+        """Length and width of a thing in centimetres, as it is seen from the camera. Something that
+        is turned away from the camera is really longer."""
+        found = self.scale(outline, size)
+        if found is None:
+            return None
