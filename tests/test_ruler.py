@@ -193,3 +193,12 @@ class AddressTests(unittest.TestCase):
 
     def test_heat_map(self):
         self.assertEqual(self.ask("/heat")[0], 404)
+        with tempfile.TemporaryDirectory() as folder:
+            self.board.heat = heat.HeatMap(pathlib.Path(folder))
+            for days in (1, 7):
+                answer = self.ask(f"/heat?days={days}")[1]
+                self.assertEqual((answer["days"], len(answer["seconds"])), (days, answer["cols"] * answer["rows"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
