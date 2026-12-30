@@ -7,3 +7,10 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import ingest  # noqa: E402
