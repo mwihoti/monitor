@@ -82,3 +82,11 @@ class HeatMap:
         except OSError as exc:
             log.warning("Heat map not saved (%s)", exc)
 
+    @staticmethod
+    def _read(path: pathlib.Path) -> np.ndarray:
+        try:
+            cells = np.load(path, allow_pickle=False)
+            if cells.shape == CELLS[::-1]:
+                return cells.astype(np.float32)
+        except FileNotFoundError:
+            pass
