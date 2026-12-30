@@ -115,3 +115,11 @@ const long=()=>line?Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]):0;
 function tell(text,bad){$('rulertext').textContent=text;$('rulertext').classList.toggle('bad',!!bad)}
 function step(){
   $('rulerform').hidden=long()<25;
+  if(long()>=25)tell('How long is this in reality?');
+  else tell(marks.length===1?'One more, much nearer or further away, makes sizes better everywhere. Drag a line over something you have measured.':
+    'Drag a line over something you have measured with a tape, such as the whiteboard, from edge to edge.');
+}
+function listMarks(state){
+  if(!state)return;
+  marks=state.marks;
+  const key=JSON.stringify(state);if($('marks').dataset.key===key)return;$('marks').dataset.key=key;
