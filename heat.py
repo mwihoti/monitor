@@ -36,3 +36,12 @@ def cover(box: Sequence[float], size: Sequence[int]) -> np.ndarray:
     """How much of each cell a person in this box covers, 0 to 1."""
     across, down = CELLS
     x = (np.arange(across) + 0.5) * size[0] / across
+    y = (np.arange(down) + 0.5) * size[1] / down
+    x1, y1, x2, y2 = box
+    wide = max(WIDTH * (x2 - x1), size[0] / across)
+    high = max(WIDTH * (y2 - y1), size[1] / down)
+    part = np.outer(np.exp(-0.5 * ((y - (y1 + y2) / 2) / high) ** 2),
+                    np.exp(-0.5 * ((x - (x1 + x2) / 2) / wide) ** 2))
+    return np.where(part < 0.05, 0, part).astype(np.float32)
+
+
