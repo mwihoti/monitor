@@ -19,3 +19,13 @@ from collections import deque
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import cv2
+import numpy as np
+
+log = logging.getLogger(__name__)
+
+AHEAD = (0.25, 0.5, 1.0)    # how far to look ahead, in seconds
+FADE = 0.35                 # a speed has dropped to a third after this long, because hands stop
+FASTEST = 2500.0            # quicker than this is a mistake, in pixels per second
+MOVING = 45.0               # slower things are taken to stay where they are
+SEEN = 0.4                  # certainty a body point needs
+GAP = 0.6                   # longest time between two looks that can be compared, in seconds
