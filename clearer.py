@@ -34,3 +34,8 @@ class RecentFrames:
     def add(self, frame: np.ndarray) -> None:
         if self.frames and self.frames[-1].shape != frame.shape:
             self.frames.clear()
+        self.frames.append(frame)
+
+    def clear(self) -> None:
+        self.frames.clear()
+
