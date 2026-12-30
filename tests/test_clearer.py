@@ -143,3 +143,7 @@ class PhotoJobTests(unittest.TestCase):
 
     def job(self, result=None, error=None):
         future = Future()
+        if error:
+            future.set_exception(error)
+        elif result:
+            future.set_result(result)
