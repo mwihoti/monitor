@@ -143,6 +143,14 @@ class Dashboard:
         frame = self.camera.latest()[1]
         if frame is None:
             raise ValueError("There is no picture from the camera.")
+        self.ruler.add(asked["a"], asked["b"], asked["cm"], (frame.shape[1], frame.shape[0]),
+                       self.depth.raw(frame), time.time())
+
+    def _json(self, req, data: dict, status: int = 200) -> None:
+        body = json.dumps(data).encode()
+        self._headers(req, "application/json", len(body), status)
+        req.wfile.write(body)
+
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
