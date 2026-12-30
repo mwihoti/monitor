@@ -173,3 +173,14 @@ class AddressTests(unittest.TestCase):
         self.assertEqual(self.ask("/ruler")[1], answer)
         self.assertEqual(self.ask("/ruler", {"remove": 1})[1]["marks"], [])
 
+    def test_reason_is_given(self):
+        status, answer = self.ask("/ruler", {**self.LINE, "cm": 0})
+        self.assertEqual(status, 400)
+        self.assertIn("between 1 and 2000 cm", answer["error"])
+
+    def test_broken_requests(self):
+        for data in ({}, [], {"a": 1, "b": 2, "cm": 3}, {"a": ["x", 1], "b": [1, 2], "cm": 5}, {"remove": None}):
+            self.assertEqual(self.ask("/ruler", data)[0], 400, data)
+
+    def test_other_websites_cannot_write(self):
+        self.assertEqual(self.ask("/ruler", self.LINE, kind="text/plain")[0], 415)
