@@ -660,6 +660,10 @@ class Pipeline:
         if self.last_frame_t is None or self._is_due("status", now, self.cfg.status_every):
             statusfile.write_status(self.cfg.out_dir / "status.json", {
                 "online": False, "trouble": why, "last_frame_at": self.last_frame_t}, now=now)
+        if self.publish:
+            self.publish({"t": now, "online": False, "trouble": why, "last_frame_at": self.last_frame_t,
+                          "events": list(self.recent)})
+
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         try:
