@@ -67,3 +67,7 @@ class OfflineTests(unittest.TestCase):
     def test_logged_once(self):
         for t in (105.0, 110.0, 115.0):
             self.p._without_picture(t)
+        self.assertEqual([(e["kind"], e["why"]) for e in self.log()], [("camera", "silent")])
+
+    def test_screen_is_told_why(self):
+        self.p._without_picture(160.0)
