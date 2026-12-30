@@ -543,11 +543,9 @@ class Pipeline:
                 self.developing.append((photo, at, person, activity))
             elif photo.exception():
                 log.warning("Photo failed (%s)", photo.exception())
-            annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
-            name = self.photos.save(picture, now, s.number, s.said)
-            if name:
-                self._log_event(now, "photo", f"Photo of person {s.number}: {s.said}",
-                                person=s.number, activity=s.said, file=name)
+            elif photo.result():
+                self._log_event(at, "photo", f"Photo of person {person}: {activity}",
+                                person=person, activity=activity, file=photo.result())
 
     # --- what we know ----------------------------------------------------------------------
 
