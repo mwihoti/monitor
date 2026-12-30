@@ -652,6 +652,11 @@ class Pipeline:
     def _without_picture(self, now: float) -> None:
         """The camera sends nothing. Say so everywhere, and keep the last known state."""
         why = self.trouble()
+        if not self.offline:
+            self.offline = True
+            self._log_event(now, "camera", "No picture from the camera", why=why)
+            if self.recorder:       # finish the file, so that it can be watched meanwhile
+                self.recorder.close(wait=False)
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         try:
