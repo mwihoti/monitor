@@ -73,3 +73,13 @@ def lay_over(depth: np.ndarray, kept: np.ndarray) -> Optional[np.ndarray]:
     return (gain * depth + shift).astype(np.float32)
 
 
+def along(depth: np.ndarray, a: Sequence[float], b: Sequence[float], size: Sequence[int]) -> float:
+    """Typical depth on the line from `a` to `b`, which are places in a picture of this `size`."""
+    steps = np.linspace(0.05, 0.95, 40)[:, None]
+    places = np.asarray(a, float) * (1 - steps) + np.asarray(b, float) * steps
+    h, w = depth.shape
+    cols = np.clip((places[:, 0] * w / size[0]).astype(int), 0, w - 1)
+    rows = np.clip((places[:, 1] * h / size[1]).astype(int), 0, h - 1)
+    return float(np.median(depth[rows, cols]))
+
+
