@@ -57,3 +57,10 @@ function drawAhead(g,state,at,k){
     });
     g.globalAlpha=.9;g.setLineDash([6,5]);g.beginPath();g.moveTo(...start);
     for(const [x,y] of way.path)g.lineTo(...at(x,y));
+    g.stroke();g.setLineDash([]);
+    g.font=`600 11px ${FONT}`;
+    const [x,y,r]=way.path[1],[cx,cy]=at(x,y),words=`${way.name} in ½ s`,w=g.measureText(words).width;
+    g.globalAlpha=1;g.fillStyle='#04101acc';g.fillRect(cx-w/2-5,cy-r*k-20,w+10,17);
+    g.fillStyle=color;g.fillText(words,cx-w/2,cy-r*k-8);
+  }
+}
