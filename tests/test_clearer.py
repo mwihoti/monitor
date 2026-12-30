@@ -16,3 +16,7 @@ import pipeline  # noqa: E402
 SHAPE = (180, 320, 3)
 
 
+def room():
+    """A grey wall with a white board and dark writing on it."""
+    picture = np.full(SHAPE, 120, np.uint8)
+    cv2.rectangle(picture, (40, 30), (200, 120), (220, 220, 220), -1)
