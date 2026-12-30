@@ -82,3 +82,8 @@ class OfflineTests(unittest.TestCase):
         closed = []
         self.p.recorder = types.SimpleNamespace(close=lambda wait: closed.append(wait))
         self.p._without_picture(105.0)
+        self.p._without_picture(110.0)
+        self.assertEqual(closed, [False])
+
+    def test_return_is_logged_with_the_time_away(self):
+        self.p._without_picture(105.0)
