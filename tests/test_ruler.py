@@ -54,3 +54,11 @@ class RulerTests(unittest.TestCase):
 
     def test_same_distance_is_exact(self):
         self.mark(300)
+        size = self.size_of(300, 40)
+        self.assertAlmostEqual(size["long"], 40, delta=1.5)
+        self.assertTrue(size["sure"])
+
+    def test_far_from_the_only_mark_is_a_guess(self):
+        self.mark(100)
+        self.assertFalse(self.size_of(650, 20)["sure"])
+
