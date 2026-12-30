@@ -51,3 +51,9 @@ def still(newest: np.ndarray, older: np.ndarray) -> np.ndarray:
              for f in (newest, older)]
     change = cv2.GaussianBlur(np.abs(small[0] - small[1]).max(axis=2), (3, 3), 0)
     change = cv2.dilate(change, np.ones((2 * SPREAD + 1,) * 2))
+    weight = np.clip((MOVED - change) / (MOVED - SAME), 0, 1)
+    return cv2.resize(weight, (newest.shape[1], newest.shape[0]), interpolation=cv2.INTER_LINEAR)
+
+
+def average(frames: Sequence[np.ndarray]) -> np.ndarray:
+    """The newest picture with its still parts averaged over the earlier ones."""
