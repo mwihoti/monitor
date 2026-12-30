@@ -130,3 +130,13 @@ class Ruler:
                 aligned = lay_over(depth, self.kept)
                 if aligned is None:
                     raise ValueError("The camera has moved since the first measurement. Remove the old ones first.")
+            else:
+                self.kept = aligned = depth.astype(np.float32)
+            mark = {"id": max((m["id"] for m in self.marks), default=0) + 1, "a": [round(ax), round(ay)],
+                    "b": [round(bx), round(by)], "cm": round(cm, 1), "size": [int(v) for v in size],
+                    "depth": along(aligned, (ax, ay), (bx, by), size), "per_cm": pixels / cm}
+            self.marks.append(mark)
+            self.depth, self.at, self.moved = aligned, t, False
+            self._save()
+        return mark
+
