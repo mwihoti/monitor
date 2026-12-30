@@ -29,3 +29,12 @@ FASTEST = 2500.0            # quicker than this is a mistake, in pixels per seco
 MOVING = 45.0               # slower things are taken to stay where they are
 SEEN = 0.4                  # certainty a body point needs
 GAP = 0.6                   # longest time between two looks that can be compared, in seconds
+HELD = 0.8                  # share of the outcomes that the circle holds
+KEPT = 300                  # outcomes remembered for its width
+FEW = 25                    # nothing is claimed about how good predictions are before so many outcomes
+FORGET = 0.995              # weight of older outcomes, each time a new one comes in
+DOUBT = 40 * 50.0 ** 2      # it takes about this much evidence before a speed is believed
+SMALLEST = 12.0             # a circle is at least this wide, in pixels; places are not seen more exactly
+WRISTS = {"left hand": 9, "right hand": 10}
+
+TRACED = 0.35               # how far back a hand is traced, in seconds
