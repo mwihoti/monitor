@@ -15,3 +15,7 @@ import numpy as np
 KEPT = 6                    # pictures averaged, about a second and a half
 SAME, MOVED = 5.0, 14.0     # brightness change (0-255): below is noise, above is movement
 SPREAD = 2                  # a moved part is widened by this many small pixels, so that no edge is left behind
+SCALE = 4                   # movement is looked for in a copy this many times smaller
+ENLARGE = 1.5
+WIDEST = 1920               # never enlarged beyond this
+FLAT, DETAIL = 3.0, 14.0    # local contrast: flat parts are left alone, detail is sharpened
