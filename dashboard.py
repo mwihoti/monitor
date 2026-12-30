@@ -31,7 +31,8 @@ STATIC = pathlib.Path(__file__).with_name("static")
 PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
-         "/maths.js": ("maths.js", "text/javascript; charset=utf-8")}
+         "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8")}
+LONGEST_REQUEST = 4096      # bytes
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
 JPEG_QUALITY = 92           # never leaves this computer, so it needn't be small
@@ -43,6 +44,8 @@ class Dashboard:
         self.port = port
         self.find_photo: Callable[[str], Optional[pathlib.Path]] = lambda name: None
         self.depth = None       # a depth.DepthReader, for the 3D views
+        self.ruler = None       # a ruler.Ruler, for sizes in centimetres
+        self.heat = None        # a heat.HeatMap
         self._state: Optional[bytes] = None
         self._version = 0
         self._cond = threading.Condition()
@@ -56,6 +59,9 @@ class Dashboard:
 
             def do_GET(self):
                 board._serve(self)
+
+            def do_POST(self):
+                board._receive(self)
 
         self.server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         self.server.daemon_threads = True
