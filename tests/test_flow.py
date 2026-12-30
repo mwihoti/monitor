@@ -98,3 +98,11 @@ class CellTests(unittest.TestCase):
         self.moved[2:8, 10:20] = True
         self.assertEqual(flow.per_cell(self.shift, self.moved), [(14.5, 4.5, 3.0, 0.0)])
 
+    def test_stray_patch_does_not_bend_it(self):
+        self.moved[0:20, 0:20] = True
+        self.shift[0:4, 0:20] = (-50, 80)
+        self.assertEqual(flow.per_cell(self.shift, self.moved)[0][2:], (3.0, 0.0))
+
+
+if __name__ == "__main__":
+    unittest.main()
