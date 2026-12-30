@@ -407,6 +407,9 @@ class Pipeline:
         hint = scene.room_from_objects(self.view.lasting() | set(self.counts()))
         if self.rooms is not None:
             room, conf = self.rooms.update(frame, hint)
+            if self.known_room and room != self.known_room and conf < scene.NIGHT_CONFIDENCE \
+                    and scenery.night_vision(frame):
+                return      # the light went off, which doesn't make it another room
             room = scene.accept_room(room, conf, scene.KEEP_CONFIDENCE if room == self.room
                                      else self.cfg.room_min_confidence)
         else:
