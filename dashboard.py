@@ -116,6 +116,12 @@ class Dashboard:
         asked first, which this server never agrees to."""
         if not self._allowed(req):
             return
+        if req.path != "/ruler" or self.ruler is None:
+            req.send_error(404)
+            return
+        if (req.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+            req.send_error(415)
+            return
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
