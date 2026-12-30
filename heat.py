@@ -64,3 +64,10 @@ class HeatMap:
         for box in boxes:
             self.cells += gap * cover(box, size)
             self.changed = True
+        if t - self.saved >= SAVE_EVERY:
+            self.save(t)
+
+    def save(self, t: float) -> None:
+        self.saved = t
+        if not self.changed or self.key is None:
+            return
