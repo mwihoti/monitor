@@ -36,6 +36,22 @@ def pause_after(failures: int, first: float = RETRY_SECONDS) -> float:
 def what_is_wrong(url: str, timeout: float = 4.0) -> str:
     """Why there is no picture: does the camera answer at all? One whose video server hangs may
     refuse connections and still answer a ping."""
+    try:
+        at = urlsplit(url)
+        host, port = at.hostname, at.port or 554
+        if not host:
+            return UNREACHABLE
+        try:
+            socket.create_connection((host, port), timeout).close()
+            return SILENT
+        except ConnectionRefusedError:      # somebody is there to refuse
+            return SILENT
+        except OSError:
+            return SILENT if answers_ping(host) else UNREACHABLE
+    except ValueError:
+        return UNREACHABLE
+
+
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
