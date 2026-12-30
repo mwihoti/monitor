@@ -60,3 +60,14 @@ class ArrowTests(unittest.TestCase):
         self.assertEqual(m.update([(0.0, scene(100))], 4), [])
         self.assertAlmostEqual(typical(m.update([(0.25, scene(106))], 4), 106)[0], 96, delta=8)
 
+    def test_television_is_ignored(self):
+        self.assertEqual(arrows_between(scene(100), scene(106), ignore=np.ones(SIZE, bool)), [])
+
+    def test_noise_is_not_movement(self):
+        noise = np.random.default_rng(5).normal(0, 3, (2, *SIZE))
+        a, b = (np.clip(scene(100) + n, 0, 255).astype(np.uint8) for n in noise)
+        self.assertEqual(arrows_between(a, b), [])
+
+    def test_still_room_has_none(self):
+        self.assertEqual(arrows_between(scene(100), scene(100)), [])
+
