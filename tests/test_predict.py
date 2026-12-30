@@ -120,3 +120,12 @@ class PredictorTests(unittest.TestCase):
         self.p.see(1, body(200, 300, sure=0.1), BOX, 0.25)
         self.assertNotIn("left hand", [w["name"] for w in self.p.paths(1, 2.0)])
 
+    def test_no_claims_without_evidence(self):
+        self.walk(looks=6)
+        self.assertIsNone(self.p.score())
+
+    def test_people_who_left_are_forgotten(self):
+        self.walk(looks=6)
+        self.p.forget([2])
+        self.assertEqual((self.p.last, self.p.waiting), ({}, {}))
+
