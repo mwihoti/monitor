@@ -121,3 +121,7 @@ class RoomAtNightTests(unittest.TestCase):
     def test_with_colours_the_room_may_change(self):
         self.assertEqual(self.see(np.full((72, 128, 3), (90, 120, 160), np.uint8), 0.55), "a laundry room")
 
+    def test_very_sure_at_night_is_believed(self):
+        self.assertEqual(self.see(np.full((72, 128, 3), 140, np.uint8), 0.9), "a laundry room")
+
+
