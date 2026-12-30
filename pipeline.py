@@ -23,13 +23,17 @@ import clearer
 import condition
 import detector as det
 import face as facemod
+import flow
 import geometry
 import hands as handsmod
+import heat
+import ingest
 import memory
 import naming
 import orientation
 import photos
 import pose as posemod
+import predict
 import recorder
 import retention
 import scene
@@ -132,6 +136,10 @@ class Pipeline:
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
+        self.arrows = flow.MovementArrows()
+        self.predictor = predict.Predictor(cfg.out_dir / "predictions.json")
+        self.traces: Callable[[np.ndarray], list] = lambda frame: []    # the camera's pictures in between
+        self.heat = heat.HeatMap(cfg.out_dir)
         self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.empty_room = shapes.EmptyRoom()
         self.shape_times: deque = deque()       # when unexplained shapes were seen
