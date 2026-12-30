@@ -90,3 +90,7 @@ class LiftTests(unittest.TestCase):
     def test_shadows_get_brighter(self):
         self.assertGreater(clearer.lift(np.full(SHAPE, 20, np.float32)).mean(), 23)
 
+    def test_bright_parts_stay(self):
+        np.testing.assert_allclose(clearer.lift(np.full(SHAPE, 200, np.float32)), 200)
+
+
