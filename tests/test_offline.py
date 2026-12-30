@@ -24,3 +24,7 @@ BOX = (100, 100, 200, 200)
 FRAME = np.zeros((72, 128, 3), np.uint8)
 
 
+class RetryTests(unittest.TestCase):
+    def test_pause_doubles_up_to_a_minute(self):
+        self.assertEqual([ingest.pause_after(n) for n in range(1, 7)], [5, 10, 20, 40, 60, 60])
+
