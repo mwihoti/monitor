@@ -11,6 +11,7 @@ import os
 import pathlib
 import signal
 import sys
+import time
 
 import config
 import detector as det
@@ -116,14 +117,19 @@ def main() -> None:
         if args.port:
             import dashboard
             import depth
+            import ruler
 
             board = dashboard.Dashboard(camera, args.port)
             board.depth = depth.DepthReader()
+            board.ruler = ruler.Ruler(out)
+            board.depth.told = lambda raw: board.ruler.learn(raw, time.time())
     monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
     if board and monitor.photos:
         board.find_photo = monitor.photos.find
     if not args.source:
-        monitor.trouble = lambda: camera.trouble
+        monitor.trouble, monitor.traces = (lambda: camera.trouble), camera.traces
+    if board:
+        monitor.ruler, board.heat = board.ruler, monitor.heat
     monitor.run(frames, max_seconds=args.max_seconds)
 
 
