@@ -108,3 +108,14 @@ class Experience:
         """`moved` is how far it really went; `expected` is what its speed alone had said."""
         miss = float(np.hypot(*(moved - self.believed() * expected)))
         self.miss.append(miss)
+        self.stay.append(float(np.hypot(*moved)))
+        self.spread.append(miss / (SMALLEST + float(np.hypot(*expected))))
+        self.agree = self.agree * FORGET + float(moved @ expected)
+        self.weight = (self.weight - DOUBT) * FORGET + float(expected @ expected) + DOUBT
+
+
+class Predictor:
+    """Follows both hands and the middle of the body of every person."""
+
+    def __init__(self, path: Optional[pathlib.Path] = None):
+        self.path = path        # where the experience is kept between two runs
