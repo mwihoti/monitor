@@ -10,3 +10,8 @@ from collections import deque
 from typing import List, Sequence
 
 import cv2
+import numpy as np
+
+KEPT = 6                    # pictures averaged, about a second and a half
+SAME, MOVED = 5.0, 14.0     # brightness change (0-255): below is noise, above is movement
+SPREAD = 2                  # a moved part is widened by this many small pixels, so that no edge is left behind
