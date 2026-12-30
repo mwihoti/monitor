@@ -99,3 +99,11 @@ function drawHeat(g,at){
 
 /* ---- the ruler ---- */
 function ruled(g,a,b,color,words){
+  const [ax,ay]=a,[bx,by]=b,t=Math.atan2(by-ay,bx-ax)+Math.PI/2,c=Math.cos(t)*8,s=Math.sin(t)*8;
+  g.shadowColor='#000';g.shadowBlur=3;g.strokeStyle=color;g.lineWidth=2.5;g.beginPath();
+  g.moveTo(ax,ay);g.lineTo(bx,by);
+  for(const [x,y] of [a,b]){g.moveTo(x-c,y-s);g.lineTo(x+c,y+s)}
+  g.stroke();g.shadowBlur=0;
+  if(words){g.font=`600 13px ${FONT}`;const w=g.measureText(words).width,x=(ax+bx)/2-w/2,y=(ay+by)/2;
+    g.fillStyle='#04101ae6';g.fillRect(x-6,y-11,w+12,21);g.fillStyle=color;g.fillText(words,x,y+4)}
+}
