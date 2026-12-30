@@ -64,3 +64,6 @@ class OfflineTests(unittest.TestCase):
     def log(self):
         return [json.loads(line) for line in (self.dir / "events.jsonl").read_text().splitlines()]
 
+    def test_logged_once(self):
+        for t in (105.0, 110.0, 115.0):
+            self.p._without_picture(t)
