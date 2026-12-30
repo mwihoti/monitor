@@ -119,3 +119,13 @@ class Predictor:
 
     def __init__(self, path: Optional[pathlib.Path] = None):
         self.path = path        # where the experience is kept between two runs
+        self.last: Dict[tuple, tuple] = {}      # (person, name) -> (place, time, speed)
+        self.waiting: Dict[tuple, deque] = {}   # predictions whose moment has yet to come
+        self.known = {(kind, s): Experience() for kind in ("hand", "body") for s in AHEAD}
+        self._load()
+
+    def see(self, person: int, keypoints: np.ndarray, box: Sequence[float], t: float,
+            greys: Sequence[Tuple[float, np.ndarray]] = (), scale: float = 4.0) -> None:
+        """Take in where somebody is now. `greys` are the pictures that came since, for tracing."""
+        seen = {name: keypoints[i][:2] for name, i in WRISTS.items() if keypoints[i][2] >= SEEN}
+        seen["body"] = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
