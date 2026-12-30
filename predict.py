@@ -129,3 +129,8 @@ class Predictor:
         """Take in where somebody is now. `greys` are the pictures that came since, for tracing."""
         seen = {name: keypoints[i][:2] for name, i in WRISTS.items() if keypoints[i][2] >= SEEN}
         seen["body"] = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+        for name, at in seen.items():
+            key, at = (person, name), np.asarray(at, float)
+            before = self.last.get(key)
+            if before is not None and not 0 < t - before[1] <= GAP:
+                before = None
