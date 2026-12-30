@@ -75,3 +75,7 @@ class SharpenTests(unittest.TestCase):
     def setUp(self):
         self.soft = cv2.GaussianBlur(room(), (0, 0), 1.5).astype(np.float32)
 
+    def test_edges_get_steeper(self):
+        steepest = lambda p: np.abs(np.diff(p[60, 30:50, 0])).max()     # noqa: E731
+        self.assertGreater(steepest(clearer.sharpen(self.soft)), 1.2 * steepest(self.soft))
+
