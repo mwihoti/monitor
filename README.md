@@ -80,7 +80,7 @@ own left and right, which the body model can mix up when it sees someone from th
 
 The room line gives the kind of room, the light, and what the room is equipped for, from the
 objects seen in the last ten minutes. When the light goes off the camera switches to infrared and the
-objects seen in the last ten minutes.
+picture loses its colours; the room then keeps its name unless another one is at least 75% certain.
 
 The camera sees no depth, so a hand in front of a thing counts as touching it. Work is judged over
 the last 20 seconds, so a short pause doesn't end it. "Washing or tidying up at the sink" means
@@ -96,6 +96,9 @@ A photo is saved when somebody starts an activity, and every minute while it goe
 the person's outline, the activity and what they touch. They are kept in `activity_photos/` next to
 the recordings, for as long as the recordings, and the newest twelve are on the dashboard.
 `--no-photos` turns this off.
+
+Each photo is made from the last six pictures. What stood still is averaged, which removes the
+camera's noise; what moved comes from the newest picture only. The result is enlarged to 1920 pixels
 
 "Room looks" says how organized the room is (organized, fairly organized, a bit untidy, messy) and
 whether it is clean (clean, in need of cleaning, or not clear), checked every two minutes, with the
