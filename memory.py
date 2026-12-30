@@ -175,7 +175,7 @@ class ObjectMemory:
             return FORGET_SECONDS / 3
         if it.label in FIXED:
             return FIXED_SECONDS
-        return FIXED_SECONDS if it.label in FIXED else FORGET_SECONDS
+        return SETTLED_SECONDS if it.hits >= SETTLED_HITS else FORGET_SECONDS
 
     def visible(self) -> List[Item]:
         """Announced objects, without parts that carry the same name as a larger whole."""
