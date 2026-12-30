@@ -27,3 +27,11 @@ function arrow(g,x,y,dx,dy,color,width){
   g.beginPath();g.moveTo(x,y);g.lineTo(ex-Math.cos(a)*head*.6,ey-Math.sin(a)*head*.6);g.stroke();
   g.beginPath();g.moveTo(ex,ey);
   for(const s of [2.65,-2.65])g.lineTo(ex+head*Math.cos(a+s),ey+head*Math.sin(a+s));
+  g.closePath();g.fill();
+}
+function drawArrows(g,state,at,k){
+  const now=performance.now();
+  if(state.t!==arrowsFor){arrowsFor=state.t;if(state.arrows?.length){arrows=state.arrows;arrowsAt=now}}
+  const fresh=1-(now-arrowsAt)/LASTS;
+  if(fresh<=0)return;
+  g.globalAlpha=Math.min(1,fresh*1.6);
