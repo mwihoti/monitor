@@ -53,6 +53,8 @@ def main() -> None:
                    help="dashboard port (0 turns the dashboard off)")
     p.add_argument("--no-record", action="store_true", help="don't save video")
     p.add_argument("--no-photos", action="store_true", help="don't save photos of activities")
+    p.add_argument("--plain-photos", action="store_true",
+                   help="save photos as the camera sent them, without making them clearer")
     p.add_argument("--retention-days", type=float, default=float(env("RETENTION_DAYS", "7")),
                    help="delete recordings older than N days (0 keeps everything)")
     p.add_argument("--fps", type=float, default=4.0, help="frames per second to process")
@@ -86,6 +88,7 @@ def main() -> None:
         retention_days=args.retention_days,
         record=not args.no_record,
         photos=not args.no_photos,
+        clear_photos=not args.plain_photos,
         live=not args.source,
         storage=storage.Storage(
             local_dir=out,
@@ -119,6 +122,8 @@ def main() -> None:
     monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
     if board and monitor.photos:
         board.find_photo = monitor.photos.find
+    if not args.source:
+        monitor.trouble = lambda: camera.trouble
     monitor.run(frames, max_seconds=args.max_seconds)
 
 
