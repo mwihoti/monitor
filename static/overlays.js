@@ -154,3 +154,12 @@ function set(name,value){
     if(value){if(['3d','robot'].includes(Views.mode()))Views.choose('real');step()}
   }
 }
+function setDays(n){days=n;for(const b of document.querySelectorAll('#heatbox button'))b.setAttribute('aria-pressed',+b.value===n);readHeat()}
+function start(){
+  TOOLS.forEach(([value,name,key,title])=>{
+    const b=document.createElement('button');
+    b.type='button';b.value=value;b.textContent=name;b.title=`${title} (key ${key.toUpperCase()})`;
+    b.onclick=()=>set(value,!on[value]);$('tools').append(b);
+    let saved=false;try{saved=localStorage.getItem('show-'+value)==='yes'}catch{}
+    set(value,saved&&value!=='measure');
+  });
