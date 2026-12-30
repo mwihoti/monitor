@@ -146,3 +146,11 @@ class Ruler:
             found, self.marks = len(left) < len(self.marks), left
             if not left:
                 self.kept, self.depth, self.moved = None, None, False
+            self._save()
+        return found
+
+    def learn(self, depth: np.ndarray, t: float) -> None:
+        """Take in a new depth picture of the live view."""
+        with self.lock:
+            if self.kept is None:
+                return
