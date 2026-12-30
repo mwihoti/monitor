@@ -168,6 +168,8 @@ class Pipeline:
 
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
+        if self.frames:
+            self.frames.add(frame)
         present = any(s.skeletons >= 3 for s in self._confirmed(now, LEFT_SECONDS))
         if self.motion.update(frame, empty=not present) >= ACTIVE_LEVEL or present:
             self.last_motion_t = now
@@ -199,6 +201,8 @@ class Pipeline:
         if not self.upright.check(frame):
             return False
         self.turn()
+        if self.frames:
+            self.frames.clear()
         self.motion = memory.MotionMap()
         self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
