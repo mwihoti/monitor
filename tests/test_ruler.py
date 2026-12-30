@@ -100,3 +100,7 @@ class RulerTests(unittest.TestCase):
         self.assertFalse(self.ruler.moved)
         self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=2)
 
+    def test_moved_camera_is_noticed(self):
+        self.mark(300)
+        self.ruler.learn(self.depth[::-1].copy(), 5.0)
+        self.assertTrue(self.ruler.moved)
