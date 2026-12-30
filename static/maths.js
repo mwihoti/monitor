@@ -122,6 +122,7 @@ function thing(o,full,near){
     lines.push(`c=(${cx}, ${cy})`,`A=${(m.area*100).toFixed(1)}%  L=${m.edge}px`,
       `${m.tilt==null?'θ=none':`θ=${m.tilt}°`}  4πA/L²=${m.round.toFixed(2)}`);
     if(near)lines.push(`depth=${near(cx,cy).toFixed(2)}`);
+    if(o.cm)lines.push(`${o.cm.sure?'=':'≈'} ${o.cm.long} × ${o.cm.wide} cm`);
   }
   text(lines,X(x2)+6,Y(y1),color,full?11:10);
 }
@@ -144,8 +145,9 @@ function body(p){
     g.globalAlpha=1;
     const speed=v?Math.hypot(...v):0;
     if(p.keypoints[i][2]>=.4&&speed>25){
+      const real=p.per_cm?`${Math.round(speed/p.per_cm)} cm/s`:`${Math.round(speed)} px/s`;
       const [x,y]=at(i),cut=Math.min(1,320/speed)*scale*.5;
-      arrow(x,y,v[0]*cut,v[1]*cut);text([`${name} v=${Math.round(speed)} px/s`],x+10,y+14,GREEN,11);
+      arrow(x,y,v[0]*cut,v[1]*cut);text([`${name} v=${real}`],x+10,y+14,GREEN,11);
     }
   }
 }
