@@ -51,3 +51,7 @@ class RetryTests(unittest.TestCase):
 class OfflineTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = pathlib.Path(folder.name)
+        self.told = []
+        p = self.p = pipeline.Pipeline.__new__(pipeline.Pipeline)       # without loading models
