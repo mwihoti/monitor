@@ -170,3 +170,11 @@ function start(){
   });
   for(const b of document.querySelectorAll('#heatbox button'))b.onclick=()=>setDays(+b.value);
   const layer=$('ruling');let drawing=false;
+  layer.addEventListener('pointerdown',e=>{const p=pointer(e);if(p){line=[p,p];drawing=true;layer.setPointerCapture(e.pointerId)}});
+  layer.addEventListener('pointermove',e=>{if(drawing)line[1]=pointer(e)||line[1]});
+  layer.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(long()<25)line=null;step();if(line)$('cm').focus()});
+  layer.addEventListener('pointercancel',()=>{drawing=false;line=null;step()});
+  $('rulerform').addEventListener('submit',e=>{e.preventDefault();if(line)send({a:line[0],b:line[1],cm:parseFloat($('cm').value)})});
+  $('rulerdone').onclick=()=>set('measure',false);
+  setInterval(readHeat,HEAT_EVERY);
+}
