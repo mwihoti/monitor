@@ -145,3 +145,12 @@ function pointer(e){
 
 /* ---- the buttons ---- */
 function set(name,value){
+  on[name]=value;
+  try{if(name!=='measure')localStorage.setItem('show-'+name,value?'yes':'no')}catch{}
+  document.querySelector(`#tools button[value="${name}"]`).setAttribute('aria-pressed',value);
+  if(name==='heat'){$('heatbox').hidden=!value;readHeat()}
+  if(name==='measure'){
+    $('ruling').hidden=$('rulerbox').hidden=!value;line=null;
+    if(value){if(['3d','robot'].includes(Views.mode()))Views.choose('real');step()}
+  }
+}
