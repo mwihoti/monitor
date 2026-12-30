@@ -94,3 +94,10 @@ def within(depth: np.ndarray, outline: Sequence, size: Sequence[int]) -> Optiona
     return float(np.median(values)) if values.size else None
 
 
+class Ruler:
+    def __init__(self, folder: Optional[pathlib.Path] = None):
+        self.file = pathlib.Path(folder) / "ruler.json" if folder else None
+        self.kept_file = pathlib.Path(folder) / "ruler_depth.npy" if folder else None
+        self.marks: List[dict] = []
+        self.kept: Optional[np.ndarray] = None      # depth picture of the first measurement
+        self.depth: Optional[np.ndarray] = None     # the newest one, in the same numbers
