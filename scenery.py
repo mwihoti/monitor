@@ -39,7 +39,12 @@ def listed(things: List[str]) -> str:
 def night_vision(frame: np.ndarray) -> bool:
     """True when the camera has switched to infrared because the light is off: the picture then has
     no colours, however bright it looks."""
+    return float(cv2.cvtColor(frame[::8, ::8], cv2.COLOR_BGR2HSV)[:, :, 1].mean()) < COLOURLESS
+
+
 def light(frame: np.ndarray) -> str:
+    if night_vision(frame):
+        return "dark"
     level = float(frame[::8, ::8].mean())
     return "dark" if level < DARK else "dimly lit" if level < DIM else "brightly lit" if level > BRIGHT \
         else "well lit"
