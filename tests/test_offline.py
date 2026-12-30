@@ -18,3 +18,9 @@ import memory  # noqa: E402
 import pipeline  # noqa: E402
 import scenery  # noqa: E402
 import status  # noqa: E402
+from detector import Detection  # noqa: E402
+
+BOX = (100, 100, 200, 200)
+FRAME = np.zeros((72, 128, 3), np.uint8)
+
+
