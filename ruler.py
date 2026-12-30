@@ -189,3 +189,10 @@ class Ruler:
 
     def describe(self) -> dict:
         """For the screen."""
+        with self.lock:
+            return {"marks": [{k: m[k] for k in ("id", "a", "b", "cm")} for m in self.marks],
+                    "moved": self.moved, "ready": bool(self.marks) and self.depth is not None and not self.moved}
+
+    def _save(self) -> None:
+        if self.file is None:
+            return
