@@ -527,6 +527,18 @@ class Pipeline:
                                          now, s.number, s.said)
             self.developing.append((photo, now, s.number, s.said))
 
+    def _make_photo(self, pictures: List[np.ndarray], box: tuple, keypoints: np.ndarray, words: str,
+                    now: float, person: int, activity: str) -> Optional[str]:
+        """Runs beside the analysis. Returns the file name."""
+        picture = clearer.clearer(pictures) if self.frames else pictures[-1].copy()
+        box, keypoints = annotate.enlarge_person(box, keypoints, picture.shape[1] / pictures[-1].shape[1])
+        annotate.draw_person(picture, box, person, words, keypoints)
+        return self.photos.save(picture, now, person, activity)
+
+    def _log_photos(self) -> None:
+        """Log the photos that are finished. Done here, because only one thread may write the log."""
+        waiting, self.developing = self.developing, []
+        for photo, at, person, activity in waiting:
             annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
             name = self.photos.save(picture, now, s.number, s.said)
             if name:
