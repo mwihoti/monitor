@@ -139,3 +139,8 @@ class SettledTests(unittest.TestCase):
 
     def test_passing_thing_is_soon_gone(self):
         m, t = self.seen(5)
+        self.assertEqual(m.update([], t + 30)[1], ["chair"])
+
+
+if __name__ == "__main__":
+    unittest.main()
