@@ -80,3 +80,15 @@ class RulerTests(unittest.TestCase):
         self.mark(300)
         self.mark(305)
         a, b = ruler.line_through(self.ruler.marks)
+        self.assertEqual(b, 0.0)
+        self.assertGreater(a, 0)
+
+    def test_nonsense_marks_do_not_turn_the_line_round(self):
+        a, _ = ruler.line_through([{"depth": 1.0, "per_cm": 9.0}, {"depth": 5.0, "per_cm": 2.0}])
+        self.assertGreater(a, 0)
+
+    def test_other_numbers_from_the_model_change_nothing(self):
+        self.mark(300)
+        self.ruler.learn(self.depth * 1.7 - 0.9, 5.0)
+        self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=1.5)
+
