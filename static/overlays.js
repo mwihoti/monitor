@@ -185,3 +185,7 @@ function over(g,state,at,view){
   if(on.arrows)drawArrows(g,state,at,view.k);
   if(on.ahead)drawAhead(g,state,at,view.k);
   if(on.measure)drawRuler(g,at);
+  $('aheadnote').hidden=!on.ahead;if(on.ahead)$('aheadnote').textContent=aheadNote(state);
+}
+return {start,under,over,set};
+})();
