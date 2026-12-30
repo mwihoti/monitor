@@ -198,7 +198,8 @@ function render(s){
   }else{
     status(false,'Camera offline');state=null;
     const since=s.last_frame_at?`No picture for ${ago(s.t-s.last_frame_at)}. `:'';
-  }else{status(false,'Camera offline');cover('No picture from the camera. Reconnecting…');state=null}
+    cover(since+(TROUBLE[s.trouble]||'No picture from the camera. Reconnecting…'));
+  }
   const names=(s.photos||[]).map(p=>p.name).join();
   if(s.photos&&names!==lastPhotos){
     lastPhotos=names;
