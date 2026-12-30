@@ -10,6 +10,7 @@ import numpy as np
 
 MIN_ROOM_CONFIDENCE = 0.5   # below this, the room is reported as unknown
 KEEP_CONFIDENCE = 0.35      # a room that is already known is kept down to this
+NIGHT_CONFIDENCE = 0.75     # without colours another room has to be this certain to replace a known one
 HINT_WEIGHT = 4.0           # a room that fits the objects in it counts this many times
 ROOM_WINDOW = 4             # readings averaged: the last minute at one per 15 s
 
