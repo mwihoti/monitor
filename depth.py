@@ -11,7 +11,7 @@ import logging
 import pathlib
 import threading
 import time
-from typing import Optional, Tuple
+from typing import Callable, Optional, Tuple
 
 import cv2
 import numpy as np
@@ -60,6 +60,7 @@ class DepthReader:
         self.net = None
         self.limits: Optional[Tuple[float, float]] = None
         self.last: Tuple[float, Optional[np.ndarray]] = (-1e9, None)     # newest live answer
+        self.told: Callable[[np.ndarray], None] = lambda raw: None      # hears every new live depth picture
         self.lock = threading.Lock()
         self.timer: Optional[threading.Timer] = None
 
@@ -85,11 +86,19 @@ class DepthReader:
             at, grey = self.last
             if grey is None or time.monotonic() - at > FRESH_SECONDS:
                 raw = self._measure(frame)
+                self.told(raw)
                 self.limits = ends(raw, self.limits)
                 grey = to_grey(raw, self.limits)
                 self.last = (time.monotonic(), grey)
             self._keep_awake()
             return grey
+
+    def raw(self, frame: np.ndarray) -> np.ndarray:
+        """Depth in the model's own numbers, which have no unit and no fixed zero."""
+        with self.lock:
+            raw = self._measure(frame)
+            self._keep_awake()
+            return raw
 
     def still(self, picture: np.ndarray) -> np.ndarray:
         """Depth of a single photo."""
