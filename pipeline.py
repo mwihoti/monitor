@@ -523,6 +523,10 @@ class Pipeline:
             touching = s.touch.current(now)
             words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
             pictures = self.frames.moment() if self.frames else [frame]
+            photo = self.darkroom.submit(self._make_photo, pictures, s.box, s.keypoints.copy(), words,
+                                         now, s.number, s.said)
+            self.developing.append((photo, now, s.number, s.said))
+
             annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
             name = self.photos.save(picture, now, s.number, s.said)
             if name:
