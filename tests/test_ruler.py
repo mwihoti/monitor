@@ -70,3 +70,13 @@ class RulerTests(unittest.TestCase):
             self.assertAlmostEqual(size["long"], 25, delta=1.5)
             self.assertTrue(size["sure"])
 
+    def test_two_marks_beat_one(self):
+        self.mark(80)
+        one = abs(self.size_of(600, 25)["long"] - 25)
+        self.mark(660, 40)
+        self.assertLess(abs(self.size_of(600, 25)["long"] - 25), one)
+
+    def test_marks_at_the_same_distance_are_averaged(self):
+        self.mark(300)
+        self.mark(305)
+        a, b = ruler.line_through(self.ruler.marks)
