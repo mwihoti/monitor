@@ -513,15 +513,16 @@ class Pipeline:
                                 person=s.number, expression=word)
 
     def _take_photos(self, frame: np.ndarray, now: float) -> None:
+        self._log_photos()
         for s in self._confirmed(now):
             # Only while they are in the picture, and only once the activity is certain.
             if not self.photos or not s.said or s.said != s.activity.name or s.last_seen < now \
                     or not self.photos.due(s.said, now, s.photo):
                 continue
             s.photo = (s.said, now)
-            picture = frame.copy()
             touching = s.touch.current(now)
             words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
+            pictures = self.frames.moment() if self.frames else [frame]
             annotate.draw_person(picture, s.box, s.number, words, s.keypoints)
             name = self.photos.save(picture, now, s.number, s.said)
             if name:
