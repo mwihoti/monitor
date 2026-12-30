@@ -32,3 +32,7 @@ def day_of(t: float) -> str:
     return time.strftime("%Y%m%d", time.localtime(t))
 
 
+def cover(box: Sequence[float], size: Sequence[int]) -> np.ndarray:
+    """How much of each cell a person in this box covers, 0 to 1."""
+    across, down = CELLS
+    x = (np.arange(across) + 0.5) * size[0] / across
