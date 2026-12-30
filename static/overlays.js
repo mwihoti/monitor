@@ -81,3 +81,13 @@ async function readHeat(){
   if(!on.heat||document.hidden)return;
   try{
     const wanted=days,reply=await fetch('/heat?days='+wanted);
+    if(!reply.ok)throw 0;
+    const found=await reply.json();if(wanted!==days)return;
+    heat=found;
+    const c=new OffscreenCanvas(heat.cols,heat.rows),x=c.getContext('2d'),px=x.createImageData(heat.cols,heat.rows);
+    // The root lets short stays show up next to the desk where somebody sat all day.
+    heat.seconds.forEach((s,i)=>px.data.set(heatColor(heat.most?Math.sqrt(s/heat.most):0),i*4));
+    x.putImageData(px,0,0);heatPicture=c;
+    $('heattext').textContent=heat.most?`Longest at one spot: ${span(heat.most)}`:'Nobody has been here yet';
+  }catch{$('heattext').textContent='The heat map is not available'}
+}
