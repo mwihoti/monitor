@@ -104,3 +104,13 @@ class RulerTests(unittest.TestCase):
         self.mark(300)
         self.ruler.learn(self.depth[::-1].copy(), 5.0)
         self.assertTrue(self.ruler.moved)
+        self.assertIsNone(self.size_of(300, 40))
+        self.ruler.learn(self.depth, 6.0)
+        self.assertIsNotNone(self.size_of(300, 40))
+
+    def test_moving_things_need_a_fresh_picture(self):
+        self.mark(300)
+        thing = square(300, 280, 100)
+        self.assertIsNotNone(self.ruler.scale(thing, SIZE, 2.0))
+        self.assertIsNone(self.ruler.scale(thing, SIZE, 60.0))
+
