@@ -88,3 +88,15 @@ class ExperienceTests(unittest.TestCase):
         self.assertAlmostEqual(np.mean(held), predict.HELD, delta=0.08)
 
 
+class PredictorTests(unittest.TestCase):
+    def setUp(self):
+        self.p = predict.Predictor()
+
+    def walk(self, looks=80, speed=200):
+        """A hand that goes steadily to the right, starting again now and then."""
+        for i in range(looks):
+            self.p.see(1, body(100 + speed * (i % 20) * 0.25, 300), BOX, i * 0.25 + (i // 20) * 5)
+        return (looks - 1) * 0.25 + ((looks - 1) // 20) * 5
+
+    def test_steady_movement_is_learned(self):
+        self.walk()
