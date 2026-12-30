@@ -55,3 +55,10 @@ def trace(greys: Sequence[Tuple[float, np.ndarray]], at: Sequence[float], scale:
     for before_t, before in reversed(greys[:-1]):
         if t - before_t > TRACED or before.shape != now.shape:
             break
+        there, ok, _ = cv2.calcOpticalFlowPyrLK(now, before, points, None, winSize=PATCH, maxLevel=3)
+        back, ok_back, _ = cv2.calcOpticalFlowPyrLK(before, now, there, None, winSize=PATCH, maxLevel=3)
+        good = (ok[:, 0] == 1) & (ok_back[:, 0] == 1) & (np.linalg.norm((back - points)[:, 0], axis=1) < RETURN)
+        if good.sum() < 3:
+            break
+        points = points + np.median((there - points)[good], axis=0)     # they keep their arrangement
+        x, y = points[0, 0] * scale
