@@ -41,3 +41,16 @@ class HeatMapTests(unittest.TestCase):
         self.dir = pathlib.Path(folder.name)
         self.map = heat.HeatMap(self.dir)
 
+    def stay(self, seconds, start=NOON, room="office", map=None):
+        for i in range(int(seconds * 4) + 1):
+            (map or self.map).add([LEFT], SIZE, room, start + i / 4)
+
+    def test_seconds_are_added_up(self):
+        self.stay(30)
+        self.assertAlmostEqual(self.map.total(1, NOON)["most"], 30, delta=2)
+
+    def test_long_pause_does_not_count(self):
+        self.map.add([LEFT], SIZE, "office", NOON)
+        self.map.add([LEFT], SIZE, "office", NOON + 3600)
+        self.assertLessEqual(self.map.total(1, NOON)["most"], heat.LONGEST)
+
