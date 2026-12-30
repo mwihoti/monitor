@@ -223,6 +223,15 @@ class ScriptTests(unittest.TestCase):
             self.assertIn(f".{name}", script)
             self.assertIn(f'"{name}": ', sent)
 
+    def test_no_key_is_used_twice(self):
+        keys = re.findall(r"^  \['\w+','[\w ]+','(\w)'", (STATIC / "overlays.js").read_text(), re.M)
+        self.assertEqual(len(keys), 4)
+        self.assertEqual(len({*keys, "c", *"123456"}), 11)
+
+    def test_typing_a_length_does_not_switch_the_view(self):
+        for file in ("views.js", "overlays.js"):
+            self.assertIn("closest?.('input')", (STATIC / file).read_text())
+
     def test_maths_is_drawn_from_what_the_monitor_sends(self):
         script = (STATIC / "maths.js").read_text()
         for name in ("outline", "maths", "joints", "keypoints"):
