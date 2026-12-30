@@ -115,3 +115,9 @@ class RoomAtNightTests(unittest.TestCase):
         p._see_room(frame, 0.0)
         return p.room
 
+    def test_light_going_off_does_not_change_the_room(self):
+        self.assertEqual(self.see(np.full((72, 128, 3), 140, np.uint8), 0.55), "an office")
+
+    def test_with_colours_the_room_may_change(self):
+        self.assertEqual(self.see(np.full((72, 128, 3), (90, 120, 160), np.uint8), 0.55), "a laundry room")
+
