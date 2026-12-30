@@ -154,3 +154,11 @@ class Ruler:
         with self.lock:
             if self.kept is None:
                 return
+            aligned = lay_over(depth, self.kept)
+            self.moved = aligned is None
+            if aligned is not None:
+                self.depth, self.at = aligned, t
+
+    def scale(self, outline: Sequence, size: Sequence[int], t: Optional[float] = None) -> Optional[Tuple[float, bool]]:
+        """Pixels per centimetre at a thing, and whether that is known well. Give the time `t` for
+        things that move: they need a fresh depth picture."""
