@@ -47,3 +47,18 @@ class MovementArrows:
             changed &= ~ignore
         if not changed.any() or changed.mean() > MOST_CHANGED:
             return self.arrows
+        gap = t - before[0]
+        there = self.finder.calc(before[1], now, None)
+        moved = cv2.dilate(changed.astype(np.uint8), np.ones((SPREAD, SPREAD))) > 0
+        moved &= np.linalg.norm(there, axis=2) >= LEAST
+        moved &= consistent(there, self.finder.calc(now, before[1], None))
+        self.arrows = [[int(x * scale), int(y * scale), int(vx * scale / gap), int(vy * scale / gap)]
+                       for x, y, vx, vy in per_cell(there, moved)]
+        return self.arrows
+
+
+def soften(grey: np.ndarray) -> np.ndarray:
+    """Without the camera's noise, which would be taken for movement."""
+    return cv2.GaussianBlur(grey, (5, 5), 0)
+
+
