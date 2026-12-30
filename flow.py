@@ -81,3 +81,12 @@ def per_cell(shift: np.ndarray, moved: np.ndarray) -> List[tuple]:
     for top, bottom in zip(ys, ys[1:]):
         for left, right in zip(xs, xs[1:]):
             part = moved[top:bottom, left:right]
+            if not part.size or part.mean() < FILLED:
+                continue
+            down, across = np.nonzero(part)
+            shifts = shift[top:bottom, left:right][part]
+            # Around a moving thing the shift fades out over a few pixels, which isn't its speed.
+            size = np.linalg.norm(shifts, axis=1)
+            typical = np.median(shifts[size >= 0.6 * np.percentile(size, 75)], axis=0)
+            found.append((left + across.mean(), top + down.mean(), float(typical[0]), float(typical[1])))
+    return found
