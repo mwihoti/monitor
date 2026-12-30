@@ -108,3 +108,7 @@ class SizeTests(unittest.TestCase):
         points = np.array([[10, 20, 0.9]])
         box, larger = annotate.enlarge_person((10, 20, 30, 40), points, 1.5)
         self.assertEqual(box, (15, 30, 45, 60))
+        np.testing.assert_allclose(larger, [[15, 30, 0.9]], rtol=1e-6)
+        self.assertEqual(points[0, 0], 10)
+
+
