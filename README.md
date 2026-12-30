@@ -69,7 +69,14 @@ buttons says how far off it is, next to how far off "the hand stays where it is"
 
 **Measure** gives sizes in centimetres. Measure something flat that faces the camera with a tape, press M,
 drag a line over it from edge to edge, and type its length. Sizes then appear in the
-machine follows to see movement. Lengths are in pixels, not centimetres.
+list of objects and in the maths view, where the hands get cm/s.
+
+- With one measurement, things about as far away as that one are right, and the others say "about". A
+  second one, much nearer or further away, makes sizes better everywhere.
+- Sizes are what the camera sees: something turned away from it is really longer, and something partly
+  hidden is really larger.
+- When the camera is moved, the sizes disappear and the tool asks to measure again. This is noticed
+  while a 3D view or the maths view is open.
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
 Escape or "Back to live" returns to the camera.
