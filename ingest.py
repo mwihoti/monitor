@@ -22,6 +22,11 @@ ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
 
 
 RETRY_SECONDS = 5.0
+LONGEST_RETRY = 60.0        # a camera that keeps failing is left alone this long between two tries
+UNREACHABLE = "unreachable"     # nothing answers at the camera's address
+SILENT = "silent"               # the camera answers but sends no picture
+
+
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
