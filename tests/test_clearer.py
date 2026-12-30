@@ -115,3 +115,7 @@ class SizeTests(unittest.TestCase):
 class RecentFramesTests(unittest.TestCase):
     def test_only_the_last_ones_are_kept(self):
         recent = clearer.RecentFrames()
+        for i in range(20):
+            recent.add(noisy(room(), i))
+        self.assertEqual(len(recent.frames), clearer.KEPT)
+
