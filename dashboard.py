@@ -103,6 +103,14 @@ class Dashboard:
             pass
 
     @staticmethod
+    def _allowed(req) -> bool:
+        """Only pages opened directly on this machine may use the camera, not other websites."""
+        host = (req.headers.get("Host") or "").rsplit(":", 1)[0]
+        if host in ("127.0.0.1", "localhost") and req.headers.get("Sec-Fetch-Site") != "cross-site":
+            return True
+        req.send_error(403)
+        return False
+
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
