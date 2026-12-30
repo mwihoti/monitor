@@ -127,3 +127,11 @@ class RulerTests(unittest.TestCase):
         self.assertTrue(self.ruler.remove(number))
         self.assertIsNone(self.ruler.kept)
 
+    def test_kept_between_two_runs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.ruler = ruler.Ruler(pathlib.Path(folder))
+            self.mark(300)
+            self.ruler = ruler.Ruler(pathlib.Path(folder))
+            self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=1.5)
+
+
