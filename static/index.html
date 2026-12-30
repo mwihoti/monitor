@@ -180,7 +180,7 @@ function closePhoto(){$('still').hidden=$('stillbar').hidden=true;delete $('stil
 function markPhoto(){for(const b of $('pics').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===$('still').dataset.name)}
 $('live').onclick=closePhoto;
 $('still').onerror=()=>{if(!$('still').hidden)closePhoto()};
-addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Views.photo())closePhoto()});
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
@@ -214,10 +214,13 @@ function render(s){
       d.append(el('div','meta',`In view for ${ago(s.t-p.since)}`));
       return d}):[el('div','empty','Nobody in view')]));
 
-    const groups={};s.objects.forEach(o=>(groups[o.label]??=[]).push(o.conf));
+    const groups={};s.objects.forEach(o=>(groups[o.label]??=[]).push(o));
     $('nobjects').textContent=s.objects.length;
     const rows=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
     $('olist').replaceChildren(...(rows.length?rows.map(([k,c])=>{
+      const d=el('div','row'),name=el('span','',c.length>1?`${k} ×${c.length}`:k);
+      const sizes=c.filter(o=>o.cm).map(o=>`${o.cm.sure?'':'about '}${o.cm.long} × ${o.cm.wide} cm`);
+      if(sizes.length)name.append(el('span','size',sizes.slice(0,3).join(', ')));
       const d=el('div','row');d.append(el('span','',c.length>1?`${k} ×${c.length}`:k),el('i','',Math.round(Math.max(...c)*100)+'%'));return d
     }):[el('div','empty','No objects recognised yet')]));
     if(s.unsure&&s.unsure.length){
