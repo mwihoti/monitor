@@ -119,3 +119,7 @@ class RecentFramesTests(unittest.TestCase):
             recent.add(noisy(room(), i))
         self.assertEqual(len(recent.frames), clearer.KEPT)
 
+    def test_a_moment_does_not_change_afterwards(self):
+        recent = clearer.RecentFrames()
+        recent.add(room())
+        moment = recent.moment()
