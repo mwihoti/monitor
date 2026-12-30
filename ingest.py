@@ -52,6 +52,12 @@ def what_is_wrong(url: str, timeout: float = 4.0) -> str:
         return UNREACHABLE
 
 
+def answers_ping(host: str) -> bool:
+    try:
+        return subprocess.run(["ping", "-c", "2", "-W", "2", "--", host], capture_output=True, timeout=8,
+                              check=False).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]] = None) -> np.ndarray:
