@@ -190,3 +190,8 @@ class Predictor:
                 "stay": round(float(np.mean(known.stay))), "believed": round(known.believed(), 2),
                 "count": len(known.miss)}
 
+    def save(self) -> None:
+        if self.path is None:
+            return
+        data = [{"kind": k, "seconds": s, "agree": e.agree, "weight": e.weight, "spread": list(e.spread),
+                 "miss": list(e.miss), "stay": list(e.stay)} for (k, s), e in self.known.items()]
