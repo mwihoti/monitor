@@ -19,3 +19,11 @@ NOON = time.mktime((2026, 5, 4, 12, 0, 0, 0, 0, -1))
 DAY = 86400
 
 
+class CoverTests(unittest.TestCase):
+    def test_most_in_the_middle_of_the_body(self):
+        part = heat.cover(LEFT, SIZE)
+        row, col = np.unravel_index(part.argmax(), part.shape)
+        self.assertEqual(col, 12)
+        self.assertIn(row, (19, 20))        # the middle lies between these two
+        self.assertAlmostEqual(float(part.max()), 1.0, delta=0.05)
+
