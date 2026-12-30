@@ -164,3 +164,15 @@ class CameraTraceTests(unittest.TestCase):
         self.frames = [np.full((72, 128, 3), 20 * i, np.uint8) for i in range(5)]
         self.camera._small = ingest.deque((i / 20, ingest.small_grey(f)) for i, f in enumerate(self.frames))
 
+    def test_ends_at_the_picture_that_is_analysed(self):
+        self.assertEqual([t for t, _ in self.camera.traces(self.frames[3])], [0.0, 0.05, 0.1, 0.15])
+
+    def test_picture_that_is_gone(self):
+        self.assertEqual(self.camera.traces(np.full((72, 128, 3), 255, np.uint8)), [])
+
+    def test_copies_are_small(self):
+        self.assertEqual(self.camera.traces()[0][1].shape, (18, 32))
+
+
+if __name__ == "__main__":
+    unittest.main()
