@@ -84,3 +84,9 @@ class ArrowTests(unittest.TestCase):
         self.assertEqual(arrows_between(scene(100), textured(3, (90, 160))), [])
 
 
+class CellTests(unittest.TestCase):
+    def setUp(self):
+        self.shift = np.zeros((*SIZE, 2), np.float32)
+        self.shift[:, :, 0] = 3
+        self.moved = np.zeros(SIZE, bool)
+
