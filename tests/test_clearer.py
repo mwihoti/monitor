@@ -36,3 +36,8 @@ def error(picture, truth):
 class AverageTests(unittest.TestCase):
     def setUp(self):
         self.truth = room()
+        self.frames = [noisy(self.truth, i) for i in range(clearer.KEPT)]
+
+    def test_noise_is_halved(self):
+        self.assertLess(error(clearer.average(self.frames), self.truth), 0.55 * error(self.frames[-1], self.truth))
+
