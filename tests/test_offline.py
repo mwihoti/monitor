@@ -48,3 +48,6 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(ingest.what_is_wrong("rtsp://camera:port/live"), ingest.UNREACHABLE)
 
 
+class OfflineTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
