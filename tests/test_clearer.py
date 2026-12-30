@@ -29,3 +29,7 @@ def noisy(picture, seed, strength=4):
     return np.clip(picture + noise, 0, 255).round().astype(np.uint8)
 
 
+def error(picture, truth):
+    return float(np.abs(picture.astype(np.float32) - truth).mean())
+
+
