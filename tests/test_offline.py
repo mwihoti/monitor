@@ -44,3 +44,7 @@ class RetryTests(unittest.TestCase):
                 with mock.patch.object(ingest, "answers_ping", return_value=answers):
                     self.assertEqual(ingest.what_is_wrong("rtsp://camera/live"), expected)
 
+    def test_strange_address_does_not_stop_the_reader(self):
+        self.assertEqual(ingest.what_is_wrong("rtsp://camera:port/live"), ingest.UNREACHABLE)
+
+
