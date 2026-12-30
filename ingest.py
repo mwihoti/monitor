@@ -100,6 +100,7 @@ class Camera:
                     ok, frame = cap.read()
                     if not ok:
                         break
+                    failures, self.trouble = 0, None
                     frame = orient(frame, self.rotate, self.clock_box)
                     with self._cond:
                         self._frame, self.online = frame, True
@@ -107,6 +108,10 @@ class Camera:
                         self._cond.notify_all()
             self.online = False
             cap.release()
+            failures += 1
+            self.trouble = what_is_wrong(self.url)
+            pause = pause_after(failures, self.retry_seconds)
+            log.warning("No camera stream (%s); retrying in %.0fs", self.trouble, pause)
             log.warning("No camera stream; retrying in %.0fs", self.retry_seconds)
             time.sleep(self.retry_seconds)
 
