@@ -162,3 +162,13 @@ class Ruler:
     def scale(self, outline: Sequence, size: Sequence[int], t: Optional[float] = None) -> Optional[Tuple[float, bool]]:
         """Pixels per centimetre at a thing, and whether that is known well. Give the time `t` for
         things that move: they need a fresh depth picture."""
+        with self.lock:
+            marks, depth, line = self.marks, self.depth, line_through(self.marks)
+            if line is None or depth is None or self.moved or (t is not None and t - self.at > FRESH):
+                return None
+        if len(outline) < 3:
+            return None
+        here = within(depth, outline, size)
+        if here is None:
+            return None
+        per_cm, known = line[0] * here + line[1], [m["per_cm"] for m in marks]
