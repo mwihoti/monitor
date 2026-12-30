@@ -22,3 +22,8 @@ const span=s=>s<90?`${Math.round(s)} s`:s<5400?`${Math.round(s/60)} min`:`${Math
 /* ---- arrows ---- */
 const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 function arrow(g,x,y,dx,dy,color,width){
+  const a=Math.atan2(dy,dx),head=6+width*2.2,ex=x+dx,ey=y+dy;
+  g.strokeStyle=g.fillStyle=color;g.lineWidth=width;g.lineCap='round';
+  g.beginPath();g.moveTo(x,y);g.lineTo(ex-Math.cos(a)*head*.6,ey-Math.sin(a)*head*.6);g.stroke();
+  g.beginPath();g.moveTo(ex,ey);
+  for(const s of [2.65,-2.65])g.lineTo(ex+head*Math.cos(a+s),ey+head*Math.sin(a+s));
