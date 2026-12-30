@@ -61,3 +61,8 @@ def average(frames: Sequence[np.ndarray]) -> np.ndarray:
     total, count = newest.astype(np.float32), np.ones(newest.shape[:2], np.float32)
     for older in frames[:-1]:
         weight = still(newest, older)
+        total += older * weight[:, :, None]
+        count += weight
+    return total / count[:, :, None]
+
+
