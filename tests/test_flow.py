@@ -26,3 +26,16 @@ def scene(x, y=60):
     return picture
 
 
+def arrows_between(before, after, gap=0.25, **more):
+    return flow.MovementArrows().update([(10.0, before), (10.0 + gap, after)], 4, **more)
+
+
+def typical(arrows, x, y=60):
+    """Typical speed of the arrows on the square, away from its edges, where they are less exact."""
+    on_it = [a for a in arrows if x + 6 < a[0] / 4 < x + 54 and y + 6 < a[1] / 4 < y + 54]
+    return np.median([a[2:] for a in on_it], axis=0)
+
+
+class ArrowTests(unittest.TestCase):
+    def test_thing_moving_right(self):
+        across, down = typical(arrows_between(scene(100), scene(106)), 106)
