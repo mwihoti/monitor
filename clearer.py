@@ -66,3 +66,6 @@ def average(frames: Sequence[np.ndarray]) -> np.ndarray:
     return total / count[:, :, None]
 
 
+def enlarge(picture: np.ndarray) -> np.ndarray:
+    """Enlarge along smooth curves, so that writing has no steps in it."""
+    by = min(ENLARGE, WIDEST / picture.shape[1])
