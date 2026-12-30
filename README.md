@@ -46,6 +46,17 @@ In the maths view every thing has its outline and these numbers:
 
 On people it shows the angle in each visible joint (180° is straight), the path and speed of the
 hands, and the distance to the three nearest things. The small squares are corners, the places a
+machine follows to see movement. Lengths are in pixels until something has been measured (see below).
+
+### Drawn over the picture
+
+Four more buttons work together with every view:
+
+| Button | Key | Shows |
+|---|---|---|
+| Arrows | A | where everything that moves is heading; longer and more amber is faster |
+| Predict | P | where hands and people will be in ¼, ½ and 1 second |
+| Heat map | H | where people spent their time, today or over the last 7 days (not in the 3D views) |
 machine follows to see movement. Lengths are in pixels, not centimetres.
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
