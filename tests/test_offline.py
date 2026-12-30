@@ -107,3 +107,7 @@ class NightTests(unittest.TestCase):
 class RoomAtNightTests(unittest.TestCase):
     def see(self, frame, conf):
         p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+        p.cfg, p.view = pipeline.PipelineConfig(), scenery.RoomView()
+        p.objects, p.room, p.known_room, p.room_conf = memory.ObjectMemory(), "an office", "an office", 0.9
+        p.rooms = types.SimpleNamespace(update=lambda frame, hint: ("a laundry room", conf))
+        p.condition, p._log_event = None, lambda *a, **k: None
