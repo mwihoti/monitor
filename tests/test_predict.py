@@ -29,3 +29,14 @@ class TraceTests(unittest.TestCase):
         self.greys = [(i / 20, scene(100 + 2 * i)) for i in range(8)]
         self.at = ((114 + 30) * 4, 90 * 4)
 
+    def test_hand_is_followed_back(self):
+        trail = predict.trace(self.greys, self.at, 4)
+        self.assertEqual(len(trail), 8)
+        self.assertAlmostEqual(trail[-1][1], self.at[0] - 7 * 8, delta=5)
+        self.assertAlmostEqual(trail[-1][2], self.at[1], delta=4)
+
+    def test_speed_from_the_trail(self):
+        vx, vy = predict.speed_of(predict.trace(self.greys, self.at, 4))
+        self.assertAlmostEqual(vx, 160, delta=12)
+        self.assertAlmostEqual(vy, 0, delta=10)
+
