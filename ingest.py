@@ -112,8 +112,7 @@ class Camera:
             self.trouble = what_is_wrong(self.url)
             pause = pause_after(failures, self.retry_seconds)
             log.warning("No camera stream (%s); retrying in %.0fs", self.trouble, pause)
-            log.warning("No camera stream; retrying in %.0fs", self.retry_seconds)
-            time.sleep(self.retry_seconds)
+            time.sleep(pause)
 
     def latest(self, after: int = -1, timeout: float = 5.0) -> Tuple[int, Optional[np.ndarray]]:
         """Newest (sequence, frame) after sequence `after`; the frame is None on timeout.
