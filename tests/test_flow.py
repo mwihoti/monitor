@@ -90,3 +90,11 @@ class CellTests(unittest.TestCase):
         self.shift[:, :, 0] = 3
         self.moved = np.zeros(SIZE, bool)
 
+    def test_a_speck_gets_no_arrow(self):
+        self.moved[10:13, 10:13] = True
+        self.assertEqual(flow.per_cell(self.shift, self.moved), [])
+
+    def test_arrow_starts_in_what_moved(self):
+        self.moved[2:8, 10:20] = True
+        self.assertEqual(flow.per_cell(self.shift, self.moved), [(14.5, 4.5, 3.0, 0.0)])
+
