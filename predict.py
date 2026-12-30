@@ -195,3 +195,10 @@ class Predictor:
             return
         data = [{"kind": k, "seconds": s, "agree": e.agree, "weight": e.weight, "spread": list(e.spread),
                  "miss": list(e.miss), "stay": list(e.stay)} for (k, s), e in self.known.items()]
+        partly = self.path.with_suffix(".tmp")
+        partly.write_text(json.dumps(data), encoding="utf-8")
+        os.replace(partly, self.path)
+
+    def _load(self) -> None:
+        if self.path is None or not self.path.exists():
+            return
