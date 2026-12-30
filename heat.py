@@ -50,3 +50,11 @@ class HeatMap:
         self.folder = pathlib.Path(folder) / FOLDER
         self.key: Optional[tuple] = None        # (day, room) of the map being filled
         self.cells = np.zeros(CELLS[::-1], np.float32)
+        self.before: Optional[float] = None
+        self.saved = 0.0
+        self.changed = False
+
+    def add(self, boxes: Iterable[Sequence[float]], size: Sequence[int], room: Optional[str], t: float) -> None:
+        """Count the time since the last picture for everybody who is there."""
+        gap, self.before = min(max(t - (self.before or t), 0.0), LONGEST), t
+        key = (day_of(t), room or "room")
