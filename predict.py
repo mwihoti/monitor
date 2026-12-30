@@ -183,3 +183,10 @@ class Predictor:
     def score(self, seconds: float = 0.5) -> Optional[dict]:
         """How far off predictions for the hands were lately, in pixels, next to how far off "it stays
         where it is" would have been. None while there are too few."""
+        known = self.known["hand", seconds]
+        if len(known.miss) < FEW:
+            return None
+        return {"seconds": seconds, "miss": round(float(np.mean(known.miss))),
+                "stay": round(float(np.mean(known.stay))), "believed": round(known.believed(), 2),
+                "count": len(known.miss)}
+
