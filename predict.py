@@ -148,3 +148,14 @@ class Predictor:
     def _compare(self, key: tuple, at: np.ndarray, t: float, before: Optional[tuple]) -> None:
         """Look up what became of the predictions for the time between the last look and this one."""
         later = deque(maxlen=40)
+        for when, seconds, start, expected in self.waiting.get(key, ()):
+            if when > t:
+                later.append((when, seconds, start, expected))
+            elif before is not None and when >= before[1]:
+                # Looks don't come at the exact moment, so the place is taken from between the two.
+                real = before[0] + (at - before[0]) * (when - before[1]) / (t - before[1])
+                self.known[kind(key[1]), seconds].add(real - start, expected)
+        self.waiting[key] = later
+
+    def forget(self, people: Sequence[int]) -> None:
+        """Drop everybody who is not one of these people any more."""
