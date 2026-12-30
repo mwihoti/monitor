@@ -6,3 +6,7 @@ is taken from the newest picture alone, or it would leave a ghost.
 
 It can't show more than the camera caught: no detail is invented.
 """
+from collections import deque
+from typing import List, Sequence
+
+import cv2
