@@ -90,3 +90,6 @@ def lift(picture: np.ndarray) -> np.ndarray:
     return picture * (1 + LIFT * np.clip(1 - grey / DARK, 0, 1))[:, :, None]
 
 
+def clearer(frames: List[np.ndarray]) -> np.ndarray:
+    """One clear photo out of several pictures, the newest last."""
+    return np.clip(lift(sharpen(enlarge(average(frames)))), 0, 255).round().astype(np.uint8)
