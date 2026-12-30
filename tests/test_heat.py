@@ -72,3 +72,9 @@ class HeatMapTests(unittest.TestCase):
         self.assertAlmostEqual(self.map.total(1, NOON + DAY)["most"], 10, delta=2)
         self.assertAlmostEqual(self.map.total(7, NOON + DAY)["most"], 30, delta=3)
 
+    def test_rooms_are_kept_apart(self):
+        self.stay(20)
+        self.stay(5, NOON + 100, room="kitchen")
+        self.assertAlmostEqual(self.map.total(1, NOON)["most"], 5, delta=2)
+        self.assertEqual(len(list((self.dir / heat.FOLDER).glob(heat.GLOB))), 1)
+
