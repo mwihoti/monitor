@@ -106,3 +106,10 @@ class PredictorTests(unittest.TestCase):
 
     def test_path_goes_the_way_the_hand_goes(self):
         path = self.p.paths(1, self.walk())[0]
+        xs = [step[0] for step in path["path"]]
+        self.assertEqual(path["name"], "left hand")
+        self.assertTrue(path["from"][0] < xs[0] < xs[1] < xs[2], (path["from"], xs))
+
+    def test_still_hand_has_no_path(self):
+        for i in range(10):
+            self.p.see(1, body(300, 300), BOX, i * 0.25)
