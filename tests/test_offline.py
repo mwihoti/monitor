@@ -71,3 +71,6 @@ class OfflineTests(unittest.TestCase):
 
     def test_screen_is_told_why(self):
         self.p._without_picture(160.0)
+        self.assertEqual((self.told[0]["online"], self.told[0]["trouble"], self.told[0]["last_frame_at"]),
+                         (False, "silent", 100.0))
+
