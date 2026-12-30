@@ -100,3 +100,9 @@ class PredictorTests(unittest.TestCase):
 
     def test_steady_movement_is_learned(self):
         self.walk()
+        score = self.p.score()
+        self.assertGreater(score["believed"], 0.5)
+        self.assertLess(score["miss"], score["stay"])
+
+    def test_path_goes_the_way_the_hand_goes(self):
+        path = self.p.paths(1, self.walk())[0]
