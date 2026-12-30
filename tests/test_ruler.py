@@ -135,3 +135,17 @@ class RulerTests(unittest.TestCase):
             self.assertAlmostEqual(self.size_of(300, 40)["long"], 40, delta=1.5)
 
 
+class AddressTests(unittest.TestCase):
+    def setUp(self):
+        class Camera:
+            def latest(self, after=-1, timeout=5.0):
+                return 1, np.zeros((720, 1280, 3), np.uint8)
+
+        class Depth:
+            def available(self):
+                return True
+
+            def raw(self, frame):
+                return room()[1]
+
+        self.board = dashboard.Dashboard(Camera(), 0)
