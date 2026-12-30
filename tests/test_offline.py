@@ -95,3 +95,8 @@ class OfflineTests(unittest.TestCase):
 class NightTests(unittest.TestCase):
     def test_infrared_has_no_colours(self):
         bright = np.full((72, 128, 3), 140, np.uint8)
+        self.assertTrue(scenery.night_vision(bright))
+        self.assertEqual(scenery.light(bright), "dark")
+
+    def test_colours_mean_the_light_is_on(self):
+        lit = np.full((72, 128, 3), (90, 120, 160), np.uint8)
