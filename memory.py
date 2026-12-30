@@ -20,6 +20,8 @@ from touch import Touch
 
 CONFIRM_HITS = 3        # sightings before an object is announced
 FORGET_SECONDS = 20.0   # missing this long before it is reported as gone
+SETTLED_HITS = 40       # something seen this often is part of the room
+SETTLED_SECONDS = 90.0  # and is missed for longer before it is reported as gone
 FIXED = {"tap", "sink"}      # these stay where they are, even when the detector loses them
 FIXED_SECONDS = 600.0
 MATCH_IOU = 0.45
@@ -171,6 +173,8 @@ class ObjectMemory:
         """How long something may go unseen before it is taken to be gone."""
         if not it.announced:
             return FORGET_SECONDS / 3
+        if it.label in FIXED:
+            return FIXED_SECONDS
         return FIXED_SECONDS if it.label in FIXED else FORGET_SECONDS
 
     def visible(self) -> List[Item]:
