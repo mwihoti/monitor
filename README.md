@@ -200,6 +200,11 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 The dashboard says how long the picture has been gone and what is wrong:
 
 - "on the network but sends no video": the camera's video server hangs. Unplug the camera, wait ten
+  seconds and plug it in again.
+- "cannot be found on the network": check its power and Wi-Fi, and `CAMERA_HOST` in `.env`.
+
+The monitor keeps trying, after 5, 10, 20, 40 and then every 60 seconds, so that a struggling camera
+isn't flooded with connections. Nothing needs to be restarted once the camera works again.
 
 ## Tests
 
