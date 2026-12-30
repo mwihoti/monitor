@@ -140,6 +140,7 @@ class Pipeline:
         self.predictor = predict.Predictor(cfg.out_dir / "predictions.json")
         self.traces: Callable[[np.ndarray], list] = lambda frame: []    # the camera's pictures in between
         self.heat = heat.HeatMap(cfg.out_dir)
+        self.ruler = None       # a ruler.Ruler, when the dashboard is there to measure with
         self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.empty_room = shapes.EmptyRoom()
         self.shape_times: deque = deque()       # when unexplained shapes were seen
@@ -181,6 +182,8 @@ class Pipeline:
         present = any(s.skeletons >= 3 for s in self._confirmed(now, LEFT_SECONDS))
         if self.motion.update(frame, empty=not present) >= ACTIVE_LEVEL or present:
             self.last_motion_t = now
+        greys = self.traces(frame) or [(now, ingest.small_grey(frame))]
+        self.arrows.update(greys, ingest.SMALL, self.motion.by_itself())
         active = now - self.last_motion_t < ACTIVE_SECONDS
 
         if self.turn and self._is_due("upright", now, self.cfg.upright_every if self.upright.settled
@@ -199,10 +202,17 @@ class Pipeline:
         self._judge_room(frame, now)
         self._read_hands(frame, now)
         self._read_faces(frame, now)
+        self._look_ahead(greys, now)
+        self.heat.add([s.box for s in self._confirmed(now)], (frame.shape[1], frame.shape[0]),
+                      self._room_name(), now)
         self._log_activities(now)
         self._take_photos(frame, now)
         if self.recorder:
             self.recorder.write(self._draw(frame, now), now)
+
+    def _look_ahead(self, greys: list, now: float) -> None:
+        """Work out where hands and people will be a moment later."""
+        here = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden]
 
     def _check_upright(self, frame: np.ndarray, now: float) -> bool:
         """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
