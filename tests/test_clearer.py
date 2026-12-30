@@ -128,3 +128,8 @@ class RecentFramesTests(unittest.TestCase):
 
     def test_other_size_starts_again(self):
         recent = clearer.RecentFrames()
+        recent.add(room())
+        recent.add(np.zeros((90, 160, 3), np.uint8))
+        self.assertEqual(len(recent.frames), 1)
+
+
