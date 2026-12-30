@@ -184,3 +184,12 @@ class AddressTests(unittest.TestCase):
 
     def test_other_websites_cannot_write(self):
         self.assertEqual(self.ask("/ruler", self.LINE, kind="text/plain")[0], 415)
+        self.assertEqual(self.ask("/ruler", self.LINE, **{"Sec-Fetch-Site": "cross-site"})[0], 403)
+        self.assertEqual(self.ask("/ruler", self.LINE, Host="evil.example")[0], 403)
+        self.assertEqual(self.board.ruler.marks, [])
+
+    def test_only_the_ruler_takes_anything(self):
+        self.assertEqual(self.ask("/state", {"a": 1})[0], 404)
+
+    def test_heat_map(self):
+        self.assertEqual(self.ask("/heat")[0], 404)
