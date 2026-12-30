@@ -104,3 +104,7 @@ class SizeTests(unittest.TestCase):
         large = np.zeros((100, 2560, 3), np.float32)
         self.assertEqual(clearer.enlarge(large).shape[1], 2560)
 
+    def test_person_is_drawn_in_the_right_place(self):
+        points = np.array([[10, 20, 0.9]])
+        box, larger = annotate.enlarge_person((10, 20, 30, 40), points, 1.5)
+        self.assertEqual(box, (15, 30, 45, 60))
