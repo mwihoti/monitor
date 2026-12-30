@@ -25,3 +25,9 @@ LIFT = 0.30                 # how much the darkest parts are brightened
 DARK = 110.0                # parts brighter than this are not lifted
 
 
+class RecentFrames:
+    """The last few pictures. The camera hands out a new one every time, so none is copied."""
+
+    def __init__(self, kept: int = KEPT):
+        self.frames: deque = deque(maxlen=kept)
+
