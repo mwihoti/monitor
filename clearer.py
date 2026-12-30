@@ -57,3 +57,7 @@ def still(newest: np.ndarray, older: np.ndarray) -> np.ndarray:
 
 def average(frames: Sequence[np.ndarray]) -> np.ndarray:
     """The newest picture with its still parts averaged over the earlier ones."""
+    newest = frames[-1]
+    total, count = newest.astype(np.float32), np.ones(newest.shape[:2], np.float32)
+    for older in frames[:-1]:
+        weight = still(newest, older)
