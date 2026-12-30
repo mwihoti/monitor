@@ -71,3 +71,16 @@ class ArrowTests(unittest.TestCase):
     def test_still_room_has_none(self):
         self.assertEqual(arrows_between(scene(100), scene(100)), [])
 
+    def test_light_switched_on_is_not_movement(self):
+        self.assertEqual(arrows_between(scene(100), cv2.add(scene(100), 40)), [])
+
+    def test_no_arrows_after_a_long_gap(self):
+        self.assertEqual(arrows_between(scene(100), scene(106), gap=5.0), [])
+
+    def test_no_picture(self):
+        self.assertEqual(flow.MovementArrows().update([], 4), [])
+
+    def test_other_size_starts_again(self):
+        self.assertEqual(arrows_between(scene(100), textured(3, (90, 160))), [])
+
+
