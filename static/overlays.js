@@ -73,3 +73,11 @@ function aheadNote(state){
 
 /* ---- heat map ---- */
 const STOPS=[[0,[20,50,140,0]],[.12,[30,90,190,70]],[.35,[60,200,200,95]],[.65,[255,190,80,120]],[1,[255,80,60,140]]];
+function heatColor(v){
+  let i=1;while(i<STOPS.length-1&&v>STOPS[i][0])i++;
+  const [a,from]=STOPS[i-1],[b,to]=STOPS[i];return mix(from,to,Math.min(1,Math.max(0,(v-a)/(b-a))));
+}
+async function readHeat(){
+  if(!on.heat||document.hidden)return;
+  try{
+    const wanted=days,reply=await fetch('/heat?days='+wanted);
