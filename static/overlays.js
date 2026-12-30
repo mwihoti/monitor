@@ -35,3 +35,8 @@ function drawArrows(g,state,at,k){
   const fresh=1-(now-arrowsAt)/LASTS;
   if(fresh<=0)return;
   g.globalAlpha=Math.min(1,fresh*1.6);
+  for(const [x,y,vx,vy] of arrows){
+    const speed=Math.hypot(vx,vy);if(!speed)continue;
+    const [sx,sy]=at(x,y),long=Math.min(LONGEST,Math.max(SHORTEST,speed*AHEAD*k));
+    const color=`rgb(${mix([100,220,255],[255,180,84],Math.min(1,speed/QUICK))})`;
+    g.shadowColor='#000';g.shadowBlur=4;
