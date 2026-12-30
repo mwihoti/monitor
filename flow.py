@@ -14,3 +14,16 @@ SHORTEST_GAP = 0.045        # pictures closer together than this show too little
 LONGEST_GAP = 1.5           # pictures further apart than this can't be compared, in seconds
 CHANGE = 9                  # brightness change (0-255) that counts
 LEAST = 0.6                 # smaller shifts are noise, in pixels of the small copy
+FILLED = 0.10               # share of a cell that has to move
+AGREE = 0.6                 # the way there and the way back may differ by this share, plus one pixel
+MOST_CHANGED = 0.6          # when more than this changes at once the light was switched, nothing moved
+SPREAD = 5                  # the inside of a plain thing doesn't change when it moves, only its edges
+
+
+class MovementArrows:
+    def __init__(self):
+        self.finder = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
+        self.finder.setFinestScale(1)       # half the size of the small copy, or speeds come out too low
+        self.before: Optional[tuple] = None     # (time, small grey copy) of the last picture
+        self.arrows: List[list] = []        # [x, y, speed to the right, speed down], pixels and seconds
+
