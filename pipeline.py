@@ -213,6 +213,9 @@ class Pipeline:
     def _look_ahead(self, greys: list, now: float) -> None:
         """Work out where hands and people will be a moment later."""
         here = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden]
+        for s in here:
+            self.predictor.see(s.number, s.keypoints, s.box, now, greys, ingest.SMALL)
+        self.predictor.forget(list(self.people))
 
     def _check_upright(self, frame: np.ndarray, now: float) -> bool:
         """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
@@ -225,6 +228,8 @@ class Pipeline:
         self.objects = memory.ObjectMemory(checked=self.namer is not None)
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
         self.empty_room, self.gone = shapes.EmptyRoom(), {}
+        self.arrows = flow.MovementArrows()
+        self.predictor.forget([])
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
         return True
 
@@ -599,11 +604,14 @@ class Pipeline:
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
+                "ahead": self.predictor.paths(s.number, now),
+                "per_cm": self._per_cm(s, size, now),
                 "joints": geometry.joints(s.keypoints),
                 "keypoints": [[int(x), int(y), round(float(c), 2)] for x, y, c in s.keypoints],
             } for s in confirmed + unverified],
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
                          "outline": o.outline, "maths": geometry.measure(o.outline, size),
+                         "cm": self.ruler.measure(o.outline, size) if self.ruler else None,
                          "conf": round(o.share if o.fits else o.conf, 2)}
                         for o in self.objects.visible()],
             "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2),
