@@ -129,3 +129,10 @@ class PredictorTests(unittest.TestCase):
         self.p.forget([2])
         self.assertEqual((self.p.last, self.p.waiting), ({}, {}))
 
+    def test_pause_is_not_compared(self):
+        self.p.see(1, body(100, 300), BOX, 0.0)
+        self.p.see(1, body(200, 300), BOX, 0.25)
+        self.p.see(1, body(900, 300), BOX, 9.0)
+        self.assertEqual(sum(len(e.miss) for e in self.p.known.values()), 0)
+
+
