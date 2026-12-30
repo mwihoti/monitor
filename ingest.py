@@ -79,16 +79,18 @@ class Camera:
     """Reads the stream in a thread and keeps only the newest frame."""
 
     def __init__(self, url: str, rotate: int = 0, clock_box: Optional[Tuple[int, ...]] = None,
-                 retry_seconds: float = 5.0):
+                 retry_seconds: float = RETRY_SECONDS):
         self.url, self.rotate, self.clock_box = url, rotate, clock_box
         self.retry_seconds = retry_seconds
         self.online = False
+        self.trouble: Optional[str] = None       # UNREACHABLE or SILENT while there is no picture
         self._frame: Optional[np.ndarray] = None
         self._seq = 0
         self._cond = threading.Condition()
         threading.Thread(target=self._read, name="camera", daemon=True).start()
 
     def _read(self) -> None:
+        failures = 0
         while True:
             cap = cv2.VideoCapture(self.url, cv2.CAP_FFMPEG, [
                 cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 10_000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 10_000])
