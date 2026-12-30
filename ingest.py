@@ -128,6 +128,16 @@ class Camera:
     def traces(self, frame: Optional[np.ndarray] = None) -> List[Tuple[float, np.ndarray]]:
         """Small grey copies of the last pictures with their times, the newest last. With a `frame`
         they end at that one, even when newer ones have come in since."""
+        with self._cond:
+            kept = list(self._small)
+        if frame is None or not kept:
+            return kept
+        # The frame may be a few pictures old by now: find it by comparing.
+        wanted = small_grey(frame)
+        for i in range(len(kept) - 1, -1, -1):
+            if np.array_equal(kept[i][1], wanted):
+                return kept[:i + 1]
+        return []
 
     def latest(self, after: int = -1, timeout: float = 5.0) -> Tuple[int, Optional[np.ndarray]]:
         """Newest (sequence, frame) after sequence `after`; the frame is None on timeout.
