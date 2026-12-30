@@ -86,3 +86,7 @@ class SharpenTests(unittest.TestCase):
         self.assertLessEqual(clearer.sharpen(self.soft).max(), self.soft.max() + clearer.HALO)
 
 
+class LiftTests(unittest.TestCase):
+    def test_shadows_get_brighter(self):
+        self.assertGreater(clearer.lift(np.full(SHAPE, 20, np.float32)).mean(), 23)
+
