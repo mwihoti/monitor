@@ -79,3 +79,8 @@ def sharpen(picture: np.ndarray) -> np.ndarray:
     block = np.ones((5, 5), np.uint8)
     contrast = cv2.GaussianBlur(cv2.dilate(grey, block) - cv2.erode(grey, block), (0, 0), 1.5)
     detail = np.clip((contrast - FLAT) / (DETAIL - FLAT), 0, 1)[:, :, None]
+    soft = cv2.GaussianBlur(picture, (0, 0), 1.6)
+    sharp = picture + SHARPEN * detail * (picture - soft)
+    return np.clip(sharp, cv2.erode(picture, block) - HALO, cv2.dilate(picture, block) + HALO)
+
+
