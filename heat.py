@@ -58,3 +58,9 @@ class HeatMap:
         """Count the time since the last picture for everybody who is there."""
         gap, self.before = min(max(t - (self.before or t), 0.0), LONGEST), t
         key = (day_of(t), room or "room")
+        if key != self.key:
+            self.save(t)
+            self.key, self.cells = key, self._read(self.folder / file_name(*key))
+        for box in boxes:
+            self.cells += gap * cover(box, size)
+            self.changed = True
