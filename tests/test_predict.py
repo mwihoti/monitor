@@ -144,3 +144,14 @@ class KeptTests(unittest.TestCase):
 
     def test_experience_survives_a_restart(self):
         p = predict.Predictor(self.path)
+        for _ in range(40):
+            p.known["hand", 0.5].add(np.array([30.0, 0]), np.array([40.0, 0]))
+        p.save()
+        self.assertEqual(predict.Predictor(self.path).score(), p.score())
+
+    def test_broken_file_is_ignored(self):
+        self.path.write_text("{oops")
+        with self.assertLogs("predict", "WARNING"):
+            self.assertIsNone(predict.Predictor(self.path).score())
+
+
