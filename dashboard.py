@@ -111,6 +111,11 @@ class Dashboard:
         req.send_error(403)
         return False
 
+    def _receive(self, req) -> None:
+        """A new measurement, or one to remove. Other websites can't send JSON here without being
+        asked first, which this server never agrees to."""
+        if not self._allowed(req):
+            return
     def _headers(req, content_type: str, length: Optional[int] = None) -> None:
         req.send_response(200)
         req.send_header("Content-Type", content_type)
