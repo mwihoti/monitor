@@ -41,3 +41,6 @@ class AverageTests(unittest.TestCase):
     def test_noise_is_halved(self):
         self.assertLess(error(clearer.average(self.frames), self.truth), 0.55 * error(self.frames[-1], self.truth))
 
+    def test_one_picture_stays_as_it_is(self):
+        np.testing.assert_array_equal(clearer.average(self.frames[:1]), self.frames[0])
+
