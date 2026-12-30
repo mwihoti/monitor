@@ -44,3 +44,6 @@ class RecentFrames:
         return list(self.frames)
 
 
+def still(newest: np.ndarray, older: np.ndarray) -> np.ndarray:
+    """How far each part of an older picture may be used: 1 where nothing changed, 0 where
+    something moved. Looked at in a small copy, where the noise is already averaged away."""
