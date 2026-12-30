@@ -20,3 +20,12 @@ def room():
     """A grey wall with a white board and dark writing on it."""
     picture = np.full(SHAPE, 120, np.uint8)
     cv2.rectangle(picture, (40, 30), (200, 120), (220, 220, 220), -1)
+    cv2.putText(picture, "PLAN", (60, 90), cv2.FONT_HERSHEY_SIMPLEX, 1, (60, 60, 60), 2)
+    return picture
+
+
+def noisy(picture, seed, strength=4):
+    noise = np.random.default_rng(seed).normal(0, strength, picture.shape)
+    return np.clip(picture + noise, 0, 255).round().astype(np.uint8)
+
+
