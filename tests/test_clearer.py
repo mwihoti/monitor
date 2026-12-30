@@ -66,3 +66,8 @@ class StillTests(unittest.TestCase):
 
     def test_changed_place_does_not_count(self):
         moved = room()
+        moved[60:120, 220:280] = 250
+        weight = clearer.still(moved, room())
+        self.assertEqual((weight[90, 250], weight[20, 20]), (0.0, 1.0))
+
+
