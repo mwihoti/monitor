@@ -40,3 +40,18 @@ class TraceTests(unittest.TestCase):
         self.assertAlmostEqual(vx, 160, delta=12)
         self.assertAlmostEqual(vy, 0, delta=10)
 
+    def test_still_wall_has_no_speed(self):
+        self.assertLess(np.hypot(*predict.speed_of(predict.trace(self.greys, (200, 600), 4))), 8)
+
+    def test_does_not_look_back_too_far(self):
+        greys = [(i / 4, scene(100)) for i in range(8)]
+        self.assertLessEqual(len(predict.trace(greys, self.at, 4)), 2)
+
+    def test_nothing_to_trace(self):
+        self.assertEqual(predict.trace([], self.at, 4), [])
+        self.assertIsNone(predict.speed_of([(0.0, 1, 1), (0.1, 2, 2)]))
+
+    def test_impossible_speed_is_a_mistake(self):
+        self.assertIsNone(predict.speed_of([(0.0, 0, 0), (0.05, 400, 0), (0.1, 800, 0)]))
+
+
