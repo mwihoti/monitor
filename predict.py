@@ -38,3 +38,11 @@ SMALLEST = 12.0             # a circle is at least this wide, in pixels; places 
 WRISTS = {"left hand": 9, "right hand": 10}
 
 TRACED = 0.35               # how far back a hand is traced, in seconds
+PATCH = (15, 15)            # what is looked up in the next picture, in pixels of the small copy
+AROUND = 3                  # places next to the hand that are traced as well
+RETURN = 1.0                # tracing there and back has to end within this distance
+
+
+def trace(greys: Sequence[Tuple[float, np.ndarray]], at: Sequence[float], scale: float) -> List[tuple]:
+    """Where a place in the newest picture was in the pictures before: (time, x, y), newest first.
+    `greys` are small copies with their times, the newest last. Stops where the trace is lost."""
