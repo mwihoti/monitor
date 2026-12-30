@@ -668,6 +668,9 @@ class Pipeline:
         self.offline = False
         away = f" after {round((now - self.last_frame_t) / 60)} min" if self.last_frame_t else ""
         self._log_event(now, "camera", f"The camera sends pictures again{away}")
+        if self.frames:
+            self.frames.clear()
+
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
         try:
