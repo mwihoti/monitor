@@ -75,3 +75,9 @@ def consistent(there: np.ndarray, back: np.ndarray) -> np.ndarray:
 def per_cell(shift: np.ndarray, moved: np.ndarray) -> List[tuple]:
     """One arrow for each cell in which enough moved: (x, y, shift right, shift down). It starts in
     the middle of what moved, and one stray patch doesn't bend it, because the median is taken."""
+    h, w = moved.shape
+    xs, ys = np.linspace(0, w, CELLS[0] + 1).astype(int), np.linspace(0, h, CELLS[1] + 1).astype(int)
+    found = []
+    for top, bottom in zip(ys, ys[1:]):
+        for left, right in zip(xs, xs[1:]):
+            part = moved[top:bottom, left:right]
