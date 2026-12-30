@@ -166,3 +166,13 @@ class Predictor:
     def paths(self, person: int, t: float) -> List[dict]:
         """The way ahead of everything of this person that moves: for each moment the most likely
         place, and the radius of the circle around it."""
+        found = []
+        for (who, name), (at, seen_t, speed) in self.last.items():
+            size = float(np.hypot(*speed))
+            if who != person or t - seen_t > GAP or size < MOVING:
+                continue
+            path = []
+            for s in AHEAD:
+                known, far = self.known[kind(name), s], reach(s) * speed
+                place = at + known.believed() * far
+                path.append([int(place[0]), int(place[1]), int(known.width(reach(s) * size)), s])
