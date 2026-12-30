@@ -196,3 +196,12 @@ class Ruler:
     def _save(self) -> None:
         if self.file is None:
             return
+        try:
+            partly = self.file.with_suffix(".tmp")
+            partly.write_text(json.dumps(self.marks), encoding="utf-8")
+            if self.kept is not None:
+                np.save(self.kept_file, self.kept)
+            os.replace(partly, self.file)
+        except OSError as exc:
+            log.warning("Measurements not saved (%s)", exc)
+
