@@ -237,3 +237,12 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.shown(), ["cat"])
 
 
+class AddressTests(unittest.TestCase):
+    def setUp(self):
+        class Camera:
+            frame = room()
+
+            def latest(self, after=-1, timeout=5.0):
+                return 1, self.frame
+
+        self.camera = Camera()
