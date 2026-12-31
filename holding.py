@@ -74,3 +74,7 @@ class HandLook:
     watch: Optional[float] = None
 
 
+def squares(found: headmod.Head) -> list:
+    """(middle, width) of the places where this person's hands can be, in pixels."""
+    forward = 1 if math.sin(math.radians(found.yaw)) >= 0 else -1
+    middle = np.mean([p.at for p in headmod.by_name(found).values()], axis=0)
