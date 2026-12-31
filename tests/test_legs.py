@@ -111,3 +111,8 @@ class LiftedTests(unittest.TestCase):
 
     def test_thigh_that_points_at_the_camera(self):
         k = body()
+        k[14, :2] = k[12, :2] + (-40, 0)
+        self.assertIsNone(legs.lifted(k, STANDING))
+
+    def test_head_out_of_the_picture(self):
+        k = body(80)
