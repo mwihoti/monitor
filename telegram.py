@@ -34,3 +34,13 @@ JPEG_QUALITY = 88
 
 SETTLE = 4.0                # an activity has to last this long before it is told
 GAP = 20.0                  # seconds between two messages about activities
+AGAIN = 300.0               # the same activity of the same person is not told again for this long
+STALE = 120.0               # older news is dropped, e.g. after the network was away
+MOST_WAITING = 20
+AT_ONCE = {"arrived", "left", "fall", "camera"}    # told without waiting for the gap
+NOTHING_NEW = "is in the room"      # no activity is known; the arrival was told already
+REPEAT = 60.0               # the same words of these are not told again for this long
+WITH_PICTURE = {"arrived", "fall", "activity"}
+RETRY = 5.0                 # seconds before the first new try, doubled each time
+LONGEST_RETRY = 300.0
+
