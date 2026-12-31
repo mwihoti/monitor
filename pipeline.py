@@ -384,7 +384,8 @@ class Pipeline:
         for i, p in enumerate(found):
             number = self.numbers.get(p.track_id)
             if number not in self.people:
-                number = self._same_person(p.box, seen, now, alone=len(found) == 1) or self._new_number(now)
+                alone = len(found) == 1 and self._could_be_back(p.box, boxes[:i] + boxes[i + 1:])
+                number = self._same_person(p.box, seen, now, alone) or self._new_number(now, alone)
                 self.numbers[p.track_id] = number
                 seen.add(number)
             s = self.people.setdefault(number, memory.Subject(number, p.box, now, now))
@@ -419,11 +420,15 @@ class Pipeline:
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
 
-    def _new_number(self, now: float) -> int:
+    def _could_be_back(self, box: tuple, others: List[tuple]) -> bool:
+        """Somebody who comes back moves. A hat on a chair, taken for a person once they have left, doesn't."""
+        return self.motion.inside(box, others) >= memory.AREA_CHANGE
+
+    def _new_number(self, now: float, back: bool = True) -> int:
         """A number for somebody who just appeared. When exactly one person left a moment ago and
         nobody else is here, it is taken to be them again."""
         self.gone = {n: s for n, s in self.gone.items() if now - s.last_seen <= BACK_SECONDS}
-        if len(self.gone) == 1 and not self._shown(now):
+        if back and len(self.gone) == 1 and not self._shown(now):
             number, s = self.gone.popitem()
             self.people[number] = s
             s.last_seen = s.last_moved = now
@@ -478,9 +483,10 @@ class Pipeline:
         for wrist, elbow in zip(body.wrists, body.elbows):
             at = touch.hand_at(wrist, elbow)
             # A hand that swings past things while walking doesn't touch them.
-            if at is not None and s.state.moving != "walking":
+            # A hand at the head is on the person, not on what is behind them.
+            if at is not None and s.state.moving != "walking" and not bodyparts.headmod.at_head(at, s.behaviour.head):
                 hands.append((at, self.motion.near(at, behaviour.HAND_AREA * size) >= memory.HAND_CHANGE))
-        s.touch.update(hands, self.objects.visible(), 0.2 * size, now, self._room_name())
+        s.touch.update(hands, self.objects.visible(), 0.2 * size, now, self._room_name(), s.state.to_wall)
 
     def _room_name(self) -> Optional[str]:
         return scene.pretty(self.known_room) if self.known_room else None
