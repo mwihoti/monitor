@@ -223,6 +223,13 @@ class Pipeline:
             self.predictor.see(s.number, s.keypoints, s.box, now, greys, ingest.SMALL)
         self.predictor.forget(list(self.people))
 
+    def _right_way_up(self, now: float) -> bool:
+        """Can what the body does be trusted? In a picture that is upside down everybody seems to be
+        lying down. A view with nothing recognisable never settles, so this doesn't wait for ever."""
+        if not self.turn or (self.upright.settled and not self.upright.doubtful):
+            return True
+        return not self.upright.doubtful and now - self.first_frame_t > UPRIGHT_WAIT
+
     def _check_upright(self, frame: np.ndarray, now: float) -> bool:
         """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
         if not self.upright.check(frame):
