@@ -136,3 +136,16 @@ class TouchedPartTests(unittest.TestCase):
         self.assertTrue(bp.hangs(np.array([0., 0]), np.array([5., 100]), np.array([8., 200])))
         self.assertFalse(bp.hangs(np.array([0., 0]), np.array([5., 100]), np.array([100., 110])))
 
+    def test_hidden_hand_behind_a_raised_elbow(self):
+        k = person(0)
+        k[7], k[9] = (k[5, 0] + 60, k[0, 1] - 40, 0.9), (0, 0, 0.05)
+        self.assertEqual(bp.behind_head(k, 0), "back of the head")
+        self.assertIsNone(bp.behind_head(k, 1))
+
+    def test_unsure_legs_are_left_out(self):
+        k = person(0)
+        k[13], k[14] = (650, 1000, 0.5), (550, 1000, 0.5)
+        self.assertNotIn("knee", {z.name for z in bp.zones(k, None)})
+        k[11:15, 2] = 0.9
+        self.assertIn("knee", {z.name for z in bp.zones(k, None)})
+
