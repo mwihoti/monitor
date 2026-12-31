@@ -658,9 +658,9 @@ class Pipeline:
                 s.moved = s.state.motions
                 self._log_event(now, "motion", f"Person {s.number}: {'; '.join(s.moved)}",
                                 person=s.number, motions=s.moved)
-            for thing in s.touch.current(now):
+            for thing in s.touching(now):
                 if now - s.touched.get(thing, -1e9) >= TOUCH_GAP:
-                    self._log_event(now, "touch", f"Person {s.number} is touching: {thing}",
+                    self._log_event(now, "touch", f"Person {s.number} is touching: {bodyparts.of_them(thing)}",
                                     person=s.number, thing=thing)
                 s.touched[thing] = now
             for gesture in s.hand_words(now):
@@ -685,7 +685,7 @@ class Pipeline:
                     or not self.photos.due(s.said, now, s.photo):
                 continue
             s.photo = (s.said, now)
-            touching = s.touch.current(now)
+            touching = s.touching(now)
             words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
             pictures = self.frames.moment() if self.frames else [frame]
             photo = self.darkroom.submit(self._make_photo, pictures, s.box, s.keypoints.copy(), words,
@@ -742,7 +742,8 @@ class Pipeline:
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
                 "attention": s.state.attention, "hands": s.hand_words(now),
-                "touching": s.touch.current(now), "hidden": s.hidden,
+                "touching": s.touching(now), "wearing": ["headphones"] if s.headphones.on else [],
+                "hands_at": s.own.current(now), "hidden": s.hidden,
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
