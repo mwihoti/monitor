@@ -167,3 +167,16 @@ class StandingTests(unittest.TestCase):
     def test_low_shoulders_prove_nothing(self):
         self.assertEqual(self.state(body(neck=400), [self.CHAIR]).posture, "unknown")
 
+    def test_without_a_chair_it_stays_unknown(self):
+        self.assertEqual(self.state(body(), []).posture, "unknown")
+
+    def test_far_away_chair_is_too_small_to_compare(self):
+        self.assertEqual(self.state(body(), [Thing("chair", (0, 430, 40, 480))]).posture, "unknown")
+
+    def test_hands_at_the_desk(self):
+        self.assertTrue(self.state(body(), [self.DESK]).at_desk)
+
+    def test_hands_far_above_the_desk(self):
+        self.assertFalse(self.state(body(wrists=(350, 350)), [self.DESK]).at_desk)
+
+
