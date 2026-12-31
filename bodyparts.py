@@ -51,3 +51,22 @@ TORSO = {"chest", "stomach", "hip", "thigh", "knee"}
 ARMS = {"shoulder", "upper arm", "elbow", "forearm"}
 
 
+@dataclass
+class Zone:
+    name: str
+    a: np.ndarray               # it reaches from here
+    b: np.ndarray               # to here
+    size: float                 # and this far around that line
+    arm: Optional[int] = None   # the arm it belongs to: a hand can't touch its own
+
+    def off(self, point: np.ndarray) -> float:
+        """Distance of a point from the middle, in sizes: below 1 is inside."""
+        line = self.b - self.a
+        along = float(np.clip((point - self.a) @ line / (line @ line + 1e-6), 0, 1))
+        return float(np.linalg.norm(point - self.a - along * line)) / max(self.size, 1.0)
+
+
+def point(k: np.ndarray, i: int, least: float = SEEN) -> Optional[np.ndarray]:
+    return k[i, :2].astype(np.float32) if k[i, 2] >= least else None
+
+
