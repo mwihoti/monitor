@@ -83,3 +83,14 @@ class HeadTests(unittest.TestCase):
         k[:5, 2] = 0.9
         self.assertIsNone(head.read(k))
 
+    def test_all_points_in_one_place(self):
+        k = person()
+        k[:5, :2] = 100
+        self.assertIsNone(head.read(k))
+
+
+class TouchedPartTests(unittest.TestCase):
+    def test_parts_of_the_face_from_the_side(self):
+        for name in ("mouth", "chin", "nose", "forehead", "ear", "cheek"):
+            self.assertEqual(part_under(person(75), name), name)
+
