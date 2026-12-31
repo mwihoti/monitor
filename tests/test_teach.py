@@ -37,3 +37,10 @@ def room(hat=HAT, light=1.0, noise=0):
     return np.clip(frame, 0, 255).astype(np.uint8)
 
 
+class NameTests(unittest.TestCase):
+    def test_name_is_tidied(self):
+        self.assertEqual(teach.tidy("  Coffee   Mug "), "coffee mug")
+
+    def test_other_languages_are_fine(self):
+        self.assertEqual(teach.tidy("Kikombe cha chaï"), "kikombe cha chaï")
+
