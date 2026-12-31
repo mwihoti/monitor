@@ -272,3 +272,5 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.s.activity.name, "lifting a leg")
         self.assertTrue(self.s.behaviour.leg_up)
 
+    def test_large_model_sees_what_the_small_one_misses(self):
+        k = body(80)
