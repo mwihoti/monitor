@@ -30,6 +30,13 @@ LOOKS_KEPT = 6              # older close-ups count less than this many
 MARGINS = (0.1, 0.4)        # room around the thing, in turn, as a share of its size
 COVERED = 0.45              # things behind somebody for more than this have to wait
 PLAIN = 0.58                # the detector alone has to be this sure of things that keep waiting
+STEADY_FROM, STEADY_FULL = 10, 40   # sightings from which, and by which, a steady name counts in full
+STEADY_ODDS = 6.0           # a name that never changes gains this many times its odds
+STEADY_AGREES = 0.6         # share of all votes the name needs to be called steady
+STEADY_SEEN = 0.35          # and how sure the detector has to be of it on average
+STEADY_PLAIN = 0.4          # a steady name needs only this much when no close-up can be compared
+OTHERWISE = 0.4             # a close-up that fits another name this well overrules steadiness
+NEIGHBOUR = 0.06            # a known thing that fills this much of a close-up explains what CLIP says of it
 MIN_SIDE = 12               # smaller things show too little to compare, in pixels
 CLOSE_UP = 224              # the size CLIP looks at
 
