@@ -1,12 +1,14 @@
-/* What can be laid over every view: movement arrows, predictions, the heat map, and the ruler that
-   teaches the monitor what a centimetre is. The measuring itself is done by the monitor. */
+/* What can be laid over every view: movement arrows, predictions, the heat map, the names that somebody
+   gives (names.js), and the ruler that teaches the monitor what a centimetre is. The measuring itself is done by the monitor. */
 const Overlays=(()=>{
 const TOOLS=[
   ['arrows','Arrows','a','Where everything that moves is heading'],
   ['ahead','Predict','p','Where hands and people will be in ¼, ½ and 1 second; circles hold them 4 times out of 5'],
   ['heat','Heat map','h','Where people spent their time (not in the 3D views)'],
   ['measure','Measure','m','Teach the monitor real sizes: draw a line over something you have measured'],
+  ['name','Name','n','Tell the monitor what a thing is: click on it and type its name'],
 ];
+const POINTING=['measure','name'];   // these take the mouse, so only one of them can be on
 const CYAN='#64dcff',AMBER='#ffb454',GREEN='#6ee7a8',WHITE='#eafaff';
 const FONT='"JetBrainsMono Nerd Font","JetBrains Mono",monospace';
 const LASTS=450;                    // an arrow fades out in this time, in milliseconds
@@ -15,7 +17,7 @@ const LONGEST=110,SHORTEST=22;       // but within these lengths, in pixels of t
 const MOMENT={.25:'¼',.5:'½',1:'1'};
 const QUICK=700;                    // from this speed on an arrow is fully amber
 const HEAT_EVERY=5000;              // the heat map is fetched this often, in milliseconds
-const on={arrows:false,ahead:false,heat:false,measure:false};
+const on={arrows:false,ahead:false,heat:false,measure:false,name:false};
 let arrows=[],arrowsAt=0,arrowsFor=0,heat=null,heatPicture=null,days=1,line=null,marks=[],frame=[1280,720],place=null;
 const $=id=>document.getElementById(id);
 const span=s=>s<90?`${Math.round(s)} s`:s<5400?`${Math.round(s/60)} min`:`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`;
@@ -147,6 +149,7 @@ function pointer(e){
 
 /* ---- the buttons ---- */
 function set(name,value){
+  if(value&&POINTING.includes(name))for(const other of POINTING)if(other!==name&&on[other])set(other,false);
   on[name]=value;
   try{if(name!=='measure')localStorage.setItem('show-'+name,value?'yes':'no')}catch{}
   document.querySelector(`#tools button[value="${name}"]`).setAttribute('aria-pressed',value);
