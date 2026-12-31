@@ -109,3 +109,6 @@ def touched(k: np.ndarray) -> Optional[str]:
     found = []
     for side in (0, 1):
         wrist, elbow = point(k, WRIST[side]), point(k, ELBOW[side])
+        if wrist is None:
+            continue
+        hand = wrist if elbow is None else wrist + BEYOND * (wrist - elbow)
