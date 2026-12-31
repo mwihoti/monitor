@@ -51,6 +51,22 @@ def distance(point: np.ndarray, box: tuple) -> float:
     return float(np.hypot(dx, dy))
 
 
+def at_computer(point: Optional[np.ndarray], objects: list, reach: float) -> bool:
+    """Is a hand where the keyboard and the mouse of a computer are? They are often hidden behind
+    something, but they are always below and in front of a screen."""
+    if point is None:
+        return False
+    for o in objects:
+        x1, y1, x2, y2 = o.box
+        w, h = x2 - x1, y2 - y1
+        if o.label in KEYS and distance(point, o.box) <= reach:
+            return True
+        if o.label in SCREENS and x1 - BESIDE * w <= point[0] <= x2 + BESIDE * w \
+                and y2 - ABOVE * h <= point[1] <= y2 + BELOW * h:
+            return True
+    return False
+
+
 def under(point: np.ndarray, objects: list, reach: float) -> List[str]:
     """Names of up to two things at a point, small ones first."""
     near = [o for o in objects if o.label not in NOT_TOUCHED and distance(point, o.box) <= reach]
