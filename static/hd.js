@@ -133,3 +133,12 @@ function setUp(){
   rawPicture=texture();sheets=null;shape='';first=true;
 }
 const give=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
+function run(way,target,inputs,more){
+  gl.useProgram(way.p);
+  Object.entries(inputs).forEach(([name,t],i)=>{give(i,t);gl.uniform1i(way[name],i)});
+  more?.();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,target?target.f:null);
+  gl.viewport(0,0,target?target.w:canvas.width,target?target.h:canvas.height);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+/* Steps 1 to 3 work on the picture as large as it came. */
