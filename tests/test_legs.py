@@ -290,3 +290,8 @@ class PipelineTests(unittest.TestCase):
         t = self.see(body())
         self.assertIsNone(self.s.legs.doing(t))
         self.assertFalse(self.s.behaviour.leg_up)
+        self.assertEqual(self.s.touching(t), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
