@@ -2,18 +2,21 @@
 
 The body tracker only has one point per wrist, so signs need their own model. This uses the
 networks inside Google's MediaPipe Gesture Recognizer, run with OpenVINO: one places 21 points
-on a hand, and two small ones turn those points into a sign. MediaPipe's own hand finder is not
-needed, because the body tracker already says where the wrists and elbows are.
+on a hand, and two small ones turn those points into a sign.
+
+The body tracker mostly says where the wrists are. It loses them when a hand is on the head or in front
+of the face, so there MediaPipe's own hand finder looks as well. That one takes headphones for a hand now
+and then; what it finds only counts when the point network is nearly certain of it too.
 """
 import math
 import pathlib
 from collections import Counter
 from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from face import brightening, cut
+from face import apply, brightening, cut
 
 MODELS = pathlib.Path(__file__).with_name("models") / "hand"
 
