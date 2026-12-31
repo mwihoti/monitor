@@ -126,3 +126,13 @@ class TouchedPartTests(unittest.TestCase):
         self.assertEqual(bp.touched(k, 1, tips, zones, True), "forearm")
         self.assertIsNone(bp.touched(k, 0, tips, [z for z in zones if z.arm == 0], True))
 
+    def test_guessed_fingers_never_touch_an_arm(self):
+        k = person(0)
+        zones = [bp.Zone("elbow", k[7, :2], k[7, :2], 50, 0)]
+        tips = [(k[7, :2], 1.0)] * 3
+        self.assertIsNone(bp.touched(k, 1, tips, zones, False))
+
+    def test_hanging_arms_touch_nothing(self):
+        self.assertTrue(bp.hangs(np.array([0., 0]), np.array([5., 100]), np.array([8., 200])))
+        self.assertFalse(bp.hangs(np.array([0., 0]), np.array([5., 100]), np.array([100., 110])))
+
