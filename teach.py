@@ -167,3 +167,14 @@ def behind(box: Sequence[float], people: Sequence[Sequence[float]]) -> bool:
 class Taught:
     def __init__(self, folder: Optional[pathlib.Path] = None):
         self.file = pathlib.Path(folder) / "names.json" if folder else None
+        self.lessons: List[Lesson] = []
+        self.lock = threading.RLock()       # the page adds things while the analysis looks at them
+        self._load()
+
+    # --- what somebody tells -----------------------------------------------------------------
+
+    def add(self, name: object, box: Sequence[float], frame: np.ndarray, t: float,
+            hidden: bool = False) -> Lesson:
+        """Somebody named what is in this box, or wants it `hidden`. ValueError says what is wrong."""
+        name = "" if hidden else tidy(name)
+        box = self._checked(box, frame.shape)
