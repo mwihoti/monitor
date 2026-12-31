@@ -158,3 +158,8 @@ class ReportTests(unittest.TestCase):
 
     def test_sentence(self):
         text = actions.about(actions.Person(1, "eating with a spoon", wearing=["headphones", "watch"], holding=["spoon"]))
+        self.assertIn("Wearing: headphones, watch.", text)
+        self.assertIn("Holding: spoon.", text)
+
+    def test_from_the_picture_to_the_log(self):
+        p, s, events = pipeline.Pipeline.__new__(pipeline.Pipeline), self.subject(), []
