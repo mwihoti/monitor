@@ -148,6 +148,8 @@ class Pipeline:
         self.legs = None
         if cfg.pose and pathlib.Path(legs.WEIGHTS).exists():
             self.legs = legs.LegCheck()
+        elif cfg.pose:
+            log.warning("No large body model; run export_models.py to see lifted legs better")
         self.later = later.Later(wait=not cfg.beside)
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
@@ -237,6 +239,7 @@ class Pipeline:
         self._check_name(now)
         self._check_headphones(frame, now)
         self._check_holding(frame, now)
+        self._check_legs(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
         self._judge_room(frame, now)
