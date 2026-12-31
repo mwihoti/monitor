@@ -127,3 +127,7 @@ class CloseUpTests(unittest.TestCase):
             self.assertEqual(len(places), len(holding.SQUARES))
             self.assertGreater(sign * (places[1][0][0] - places[0][0][0]), 0)
 
+    def test_wrist_is_turned_upright(self):
+        """A band across an arm that lies flat ends up across the picture."""
+        hand = np.zeros((21, 2), np.float32)
+        hand[:] = (700, 300)
