@@ -220,3 +220,23 @@ class Messenger:
     def _send_news(self) -> None:
         self._keep_on(lambda: self.send_next(time.time()), 0.5)
 
+    def _keep_on(self, work: Callable[[], object], pause: float) -> None:
+        """Do the work again and again, more slowly while Telegram can't be reached."""
+        failed = 0
+        while not self._stop.is_set():
+            wait = pause
+            try:
+                work()
+                failed = 0
+            except TelegramError as exc:
+                wait = max(exc.wait, min(RETRY * 2 ** failed, LONGEST_RETRY))
+                if not failed:
+                    log.warning("Telegram: %s", exc)
+                failed = min(failed + 1, 10)
+            except Exception:           # a mistake here must not end the messages
+                log.exception("Telegram")
+                wait = RETRY
+            self._stop.wait(wait)
+
+    # --- answering ------------------------------------------------------------------------
+
