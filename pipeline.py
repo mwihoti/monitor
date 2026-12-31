@@ -266,6 +266,14 @@ class Pipeline:
 
     def _new_memory(self) -> memory.ObjectMemory:
         objects = memory.ObjectMemory(checked=self.namer is not None)
+        objects.taught = self.taught
+        return objects
+
+    def _see_taught(self, frame: np.ndarray, now: float) -> None:
+        """Check whether the things that somebody named are still where they were."""
+        words = {"gone": "The {} is gone", "back": "The {} is back", "moved": "The {} was moved"}
+        for what, name in self.taught.look(frame, [s.box for s in self._shown(now)], now):
+            self._log_event(now, "objects", words[what].format(name), thing=name, what=what)
 
     def _check_name(self, frame: np.ndarray, now: float) -> None:
         """Get a second opinion on one thing. One at a time, so the live picture never stalls."""
@@ -636,11 +644,13 @@ class Pipeline:
             "objects": [{"id": o.id, "label": o.label, "box": o.box, "since": o.first_seen,
                          "outline": o.outline, "maths": geometry.measure(o.outline, size),
                          "cm": self.ruler.measure(o.outline, size) if self.ruler else None,
+                         "taught": o.id < 0,
                          "conf": round(o.share if o.fits else o.conf, 2)}
                         for o in self.objects.visible()],
             "unsure": [{"id": o.id, "guess": o.guess, "box": o.box, "conf": round(o.share, 2),
                         "outline": o.outline, "maths": geometry.measure(o.outline, size)}
                        for o in self.objects.unsure(now)],
+            "taught": self.taught.describe(),
             "arrows": self.arrows.arrows, "prediction": self.predictor.score(),
             "ruler": self.ruler.describe() if self.ruler else None,
             "photos": self.photos.newest() if self.photos else [],
