@@ -227,3 +227,10 @@ class Taught:
             grey = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             if behind(lesson.box, people) or float(grey[::8, ::8].std()) < TOO_DARK:
                 return []
+            before, first = lesson.there, not lesson.known
+            score, box = lesson.compare(grey)
+            lesson.score = score
+            if score >= THERE:
+                lesson.misses, lesson.there, lesson.known = 0, True, True
+                if score >= FOUND and lesson.shifted(box):
+                    lesson.box = self._inside(box, frame.shape)
