@@ -94,3 +94,9 @@ def lifted(k: np.ndarray, posture: str) -> Optional[str]:
     return None
 
 
+def off_line(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> Tuple[float, float]:
+    """(distance from the line between a and b, how far along it from 0 to 1)."""
+    along = float(np.clip((p - a) @ (b - a) / (np.dot(b - a, b - a) + 1e-9), 0, 1))
+    return float(np.linalg.norm(p - (a + along * (b - a)))), along
+
+
