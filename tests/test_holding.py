@@ -103,3 +103,11 @@ class WatchTests(unittest.TestCase):
         held, _ = after([look(watch=2.0), look(watch=-1.0), look(watch=-1.0)] * 4)
         self.assertTrue(held.watch)
 
+    def test_taken_off(self):
+        held, _ = after([look(watch=2.0)] * 3 + [look(watch=-1.0)] * holding.NO_WATCH_LOOKS)
+        self.assertFalse(held.watch)
+
+    def test_wrist_turned_away_for_a_while(self):
+        held, _ = after([look(watch=2.0)] * 3 + [look(watch=-1.0)] * holding.WATCH_LOOKS)
+        self.assertTrue(held.watch)
+
