@@ -152,6 +152,19 @@ class HandReader:
         found.sort(key=lambda v: -v.presence)
         return apart([v.points for v in found], 40 * scale)
 
+    def _suggested(self, boxes: np.ndarray, scores: np.ndarray, back: np.ndarray, pixel: float, scale: float):
+        """(place, direction of the fingers, size) of the best few palms, in the picture's pixels."""
+        taken: List[np.ndarray] = []
+        for i in np.argsort(-scores)[:40]:
+            if scores[i] < FOUND or len(taken) >= TRIED:
+                return
+            at = boxes[i, :2] + self.places[i]
+            size = float(boxes[i, 2]) * pixel
+            if size < LEAST_FIND * scale or any(np.linalg.norm(at - other) < 15 for other in taken):
+                continue
+            taken.append(at)
+            wrist, finger = (apply(back, boxes[i, j:j + 2] + self.places[i]) for j in (4, 8))
+            yield apply(back, at), math.atan2(finger[0] - wrist[0], wrist[1] - finger[1]), size
 
     def read(self, frame: np.ndarray, wrist, elbow, head_size: float) -> Optional[Hand]:
         """Read the hand beyond `wrist`, on the line from `elbow`."""
