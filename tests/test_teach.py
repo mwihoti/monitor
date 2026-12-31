@@ -56,3 +56,11 @@ class EdgesTests(unittest.TestCase):
 
     def test_thing_fits_itself(self):
         whole = teach.edges(self.grey())
+        score, at = teach.alike(whole, whole[80:150, 100:180])
+        self.assertEqual(at, (100, 80))
+        self.assertGreater(score, 0.95)
+
+    def test_plain_wall_fits_nothing(self):
+        thing = teach.edges(self.grey())[80:150, 100:180]
+        self.assertLess(teach.alike(teach.edges(self.grey(hat=None))[60:170, 80:200], thing)[0], 0.2)
+
