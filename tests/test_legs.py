@@ -142,3 +142,8 @@ class TouchTests(unittest.TestCase):
         k[8, :2] = k[10, :2] - (0, 20)
         self.assertEqual(legs.touched(k), "foot")
 
+    def test_hand_in_the_air(self):
+        self.assertIsNone(legs.touched(body(80, hand=(300, 100))))
+
+    def test_bending_down_to_the_shin(self):
+        k = body(hand=(0, 0))
