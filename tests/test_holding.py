@@ -41,3 +41,10 @@ class ThingTests(unittest.TestCase):
         held, t = after([look("phone", 0.55)] * 5)
         self.assertEqual(held.current(t), [])
 
+    def test_things_that_are_only_seen_by_mistake_are_not_reported(self):
+        for thing in ("a pen", "a microphone", "a cigarette", "nothing"):
+            held, t = after([look(thing, 0.9)] * 5)
+            self.assertEqual(held.current(t), [], thing)
+
+    def test_it_is_put_down(self):
+        held, t = after([look("cup")] * 3)
