@@ -84,3 +84,10 @@ def shrink(grey: np.ndarray, scale: float) -> np.ndarray:
 
 def tidy(name: object) -> str:
     """A name as it is stored, or ValueError with the reason why it can't be used."""
+    if not isinstance(name, str):
+        raise ValueError("Type a name.")
+    name = re.sub(r"\s+", " ", name).strip().lower()
+    if not name:
+        raise ValueError("Type a name.")
+    if len(name) > LONGEST_NAME:
+        raise ValueError(f"The name can have {LONGEST_NAME} letters at most.")
