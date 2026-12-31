@@ -66,3 +66,11 @@ class ScaleTests(unittest.TestCase):
 
     def test_a_leg_alone_is_enough(self):
         k = body(80)
+        k[:11, 2] = 0
+        self.assertAlmostEqual(legs.scale(k), 0.5, delta=0.05)
+
+
+class LiftedTests(unittest.TestCase):
+    def test_standing(self):
+        self.assertIsNone(legs.lifted(body(), STANDING))
+
