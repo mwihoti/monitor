@@ -14,9 +14,10 @@ import numpy as np
 import naming
 from behaviour import Behaviour, State
 from bodyparts import OwnTouch
-from doing import Doing, name
+from doing import CLEAR, Doing, name
 from face import Expression
 from hands import SignMemory
+from holding import Held
 from touch import Touch
 from wearing import Headphones
 
@@ -353,6 +354,7 @@ class Subject:
     touch: Touch = field(default_factory=Touch)
     own: OwnTouch = field(default_factory=OwnTouch)         # hands on their own body
     headphones: Headphones = field(default_factory=Headphones)
+    held: Held = field(default_factory=Held)                # what is in their hands and on their wrists
     activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
     photo: Optional[Tuple[str, float]] = None      # (activity, time) of the last photo
