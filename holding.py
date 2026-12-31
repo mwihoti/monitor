@@ -100,3 +100,9 @@ def wrist(frame: np.ndarray, hand: np.ndarray, scale: float) -> np.ndarray:
     return cv2.warpAffine(frame, turn, (CLOSE_UP, CLOSE_UP), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
+def direction(vectors: np.ndarray) -> np.ndarray:
+    """The average of several descriptions."""
+    middle = np.asarray(vectors).mean(axis=0)
+    return middle / np.linalg.norm(middle)
+
+
