@@ -22,3 +22,8 @@ HINT = 0.12                 # a knee or an ankle this likely is worth a look wit
 SEEN = 0.3                  # points below this confidence are not used
 LIFTED = 55.0               # degrees between the thigh and straight down, for somebody who stands
 HIGH = 105.0                # the knee is above the hip; that counts for everybody
+STRETCHED = 60.0            # degrees between the shin and straight down
+SHORTEST = 0.35             # a thigh this much shorter than the upper body points at the camera
+SAME = 0.3                  # overlap of two boxes around the same person
+
+THIGH, SHIN, TORSO = 430.0, 420.0, 480.0    # usual lengths in millimetres
