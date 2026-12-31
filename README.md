@@ -320,6 +320,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `heat.py` adds up where people spend their time.
 - `ruler.py` turns pixels into centimetres: pixels per centimetre grow in a straight line with the
   depth model's numbers, and the measured things give that line.
+- `telegram.py` sends messages to the phone and answers there, in threads of its own.
 - `static/hd.js` makes the improved picture.
 - `static/overlays.js` draws the arrows, the predictions, the heat map and the ruler.
 - `teach.py` remembers the things you named and finds them again by their edges; `static/names.js` is the
@@ -351,7 +352,8 @@ recorded video.
 ## Privacy
 
 Credentials stay in `.env`, which is git-ignored. Output folders (`output/`, `snapshots/`) are
-also ignored, because they contain footage of people. Recordings on the USB drive are not
+also ignored, because they contain footage of people. Pictures leave this computer only when you set up
+Telegram. Recordings on the USB drive are not
 encrypted: anyone who has the drive can watch them.
 
 ## Running as a service
