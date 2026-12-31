@@ -122,3 +122,10 @@ class HandCheck:
 
     def describe(self, picture: np.ndarray) -> np.ndarray:
         """A close-up as a vector that descriptions can be compared with."""
+        pixels = picture[None, :, :, ::-1].transpose(0, 3, 1, 2).astype(np.float32) / 127.5 - 1
+        out = self.model(pixels)[0][0]
+        return out / np.linalg.norm(out)
+
+    def look(self, frame: np.ndarray, found: headmod.Head) -> List[HandLook]:
+        """All hands within this person's reach."""
+        points: list = []
