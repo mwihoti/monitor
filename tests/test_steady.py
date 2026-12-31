@@ -114,3 +114,15 @@ class SteadyThingTests(unittest.TestCase):
         self.see(10, conf=0.36, start=t)
         self.assertEqual([o.label for o in self.things.visible()], ["desk"])
 
+    def test_weak_find_is_not_a_new_thing(self):
+        self.see(50, conf=0.2, weak=True)
+        self.assertEqual(self.things.items, [])
+
+    def test_weak_find_keeps_a_known_thing(self):
+        t = self.see(45)
+        for i in range(0, 200, 10):
+            _, left = self.things.update([Detection("desk", 0.2, BOX, weak=True)], t + i)
+            self.assertEqual(left, [])
+
+    def test_weak_find_leaves_the_name_alone(self):
+        t = self.see(45)
