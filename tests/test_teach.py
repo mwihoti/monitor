@@ -166,3 +166,8 @@ class AddingTests(unittest.TestCase):
 
     def test_forgetting(self):
         number = self.taught.add("hat", HAT, room(), 0.0).id
+        self.taught.remove(number + 5)
+        self.assertEqual(len(self.taught.describe()), 1)
+        self.taught.remove(number)
+        self.assertEqual(self.taught.describe(), [])
+
