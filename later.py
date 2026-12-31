@@ -34,3 +34,11 @@ class Later:
         elif self.free(name):
             self.jobs[name] = (self.pool.submit(self._timed, name, work), then)
 
+    def _timed(self, name: str, work: Callable[[], Any]) -> Any:
+        started = time.monotonic()
+        try:
+            return work()
+        finally:
+            ended = time.monotonic()
+            self.rested[name] = ended + REST * (ended - started)
+
