@@ -96,3 +96,14 @@ let gl=null,canvas,video,box,ways=null,sheets=null,shape='',quad,rawPicture,firs
 let size='4K',large=false,split=.5,zoom=1,centre=[.5,.5],follow=[.5,.5],drag=null,state=null,due=0;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),$=id=>document.getElementById(id);
 
+function program(vertex,pixel,names){
+  const p=gl.createProgram();
+  for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,pixel]]){
+    const s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p,s);
+  }
+  gl.bindAttribLocation(p,0,'at');gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  return {p,...Object.fromEntries(names.map(n=>[n,gl.getUniformLocation(p,n)]))};
+}
