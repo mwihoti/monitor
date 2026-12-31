@@ -106,3 +106,6 @@ def touched(k: np.ndarray) -> Optional[str]:
     size = scale(k)
     if not size:
         return None
+    found = []
+    for side in (0, 1):
+        wrist, elbow = point(k, WRIST[side]), point(k, ELBOW[side])
