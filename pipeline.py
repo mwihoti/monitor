@@ -211,10 +211,9 @@ class Pipeline:
         active = now - self.last_motion_t < ACTIVE_SECONDS
 
         if self.turn and self._is_due("upright", now, self.cfg.upright_every):
-            if self._check_upright(frame, now):
+            self._check_upright(frame, now)
+            if self.turned:
                 return
-            if self.upright.doubtful or not self.upright.settled:
-                self.due["upright"] = now + UPRIGHT_SOON
 
         if self.pose and (active or self._is_due("people", now, self.cfg.people_every_still)):
             self._see_people(frame, now)
@@ -224,7 +223,8 @@ class Pipeline:
             self._see_objects(frame, now)
         if self._is_due("taught", now, TAUGHT_EVERY):
             self._see_taught(frame, now)
-        self._check_name(frame, now)
+        self._check_name(now)
+        self._check_headphones(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
         self._judge_room(frame, now)
@@ -252,7 +252,10 @@ class Pipeline:
             return True
         return not self.upright.doubtful and now - self.first_frame_t > UPRIGHT_WAIT
 
-    def _check_upright(self, frame: np.ndarray, now: float) -> bool:
+    def _check_upright(self, frame: np.ndarray, now: float) -> None:
+        self.later.ask("upright", lambda: self.upright.check(frame), lambda wrong: self._know_upright(wrong, now))
+
+    def _know_upright(self, wrong: bool, now: float) -> None:
         """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
         if not self.upright.check(frame):
             return False
