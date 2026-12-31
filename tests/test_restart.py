@@ -18,3 +18,11 @@ import restart  # noqa: E402
 TIME = """<s:Envelope><s:Body><tds:SystemDateAndTime><tt:UTCDateTime><tt:Time><tt:Hour>21</tt:Hour>
 <tt:Minute>5</tt:Minute><tt:Second>9</tt:Second></tt:Time><tt:Date><tt:Year>2026</tt:Year>
 <tt:Month>12</tt:Month><tt:Day>30</tt:Day></tt:Date></tt:UTCDateTime></s:Body></s:Envelope>"""
+DONE = "<s:Envelope><s:Body><tds:SystemRebootResponse/></s:Body></s:Envelope>"
+
+
+class FakeCamera:
+    """Answers like the control service of a camera."""
+
+    def __init__(self, status=200, done=DONE):
+        self.asked = []
