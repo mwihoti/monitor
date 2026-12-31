@@ -34,3 +34,12 @@ function finish(e){
   if(drawn[2]-drawn[0]>=LEAST&&drawn[3]-drawn[1]>=LEAST)return choose(drawn);
   const thing=under(start);
   if(thing)return choose(thing.box,thing.guess||thing.label);
+  choose(null);tell('Nothing was found there. Drag a box around it instead.');
+}
+
+/* ---- the monitor ---- */
+async function send(data){
+  try{
+    const reply=await fetch('/names',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const answer=await reply.json();
+    if(!reply.ok){tell(answer.error||'That did not work.',true);return}
