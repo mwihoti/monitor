@@ -67,9 +67,11 @@ def at_computer(point: Optional[np.ndarray], objects: list, reach: float) -> boo
     return False
 
 
-def under(point: np.ndarray, objects: list, reach: float) -> List[str]:
-    """Names of up to two things at a point, small ones first."""
-    near = [o for o in objects if o.label not in NOT_TOUCHED and distance(point, o.box) <= reach]
+def under(point: np.ndarray, objects: list, reach: float, at_wall: bool = True) -> List[str]:
+    """Names of up to two things at a point, small ones first. Things on the wall only count for
+    somebody who is `at_wall`."""
+    near = [o for o in objects if o.label not in NOT_TOUCHED and distance(point, o.box) <= reach
+            and (at_wall or o.label not in ON_THE_WALL)]
     small = [o for o in near if o.label not in LARGE] or near
     small.sort(key=lambda o: (o.box[2] - o.box[0]) * (o.box[3] - o.box[1]))
     return list(dict.fromkeys(o.label for o in small))[:2]
