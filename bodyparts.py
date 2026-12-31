@@ -97,3 +97,40 @@ def scale_of(k: np.ndarray, found: Optional[headmod.Head]) -> Optional[float]:
     return max(wide / SHOULDER_WIDTH, max(down, default=0.0) / 480.0) or None
 
 
+def zones(k: np.ndarray, found: Optional[headmod.Head]) -> List[Zone]:
+    """Every part of the body that can be told where it is."""
+    scale = scale_of(k, found)
+    if not scale:
+        return []
+    out = [Zone(p.name, p.at, p.at, p.size) for p in visible_parts(found)] if found else []
+    if found:
+        near = headmod.by_name(found)
+        middle_of_it = (near["top of the head"].at + near["chin"].at) / 2
+        out.append(Zone(WHOLE, middle_of_it, middle_of_it, 135 * scale))
+    shoulders, elbows, wrists = ([point(k, i) for i in pair] for pair in ((5, 6), (7, 8), (9, 10)))
+    hips, knees = ([point(k, i) for i in pair] for pair in ((11, 12), (13, 14)))
+    for side in (0, 1):
+        s, e, w = shoulders[side], elbows[side], wrists[side]
+        if s is not None:
+            out.append(Zone("shoulder", s, s, 75 * scale, side))
+        if e is not None:
+            out.append(Zone("elbow", e, e, 48 * scale, side))
+            if s is not None:
+                out.append(Zone("upper arm", s + 0.3 * (e - s), s + 0.85 * (e - s), 48 * scale, side))
+            if w is not None:
+                out.append(Zone("forearm", e + 0.2 * (w - e), e + 0.85 * (w - e), 40 * scale, side))
+        if hips[side] is not None and knees[side] is not None and min(k[11 + side, 2], k[13 + side, 2]) >= LEGS_SURE:
+            h, n = hips[side], knees[side]
+            out += [Zone("thigh", h + 0.25 * (n - h), h + 0.85 * (n - h), 75 * scale), Zone("knee", n, n, 65 * scale)]
+    top, bottom = middle(*shoulders), middle(*hips)
+    if top is not None and bottom is not None:
+        half = 105 * scale
+        if shoulders[0] is not None and shoulders[1] is not None:
+            half = max(half, 0.42 * float(np.linalg.norm(shoulders[0] - shoulders[1])))
+        down = bottom - top
+        out += [Zone("chest", top + 0.18 * down, top + 0.42 * down, half),
+                Zone("stomach", top + 0.55 * down, top + 0.85 * down, half)]
+        out += [Zone("hip", h, h, 70 * scale) for i, h in enumerate(hips) if h is not None and k[11 + i, 2] >= LEGS_SURE]
+    return out
+
+
