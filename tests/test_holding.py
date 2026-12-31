@@ -95,3 +95,11 @@ class EatingTests(unittest.TestCase):
 class WatchTests(unittest.TestCase):
     def test_seen_a_few_times(self):
         held, _ = after([look(watch=2.0)] * 2)
+        self.assertFalse(held.watch)
+        held, _ = after([look(watch=2.0)] * 3)
+        self.assertTrue(held.watch)
+
+    def test_the_other_wrist_changes_nothing(self):
+        held, _ = after([look(watch=2.0), look(watch=-1.0), look(watch=-1.0)] * 4)
+        self.assertTrue(held.watch)
+
