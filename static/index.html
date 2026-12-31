@@ -184,6 +184,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <p id="hdnote" role="status"></p></section>
 <section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll"><div id="olist"></div><div id="unsure"></div>
   <div id="given" hidden><div class="note">Named by you:</div><div id="taught"></div></div></div></section>
+</div>
 <div id="bottom">
 <section id="log"><h2>What is happening</h2><p id="summary"></p><div class="scroll" id="entries"></div></section>
 <section id="photos"><h2>Activity photos</h2><div id="pics"></div></section>
@@ -192,6 +193,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 <script src="/maths.js"></script>
 <script src="/names.js"></script>
 <script src="/overlays.js"></script>
+<script src="/hd.js"></script>
 <script>
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
@@ -219,7 +221,7 @@ $('restart').onclick=async()=>{
 function startVideo(){$('video').src='/live.mjpg?'+Date.now()}
 $('video').onerror=()=>setTimeout(startVideo,3000);
 startVideo();
-Views.start();Overlays.start();
+Views.start();Overlays.start();HD.start();
 
 /* A photo opens in the place of the live picture, so that it can be seen in every way as well. */
 function openPhoto(p){
@@ -270,6 +272,7 @@ function render(s){
         row('Attention',p.attention||'not clear');
         row('Touching',p.touching.join(', ')||'nothing noticed',p.touching.length?'live':'');
         const held=p.hands.filter(h=>h!=='moving hands');
+        if(p.wearing?.length)row('Wearing',p.wearing.join(', '));
         row('Hands',held.join(', ')||'nothing special',held.length?'live':'');
         row('Movement',p.motions.join('; ')||(p.hands.includes('moving hands')?'hands moving a little':'hands still'),p.motions.length?'live':'');
         row('Face',p.expression||(p.face_hidden?'turned away':'reading…'),p.expression&&p.expression!=='calm'?'live':'');
@@ -287,7 +290,7 @@ function render(s){
       d.append(name,el('i','',c.every(o=>o.taught)?'named':Math.round(Math.max(...c.map(o=>o.conf))*100)+'%'));return d
     }):[el('div','empty','No objects recognised yet')]));
     unsure(s.unsure||[]);
-    state=s;
+    state=s;HD.show(s);
   }else{
     status(false,'Camera offline');state=null;
     const since=s.last_frame_at?`No picture for ${ago(s.t-s.last_frame_at)}. `:'';
@@ -380,7 +383,9 @@ function draw(){
   for(const id of shown.keys())if(!live.has(id))shown.delete(id);
   Overlays.over(g,state,spot,view);
 }
-setInterval(()=>{if(!document.hidden)draw()},50);
+/* The camera sends 12 pictures a second; drawing more often only warms the laptop. While the improved
+   picture covers everything, nothing else is drawn. */
+setInterval(()=>{if(!document.hidden&&!HD.large())draw()},80);
 </script>
 </body>
 </html>
