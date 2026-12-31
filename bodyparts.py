@@ -196,3 +196,18 @@ def touched(k: np.ndarray, side: int, tips: Sequence[Tuple[np.ndarray, float]], 
     return name
 
 
+def inside(at: np.ndarray, box: tuple) -> bool:
+    return bool(box[0] <= at[0] <= box[2] and box[1] <= at[1] <= box[3])
+
+
+def behind_head(k: np.ndarray, side: int) -> Optional[str]:
+    """An elbow up beside the head with the hand out of sight: the hand is behind the head."""
+    shoulder, elbow, wrist = (point(k, i + side) for i in (5, 7, 9))
+    face = middle(*(point(k, i) for i in range(5)))
+    if wrist is not None or elbow is None or shoulder is None or face is None:
+        return None
+    upper = float(np.linalg.norm(elbow - shoulder))
+    level = elbow[1] < shoulder[1] - 0.4 * upper
+    return "back of the head" if level and np.linalg.norm(elbow - face) < 2.2 * upper else None
+
+
