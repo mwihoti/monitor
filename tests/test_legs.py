@@ -101,3 +101,8 @@ class LiftedTests(unittest.TestCase):
 
     def test_without_the_ankle(self):
         k = body(80, 80)
+        k[15:, 2] = 0
+        self.assertEqual(legs.lifted(k, STANDING), "lifting a leg")
+
+    def test_without_the_knee(self):
+        k = body(80)
