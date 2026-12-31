@@ -82,3 +82,8 @@ class LookingTests(unittest.TestCase):
 
     def look(self, frame, times=1, people=()):
         news = []
+        for _ in range(times):
+            self.t += teach.LOOK_SECONDS
+            news += self.taught.look(frame, people, self.t)
+        return news
+
