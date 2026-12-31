@@ -300,3 +300,15 @@ def from_env(frame: Callable[[], object]) -> Optional[Messenger]:
     return Messenger(Bot(token), chat, frame)
 
 
+def find_chat(bot: Bot, code: str, seconds: float = 300.0) -> Optional[str]:
+    """The private chat in which somebody sends the code."""
+    end, seen = time.monotonic() + seconds, 0
+    while time.monotonic() < end:
+        for update in bot.messages(seen, 10):
+            seen = update["update_id"]
+            message = update.get("message") or {}
+            if message.get("chat", {}).get("type") == "private" and str(message.get("text", "")).strip() == code:
+                return str(message["chat"]["id"])
+    return None
+
+
