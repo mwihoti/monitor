@@ -93,3 +93,10 @@ function show(value){
 }
 let pointer=null;
 function start(done){
+  const layer=$('naming');
+  layer.addEventListener('pointerdown',e=>{from=pointer=at(e);if(from)layer.setPointerCapture(e.pointerId);e.preventDefault()});
+  layer.addEventListener('pointermove',e=>{if(from)pointer=at(e)||pointer});
+  layer.addEventListener('pointerup',finish);
+  layer.addEventListener('pointercancel',()=>{from=null;step()});
+  $('nameform').addEventListener('submit',e=>{e.preventDefault();if(box)send({box,name:$('thing').value})});
+  $('namehide').onclick=()=>{if(box)send({box,hide:true})};
