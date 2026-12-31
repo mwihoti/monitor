@@ -24,6 +24,7 @@ TALKING_HANDS, TALKING = "talking with hand movements", "talking"
 SIGNING, GESTURING = "making hand signs", "gesturing with the hands"
 ARMS_UP, RESTING = "holding the arms up", "resting with the head on the table"
 PHONE, READING, HOLDING = "using a phone", "reading papers", "looking at something in the hand"
+KEYBOARD, IN_HAND = "working at the keyboard", "resting the head in the hand"
 DESK, DESK_STANDING = "busy at the desk", "standing at the desk"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
@@ -47,7 +48,7 @@ def at_rest(activity: Optional[str]) -> bool:
 
 def quiet(activity: Optional[str]) -> bool:
     """Activities that turn into each other with every turn of the head."""
-    return at_rest(activity) or activity in {COMPUTER, COMPUTER_STANDING, DESK, DESK_STANDING}
+    return at_rest(activity) or activity in {COMPUTER, COMPUTER_STANDING, DESK, DESK_STANDING, KEYBOARD}
 
 
 def kind(activity: str) -> str:
@@ -57,20 +58,25 @@ def kind(activity: str) -> str:
     return "at the desk" if quiet(activity) else activity
 
 
-def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None) -> str:
+def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None,
+         on_head: bool = False) -> str:
     """The activity in one frame; the first rule that fits decides. `work` is what the hands are
-    busy with, from touch.py."""
+    busy with, from touch.py, and `on_head` tells that one is on the head."""
     if state.moving == "walking":
         return WALKING
     if state.posture == activities.LYING:
         return LYING
     if "drinking" in state.hands:
         return DRINKING
-    if "both arms raised" in state.hands:
+    if "both arms raised" in state.hands and not on_head:
         return ARMS_UP
     talking = bool(face and "talking" in face)
     if signs:
         return SIGNING
+    if on_head and state.attention in ("resting head", "head down", "looking down"):
+        return IN_HAND
+    if state.at_computer and not state.to_wall and state.attention not in ("looking at a phone", "resting head"):
+        return KEYBOARD
     if work and state.posture != activities.SITTING:
         return work
     if state.motions:
