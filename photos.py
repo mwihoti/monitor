@@ -13,6 +13,7 @@ from typing import List, Optional
 import cv2
 import numpy as np
 
+import doing
 import storage
 
 log = logging.getLogger(__name__)
@@ -61,7 +62,8 @@ class ActivityPhotos:
         """`last` is (activity, time) of this person's previous photo."""
         if last is None:
             return True
-        return now - last[1] >= (GAP_SECONDS if activity != last[0] else AGAIN_SECONDS)
+        same = doing.kind(activity) == doing.kind(last[0])
+        return now - last[1] >= (AGAIN_SECONDS if same else GAP_SECONDS)
 
     def save(self, picture: np.ndarray, now: float, person: int, activity: str) -> Optional[str]:
         """Write one photo and return its name; None when that wasn't possible."""
