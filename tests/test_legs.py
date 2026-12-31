@@ -174,3 +174,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(), body(80), body()])
         self.assertIsNone(kept.doing(t))
 
+    def test_two_looks_are(self):
+        kept, t = self.follow([body(80), body(80)])
+        self.assertEqual(kept.doing(t), "lifting a leg")
+
