@@ -27,3 +27,8 @@ SHORTEST = 0.35             # a thigh this much shorter than the upper body poin
 SAME = 0.3                  # overlap of two boxes around the same person
 
 THIGH, SHIN, TORSO = 430.0, 420.0, 480.0    # usual lengths in millimetres
+SHOULDERS = 330.0
+ON_LEG, ON_JOINT = 105.0, 110.0     # a hand this close to the middle of the leg is on it, in millimetres
+BEYOND = 0.35               # the hand is this much further than the wrist, in forearm lengths
+
+GAP = 0.6                   # looks closer together than this say the same thing twice
