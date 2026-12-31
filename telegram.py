@@ -240,3 +240,17 @@ class Messenger:
 
     # --- answering ------------------------------------------------------------------------
 
+    def _listen(self) -> None:
+        seen = [None]
+
+        def once():
+            if seen[0] is None:         # what was written while the monitor was off is not done now
+                old = self.bot.messages(-2, 0)
+                seen[0] = old[-1]["update_id"] if old else 0
+                return
+            for update in self.bot.messages(seen[0]):
+                seen[0] = update["update_id"]
+                self.answer(update.get("message") or {}, time.time())
+
+        self._keep_on(once, 0.5)
+
