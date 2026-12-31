@@ -19,6 +19,7 @@ import ingest
 import orientation
 import pipeline as pl
 import storage
+import telegram
 
 DEFAULT_WEIGHTS = {"openvino": "models/objects_openvino_model", "yolo11n": "yolo11n.pt",
                    "yolo-world": "yolov8s-worldv2.pt"}
@@ -132,6 +133,18 @@ def main() -> None:
         monitor.trouble, monitor.traces = (lambda: camera.trouble), camera.traces
     if board:
         monitor.ruler, board.heat, board.taught = board.ruler, monitor.heat, monitor.taught
+    if not args.source:
+        messenger = telegram.from_env(lambda: camera.latest()[1])
+        if messenger:
+            monitor.messenger = messenger
+            show = monitor.publish
+
+            def publish(state):
+                messenger.know(state)
+                if show:
+                    show(state)
+            monitor.publish = publish
+            messenger.start()
     monitor.run(frames, max_seconds=args.max_seconds)
 
 
