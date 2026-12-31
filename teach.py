@@ -98,3 +98,10 @@ def tidy(name: object) -> str:
     return name
 
 
+@dataclass
+class Lesson:
+    """One thing that somebody has named, or that is never to be shown (`hidden`)."""
+    id: int
+    name: str
+    box: tuple
+    picture: np.ndarray         # small and grey
