@@ -11,7 +11,7 @@ deploy/open-dashboard.sh        # or open http://127.0.0.1:8088 in a browser
 ```
 
 It shows the camera picture with a box around every person and object, a panel for each person
-(activity, body, attention, hands, movement and face), the list of objects, a description of the
+(activity, body, attention, what they touch and wear, hands, movement and face), the list of objects, a description of the
 room and what is happening in it, and a running log. The page is only reachable from this computer.
 
 ### Ways of seeing
