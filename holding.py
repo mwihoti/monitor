@@ -94,3 +94,9 @@ def wrist(frame: np.ndarray, hand: np.ndarray, scale: float) -> np.ndarray:
     along = hand[handsmod.MIDDLE_BASE] - hand[handsmod.WRIST]
     middle = hand[handsmod.WRIST] - WRIST_BACK * along
     wide = WRIST_WIDE * max(float(np.linalg.norm(along)), 60 * scale)
+    turn = cv2.getRotationMatrix2D((float(middle[0]), float(middle[1])),
+                                   math.degrees(math.atan2(along[0], -along[1])), CLOSE_UP / wide)
+    turn[:, 2] += CLOSE_UP / 2 - middle
+    return cv2.warpAffine(frame, turn, (CLOSE_UP, CLOSE_UP), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
