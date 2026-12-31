@@ -175,3 +175,8 @@ class Held:
                 self.wrists.append(look.watch >= SEES_WATCH)
         if any(look.eats >= EATING for look in looks):
             self.meals.append(t)
+        if sum(list(self.wrists)[-WATCH_LOOKS:]) >= WATCHES:
+            self.watch = True
+        elif len(self.wrists) == NO_WATCH_LOOKS and not any(self.wrists):
+            self.watch = False
+
