@@ -151,13 +151,15 @@ function pointer(e){
 function set(name,value){
   if(value&&POINTING.includes(name))for(const other of POINTING)if(other!==name&&on[other])set(other,false);
   on[name]=value;
-  try{if(name!=='measure')localStorage.setItem('show-'+name,value?'yes':'no')}catch{}
+  try{if(!POINTING.includes(name))localStorage.setItem('show-'+name,value?'yes':'no')}catch{}
   document.querySelector(`#tools button[value="${name}"]`).setAttribute('aria-pressed',value);
   if(name==='heat'){$('heatbox').hidden=!value;readHeat()}
   if(name==='measure'){
     $('ruling').hidden=$('rulerbox').hidden=!value;line=null;
-    if(value){if(['3d','robot'].includes(Views.mode()))Views.choose('real');step()}
+    if(value)step();
   }
+  if(name==='name')Names.show(value);
+  if(value&&POINTING.includes(name)&&['3d','robot'].includes(Views.mode()))Views.choose('real');
 }
 function setDays(n){days=n;for(const b of document.querySelectorAll('#heatbox button'))b.setAttribute('aria-pressed',+b.value===n);readHeat()}
 function start(){
@@ -166,7 +168,7 @@ function start(){
     b.type='button';b.value=value;b.textContent=name;b.title=`${title} (key ${key.toUpperCase()})`;
     b.onclick=()=>set(value,!on[value]);$('tools').append(b);
     let saved=false;try{saved=localStorage.getItem('show-'+value)==='yes'}catch{}
-    set(value,saved&&value!=='measure');
+    set(value,saved&&!POINTING.includes(value));
   });
   addEventListener('keydown',e=>{
     if(e.key==='Escape'&&on.measure)return set('measure',false);
