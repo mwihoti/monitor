@@ -85,3 +85,11 @@ class Restarter:
         wait = self.asked + AGAIN_SECONDS - self.now()
         if wait > 0:
             raise Refused(f"The camera is still starting. Try again in {round(wait)} seconds.")
+        try:
+            at = clock(self._ask(f"<GetSystemDateAndTime {DEVICE}/>"))
+            answer = self._ask(f"<SystemReboot {DEVICE}/>", signed(self.user, self.password, at))
+        except urllib.error.HTTPError as exc:
+            log.warning("The camera refused to restart (%s)", exc.code)
+            raise Refused("The camera refused. Unplug it, wait ten seconds and plug it in again.") from exc
+        except OSError as exc:
+            log.warning("The camera can't be asked to restart (%s)", type(exc).__name__)
