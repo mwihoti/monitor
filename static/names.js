@@ -19,3 +19,10 @@ function choose(found,guess){
 
 /* ---- pointing ---- */
 function at(e){
+  if(!place)return null;
+  const b=$('naming').getBoundingClientRect(),x=(e.clientX-b.left-place.ox)/place.k,y=(e.clientY-b.top-place.oy)/place.k;
+  return [Math.round(Math.min(frame[0],Math.max(0,x))),Math.round(Math.min(frame[1],Math.max(0,y)))];
+}
+const square=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
+const area=b=>(b[2]-b[0])*(b[3]-b[1]);
+function under([x,y]){              // the smallest thing at this place: a cup on a desk is meant, not the desk
