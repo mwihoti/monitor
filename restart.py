@@ -25,3 +25,13 @@ PORT = 8899                 # where many of these cameras have their ONVIF servi
 TIMEOUT = 8.0
 AGAIN_SECONDS = 180.0       # a camera needs this long to start; asking sooner would not help
 
+ENVELOPE = ('<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope">'
+            '<s:Header>{header}</s:Header><s:Body>{body}</s:Body></s:Envelope>')
+DEVICE = 'xmlns="http://www.onvif.org/ver10/device/wsdl"'
+OASIS = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-"
+SECURITY = ('<Security xmlns="{o}wssecurity-secext-1.0.xsd"><UsernameToken><Username>{user}</Username>'
+            '<Password Type="{o}username-token-profile-1.0#PasswordDigest">{digest}</Password>'
+            '<Nonce>{nonce}</Nonce><Created xmlns="{o}wssecurity-utility-1.0.xsd">{at}</Created>'
+            '</UsernameToken></Security>')
+
+
