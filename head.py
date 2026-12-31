@@ -25,3 +25,17 @@ POINTS = np.array([(0, 20, 105), (32, -25, 78), (-32, -25, 78), (75, 0, 0), (-75
 OUTWARD = np.array([(0, 0, 1), (0, 0, 1), (0, 0, 1), (1, 0, 0), (-1, 0, 0)], np.float32)
 
 # Name: (where it is, how large it is). Those on both sides are listed for the left side.
+MIDDLE_PARTS = {
+    "nose": ((0, 16, 100), 17), "mouth": ((0, 46, 92), 21), "chin": ((0, 82, 82), 24),
+    "forehead": ((0, -62, 82), 34), "top of the head": ((0, -116, -22), 76),
+    "back of the head": ((0, -22, -96), 52), "back of the neck": ((0, 62, -62), 46), "throat": ((0, 118, 34), 36),
+}
+SIDE_PARTS = {
+    "eye": ((34, -25, 80), 19), "cheek": ((48, 26, 68), 27), "ear": ((76, 0, -4), 29),
+    "temple": ((66, -42, 42), 26), "jaw": ((52, 66, 40), 25),
+}
+PARTS = [(name, at, size) for name, (at, size) in MIDDLE_PARTS.items()]
+PARTS += [(name, (sign * x, y, z), size) for name, ((x, y, z), size) in SIDE_PARTS.items() for sign in (1, -1)]
+PLACES = np.array([at for _, at, _ in PARTS], np.float32)
+
+
