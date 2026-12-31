@@ -173,3 +173,9 @@ class LegMemory:
 
     def _agreed(self, field: str, t: float) -> Optional[str]:
         """The name that was seen most, once enough looks close together had one."""
+        lately = sorted((at, getattr(look, field) or "") for at, look in self.seen if t - at <= LASTS + KEEP)
+        times = [at for at, name in lately if name]
+        if len(times) < AGREE or t - times[-1] > KEEP or times[-1] - times[-AGREE] > LASTS:
+            return None
+        return Counter(name for _, name in reversed(lately) if name).most_common(1)[0][0]
+
