@@ -77,3 +77,18 @@ class Bot:
     def __init__(self, token: str, server: str = SERVER):
         self._base = f"{server}/bot{token}/"
 
+    def _call(self, method: str, content_type: str, body: bytes, timeout: float = TIMEOUT):
+        ask = urllib.request.Request(self._base + method, body, {"Content-Type": content_type})
+        try:
+            with urllib.request.urlopen(ask, timeout=timeout) as answer:
+                return json.load(answer)["result"]
+        except urllib.error.HTTPError as exc:
+            try:
+                said = json.load(exc)
+            except (ValueError, OSError):
+                said = {}
+            raise TelegramError(str(said.get("description", "refused")), exc.code,
+                                float(said.get("parameters", {}).get("retry_after", 0))) from None
+        except (OSError, ValueError, KeyError) as exc:      # the address holds the token, so only the kind is told
+            raise TelegramError(f"no connection ({type(exc).__name__})") from None
+
