@@ -197,3 +197,14 @@ class SubjectTests(unittest.TestCase):
         s.behaviour.state = State(hands=["hand at face", "moving hands"])
         return s
 
+    def test_exact_part_replaces_the_vague_words(self):
+        s = self.subject()
+        self.assertIn("hand at face", s.hand_words(1.0))       # nothing better is known without a head
+        s.behaviour.head = head.read(person(75))
+        self.assertNotIn("hand at face", s.hand_words(1.0))
+        for i in range(4):
+            s.own.update(["chin", None], i * 0.3)
+        self.assertEqual(s.hand_words(0.9), ["moving hands"])
+        self.assertEqual(s.touching(0.9), ["own chin"])
+        self.assertIn("touching chin", s.doing(0.9))
+
