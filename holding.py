@@ -195,3 +195,7 @@ class Held:
         return [{"name": name, "at": list(self.places[name][1:])} for name in self.current(t)
                 if name in self.places and t - self.places[name][0] <= SHOWN_SECONDS]
 
+    def eats(self, t: float) -> bool:
+        while self.meals and t - self.meals[0] > EATING_SECONDS:
+            self.meals.popleft()
+        return len(self.meals) >= AGREE
