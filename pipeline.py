@@ -41,6 +41,7 @@ import scenery
 import shapes
 import status as statusfile
 import storage
+import teach
 import touch
 
 log = logging.getLogger(__name__)
@@ -52,6 +53,7 @@ SHAPE_HITS = 6              # a shape is a new person when seen this often withi
 SHAPE_SECONDS = 3.0
 NO_BODY_SECONDS = 45.0      # a shape that never shows a body for this long is not a person
 LEFT_SECONDS = 15.0         # a person unseen this long has left
+TAUGHT_EVERY = 0.5          # look at one of the things that somebody named this often
 GESTURE_GAP = 10.0          # log the same gesture again only after this long
 TOUCH_GAP = 20.0            # log touching the same thing again only after this long
 MOTION_GAP = 3.0            # log at most one hand movement per person this often
@@ -144,7 +146,8 @@ class Pipeline:
         self.traces: Callable[[np.ndarray], list] = lambda frame: []    # the camera's pictures in between
         self.heat = heat.HeatMap(cfg.out_dir)
         self.ruler = None       # a ruler.Ruler, when the dashboard is there to measure with
-        self.objects = memory.ObjectMemory(checked=self.namer is not None)
+        self.taught = teach.Taught(cfg.out_dir)     # the things that somebody named
+        self.objects = self._new_memory()
         self.empty_room = shapes.EmptyRoom()
         self.shape_times: deque = deque()       # when unexplained shapes were seen
         self.gone: Dict[int, memory.Subject] = {}       # people who left lately
