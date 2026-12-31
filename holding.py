@@ -190,3 +190,8 @@ class Held:
             held |= {name for _, name in self.things if name in CUTLERY}
         return sorted(held)
 
+    def where(self, t: float) -> List[dict]:
+        """Where to write the names of held things in the picture."""
+        return [{"name": name, "at": list(self.places[name][1:])} for name in self.current(t)
+                if name in self.places and t - self.places[name][0] <= SHOWN_SECONDS]
+
