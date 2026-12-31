@@ -203,7 +203,7 @@ function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').text
 
 function render(s){
   if(s.online){
-    status(true,'Camera live');cover(null);
+    status(true,'Camera live');cover(null);$('restartbar').hidden=true;$('restarttext').textContent='';
     $('room').textContent=s.room?`${s.room} (${Math.round(s.room_confidence*100)}%)`:'Room not recognised';
     $('fps').textContent=s.fps.toFixed(1)+' fps';
     $('motion').textContent=s.motion>=.05?'high':s.motion>=.002?'some':'still';
@@ -248,6 +248,7 @@ function render(s){
   }else{
     status(false,'Camera offline');state=null;
     const since=s.last_frame_at?`No picture for ${ago(s.t-s.last_frame_at)}. `:'';
+    $('restartbar').hidden=s.trouble!=='silent';
     cover(since+(TROUBLE[s.trouble]||'No picture from the camera. Reconnecting…'));
   }
   const names=(s.photos||[]).map(p=>p.name).join();
@@ -271,7 +272,7 @@ function render(s){
 const source=new EventSource('/state');
 source.onmessage=m=>{lastMessage=Date.now();render(JSON.parse(m.data))};
 let dropped=false;
-source.onerror=()=>{dropped=true;state=null;status(false,'Monitor not running');cover('The monitor is not running. Waiting for it to start…')};
+source.onerror=()=>{dropped=true;$('restartbar').hidden=true;state=null;status(false,'Monitor not running');cover('The monitor is not running. Waiting for it to start…')};
 source.onopen=()=>{if(dropped){dropped=false;startVideo()}};
 setInterval(()=>{$('clock').textContent=time(Date.now()/1000);
   if(state&&Date.now()-lastMessage>15000){state=null;status(false,'No updates');cover('Analysis has stopped sending updates.')}},1000);
