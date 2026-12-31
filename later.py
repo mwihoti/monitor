@@ -42,3 +42,16 @@ class Later:
             ended = time.monotonic()
             self.rested[name] = ended + REST * (ended - started)
 
+    def collect(self) -> None:
+        """Hand out the answers that are there. Work that failed is logged and forgotten."""
+        for name in [n for n, (job, _) in self.jobs.items() if job.done()]:
+            if name not in self.jobs:
+                continue        # an earlier answer made this one worthless
+            job, then = self.jobs.pop(name)
+            if job.cancelled():
+                continue
+            if job.exception():
+                log.warning("Work on %s failed (%s)", name, job.exception())
+            else:
+                then(job.result())
+
