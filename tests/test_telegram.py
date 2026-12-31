@@ -68,3 +68,13 @@ class BotTests(unittest.TestCase):
         for part in (b"\xff\xd8jpeg", "caption é".encode(), b'name="chat_id"\r\n\r\n7\r\n'):
             self.assertIn(part, body)
 
+    def test_new_messages(self):
+        self.server.answers = [(200, {"ok": True, "result": [{"update_id": 5}]})]
+        self.assertEqual(self.server.bot.messages(4, 0), [{"update_id": 5}])
+        asked = json.loads(self.server.calls[0][2])
+        self.assertEqual((asked["offset"], asked["timeout"]), (5, 0))
+
+    def test_name(self):
+        self.server.answers = [(200, {"ok": True, "result": {"username": "room_bot"}})]
+        self.assertEqual(self.server.bot.name(), "room_bot")
+
