@@ -774,7 +774,7 @@ class Pipeline:
                 "posture": s.state.posture, "moving": s.state.moving,
                 "attention": s.state.attention, "hands": s.hand_words(now),
                 "touching": s.touching(now), "wearing": s.wearing(),
-                "touching": s.touching(now), "wearing": ["headphones"] if s.headphones.on else [],
+                "holding": s.held.current(now), "held_at": s.held.where(now),
                 "hands_at": s.own.current(now), "hidden": s.hidden,
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
@@ -815,7 +815,7 @@ class Pipeline:
                                           s.state.attention]))
         return actions.Person(s.number, s.activity.text(now), details, s.hand_words(now),
                               s.state.motions, s.face_word(), s.touching(now),
-                              ["headphones"] if s.headphones.on else [])
+                              s.wearing(), s.held.current(now))
 
     def rate(self) -> float:
         if len(self.speed) < 2 or self.speed[-1] == self.speed[0]:
