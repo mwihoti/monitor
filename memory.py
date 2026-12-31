@@ -117,6 +117,7 @@ class ObjectMemory:
         self.checked = checked      # names need a second opinion before they are announced
         self.room: Optional[str] = None     # the kind of room, which makes some things unlikely
         self.items: List[Item] = []
+        self.taught = None          # a teach.Taught: names that somebody gave, which always win
         self._next = 1
 
     def update(self, dets: list, t: float, people: Sequence[tuple] = ()) -> Tuple[List[str], List[str]]:
@@ -155,7 +156,7 @@ class ObjectMemory:
                 continue
             if self.checked:
                 it.decide(self.room, self._neighbours(it))
-            if it.hits >= CONFIRM_HITS and self._named(it):
+            if it.hits >= CONFIRM_HITS and self._named(it) and not self._replaced(it):
                 if it.announced is None:
                     appeared.append(it.label)
                 it.announced = it.label
@@ -194,7 +195,8 @@ class ObjectMemory:
         """Names of known things that a close-up of this one shows as well. A name that the detector
         gave to this very thing is kept: it may be a second one of the same kind."""
         view = naming.surroundings(it.box)
-        return [o.label for o in self.items if o is not it and o.announced and o.label not in it.votes
+        return [o.label for o in self.items + self._given() if o is not it and o.announced
+                and o.label not in it.votes
                 and naming.covered(view, o.box) >= naming.NEIGHBOUR]
 
     def unsure(self, t: float) -> List[Item]:
