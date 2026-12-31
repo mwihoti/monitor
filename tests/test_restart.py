@@ -43,3 +43,18 @@ class FakeCamera:
                 self.wfile.write(data)
 
         self.server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+class WordsTests(unittest.TestCase):
+    def test_camera_clock_is_used(self):
+        self.assertEqual(restart.clock(TIME), "2026-12-30T21:05:09Z")
+
+    def test_own_clock_without_an_answer(self):
+        self.assertRegex(restart.clock("nothing"), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
