@@ -90,3 +90,11 @@ class NeighbourTests(unittest.TestCase):
     def test_whiteboard_elsewhere_explains_nothing(self):
         self.assertIsNone(self.desk(board=(0, 0, 60, 60)).name)
 
+    def test_name_the_detector_gave_is_kept(self):
+        self.assertNotEqual(self.desk(votes={"desk": 0.36, "whiteboard": 0.3}).name, "desk")
+
+
+class SteadyThingTests(unittest.TestCase):
+    def setUp(self):
+        self.things = memory.ObjectMemory(checked=True)
+
