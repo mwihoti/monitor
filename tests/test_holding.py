@@ -131,3 +131,7 @@ class CloseUpTests(unittest.TestCase):
         """A band across an arm that lies flat ends up across the picture."""
         hand = np.zeros((21, 2), np.float32)
         hand[:] = (700, 300)
+        hand[0], hand[9] = (600, 300), (700, 300)       # pointing to the right
+        self.frame[250:350, 555:565] = 255
+        turned = holding.wrist(self.frame, hand, 1.0)
+        rows = turned[:, 112, 0]
