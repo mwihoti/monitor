@@ -199,3 +199,10 @@ class DiskTests(unittest.TestCase):
 class MemoryTests(unittest.TestCase):
     """What somebody says always wins over what the detector says."""
 
+    def setUp(self):
+        self.things = memory.ObjectMemory()
+        self.things.taught = self.taught = teach.Taught()
+
+    def see(self, label="cat", times=5):
+        for i in range(times):
+            appeared, _ = self.things.update([Detection(label, 0.6, HAT)], float(i))
