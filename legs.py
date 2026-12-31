@@ -103,3 +103,6 @@ def off_line(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> Tuple[float, float]
 def touched(k: np.ndarray) -> Optional[str]:
     """The part of a leg that a hand is on. An arm that hangs down ends at the thigh, so next to a
     leg that points down only the knee and what is below it count."""
+    size = scale(k)
+    if not size:
+        return None
