@@ -782,7 +782,8 @@ class Pipeline:
         details = ", ".join(filter(None, ["partly hidden" if s.hidden else None, s.state.body(),
                                           s.state.attention]))
         return actions.Person(s.number, s.activity.text(now), details, s.hand_words(now),
-                              s.state.motions, s.face_word(), s.touch.current(now))
+                              s.state.motions, s.face_word(), s.touching(now),
+                              ["headphones"] if s.headphones.on else [])
 
     def rate(self) -> float:
         if len(self.speed) < 2 or self.speed[-1] == self.speed[0]:
@@ -816,7 +817,7 @@ class Pipeline:
                 "scenery": self.view.text(scene.pretty(self.room) if self.room else None),
                 "order": self.judged[0], "cleanliness": self.judged[1],
                 "activities": {s.number: s.activity.text(now) for s in confirmed},
-                "touching": {s.number: s.touch.current(now) for s in confirmed},
+                "touching": {s.number: s.touching(now) for s in confirmed},
                 "motions": {s.number: s.state.motions for s in confirmed},
                 "expressions": {s.number: s.face_word() for s in confirmed},
                 "objects": self.counts(),
@@ -854,6 +855,7 @@ class Pipeline:
         self._log_event(now, "camera", f"The camera sends pictures again{away}")
         if self.frames:
             self.frames.clear()
+        self.later.forget()
 
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
@@ -875,6 +877,7 @@ class Pipeline:
         finally:
             if self.recorder:
                 self.recorder.close()
+            self.later.close()
             self.darkroom.shutdown()
             self._log_photos()
             self.heat.save(time.time())
