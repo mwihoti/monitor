@@ -183,3 +183,19 @@ class OwnTouchTests(unittest.TestCase):
         self.assertEqual(own.words(t), ["chin"])
         self.assertTrue(own.on_head(t))
 
+    def test_passing_by_does_not_count(self):
+        own, t = self.follow([None, None, "chin", None])
+        self.assertEqual(own.words(t), [])
+
+    def test_slow_pictures_are_enough(self):
+        own, t = self.follow([None, "mouth", "mouth"], step=1.8)
+        self.assertEqual(own.words(t), ["mouth"])
+
+    def test_it_ends(self):
+        own, t = self.follow(["chin"] * 4)
+        self.assertEqual(own.words(t + 2), [])
+
+    def test_one_odd_reading_changes_nothing(self):
+        own, t = self.follow(["chin", "chin", "chin", "nose", "chin"])
+        self.assertEqual(own.words(t), ["chin"])
+
