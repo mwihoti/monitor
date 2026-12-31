@@ -287,3 +287,13 @@ def look(reader, frame: np.ndarray, k: np.ndarray, found: Optional[headmod.Head]
                                for side in (0, 1)], hands)
 
 
+def may_be_up(arm: tuple, points: Optional[np.ndarray], busy: bool, found: headmod.Head) -> bool:
+    """Could this hand be on the head without having been seen there?"""
+    if busy or points is not None:
+        return False
+    if arm[0] is None:
+        return True
+    centre = np.mean([p.at for p in headmod.by_name(found).values()], axis=0)
+    return bool(np.linalg.norm(arm[0] - centre) <= NEAR_HEAD * found.scale)
+
+
