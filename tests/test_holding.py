@@ -163,3 +163,7 @@ class ReportTests(unittest.TestCase):
 
     def test_from_the_picture_to_the_log(self):
         p, s, events = pipeline.Pipeline.__new__(pipeline.Pipeline), self.subject(), []
+        p.later, p.due = later.Later(wait=True), {}
+        p.holding = types.SimpleNamespace(look=lambda frame, found: [look("spoon", eats=8.0, watch=2.0)])
+        p._confirmed = lambda now: [s]
+        p._log_event = lambda now, kind, text, **more: events.append(text)
