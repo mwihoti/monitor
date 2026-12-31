@@ -176,3 +176,9 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(s.activity.name, "eating with a spoon")
         self.assertEqual(s.doing(4.0), "eating with a spoon")
 
+    def test_label_on_the_picture(self):
+        s = self.subject()
+        for t in (0.0, 2.0):
+            s.held.add([look("phone")], t)
+        self.assertIn("holding a phone", s.doing(2.0))
+
