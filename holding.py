@@ -117,3 +117,8 @@ class HandCheck:
         self.reader = handsmod.HandReader()     # its own, because this runs in another thread
         self.clip = clip
         self.watch = None
+        if clip is not None:
+            self.watch = direction(clip.embed_text(WATCH)) - direction(clip.embed_text(BARE))
+
+    def describe(self, picture: np.ndarray) -> np.ndarray:
+        """A close-up as a vector that descriptions can be compared with."""
