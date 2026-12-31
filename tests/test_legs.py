@@ -220,3 +220,7 @@ class PersonTests(unittest.TestCase):
         self.assertIsNone(legs.of((250, 0, 350, 200), [far, near]))
         self.assertIsNone(legs.of((0, 0, 1, 1), []))
 
+    def test_legs_in_view(self):
+        self.assertTrue(legs.in_view(body()))
+        k = body()
+        k[13:, 2] = 0.02
