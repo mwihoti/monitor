@@ -30,3 +30,7 @@ def body(thigh=0.0, shin=0.0, hand=None, side=1, size=0.5, sure=0.9):
         k[7 + i, :2] = k[5 + i, :2] + (0, 140)
         k[9 + i, :2] = k[5 + i, :2] + (0, 260)
         a, b = (np.radians(thigh), np.radians(shin)) if i == side else (0.0, 0.0)
+        k[13 + i, :2] = k[11 + i, :2] + size * legs.THIGH * np.array([-np.sin(a), np.cos(a)])
+        k[15 + i, :2] = k[13 + i, :2] + size * legs.SHIN * np.array([-np.sin(b), np.cos(b)])
+    if hand is not None:
+        k[7 + side, :2] = (np.array(hand) + k[5 + side, :2]) / 2
