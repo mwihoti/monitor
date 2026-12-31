@@ -119,3 +119,9 @@ def touched(k: np.ndarray) -> Optional[str]:
             gap, along = off_line(hand, leg.hip, leg.knee)
             if leg.thigh >= LIFTED and along > 0.15:
                 found.append((gap / (ON_LEG * size) + 0.15, "leg"))
+            if leg.ankle is not None:
+                found.append((off_line(hand, leg.knee, leg.ankle)[0] / (ON_LEG * size) + 0.15, "leg"))
+    best = min(found, default=(9.0, None), key=lambda f: f[0])
+    return best[1] if best[0] <= 1.0 else None
+
+
