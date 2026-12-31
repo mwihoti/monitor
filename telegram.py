@@ -92,3 +92,20 @@ class Bot:
         except (OSError, ValueError, KeyError) as exc:      # the address holds the token, so only the kind is told
             raise TelegramError(f"no connection ({type(exc).__name__})") from None
 
+    def _ask(self, method: str, patience: float = TIMEOUT, **values):
+        return self._call(method, "application/json", json.dumps(values).encode(), patience)
+
+    def name(self) -> str:
+        return self._ask("getMe")["username"]
+
+    def text(self, chat: str, words: str) -> None:
+        self._ask("sendMessage", chat_id=chat, text=words[:LONGEST_TEXT])
+
+    def picture(self, chat: str, jpeg: bytes, words: str) -> None:
+        self._call("sendPhoto", *form({"chat_id": chat, "caption": words[:LONGEST_CAPTION]}, jpeg))
+
+    def messages(self, after: int, wait: int = LISTEN) -> List[dict]:
+        """What was written to the bot since the message with the number `after`."""
+        return self._ask("getUpdates", TIMEOUT + wait, offset=after + 1, timeout=wait, allowed_updates=["message"])
+
+
