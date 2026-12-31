@@ -385,6 +385,10 @@ class Pipeline:
         if seen and self.legs is not None and self.later.free("legs") \
                 and self._is_due("legs", now, legs.EVERY_BUSY if busy else legs.EVERY):
             boxes = {s.number: s.box for s in seen}
+            self.later.ask("legs", lambda: self.legs.look(frame), lambda found: self._know_legs(boxes, found, now))
+        for s in self.people.values():
+            s.behaviour.leg_up = s.legs.doing(now) is not None
+
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
