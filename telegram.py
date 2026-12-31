@@ -312,3 +312,14 @@ def find_chat(bot: Bot, code: str, seconds: float = 300.0) -> Optional[str]:
     return None
 
 
+def save(path: pathlib.Path, token: str, chat: str) -> None:
+    """Put both into .env, readable for its owner only, and keep the rest of the file."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    lines = [line for line in lines if not line.startswith(("TELEGRAM_TOKEN=", "TELEGRAM_CHAT="))]
+    fresh = path.with_name(path.name + ".new")
+    fresh.touch(mode=0o600)
+    fresh.chmod(0o600)
+    fresh.write_text("\n".join(lines + [f"TELEGRAM_TOKEN={token}", f"TELEGRAM_CHAT={chat}"]) + "\n")
+    fresh.replace(path)
+
+
