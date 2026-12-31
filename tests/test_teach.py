@@ -22,3 +22,11 @@ HAT = (100, 80, 180, 150)
 SIZE = (360, 640, 3)
 
 
+def room(hat=HAT, light=1.0, noise=0):
+    """A wall with a table, and a hat with a pattern of its own at `hat`, or none."""
+    frame = np.full(SIZE, 150, np.uint8)
+    cv2.rectangle(frame, (400, 250), (639, 359), (60, 70, 80), -1)
+    if hat:
+        x, y = hat[:2]
+        cv2.ellipse(frame, (x + 40, y + 40), (36, 26), 20, 0, 360, (40, 60, 90), -1)
+        cv2.circle(frame, (x + 28, y + 34), 8, (220, 220, 220), -1)
