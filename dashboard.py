@@ -139,7 +139,10 @@ class Dashboard:
             length = int(req.headers.get("Content-Length") or 0)
             if not 0 < length <= LONGEST_REQUEST:
                 raise ValueError("The request is too long or empty.")
-            answer = take(json.loads(req.rfile.read(length)))
+            asked = json.loads(req.rfile.read(length))
+            if not isinstance(asked, dict):
+                raise TypeError("a request is a set of names with values")
+            answer = take(asked)
         except (ValueError, KeyError, TypeError) as exc:
             unclear = isinstance(exc, (json.JSONDecodeError, KeyError, TypeError))
             self._json(req, {"error": "Something is missing in this request." if unclear else str(exc)}, 400)
