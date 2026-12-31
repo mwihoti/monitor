@@ -148,3 +148,12 @@ def body(neck=300.0, wrists=(560.0, 560.0)):
                     (7, 610, neck + 170), (8, 690, neck + 170), (9, 760, wrists[0]), (10, 800, wrists[1]),
                     (11, 560, neck + 360), (12, 600, neck + 360)):
         k[i] = (x, y, 0.9)
+    return k
+
+
+class StandingTests(unittest.TestCase):
+    CHAIR = Thing("chair", (0, 430, 170, 716))
+    DESK = Thing("desk", (584, 587, 1277, 710))
+
+    def state(self, k, objects, seconds=5):
+        b = behaviour.Behaviour()
