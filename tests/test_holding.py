@@ -120,3 +120,6 @@ class CloseUpTests(unittest.TestCase):
     def setUp(self):
         self.frame = np.full((720, 1280, 3), 90, np.uint8)
 
+    def test_squares_lie_ahead_of_the_face(self):
+        for yaw, sign in ((75, 1), (-75, -1)):
+            found = head.read(person(yaw))
