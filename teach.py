@@ -234,3 +234,13 @@ class Taught:
                 lesson.misses, lesson.there, lesson.known = 0, True, True
                 if score >= FOUND and lesson.shifted(box):
                     lesson.box = self._inside(box, frame.shape)
+                return [] if before or first or lesson.hidden else [("back", lesson.name)]
+            lesson.misses += 1
+            if lesson.misses < MISSES:
+                return []
+            lesson.there, lesson.known = False, True
+            return self._search(lesson, grey, people, t, before)
+
+    def _search(self, lesson: Lesson, grey: np.ndarray, people: Sequence[tuple], t: float,
+                before: bool) -> List[Tuple[str, str]]:
+        """It isn't in its place: is it anywhere else?"""
