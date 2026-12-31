@@ -111,3 +111,12 @@ class WatchTests(unittest.TestCase):
         held, _ = after([look(watch=2.0)] * 3 + [look(watch=-1.0)] * holding.WATCH_LOOKS)
         self.assertTrue(held.watch)
 
+    def test_hands_out_of_sight_keep_it_on(self):
+        held, _ = after([look(watch=2.0)] * 3 + [None] * 30)
+        self.assertTrue(held.watch)
+
+
+class CloseUpTests(unittest.TestCase):
+    def setUp(self):
+        self.frame = np.full((720, 1280, 3), 90, np.uint8)
+
