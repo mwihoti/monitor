@@ -39,3 +39,7 @@ KEEP = 2.5                  # still shown this long after the last one
 SHOULDER, ELBOW, WRIST, HIP, KNEE, ANKLE = (5, 6), (7, 8), (9, 10), (11, 12), (13, 14), (15, 16)
 
 
+class Leg(NamedTuple):
+    hip: np.ndarray
+    knee: np.ndarray
+    ankle: Optional[np.ndarray]
