@@ -94,3 +94,9 @@ class LookingTests(unittest.TestCase):
         self.assertEqual(self.look(room(noise=6), 10), [])
         self.assertEqual(self.names(), ["hat"])
 
+    def test_it_stays_when_the_light_changes(self):
+        self.assertEqual(self.look(room(light=0.6), 10), [])
+        self.assertEqual(self.names(), ["hat"])
+
+    def test_it_is_gone_after_a_few_looks(self):
+        self.assertEqual(self.look(room(hat=None), teach.MISSES - 1), [])
