@@ -317,6 +317,21 @@ class Pipeline:
             self.later.ask("name", lambda: self.namer.compare(frame, box, looks),
                            lambda fits: self.objects.check(thing, fits, now))
 
+    def _check_headphones(self, frame: np.ndarray, now: float) -> None:
+        """See now and then whether somebody wears headphones. A hand on the head would cover them."""
+        if self.headphones is None or not self.later.free("headphones"):
+            return
+        for s in self._confirmed(now):
+            found = s.behaviour.head
+            if s.last_seen != now or found is None or s.own.on_head(now) \
+                    or not self._is_due(f"headphones{s.number}", now, wearing.CHECK_SECONDS):
+                continue
+            picture = wearing.cut_out(frame, found)
+            if picture is not None:
+                self.later.ask("headphones", lambda: self.headphones.compare(picture),
+                               lambda score: self._know_headphones(s, score, now))
+                return
+
             self.objects.check(thing, self.namer.compare(frame, thing.box, thing.looks), now)
 
     def _is_hair(self, d: det.Detection) -> bool:
