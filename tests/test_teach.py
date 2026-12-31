@@ -108,3 +108,8 @@ class LookingTests(unittest.TestCase):
         self.look(room(hat=None), 5)
         self.assertEqual(self.look(room(), 1), [("back", "hat")])
 
+    def test_it_is_found_somewhere_else(self):
+        self.assertEqual(self.look(room(hat=(300, 40)), 5), [("moved", "hat")])
+        x, y = self.taught.present()[0].box[:2]
+        self.assertLess(abs(x - 300) + abs(y - 40), 8)
+
