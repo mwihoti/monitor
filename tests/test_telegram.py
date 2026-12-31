@@ -17,3 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import pipeline  # noqa: E402
 import telegram  # noqa: E402
 
+TOKEN = "123:secret"
+FRAME = np.zeros((36, 64, 3), np.uint8)
+
+
