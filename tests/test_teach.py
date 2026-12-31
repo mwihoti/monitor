@@ -64,3 +64,13 @@ class EdgesTests(unittest.TestCase):
         thing = teach.edges(self.grey())[80:150, 100:180]
         self.assertLess(teach.alike(teach.edges(self.grey(hat=None))[60:170, 80:200], thing)[0], 0.2)
 
+    def test_view_smaller_than_the_thing(self):
+        whole = teach.edges(self.grey())
+        self.assertEqual(teach.alike(whole[:10, :10], whole)[0], 0.0)
+
+    def test_cut_stops_at_the_edge_of_the_picture(self):
+        part, corner = teach.cut(self.grey(), (0, 0, 50, 50), 0.5)
+        self.assertEqual(corner, (0, 0))
+        self.assertEqual(part.shape, (75, 75))
+
+
