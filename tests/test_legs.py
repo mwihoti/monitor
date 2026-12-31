@@ -268,3 +268,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_small_model_alone(self):
         t = self.see(body(80))
+        self.s.update_activity(t)
+        self.assertEqual(self.s.activity.name, "lifting a leg")
+        self.assertTrue(self.s.behaviour.leg_up)
+
