@@ -35,3 +35,17 @@ SECURITY = ('<Security xmlns="{o}wssecurity-secext-1.0.xsd"><UsernameToken><User
             '</UsernameToken></Security>')
 
 
+class Refused(ValueError):
+    """The camera can't be restarted. The text says why, in words for the screen."""
+
+
+def digest(password: str, nonce: bytes, at: str) -> str:
+    """The password as ONVIF wants it: never sent as it is."""
+    return base64.b64encode(hashlib.sha1(nonce + at.encode() + password.encode()).digest()).decode()
+
+
+def signed(user: str, password: str, at: str, nonce: Optional[bytes] = None) -> str:
+    """The part of a request that says who asks. Empty when the camera has no password."""
+    if not user:
+        return ""
+    nonce = nonce or os.urandom(16)
