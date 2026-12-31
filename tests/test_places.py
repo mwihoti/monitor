@@ -175,3 +175,13 @@ class HeadphonesTests(unittest.TestCase):
     def test_taken_off(self):
         self.assertFalse(self.after(3.0, 3.0, *[-1.5] * 5))
 
+    def test_compare_asks_for_the_difference(self):
+        class Clip:
+            def embed_text(self, words):
+                return np.array([[1.0, 0.0] if words == wearing.WITH else [0.0, 1.0]])
+
+            def embed_image(self, picture):
+                return np.array([1.0, 0.0])
+
+        self.assertGreater(wearing.HeadphoneCheck(Clip()).compare(None), 0)
+
