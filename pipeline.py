@@ -247,9 +247,9 @@ class Pipeline:
         return True
 
     def _see_objects(self, frame: np.ndarray, now: float) -> None:
-        dets = self.detector.detect(frame)
+        dets = self.detector.detect(frame, weak=True)
         if self.pose:       # people come from the pose model, which also gives keypoints
-            self._vouch([d.box for d in dets if d.label == "person"], now)
+            self._vouch([d.box for d in dets if d.label == "person" and not d.weak], now)
             dets = [d for d in dets if d.label != "person" and not self._is_hair(d)]
         appeared, left = self.objects.update(dets, now, [s.box for s in self._confirmed(now)])
         if appeared or left:
@@ -516,6 +516,8 @@ class Pipeline:
             return
 
     def _log_activities(self, now: float) -> None:
+        if not self._right_way_up(now):
+            return
         for s in self._confirmed(now):
             s.update_activity(now)
             main = s.activity.name
