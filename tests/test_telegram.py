@@ -234,3 +234,12 @@ class MessengerTests(unittest.TestCase):
         self.assertIn("/snapshot", self.bot.text.call_args[0][1])
 
 
+class PipelineTests(unittest.TestCase):
+    def test_events_reach_the_messenger(self):
+        with tempfile.TemporaryDirectory() as folder, open(pathlib.Path(folder) / "events", "w") as events:
+            p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+            p.events, p.event_id, p.recent, p.messenger = events, 0, [], mock.Mock()
+            p._log_event(5.0, "activity", "Person 1 is sitting", person=1)
+            p.messenger.event.assert_called_once_with(5.0, "activity", "Person 1 is sitting", 1)
+
+
