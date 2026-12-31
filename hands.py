@@ -98,6 +98,15 @@ def straight(points: np.ndarray) -> List[bool]:
     return [bool(reach[tip] > 1.15 * reach[joint]) for _, joint, tip in FINGERS]
 
 
+def apart(hands: Sequence[np.ndarray], least: float) -> List[np.ndarray]:
+    """Without those that are the same hand once more."""
+    kept: List[np.ndarray] = []
+    for points in hands:
+        if all(np.linalg.norm(points.mean(axis=0) - k.mean(axis=0)) >= least for k in kept):
+            kept.append(points)
+    return kept
+
+
 def is_ok_sign(points: np.ndarray) -> bool:
     """Thumb and index finger touching in a ring, the other three fingers stretched out."""
     palm = float(np.linalg.norm(points[MIDDLE_BASE] - points[WRIST])) + 1e-6
@@ -115,6 +124,10 @@ class HandReader:
         self.pointer, self.embedder, self.classifier = (
             core.compile_model(str(folder / f"{name}.tflite"), "CPU", small)
             for name in ("hand_landmarks_detector", "gesture_embedder", "canned_gesture_classifier"))
+        found = folder / "hand_detector.tflite"     # older installations don't have it
+        self.finder = core.compile_model(str(found), "CPU", small) if found.exists() else None
+        self.places = finder_places()
+
 
     def read(self, frame: np.ndarray, wrist, elbow, head_size: float) -> Optional[Hand]:
         """Read the hand beyond `wrist`, on the line from `elbow`."""
