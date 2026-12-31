@@ -249,3 +249,19 @@ class OwnTouch:
         return list(dict.fromkeys(parts))
 
 
+def of_them(thing: str) -> str:
+    """"own chin" and "top of the head", said about somebody."""
+    for name in ("head", "neck"):
+        thing = thing.replace(f"of the {name}", f"of their {name}")
+    return thing.replace("own ", "their ")
+
+
+@dataclass
+class Seen:
+    """Both hands of one person in one picture; the left one first."""
+    zones: List[Zone]
+    tips: list                      # (places that can touch, were the fingers seen) for each hand
+    parts: List[Optional[str]]      # what each hand is on
+    hands: list                     # what the finger reader returned, or None
+
+
