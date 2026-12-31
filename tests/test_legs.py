@@ -260,3 +260,6 @@ class PipelineTests(unittest.TestCase):
         s.state.posture = STANDING
         self.p, self.s = p, s
 
+    def see(self, k, times=3):
+        for t in (i * 1.1 for i in range(times)):
+            self.s.last_seen, self.s.keypoints = t, k
