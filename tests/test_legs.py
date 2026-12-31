@@ -166,3 +166,7 @@ class TouchTests(unittest.TestCase):
 class MemoryTests(unittest.TestCase):
     def follow(self, looks, every=1.5):
         kept = legs.LegMemory()
+        for i, k in enumerate(looks):
+            kept.add(k, STANDING, i * every)
+        return kept, (len(looks) - 1) * every
+
