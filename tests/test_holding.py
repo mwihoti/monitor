@@ -56,3 +56,11 @@ class ThingTests(unittest.TestCase):
 
     def test_but_not_for_other_things(self):
         held, t = after([look("phone", eats=8.0), look(eats=5.0)])
+        self.assertEqual(held.current(t), [])
+
+    def test_name_is_written_at_the_hand_for_a_moment(self):
+        held, t = after([look("phone", at=(300, 200))] * 2)
+        self.assertEqual(held.where(t), [{"name": "phone", "at": [300, 200]}])
+        self.assertEqual(held.where(t + holding.SHOWN_SECONDS + 1), [])
+
+
