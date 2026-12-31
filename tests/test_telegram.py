@@ -119,3 +119,20 @@ class ChoiceTests(unittest.TestCase):
         self.assertIsNone(self.choice.take(10))
         self.assertEqual(self.choice.take(5 + telegram.GAP).text, "b")
 
+    def test_same_activity_is_told_once(self):
+        self.choice.add(0, "activity", "a", 1)
+        self.choice.take(5)
+        self.choice.add(50, "activity", "a", 1)
+        self.assertIsNone(self.choice.take(60))
+        self.choice.add(400, "activity", "a", 1)
+        self.assertIsNotNone(self.choice.take(405))
+
+    def test_being_in_the_room_is_no_news(self):
+        self.choice.add(0, "activity", "Person 1 is in the room", 1)
+        self.assertIsNone(self.choice.take(5))
+
+    def test_arrivals_do_not_wait(self):
+        self.choice.last = 0
+        self.choice.add(1, "arrived", "Person 1 detected", 1)
+        self.assertEqual(self.choice.take(1).kind, "arrived")
+
