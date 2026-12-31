@@ -365,6 +365,9 @@ class Pipeline:
         if s.held.watch != worn:
             what = "is wearing a watch" if s.held.watch else "has no watch on"
             self._log_event(now, "objects", f"Person {s.number} {what}", person=s.number, thing="watch", what="on" if s.held.watch else "off")
+        for thing in s.held.current(now):
+            if thing not in held:
+                self._log_event(now, "touch", f"Person {s.number} is holding a {thing}", person=s.number, thing=thing)
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
@@ -712,6 +715,8 @@ class Pipeline:
                 continue
             s.photo = (s.said, now)
             touching = s.touching(now)
+            holds = s.held.current(now)
+            words = s.said + (f", holding: {', '.join(holds)}" if holds else "")
             words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
             pictures = self.frames.moment() if self.frames else [frame]
             photo = self.darkroom.submit(self._make_photo, pictures, s.box, s.keypoints.copy(), words,
