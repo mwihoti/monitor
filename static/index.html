@@ -65,8 +65,11 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
   background:linear-gradient(90deg,#14328c00,#1e5abe 12%,#3cc8c8 35%,#ffbe50 65%,#ff503c)}
 #rulerbox,#namebox{left:12px;width:290px}
 #nameform{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-#rulerbox{left:12px;width:290px}
-#rulerbox p{margin:0 0 8px;line-height:1.35} #rulerbox .bad,#rulermoved{color:var(--red)}
+#thing{flex:1 1 150px;min-width:0;background:#02060a;border:1px solid var(--cyan);border-radius:3px;color:var(--text);font:600 14px var(--mono);padding:5px 7px}
+#thing::placeholder{color:var(--dim);font-weight:400}
+.row button{flex:none;align-self:center;border:1px solid var(--line);background:none;color:var(--dim);border-radius:3px;font:600 12px var(--mono);padding:2px 8px;cursor:pointer}
+.row button:hover{color:var(--text)} .row button:focus-visible{outline:2px solid var(--amber)}
+#rulerbox p,#namebox p{margin:0 0 8px;line-height:1.35} #rulerbox .bad,#namebox .bad,#rulermoved{color:var(--red)}
 #rulerform{display:flex;gap:6px;align-items:center;margin-bottom:8px}
 #cm{width:84px;background:#02060a;border:1px solid var(--cyan);border-radius:3px;color:var(--text);font:600 15px var(--mono);padding:4px 7px}
 #marks div{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);padding:3px 0}
