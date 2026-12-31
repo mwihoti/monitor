@@ -139,6 +139,11 @@ class Pipeline:
             self.namer = naming.SecondOpinion(self.rooms, self.detector.names)
         self.headphones = wearing.HeadphoneCheck(self.rooms) if self.rooms else None
         self.holding = None
+        if cfg.pose and cfg.hands:
+            try:
+                self.holding = holding.HandCheck(self.rooms)
+            except Exception as exc:
+                log.warning("Holding model unavailable (%s); run export_models.py to see what hands hold", exc)
         self.later = later.Later(wait=not cfg.beside)
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
