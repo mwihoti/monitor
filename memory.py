@@ -231,9 +231,7 @@ class ObjectMemory:
         """Announced objects, without parts that carry the same name as a larger whole. Things that
         somebody named come first."""
         shown: List[Item] = self._given()
-        """Announced objects, without parts that carry the same name as a larger whole."""
-        shown: List[Item] = []
-        for it in sorted((i for i in self.items if i.announced),
+        for it in sorted((i for i in self.items if i.announced and not self._replaced(i)),
                          key=lambda i: (i.box[0] - i.box[2]) * (i.box[3] - i.box[1])):
             if all(it.label != s.label or inside(it.box, s.box) <= 0.8 for s in shown):
                 shown.append(it)
