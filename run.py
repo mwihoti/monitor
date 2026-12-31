@@ -130,7 +130,7 @@ def main() -> None:
     if not args.source:
         monitor.trouble, monitor.traces = (lambda: camera.trouble), camera.traces
     if board:
-        monitor.ruler, board.heat = board.ruler, monitor.heat
+        monitor.ruler, board.heat, board.taught = board.ruler, monitor.heat, monitor.taught
     monitor.run(frames, max_seconds=args.max_seconds)
 
 
