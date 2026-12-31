@@ -108,9 +108,7 @@ class Item:
         """Work out the name from everything known so far. What the close-ups say about known
         `neighbours` is left out."""
         fits = naming.without(self.fits, neighbours) if neighbours else self.fits
-    def decide(self, room: Optional[str]) -> None:
-        """Work out the name from everything known so far."""
-        self.guess, self.share = naming.combine(self.seen(), self.fits, room)[0]
+        self.guess, self.share = naming.combine(self.seen(), fits, room, self.steady())[0]
         self.name = self.guess if naming.believed(self.guess, self.share, self.name) else None
 
 
@@ -133,6 +131,9 @@ class ObjectMemory:
             used_d.add(i)
             used_i.add(j)
             d, it = dets[i], self.items[j]
+            if weak(d):
+                self._confirm(it, d, t)
+                continue
             it.vote(d)
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
             it.outline = getattr(d, "outline", [])
