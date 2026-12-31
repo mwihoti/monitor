@@ -297,3 +297,12 @@ class Taught:
                  "picture": base64.b64encode(cv2.imencode(".png", x.picture)[1].tobytes()).decode()}
                 for x in self.lessons]
         partly = self.file.with_suffix(".tmp")
+        try:
+            partly.write_text(json.dumps(data), encoding="utf-8")
+            os.replace(partly, self.file)
+        except OSError as exc:
+            log.warning("Names not saved (%s)", exc)
+
+    def _load(self) -> None:
+        if self.file is None or not self.file.exists():
+            return
