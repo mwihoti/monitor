@@ -79,3 +79,20 @@ class ComputerTests(unittest.TestCase):
         self.assertEqual(doing.name(state, [], None, on_head=True), doing.IN_HAND)
 
 
+class WallTests(unittest.TestCase):
+    def work(self, at_wall):
+        hands = touch.Touch()
+        for i in range(5):
+            hands.update([(BOARD_AT, True)], [BOARD], 20, i * 0.25, "office", at_wall)
+        return hands.work, hands.current(1.0)
+
+    def test_whiteboard_behind_somebody_is_not_touched(self):
+        self.assertEqual(self.work(False), (None, []))
+
+    def test_whiteboard_in_front_of_somebody_is(self):
+        self.assertEqual(self.work(True), ("busy at the whiteboard", ["whiteboard"]))
+
+
+class LyingTests(unittest.TestCase):
+    BOX = (780, 640, 860, 700)
+
