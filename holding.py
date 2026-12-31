@@ -54,3 +54,7 @@ AROUND_HAND = 260.0         # width of the close-up of a hand, in millimetres
 FEW_PIXELS = 40             # smaller close-ups show too little
 WRIST_BACK, WRIST_WIDE = 0.4, 1.5       # the wrist's close-up, in palm lengths
 
+EVERY = 1.5                 # seconds between two looks
+SURE = 0.6                  # share a held thing needs in one look
+EATING = 2.0                # and the likeness to eating, less that to a hand at rest
+SEES_WATCH = 1.2
