@@ -116,3 +116,11 @@ class LiftedTests(unittest.TestCase):
 
     def test_head_out_of_the_picture(self):
         k = body(80)
+        k[:7, 2] = 0
+        self.assertEqual(legs.lifted(k, STANDING), "lifting a leg")
+
+
+class TouchTests(unittest.TestCase):
+    def test_hanging_arms_touch_nothing(self):
+        self.assertIsNone(legs.touched(body()))
+
