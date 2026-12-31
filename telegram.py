@@ -254,3 +254,26 @@ class Messenger:
 
         self._keep_on(once, 0.5)
 
+    def answer(self, message: dict, now: float) -> None:
+        if str(message.get("chat", {}).get("id")) != self.chat:
+            return
+        words = str(message.get("text", "")).lower().split()
+        order = words[0].split("@")[0].lstrip("/") if words else ""
+        if order in ("snapshot", "photo", "picture"):
+            self._tell(self.status(now), self.sees(now))     # never an old picture as if it were new
+        elif order == "status":
+            self._tell(self.status(now), False)
+        elif order == "pause":
+            minutes = min(int(words[1]), 7 * 24 * 60) if len(words) > 1 and words[1].isdecimal() else 60
+            with self._lock:
+                self.quiet_until = now + 60 * minutes
+                self.choice.clear()
+            until = time.strftime("%a %H:%M", time.localtime(self.quiet_until))
+            self._tell(f"No messages until {until}. /resume ends the pause.", False)
+        elif order == "resume":
+            with self._lock:
+                self.quiet_until = 0.0
+            self._tell("Messages are on.", False)
+        else:
+            self._tell(HELP, False)
+
