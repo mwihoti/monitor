@@ -212,3 +212,23 @@ class OwnTouchTests(unittest.TestCase):
         self.assertEqual(bp.of_them("back of the neck"), "back of their neck")
         self.assertEqual(bp.of_them("keyboard"), "keyboard")
 
+    def test_arm_is_not_the_head(self):
+        own, t = self.follow(["elbow"] * 4)
+        self.assertFalse(own.on_head(t))
+
+
+class Reader:
+    """Stands in for hands.HandReader."""
+
+    def __init__(self, read=None, found=()):
+        self.answer, self.found, self.reads, self.finds = read, list(found), 0, 0
+
+    def read(self, *_):
+        self.reads += 1
+        return self.answer
+
+    def find(self, *_):
+        self.finds += 1
+        return self.found
+
+
