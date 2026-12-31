@@ -40,3 +40,7 @@ HELD = {
     "a pen": None, "a marker": None, "a toothbrush": None, "food": None, "a cigarette": None, "a remote control": None,
     "a computer mouse": None, "a microphone": None,
 }
+CUTLERY = {"spoon", "fork"}     # one look is enough for these while somebody eats
+EMPTY = ("an empty hand", "a bare hand", "a hand holding nothing", "a hand resting on a desk")
+EATS = ("a man eating with a spoon", "a spoon at a mouth")
+RESTS = ("a man resting his chin on his hand", "a hand on a shoulder", "a hand on a head")
