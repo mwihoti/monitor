@@ -153,6 +153,9 @@ The room line gives the kind of room, the light, and what the room is equipped f
 objects seen in the last ten minutes. When the light goes off the camera switches to infrared and the
 picture loses its colours; the room then keeps its name unless another one is at least 75% certain.
 
+A lifted leg is one whose thigh points forward or up while somebody stands. For somebody who sits only a knee
+above the hip or a shin that is stretched out counts, because sitting lifts the thighs as well.
+
 The camera sees no depth, so a hand in front of a thing counts as touching it, and a hand in front of the
 face as touching the face. What hangs on the wall only counts for somebody who faces it. Work is judged over
 the last 20 seconds, so a short pause doesn't end it. "Washing or tidying up at the sink" means
@@ -270,6 +273,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `wearing.py` tells whether somebody wears headphones.
 - `holding.py` finds hands anywhere within reach and tells what they hold, whether somebody eats, and whether
   there is a watch on the wrist, with SigLIP 2 and CLIP.
+- `legs.py` finds lifted legs and hands on legs. A larger body model (YOLO26m-pose) looks for them beside the
+  live picture, because the small one loses legs when the head is out of view.
 - `later.py` runs slow models beside the live picture, so that they don't hold it up.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
 - `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
