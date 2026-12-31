@@ -172,6 +172,15 @@ const cover=text=>{$('cover').hidden=!text;if(text)$('cover').textContent=text};
 
 /* A camera whose video hangs can often still be told to restart. */
 $('restart').onclick=async()=>{
+  const b=$('restart'),tell=t=>$('restarttext').textContent=t;
+  b.disabled=true;tell('Asking the camera…');
+  try{
+    const reply=await fetch('/camera',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"restart":true}'});
+    const answer=await reply.json();
+    if(!reply.ok)throw Error(answer.error);
+    tell('The camera is restarting. The picture should be back in one to two minutes.');setTimeout(()=>b.disabled=false,180000);
+  }catch(e){tell(e instanceof SyntaxError||e instanceof TypeError?'The monitor does not answer.':e.message);b.disabled=false}
+};
 function startVideo(){$('video').src='/live.mjpg?'+Date.now()}
 $('video').onerror=()=>setTimeout(startVideo,3000);
 startVideo();
