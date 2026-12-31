@@ -44,3 +44,19 @@ class Server:
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
         self.bot = telegram.Bot(TOKEN, f"http://127.0.0.1:{self.http.server_port}")
 
+    def close(self):
+        self.http.shutdown()
+        self.http.server_close()
+
+
+class BotTests(unittest.TestCase):
+    def setUp(self):
+        self.server = Server()
+        self.addCleanup(self.server.close)
+
+    def test_text(self):
+        self.server.bot.text("7", "hello")
+        path, _, body = self.server.calls[0]
+        self.assertEqual(path, f"/bot{TOKEN}/sendMessage")
+        self.assertEqual(json.loads(body), {"chat_id": "7", "text": "hello"})
+
