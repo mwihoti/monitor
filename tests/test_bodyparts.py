@@ -252,3 +252,13 @@ class LookTests(unittest.TestCase):
         bp.look(reader, None, person(0), head.read(person(0)))
         self.assertEqual((reader.reads, reader.finds), (2, 0))
 
+    def test_hand_at_the_head_is_not_at_the_computer(self):
+        """A whiteboard behind somebody was once taken for a screen, and so a hand on the head for typing."""
+        found = head.read(person(75))
+        for part in ("mouth", "top of the head", "ear"):
+            self.assertTrue(head.at_head(head.by_name(found)[part].at, found))
+        chin = head.by_name(found)["chin"].at
+        self.assertFalse(head.at_head((chin[0], chin[1] + 250), found))
+        self.assertFalse(head.at_head(None, found))
+        self.assertFalse(head.at_head(chin, None))
+
