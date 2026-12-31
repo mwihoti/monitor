@@ -24,6 +24,11 @@ class UprightCheck:
         self.against = 0        # results in a row saying the picture is upside down
         self.settled = False    # True once the picture is known to be the right way up
 
+    @property
+    def doubtful(self) -> bool:
+        """The last look says that the picture may be upside down."""
+        return self.against > 0
+
     def check(self, frame: np.ndarray) -> bool:
         """Look at one displayed frame. Returns True when it should be turned by 180 degrees."""
         now, turned = self.score(frame), self.score(cv2.rotate(frame, cv2.ROTATE_180))
