@@ -87,3 +87,21 @@ class LaterTests(unittest.TestCase):
         self.assertEqual(self.got, [3])
 
 
+class NameCheckTests(unittest.TestCase):
+    def test_close_up_comes_from_the_picture_that_was_searched(self):
+        """The search may be seconds old when its answer arrives; names still have to be compared."""
+        p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+        p.later, p.people, p.known_room = Later(wait=True), {}, None
+        p.objects, seen = memory.ObjectMemory(checked=True), []
+        p.namer = SimpleNamespace(compare=lambda frame, box, looks: seen.append(frame) or {"cup": 1.0})
+        cup = SimpleNamespace(label="cup", box=(10, 10, 60, 60), conf=0.8, also={}, outline=[], weak=False)
+        for t in (0.0, 2.0):
+            p.objects.update([cup], t)
+        p.searched = ("the old picture", 2.0)
+        p._check_name(5.0)
+        self.assertEqual(seen, ["the old picture"])
+        self.assertEqual(p.objects.items[0].looks, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
