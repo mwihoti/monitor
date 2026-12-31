@@ -157,3 +157,13 @@ class StandingTests(unittest.TestCase):
 
     def state(self, k, objects, seconds=5):
         b = behaviour.Behaviour()
+        for i in range(seconds * 4):
+            state = b.update(k, (440, 60, 1000, 710), objects, i / 4)
+        return state
+
+    def test_above_an_empty_chair_is_standing(self):
+        self.assertEqual(self.state(body(), [self.CHAIR]).posture, "standing")
+
+    def test_low_shoulders_prove_nothing(self):
+        self.assertEqual(self.state(body(neck=400), [self.CHAIR]).posture, "unknown")
+
