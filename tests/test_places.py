@@ -44,3 +44,13 @@ class ComputerTests(unittest.TestCase):
     def test_keyboard_that_is_seen(self):
         self.assertTrue(touch.at_computer(np.array([110.0, 110.0]), [thing("keyboard", 100, 100, 200, 130)], 5))
 
+    def test_no_hand_or_no_computer(self):
+        self.assertFalse(touch.at_computer(None, [SCREEN], 10))
+        self.assertFalse(touch.at_computer(KEYS_AT, [BOARD], 10))
+
+    def test_typing_is_touching_the_keyboard_without_much_movement(self):
+        hands = touch.Touch()
+        for i in range(4):
+            hands.update([(KEYS_AT, False)], [SCREEN], 20, i * 0.3, "office")
+        self.assertEqual(hands.current(0.9), ["keyboard"])
+
