@@ -78,3 +78,9 @@ def squares(found: headmod.Head) -> list:
     """(middle, width) of the places where this person's hands can be, in pixels."""
     forward = 1 if math.sin(math.radians(found.yaw)) >= 0 else -1
     middle = np.mean([p.at for p in headmod.by_name(found).values()], axis=0)
+    return [(middle + np.array([ahead * forward, down]) * found.scale, wide * found.scale)
+            for ahead, down, wide in SQUARES]
+
+
+def close_up(frame: np.ndarray, hand: np.ndarray, scale: float) -> Optional[np.ndarray]:
+    """The hand and what is near it, upright as in the picture."""
