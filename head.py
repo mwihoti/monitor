@@ -99,3 +99,24 @@ def misfit(angles: np.ndarray, matrices: np.ndarray, seen: np.ndarray, conf: np.
     return off + 6 * hidden + 1.5 * missing + 0.35 * habit, off, scale, there - scale[:, None] * middle[:, 0]
 
 
+def read(keypoints: np.ndarray) -> Optional[Head]:
+    """The head from the body tracker's points, or None when too little of it is seen."""
+    seen, conf = np.asarray(keypoints[:5, :2], np.float32), np.asarray(keypoints[:5, 2], np.float32)
+    if (conf >= SEEN).sum() < FEWEST or np.ptp(seen[conf >= SEEN], axis=0).max() < 6:
+        return None
+    angles, matrices = ROUGH
+    for step in (FINER, FINEST, None):
+        cost, off, scale, place = misfit(angles, matrices, seen, conf)
+        best = int(cost.argmin())
+        if step is not None:
+            angles = angles[best] + step
+            matrices = turned(*angles.T)
+    if off[best] > WORST ** 2:
+        return None
+    yaw, pitch, roll = (float(v) for v in angles[best])
+    at = PLACES @ matrices[best].T
+    size = float(scale[best])
+    parts = [Part(name, place[best] + size * p[:2], size * r, float(p[2])) for (name, _, r), p in zip(PARTS, at)]
+    return Head((yaw + 180) % 360 - 180, pitch, roll, size, parts)
+
+
