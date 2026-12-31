@@ -278,3 +278,7 @@ class PipelineTests(unittest.TestCase):
         t = self.see(body(80, sure=0.2), times=8)
         self.assertEqual(self.s.legs.doing(t), "lifting a leg")
 
+    def test_hand_on_the_leg_reaches_the_page(self):
+        k = body(80, hand=(0, 0))
+        k[10, :2] = middle_of_thigh(k)
+        k[8, :2] = k[10, :2] - (0, 20)
