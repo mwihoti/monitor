@@ -28,7 +28,7 @@ KEYBOARD, IN_HAND = "working at the keyboard", "resting the head in the hand"
 DESK, DESK_STANDING = "busy at the desk", "standing at the desk"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
-CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING}
+CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING, EATING, "eating with a spoon", "eating with a fork"}
 
 BY_ATTENTION = {
     "resting head": RESTING, "looking at a phone": PHONE, "looking down at papers": READING,
@@ -59,8 +59,9 @@ def kind(activity: str) -> str:
 
 
 def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None,
-         on_head: bool = False) -> str:
+         on_head: bool = False, eats: bool = False, holds: Sequence[str] = ()) -> str:
     """The activity in one frame; the first rule that fits decides. `work` is what the hands are
+    busy with, from touch.py, `on_head` tells that one is on the
     busy with, from touch.py, and `on_head` tells that one is on the head."""
     if state.moving == "walking":
         return WALKING
