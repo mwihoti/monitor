@@ -124,3 +124,13 @@ class Choice:
         self.told: Dict[str, float] = {}
         self.last = -1e9
 
+    def add(self, t: float, kind: str, text: str, person: int = 0) -> None:
+        if kind == "activity":
+            self.doing[person] = News(t, kind, text)
+        elif kind in AT_ONCE:
+            if kind == "left":
+                self.doing.pop(person, None)
+            if t - self.told.get(text, -1e9) >= REPEAT:
+                self.told[text] = t
+                self.now = (self.now + [News(t, kind, text)])[-MOST_WAITING:]
+
