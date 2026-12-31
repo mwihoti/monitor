@@ -297,3 +297,13 @@ def may_be_up(arm: tuple, points: Optional[np.ndarray], busy: bool, found: headm
     return bool(np.linalg.norm(arm[0] - centre) <= NEAR_HEAD * found.scale)
 
 
+def add_found(points: list, hands: Sequence[np.ndarray], arms: Sequence[tuple], scale: float) -> None:
+    """Give the hands that were found around the head to the arms whose hand wasn't seen."""
+    for hand in hands:
+        if any(p is not None and np.linalg.norm(p.mean(axis=0) - hand.mean(axis=0)) < 60 * scale for p in points):
+            continue        # that one was read already
+        free = [side for side in (0, 1) if points[side] is None]
+        if not free:
+            return
+        away = [np.linalg.norm(arms[side][0] - hand[0]) if arms[side][0] is not None else 300 * scale for side in free]
+        points[free[int(np.argmin(away))]] = hand
