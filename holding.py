@@ -171,3 +171,7 @@ class Held:
             if name and name in HELD.values() and look.shares[name] >= SURE:
                 self.things.append((t, name))
                 self.places[name] = (t, int(look.at[0]), int(look.at[1]))
+            if look.watch is not None:
+                self.wrists.append(look.watch >= SEES_WATCH)
+        if any(look.eats >= EATING for look in looks):
+            self.meals.append(t)
