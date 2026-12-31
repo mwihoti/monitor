@@ -190,3 +190,12 @@ class QuietActivityTests(unittest.TestCase):
                 t += 0.25
                 if not names or names[-1] != name:
                     names.append(name)
+        return names
+
+    def test_glance_away_is_not_a_new_activity(self):
+        parts = [(doing.COMPUTER, 15)] + [(ROOM, 4), (doing.COMPUTER, 5)] * 5
+        self.assertEqual(self.follow(parts), [doing.COMPUTER])
+
+    def test_lasting_change_is_noticed(self):
+        self.assertEqual(self.follow([(doing.COMPUTER, 20), (ROOM, 14)]), [doing.COMPUTER, ROOM])
+
