@@ -210,3 +210,44 @@ function save(){
   },'image/jpeg',.95);
   due=0;
 }
+function start(){
+  box=$('hd');canvas=$('hdview');video=$('video');
+  for(const name of Object.keys(SIZES)){
+    const b=document.createElement('button');b.type='button';b.value=b.textContent=name;b.onclick=()=>choose(name);$('hdsizes').append(b);
+  }
+  $('hdlarge').onclick=()=>setLarge(!large);$('hdsave').onclick=save;
+  const frame=$('hdframe'),where=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,r.width]};
+  frame.addEventListener('pointerdown',e=>{
+    const [x,y,w]=where(e);
+    drag={line:!large||Math.abs(x-split)*w<28,x,y,from:centre.slice()};frame.setPointerCapture(e.pointerId);
+    if(!large){split=clamp(x,0,1);due=0;say()}
+  });
+  frame.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const [x,y]=where(e);
+    if(drag.line)split=clamp(x,0,1);
+    else centre=[0,1].map(i=>clamp(drag.from[i]-([x,y][i]-[drag.x,drag.y][i])/zoom,.5/zoom,1-.5/zoom));
+    due=0;say();
+  });
+  for(const kind of ['pointerup','pointercancel'])frame.addEventListener(kind,()=>drag=null);
+  frame.addEventListener('wheel',e=>{
+    if(!large)return;
+    e.preventDefault();
+    const [x,y]=where(e),before=partOf(centre,zoom);
+    zoom=clamp(zoom*Math.exp(-Math.sign(e.deltaY)*.18),1,DEEPEST);
+    // What is under the pointer stays there.
+    centre=[x,y].map((v,i)=>clamp(before[i]+v*before[2]-(v-.5)/zoom,.5/zoom,1-.5/zoom));due=0;say();
+  },{passive:false});
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input'))return;
+    if(e.key==='f')setLarge(!large);
+    if(e.key==='Escape'&&large){e.stopImmediatePropagation();setLarge(false)}
+  });
+  canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
+  canvas.addEventListener('webglcontextrestored',()=>{setUp();say()});
+  setUp();
+  try{size=localStorage.getItem('hd')||'4K'}catch{}
+  choose(size);setInterval(draw,50);
+}
+return {start,show:s=>{state=s},choose,setLarge,save,large:()=>large};
+})();
