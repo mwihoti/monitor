@@ -87,3 +87,10 @@ class LookingTests(unittest.TestCase):
             news += self.taught.look(frame, people, self.t)
         return news
 
+    def names(self):
+        return [x.name for x in self.taught.present()]
+
+    def test_it_stays_while_nothing_changes(self):
+        self.assertEqual(self.look(room(noise=6), 10), [])
+        self.assertEqual(self.names(), ["hat"])
+
