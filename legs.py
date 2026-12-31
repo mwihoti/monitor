@@ -148,3 +148,9 @@ class LegCheck:
         return self.model.find(frame)
 
 
+def of(box: Sequence[float], people: Sequence[pose.Person]) -> Optional[np.ndarray]:
+    """The points of the person in this box."""
+    best = max(people, key=lambda p: overlap(p.box, box), default=None)
+    return best.keypoints if best is not None and overlap(best.box, box) >= SAME else None
+
+
