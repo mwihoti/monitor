@@ -8,3 +8,12 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import behaviour  # noqa: E402
+import doing  # noqa: E402
+import memory  # noqa: E402
+import naming  # noqa: E402
+import orientation  # noqa: E402
+import photos  # noqa: E402
+import vocabulary  # noqa: E402
+from detector import Detection  # noqa: E402
+
+BOX = (100, 100, 260, 220)
