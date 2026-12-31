@@ -34,3 +34,9 @@ SHARPNESS = 113.0           # turns likeness into shares; the model was trained 
 
 # What a hand may hold. Those that are None only take their share: they are often behind the hand, or were
 # only ever seen by mistake, such as a pen in an empty hand in front of a whiteboard.
+HELD = {
+    "a spoon": "spoon", "a fork": "fork", "a knife": "knife", "a phone": "phone",
+    "a cup": "cup", "a drinking glass": "glass", "a bottle": "bottle",
+    "a pen": None, "a marker": None, "a toothbrush": None, "food": None, "a cigarette": None, "a remote control": None,
+    "a computer mouse": None, "a microphone": None,
+}
