@@ -12,6 +12,7 @@ const FONT='"JetBrainsMono Nerd Font","JetBrains Mono",monospace';
 const LASTS=450;                    // an arrow fades out in this time, in milliseconds
 const AHEAD=.3;                     // an arrow is as long as the way made in this time, in seconds
 const LONGEST=110,SHORTEST=22;       // but within these lengths, in pixels of the screen
+const MOMENT={.25:'¼',.5:'½',1:'1'};
 const QUICK=700;                    // from this speed on an arrow is fully amber
 const HEAT_EVERY=5000;              // the heat map is fetched this often, in milliseconds
 const on={arrows:false,ahead:false,heat:false,measure:false};
@@ -59,7 +60,8 @@ function drawAhead(g,state,at,k){
     for(const [x,y] of way.path)g.lineTo(...at(x,y));
     g.stroke();g.setLineDash([]);
     g.font=`600 11px ${FONT}`;
-    const [x,y,r]=way.path[1],[cx,cy]=at(x,y),words=`${way.name} in ½ s`,w=g.measureText(words).width;
+    const [x,y,r,s]=way.path[Math.min(1,way.path.length-1)],[cx,cy]=at(x,y);
+    const words=`${way.name} in ${MOMENT[s]||s} s`,w=g.measureText(words).width;
     g.globalAlpha=1;g.fillStyle='#04101acc';g.fillRect(cx-w/2-5,cy-r*k-20,w+10,17);
     g.fillStyle=color;g.fillText(words,cx-w/2,cy-r*k-8);
   }
