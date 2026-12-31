@@ -106,10 +106,11 @@ class Doing:
         self.votes.append((t, activity))
         while t - self.votes[0][0] > QUIET_SECONDS:
             self.votes.popleft()
-        totals: Dict[str, int] = {}
-        for _, vote in self.votes:
-            totals[vote] = totals.get(vote, 0) + (STRONG if vote in CLEAR else 1)
-        best = max(totals, key=totals.get)
+        totals = self._count(t, VOTE_SECONDS)
+        best, lead = max(totals, key=totals.get), 1.0
+        if quiet(best) and quiet(self.name):
+            totals = {k: n for k, n in self._count(t, QUIET_SECONDS).items() if quiet(k)}
+            best, lead = max(totals, key=totals.get), QUIET_LEAD
         busy = self._busy(t)
         if busy and best not in CLEAR:
             if busy != self.name:
