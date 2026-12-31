@@ -14,3 +14,11 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import dashboard  # noqa: E402
+import memory  # noqa: E402
+import teach  # noqa: E402
+from detector import Detection  # noqa: E402
+
+HAT = (100, 80, 180, 150)
+SIZE = (360, 640, 3)
+
+
