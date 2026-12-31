@@ -146,3 +146,13 @@ class AddingTests(unittest.TestCase):
 
     def test_boxes_that_make_no_sense(self):
         self.refused("too small", box=(100, 80, 110, 150))
+        self.refused("whole picture", box=(0, 0, 640, 360))
+        self.refused("draw a box", box=(1, 2, 3))
+        self.refused("draw a box", box=(1, 2, float("nan"), 4))
+
+    def test_plain_wall_cannot_be_recognised(self):
+        self.refused("too little to see", box=(300, 20, 380, 100))
+
+    def test_box_can_be_drawn_from_any_corner(self):
+        self.assertEqual(self.taught.add("hat", (180, 150, 100, 80), room(), 0.0).box, HAT)
+
