@@ -15,3 +15,13 @@ import os
 import re
 import time
 import urllib.error
+import urllib.request
+from typing import Callable, Optional
+from xml.sax.saxutils import escape
+
+log = logging.getLogger(__name__)
+
+PORT = 8899                 # where many of these cameras have their ONVIF service
+TIMEOUT = 8.0
+AGAIN_SECONDS = 180.0       # a camera needs this long to start; asking sooner would not help
+
