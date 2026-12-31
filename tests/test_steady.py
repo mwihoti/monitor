@@ -136,3 +136,15 @@ class SteadyThingTests(unittest.TestCase):
         self.assertLess(self.things.items[0].last_seen, t)
 
 
+class Thing:
+    def __init__(self, label, box):
+        self.label, self.box = label, box
+
+
+def body(neck=300.0, wrists=(560.0, 560.0)):
+    """Somebody behind a desk, seen from the side: no knees in view."""
+    k = np.zeros((17, 3))
+    for i, x, y in ((0, 660, neck - 120), (4, 590, neck - 140), (5, 520, neck), (6, 620, neck),
+                    (7, 610, neck + 170), (8, 690, neck + 170), (9, 760, wrists[0]), (10, 800, wrists[1]),
+                    (11, 560, neck + 360), (12, 600, neck + 360)):
+        k[i] = (x, y, 0.9)
