@@ -156,3 +156,13 @@ class AddingTests(unittest.TestCase):
     def test_box_can_be_drawn_from_any_corner(self):
         self.assertEqual(self.taught.add("hat", (180, 150, 100, 80), room(), 0.0).box, HAT)
 
+    def test_box_is_kept_inside_the_picture(self):
+        self.assertEqual(self.taught.add("table", (390, 240, 900, 900), room(), 0.0).box, (390, 240, 640, 360))
+
+    def test_naming_it_again_corrects_the_name(self):
+        self.taught.add("cat", HAT, room(), 0.0)
+        self.taught.add("hat", (102, 82, 182, 152), room(), 1.0)
+        self.assertEqual([x["name"] for x in self.taught.describe()], ["hat"])
+
+    def test_forgetting(self):
+        number = self.taught.add("hat", HAT, room(), 0.0).id
