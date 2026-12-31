@@ -165,3 +165,6 @@ class LegMemory:
         """Both body models are asked: the small one sees more pictures, the large one sees more in them."""
         if t - self.last.get(model, -1e9) < GAP:
             return
+        self.last[model] = t
+        up = lifted(k, posture) if k is not None else None
+        self.seen.append((t, Look(up, touched(k) if k is not None else None)))
