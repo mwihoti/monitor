@@ -350,6 +350,10 @@ class Pipeline:
 
     def _check_holding(self, frame: np.ndarray, now: float) -> None:
         """See what is in somebody's hands and on their wrists, and whether they eat."""
+        if self.holding is None or not self.later.free("holding"):
+            return
+        for s in self._confirmed(now):
+            found = s.behaviour.head
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
