@@ -64,3 +64,6 @@ def from_down(a: np.ndarray, b: np.ndarray) -> float:
 
 def scale(k: np.ndarray) -> Optional[float]:
     """Pixels per millimetre, from the longest thing that is seen: turned away, all look shorter."""
+    found = [np.linalg.norm(a - b) / size for i, j, size in (
+        (5, 11, TORSO), (6, 12, TORSO), (5, 6, SHOULDERS), (11, 13, THIGH), (12, 14, THIGH), (13, 15, SHIN), (14, 16, SHIN))
+        if (a := point(k, i)) is not None and (b := point(k, j)) is not None]
