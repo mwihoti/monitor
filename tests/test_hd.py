@@ -30,3 +30,13 @@ class ImprovedPictureTests(unittest.TestCase):
             wanted = re.findall(r"uniform \w+ ([\w,]+);", shader)
             self.assertEqual({n for group in wanted for n in group.split(",")}, set(re.findall(r"\w+", given)))
 
+    def test_every_script_is_served(self):
+        import dashboard
+
+        for script in re.findall(r'<script src="(/\w+\.js)">', PAGE):
+            self.assertIn(script, dashboard.PAGES)
+            self.assertTrue((STATIC / dashboard.PAGES[script][0]).exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
