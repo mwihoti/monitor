@@ -388,7 +388,10 @@ class Subject:
 
     def doing(self, t: float) -> str:
         """Short text for the label on the picture."""
-        on = [f"touching {part}" for part in self.own.words(t)]
+        if self.held.eats(t) and self.activity.name in CLEAR:
+            return self.activity.name
+        on = [f"holding a {thing}" for thing in self.held.current(t)]
+        on += [f"touching {part}" for part in self.own.words(t)]
         return replace(self.state, hands=on + self.hand_words(t)).text()
 
     def face_word(self) -> Optional[str]:
