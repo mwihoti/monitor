@@ -202,3 +202,18 @@ class Messenger:
         else:
             self.bot.text(self.chat, words)
 
+    def send_next(self, now: float) -> bool:
+        """Send one message if one is due. Raises TelegramError when that fails."""
+        with self._lock:
+            news = self.choice.take(now) if now >= self.quiet_until else None
+        if news is None:
+            return False
+        try:
+            self._tell(f"{time.strftime('%H:%M:%S', time.localtime(news.t))}  {news.text}", news.kind in WITH_PICTURE)
+        except TelegramError as exc:
+            if not exc.for_good and news.kind in AT_ONCE:       # an activity is old news by the next try
+                with self._lock:
+                    self.choice.now.insert(0, news)
+            raise
+        return True
+
