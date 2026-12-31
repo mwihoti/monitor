@@ -109,3 +109,18 @@ class Bot:
         return self._ask("getUpdates", TIMEOUT + wait, offset=after + 1, timeout=wait, allowed_updates=["message"])
 
 
+class News(NamedTuple):
+    t: float
+    kind: str
+    text: str
+
+
+class Choice:
+    """Which events are worth a message, and when."""
+
+    def __init__(self):
+        self.now: List[News] = []               # to be sent at once
+        self.doing: Dict[int, News] = {}        # person -> newest activity
+        self.told: Dict[str, float] = {}
+        self.last = -1e9
+
