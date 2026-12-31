@@ -113,20 +113,25 @@ class Touch:
         self.work: Optional[str] = None             # in this frame
 
     def update(self, hands: List[Tuple[np.ndarray, bool]], objects: list, reach: float, t: float,
-               room: Optional[str]) -> None:
-        """`hands` holds each hand's place and whether the picture is changing there."""
+               room: Optional[str], at_wall: bool = True) -> None:
+        """`hands` holds each hand's place and whether the picture is changing there. `at_wall` tells
+        whether this person faces the wall behind them."""
         names: List[str] = []
         self.work = None
         for point, moving in hands:
+            if at_computer(point, objects, reach):      # typing hardly shows, so no movement is asked for
+                names.append(KEYBOARD)
+                continue
             if not moving:
                 continue
-            things = under(point, objects, reach)
+            things = under(point, objects, reach, at_wall)
             names += things
             self.work = self.work or work_at(point, things, objects, room)
         self.frames.append((t, set(names)))
-        while t - self.frames[0][0] > HOLD_SECONDS:
+        while t - self.frames[0][0] > OLDEST or (
+                len(self.frames) > FEWEST and t - self.frames[0][0] > HOLD_SECONDS):
             self.frames.popleft()
-        if len(self.frames) >= 3:
+        if len(self.frames) >= FEWEST:
             for name in set(names):
                 if sum(name in seen for _, seen in self.frames) >= MIN_SHARE * len(self.frames):
                     self.last[name] = t
