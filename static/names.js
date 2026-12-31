@@ -2,3 +2,11 @@
    recognising is done by the monitor, in teach.py. */
 const Names=(()=>{
 const CYAN='#64dcff',AMBER='#ffb454';
+const FONT='"JetBrainsMono Nerd Font","JetBrains Mono",monospace';
+const LEAST=16;                     // a smaller box is a click, in pixels of the camera picture
+let box=null,from=null,place=null,frame=[1280,720],things=[],open=false;
+const $=id=>document.getElementById(id);
+
+function tell(text,bad){$('nametext').textContent=text;$('nametext').classList.toggle('bad',!!bad)}
+function step(){
+  $('nameform').hidden=!box;
