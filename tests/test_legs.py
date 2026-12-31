@@ -243,3 +243,7 @@ class ActivityTests(unittest.TestCase):
         b.leg_up = leg_up
         for i in range(12):
             k = body()
+            k[:, 0] += i * 40
+            state = b.update(k, (400 + i * 40, 0, 800 + i * 40, 700), [], i * 0.3, STANDING)
+        return state.moving
+
