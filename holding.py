@@ -68,3 +68,9 @@ NO_WATCH_LOOKS = 40         # and in none of this many to be gone: a wrist is of
 @dataclass
 class HandLook:
     """One hand in one picture."""
+    at: np.ndarray                      # its middle
+    shares: Dict[str, float] = field(default_factory=dict)  # thing -> how likely it is held
+    eats: float = 0.0
+    watch: Optional[float] = None
+
+
