@@ -30,3 +30,13 @@ ENOUGH_BELOW = 1.6              # below the neck more: hands pass in front of th
 LEGS_SURE = 0.7                 # legs behind a desk are guesses unless they are this certain
 BEHIND = -30.0                  # parts this far behind the middle of the head are hidden by it
 HANGING = 25.0                  # a straight arm this close to straight down just hangs
+WRIST_SURE = 0.45               # a wrist has to be this certain before the fingers are read there
+HAND_LENGTH = 190.0             # wrist to fingertips, in millimetres
+NEAR_HEAD = 380.0               # a wrist this near the head may have its hand on it
+AROUND_HEAD = 460.0             # hands are looked for in a square this wide around the head
+HANDS = ("left", "right")
+
+THUMB, INDEX, MIDDLE, RING, LITTLE = 4, 8, 12, 16, 20
+TIPS = {THUMB: 0.7, INDEX: 1.0, MIDDLE: 1.0, RING: 0.7, LITTLE: 0.5,
+        5: 0.35, 9: 0.35, 13: 0.35, 17: 0.35, 0: 0.2}      # and the palm: a head can rest in a hand
+
