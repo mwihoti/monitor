@@ -571,7 +571,11 @@ class Pipeline:
         if people < condition.MAX_COVERED * frame.shape[0] * frame.shape[1] \
                 and self._is_due("condition", now, condition.CHECK_SECONDS):
             self.condition.start(frame)
-        if not self.condition.step():
+        if self.condition.waiting:
+            self.later.ask("condition", self.condition.step, lambda done: self._know_condition(done, now))
+
+    def _know_condition(self, done: bool, now: float) -> None:
+        if not done:
             return
         words = self.condition.words()
         if words != self.judged:
@@ -584,12 +588,11 @@ class Pipeline:
         return condition.sentence(*self.judged, condition.left_out(self.counts()))
 
     def _read_hands(self, frame: np.ndarray, now: float) -> None:
-        """Look for signs in hands held up at chest height or above. Hands resting on the desk
-        are skipped, which also keeps this cheap."""
-        if self.hands is None:
-            return
+        """Find the fingers, and with them the part of the body a hand is on and the sign it makes.
+        Hands that work at the computer are skipped, which also keeps this cheap."""
         for s in self._confirmed(now):
-            if s.last_seen != now or not self._is_due(f"hands{s.number}", now, self.cfg.hands_every):
+            if s.last_seen != now or s.state.moving == "walking" \
+                    or not self._is_due(f"hands{s.number}", now, self.cfg.hands_every):
                 continue
             body = behaviour.Body(s.keypoints)
             head = body.head_size()
