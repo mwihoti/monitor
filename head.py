@@ -80,3 +80,22 @@ FINER = np.stack(np.meshgrid((-7, 0, 7), (-5, 0, 5), (-8, 0, 8), indexing="ij"),
 FINEST = FINER / 3
 
 
+def misfit(angles: np.ndarray, matrices: np.ndarray, seen: np.ndarray, conf: np.ndarray):
+    """How badly each way of holding the head fits, with the size and the place that fit best."""
+    weight = np.where(conf >= SEEN, conf, 0.0)
+    weight = weight / weight.sum()
+    model = POINTS @ matrices.transpose(0, 2, 1)            # (n, 5, 3)
+    flat = model[:, :, :2]
+    middle = (flat * weight[None, :, None]).sum(1, keepdims=True)
+    there = (seen * weight[:, None]).sum(0)
+    p, q = flat - middle, seen - there
+    spread = (weight[None, :, None] * p ** 2).sum((1, 2)) + 1e-6
+    scale = np.maximum((weight[None, :, None] * p * q).sum((1, 2)) / spread, 1e-3)
+    off = ((weight[None, :] * ((scale[:, None, None] * p - q) ** 2).sum(-1)).sum(1)) / (scale * MISFIT) ** 2
+    facing = (OUTWARD @ matrices.transpose(0, 2, 1))[:, :, 2]       # -1 away from the camera, 1 towards it
+    hidden = np.where(conf >= SURE_SEEN, np.maximum(-facing - 0.25, 0), 0).sum(1)
+    missing = np.where(conf < 0.15, np.maximum(facing - 0.35, 0), 0).sum(1)
+    habit = ((angles[:, 1] - 8) / 45) ** 2 + (angles[:, 2] / 18) ** 2    # heads are mostly held upright
+    return off + 6 * hidden + 1.5 * missing + 0.35 * habit, off, scale, there - scale[:, None] * middle[:, 0]
+
+
