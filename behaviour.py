@@ -285,9 +285,16 @@ class Behaviour:
         if seated and self.moving.value != "walking":
             self.seat_heights.append(height)
             return activities.SITTING
-        if seen == activities.STANDING:
-            return seen
+        if seen == activities.STANDING or self._above_chairs(body, objects, size):
+            return activities.STANDING
         return self.posture.value or activities.UNKNOWN
+
+    @staticmethod
+    def _above_chairs(body: Body, objects: list, size: float) -> bool:
+        """The desk hides the legs, but somebody whose shoulders are well above the back of a chair
+        they aren't on is standing: a seated person's shoulders are lower than a chair's back."""
+        backs = [o.box[1] for o in objects if o.label == "chair" and o.box[3] - o.box[1] > size]
+        return bool(backs) and min(backs) - float(body.neck[1]) > ABOVE_CHAIR * size
 
     # --- head ------------------------------------------------------------------------------
 
