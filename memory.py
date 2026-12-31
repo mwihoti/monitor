@@ -91,6 +91,12 @@ class Item:
 
     def steady(self) -> float:
         """How far this thing has kept its name so far, 0 to 1."""
+        return naming.steadiness(self.seen(), self.hits)
+
+    def known_as(self, label: str) -> bool:
+        """Has the detector called it this before, or is this what it is announced as?"""
+        return label == self.announced or label in self.votes
+
     def vote(self, d) -> None:
         """Count one more sighting. Its other names count as well, for what they are worth."""
         self.votes = {k: v * FADE for k, v in self.votes.items()}
@@ -98,6 +104,10 @@ class Item:
         for label, conf in {**d.also, d.label: d.conf}.items():
             self.votes[label] = self.votes.get(label, 0.0) + conf
 
+    def decide(self, room: Optional[str], neighbours: Sequence[str] = ()) -> None:
+        """Work out the name from everything known so far. What the close-ups say about known
+        `neighbours` is left out."""
+        fits = naming.without(self.fits, neighbours) if neighbours else self.fits
     def decide(self, room: Optional[str]) -> None:
         """Work out the name from everything known so far."""
         self.guess, self.share = naming.combine(self.seen(), self.fits, room)[0]
