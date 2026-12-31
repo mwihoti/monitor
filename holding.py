@@ -184,3 +184,9 @@ class Held:
         """What is in the hands."""
         while self.things and t - self.things[0][0] > EATING_SECONDS:
             self.things.popleft()
+        lately = Counter(name for at, name in self.things if t - at <= HELD_SECONDS)
+        held = {name for name, n in lately.items() if n >= AGREE}
+        if self.eats(t):
+            held |= {name for _, name in self.things if name in CUTLERY}
+        return sorted(held)
+
