@@ -45,6 +45,13 @@ def at_rest(activity: Optional[str]) -> bool:
         "in the room", activities.STANDING, activities.SITTING, LEANING}
 
 
+def quiet(activity: Optional[str]) -> bool:
+    """Activities that turn into each other with every turn of the head."""
+    return at_rest(activity) or activity in {COMPUTER, COMPUTER_STANDING, DESK, DESK_STANDING}
+
+
+def kind(activity: str) -> str:
+    """What a photo is about. Looking up or down is not worth another one."""
 
 
 def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None) -> str:
