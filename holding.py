@@ -23,3 +23,9 @@ import numpy as np
 
 import hands as handsmod
 import head as headmod
+import naming
+
+log = logging.getLogger(__name__)
+
+FOLDER = pathlib.Path(__file__).with_name("models") / "held"
+MODEL, WORDS = FOLDER / "looks.xml", FOLDER / "words.npz"
