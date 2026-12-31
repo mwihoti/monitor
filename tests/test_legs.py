@@ -282,3 +282,7 @@ class PipelineTests(unittest.TestCase):
         k = body(80, hand=(0, 0))
         k[10, :2] = middle_of_thigh(k)
         k[8, :2] = k[10, :2] - (0, 20)
+        t = self.see(k)
+        self.assertEqual(self.s.touching(t), ["own leg"])
+        self.assertEqual(self.s.doing(t), "lifting a leg, touching leg")
+
