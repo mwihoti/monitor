@@ -152,3 +152,19 @@ class Choice:
                 return news
         return None
 
+    def clear(self) -> None:
+        self.now, self.doing = [], {}
+
+
+class Messenger:
+    """Sends the news and answers the owner."""
+
+    def __init__(self, bot: Bot, chat: str, frame: Callable[[], object]):
+        """`frame` gives the newest camera picture, or None."""
+        self.bot, self.chat, self.frame = bot, str(chat), frame
+        self.choice = Choice()
+        self.quiet_until = 0.0
+        self.state: dict = {}
+        self._lock = threading.Lock()
+        self._stop = threading.Event()
+
