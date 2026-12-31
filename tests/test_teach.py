@@ -171,3 +171,12 @@ class AddingTests(unittest.TestCase):
         self.taught.remove(number)
         self.assertEqual(self.taught.describe(), [])
 
+    def test_there_is_a_limit(self):
+        self.taught.lessons = [teach.Lesson(i, "x", (0, 0, 20, 20), np.zeros((20, 20), np.uint8), 0.0)
+                               for i in range(teach.MOST_THINGS)]
+        self.refused("Remove one first")
+
+
+class DiskTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
