@@ -178,3 +178,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(80), body(80)])
         self.assertEqual(kept.doing(t), "lifting a leg")
 
+    def test_a_missed_look_in_between(self):
+        kept, t = self.follow([body(80), None, body(80)])
+        self.assertEqual(kept.doing(t), "lifting a leg")
+
