@@ -229,3 +229,11 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.shown(), [])
         self.assertEqual(self.things.unsure(5.0), [])
 
+    def test_forgotten_name_gives_the_old_one_back(self):
+        number = self.taught.add("hat", HAT, room(), 0.0).id
+        self.see()
+        self.taught.remove(number)
+        self.see()
+        self.assertEqual(self.shown(), ["cat"])
+
+
