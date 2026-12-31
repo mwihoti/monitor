@@ -247,3 +247,8 @@ class ActivityTests(unittest.TestCase):
             state = b.update(k, (400 + i * 40, 0, 800 + i * 40, 700), [], i * 0.3, STANDING)
         return state.moving
 
+    def test_nobody_walks_on_one_leg(self):
+        self.assertEqual(self.walk(False), "walking")
+        self.assertNotEqual(self.walk(True), "walking")
+
+
