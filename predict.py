@@ -180,8 +180,7 @@ class Predictor:
                     break       # it could be anywhere by then, and later even more so
                 path.append([int(place[0]), int(place[1]), int(width), s])
             if not path:
-                place = at + known.believed() * far
-                path.append([int(place[0]), int(place[1]), int(known.width(reach(s) * size)), s])
+                continue
             found.append({"name": name, "from": [int(v) for v in at], "speed": [int(v) for v in speed],
                           "path": path})
         return found
