@@ -354,6 +354,13 @@ class Pipeline:
             return
         for s in self._confirmed(now):
             found = s.behaviour.head
+            if s.last_seen == now and found is not None and self._is_due(f"holding{s.number}", now, holding.EVERY):
+                self.later.ask("holding", lambda: self.holding.look(frame, found),
+                               lambda looks: self._know_holding(s, looks, now))
+                return
+
+    def _know_holding(self, s: memory.Subject, looks: List[holding.HandLook], now: float) -> None:
+        worn, held = s.held.watch, s.held.current(now)
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
