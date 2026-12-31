@@ -180,3 +180,13 @@ class StandingTests(unittest.TestCase):
         self.assertFalse(self.state(body(wrists=(350, 350)), [self.DESK]).at_desk)
 
 
+class QuietActivityTests(unittest.TestCase):
+    def follow(self, parts):
+        """Every part is (activity, seconds), four looks a second. Returns the names in turn."""
+        d, t, names = doing.Doing(), 0.0, []
+        for activity, seconds in parts:
+            for _ in range(int(seconds * 4)):
+                name = d.update(activity, t)
+                t += 0.25
+                if not names or names[-1] != name:
+                    names.append(name)
