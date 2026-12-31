@@ -283,3 +283,11 @@ class AddressTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn("30 letters", answer["error"])
 
+    def test_nonsense_is_refused(self):
+        for data in ({}, {"name": "hat"}, {"box": "abcd", "name": "hat"}, {"box": None, "name": "hat"}, [1]):
+            self.assertEqual(self.ask(data)[0], 400, data)
+
+    def test_other_websites_cannot_name_things(self):
+        self.assertEqual(self.ask({"box": HAT, "name": "hat"}, **{"Sec-Fetch-Site": "cross-site"})[0], 403)
+        self.assertEqual(self.board.taught.describe(), [])
+
