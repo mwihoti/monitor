@@ -2,3 +2,10 @@
 import os
 import sys
 import types
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import actions  # noqa: E402
