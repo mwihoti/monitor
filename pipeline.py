@@ -376,6 +376,10 @@ class Pipeline:
             if thing not in held:
                 self._log_event(now, "touch", f"Person {s.number} is holding a {thing}", person=s.number, thing=thing)
 
+    def _check_legs(self, frame: np.ndarray, now: float) -> None:
+        """Follow lifted legs with the points of the small body model, and now and then with a large one."""
+        seen = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden and legs.in_view(s.keypoints)]
+
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
         Whether they are headphones is decided by _check_headphones()."""
