@@ -380,7 +380,9 @@ class Subject:
         """Things, and the parts of their own body."""
         parts = self.own.words(t)
         leg = self.legs.touching(t)
-        return self.touch.current(t) + [part if " of the " in part else f"own {part}" for part in self.own.words(t)]
+        if leg and leg not in parts:
+            parts = parts + [leg]
+        return self.touch.current(t) + [part if " of the " in part else f"own {part}" for part in parts]
 
     def wearing(self) -> List[str]:
         return [name for name, on in (("headphones", self.headphones.on), ("watch", self.held.watch)) if on]
@@ -388,6 +390,7 @@ class Subject:
     def update_activity(self, t: float) -> None:
         work = self.touch.work
         self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work,
+                                  self.own.on_head(t), self.held.eats(t), self.held.current(t),
                                   self.own.on_head(t), self.held.eats(t), self.held.current(t)), t, work)
 
     def doing(self, t: float) -> str:
