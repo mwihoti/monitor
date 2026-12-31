@@ -168,3 +168,8 @@ class LegMemory:
         self.last[model] = t
         up = lifted(k, posture) if k is not None else None
         self.seen.append((t, Look(up, touched(k) if k is not None else None)))
+        while self.seen and t - self.seen[0][0] > LASTS + KEEP:
+            self.seen.popleft()
+
+    def _agreed(self, field: str, t: float) -> Optional[str]:
+        """The name that was seen most, once enough looks close together had one."""
