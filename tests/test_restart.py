@@ -79,3 +79,13 @@ class WordsTests(unittest.TestCase):
 class RestarterTests(unittest.TestCase):
     def camera(self, **kw):
         camera = FakeCamera(**kw)
+        self.addCleanup(camera.close)
+        return camera, restart.Restarter("127.0.0.1", "me", "s3cret", camera.port)
+
+    def test_camera_is_asked_to_restart(self):
+        camera, restarter = self.camera()
+        restarter.restart()
+        self.assertEqual(len(camera.asked), 2)
+        self.assertIn("SystemReboot", camera.asked[1])
+        self.assertIn("2026-12-30T21:05:09Z", camera.asked[1])
+
