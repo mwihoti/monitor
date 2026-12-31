@@ -218,3 +218,15 @@ class OwnTouch:
         self.seen = {side: deque() for side in (0, 1)}      # (t, part or None)
         self.last: Dict[Tuple[int, str], float] = {}        # (hand, part) -> when last touched
 
+    def update(self, parts: Sequence[Optional[str]], t: float) -> None:
+        for side, part in enumerate(parts):
+            seen = self.seen[side]
+            seen.append((t, part))
+            while t - seen[0][0] > OLDEST or (len(seen) > FEWEST + 1 and t - seen[0][0] > HOLD_SECONDS):
+                seen.popleft()
+            if part is None:
+                continue
+            when = [at for at, p in seen if p == part]
+            if len(when) >= FEWEST and len(when) >= SHARE * len(seen) and when[-1] - when[0] >= LASTED:
+                self.last[side, part] = t
+
