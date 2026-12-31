@@ -106,3 +106,6 @@ def direction(vectors: np.ndarray) -> np.ndarray:
     return middle / np.linalg.norm(middle)
 
 
+class HandCheck:
+    def __init__(self, clip=None):
+        """`clip` is a scene.RoomClassifier; without it nothing is said about watches."""
