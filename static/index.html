@@ -195,7 +195,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 <script src="/overlays.js"></script>
 <script src="/hd.js"></script>
 <script>
-const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
+const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454',GREEN='#6ee7a8', GREY='#8aa2b0';
 const BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
 const TROUBLE={
   silent:'The camera is on the network but sends no video. Restart it here, or unplug it for ten seconds.',
@@ -270,6 +270,7 @@ function render(s){
         const row=(name,value,cls)=>{const r=el('div','fact'+(cls?' '+cls:''));r.append(el('span','',name),el('b','',value));d.append(r)};
         row('Body',[p.hidden&&'partly hidden',p.body].filter(Boolean).join(', ')||'not clear');
         row('Attention',p.attention||'not clear');
+        if(p.holding?.length)row('Holding',p.holding.join(', '),'live');
         row('Touching',p.touching.join(', ')||'nothing noticed',p.touching.length?'live':'');
         const held=p.hands.filter(h=>h!=='moving hands');
         if(p.wearing?.length)row('Wearing',p.wearing.join(', '));
@@ -371,6 +372,7 @@ function draw(){
       g.globalAlpha=1;
     }
     label(p.verified?`Person ${p.id}: ${p.doing}`:'Unverified shape',x,y,color,p.verified?15:12,placed,W,H);
+    for(const thing of p.held_at||[]){const [a,b]=spot(...thing.at);label(thing.name,a,b,GREEN,13,placed,W,H)}
   }
   for(const o of state.objects){
     const [x,y,w,h]=glide('o'+o.id,o.box);
