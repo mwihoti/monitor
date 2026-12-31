@@ -80,3 +80,13 @@ class NeighbourTests(unittest.TestCase):
         things.items = [
             memory.Item(1, board, 0, 0, 0.7, hits=60, votes={"whiteboard": 0.7}, announced="whiteboard"),
             memory.Item(2, (563, 591, 1278, 712), 0, 0, 0.5, hits=60, votes=votes or {"desk": 0.5})]
+        for i in range(2):
+            things.check(things.items[1], fits(whiteboard=0.75), i)
+        return things.items[1]
+
+    def test_desk_in_front_of_a_known_whiteboard(self):
+        self.assertEqual(self.desk().name, "desk")
+
+    def test_whiteboard_elsewhere_explains_nothing(self):
+        self.assertIsNone(self.desk(board=(0, 0, 60, 60)).name)
+
