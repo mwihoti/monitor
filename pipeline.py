@@ -232,6 +232,7 @@ class Pipeline:
             self._see_taught(frame, now)
         self._check_name(now)
         self._check_headphones(frame, now)
+        self._check_holding(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
         self._judge_room(frame, now)
@@ -346,6 +347,9 @@ class Pipeline:
             what = "is wearing headphones" if s.headphones.on else "took the headphones off"
             self._log_event(now, "objects", f"Person {s.number} {what}", person=s.number, thing="headphones",
                             what="on" if s.headphones.on else "off")
+
+    def _check_holding(self, frame: np.ndarray, now: float) -> None:
+        """See what is in somebody's hands and on their wrists, and whether they eat."""
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
