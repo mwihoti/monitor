@@ -113,3 +113,11 @@ class LookingTests(unittest.TestCase):
         x, y = self.taught.present()[0].box[:2]
         self.assertLess(abs(x - 300) + abs(y - 40), 8)
 
+    def test_small_shift_is_followed_silently(self):
+        self.assertEqual(self.look(room(hat=(105, 83)), 5), [])
+        self.assertLess(abs(self.taught.present()[0].box[0] - 105), 4)
+
+    def test_somebody_in_front_proves_nothing(self):
+        self.assertEqual(self.look(room(hat=None), 10, people=[(80, 0, 300, 360)]), [])
+        self.assertEqual(self.names(), ["hat"])
+
