@@ -28,7 +28,8 @@ KEYBOARD, IN_HAND = "working at the keyboard", "resting the head in the hand"
 DESK, DESK_STANDING = "busy at the desk", "standing at the desk"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
-CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING, EATING, "eating with a spoon", "eating with a fork"}
+CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING, EATING, "eating with a spoon", "eating with a fork",
+         "lifting a leg", "stretching a leg out"}
 
 BY_ATTENTION = {
     "resting head": RESTING, "looking at a phone": PHONE, "looking down at papers": READING,
