@@ -70,3 +70,9 @@ def alike(view: np.ndarray, thing: np.ndarray) -> Tuple[float, Tuple[int, int]]:
 
 def cut(grey: np.ndarray, box: Sequence[float], margin: float = 0.0) -> Tuple[np.ndarray, Tuple[int, int]]:
     """The part of a picture inside a box and a margin around it, and its top left corner."""
+    x1, y1, x2, y2 = box
+    more = margin * max(x2 - x1, y2 - y1)
+    left, top = max(int(x1 - more), 0), max(int(y1 - more), 0)
+    return grey[top:int(math.ceil(y2 + more)), left:int(math.ceil(x2 + more))], (left, top)
+
+
