@@ -107,3 +107,13 @@ class TouchedPartTests(unittest.TestCase):
         box = (x - 40, y - 40, x + 40, y + 40)
         self.assertEqual(part_under(k, "ear", headphones=[box]), "headphones")
 
+    def test_hand_beside_the_head_touches_nothing(self):
+        k = person(75)
+        found = head.read(k)
+        tips = bp.fingertips(hand_on((k[0, 0] + 200, k[0, 1])), None, None, 1.0)
+        self.assertIsNone(bp.touched(k, 0, tips, bp.zones(k, found), True))
+
+    def test_back_of_the_head_is_hidden_from_the_front(self):
+        names = [z.name for z in bp.zones(person(0), head.read(person(0)))]
+        self.assertNotIn("back of the head", names)
+
