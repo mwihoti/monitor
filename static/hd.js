@@ -62,3 +62,37 @@ void main(){
   color=vec4(normalize(sum.xy+1e-7)*clear,0.,1.);
 }`;
 
+/* 4: enlarge with sixteen neighbours, reaching further along an edge than across it. */
+const ENLARGE=`#version 300 es
+precision highp float;
+in vec2 uv; out vec4 color;
+uniform sampler2D clean,edges,raw; uniform vec2 size; uniform vec4 part; uniform float split;
+const vec3 GREY=vec3(.299,.587,.114);
+void main(){
+  vec2 at=part.xy+uv*part.zw;
+  if(uv.x<split){ color=vec4(texture(raw,at).rgb,1.); return; }
+  vec2 pos=at*size-.5,base=floor(pos),f=pos-base;
+  vec2 e=texture(edges,at).rg;
+  float clear=length(e),angle=.5*atan(e.y,e.x);
+  vec2 across=vec2(cos(angle),sin(angle)),along=vec2(-across.y,across.x);
+  vec3 sum=vec3(0.),low=vec3(1.),high=vec3(0.); float all=0.;
+  ivec2 last=ivec2(size)-1;
+  for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){
+    vec3 v=texelFetch(clean,clamp(ivec2(base)+ivec2(x,y),ivec2(0),last),0).rgb;
+    vec2 o=vec2(x,y)-f;
+    float a=dot(o,across),b=dot(o,along)*mix(1.,.5,clear),d=min(a*a+b*b,4.);
+    float near=.4*d-1.,far=.25*d-1.,w=(1.5625*near*near-.5625)*far*far;     // a cheap Lanczos window
+    sum+=v*w; all+=w;
+    if(x>=0&&x<=1&&y>=0&&y<=1){ low=min(low,v); high=max(high,v); }
+  }
+  // Not sharpened on top of this: measured on real pictures, that only took the result further from the truth.
+  vec3 room=(high-low)*.08+.008,here=clamp(sum/all,low-room,high+room);
+  float l=dot(here,GREY);
+  here*=1.+.38*(1.-smoothstep(0.,.40,l));                                    // open up the shadows
+  color=vec4(clamp(here,0.,1.),1.);
+}`;
+
+let gl=null,canvas,video,box,ways=null,sheets=null,shape='',quad,rawPicture,first=true;
+let size='4K',large=false,split=.5,zoom=1,centre=[.5,.5],follow=[.5,.5],drag=null,state=null,due=0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),$=id=>document.getElementById(id);
+
