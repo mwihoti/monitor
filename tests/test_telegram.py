@@ -60,3 +60,11 @@ class BotTests(unittest.TestCase):
         self.assertEqual(path, f"/bot{TOKEN}/sendMessage")
         self.assertEqual(json.loads(body), {"chat_id": "7", "text": "hello"})
 
+    def test_picture(self):
+        self.server.bot.picture("7", b"\xff\xd8jpeg", "caption é")
+        path, kind, body = self.server.calls[0]
+        self.assertTrue(path.endswith("/sendPhoto"))
+        self.assertIn("multipart/form-data", kind)
+        for part in (b"\xff\xd8jpeg", "caption é".encode(), b'name="chat_id"\r\n\r\n7\r\n'):
+            self.assertIn(part, body)
+
