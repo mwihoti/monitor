@@ -159,3 +159,19 @@ class ChoiceTests(unittest.TestCase):
         self.assertIsNone(self.choice.take(10))
 
 
+class MessengerTests(unittest.TestCase):
+    def setUp(self):
+        self.bot = mock.Mock(spec=telegram.Bot)
+        self.m = telegram.Messenger(self.bot, "7", lambda: FRAME)
+
+    def say(self, text, chat=7, now=1000.0):
+        self.m.answer({"chat": {"id": chat}, "text": text}, now)
+
+    def test_activity_with_a_picture(self):
+        self.m.event(0, "activity", "Person 1 is lifting a leg", 1)
+        self.assertTrue(self.m.send_next(5))
+        chat, jpeg, words = self.bot.picture.call_args[0]
+        self.assertEqual(chat, "7")
+        self.assertEqual(jpeg[:2], b"\xff\xd8")
+        self.assertIn("lifting a leg", words)
+
