@@ -95,7 +95,8 @@ before it counts, because a chair with clothes on it can be nudged.
 
 | Panel line | Values | How |
 |---|---|---|
-| Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds |
+| Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
+| Activity at a desk | busy at the desk, standing at the desk | a hand on or just above the desk, when nothing more certain is seen |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
 | Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
 | Hands | hand at face, hand(s) on head, arm(s) raised, arms spread wide, reaching out, drinking | wrists compared with the head and shoulders |
@@ -122,7 +123,8 @@ arm reaching in or somebody right in front of the camera. This needs a camera th
 Somebody alone who comes back within two minutes keeps their number; the monitor doesn't
 recognise faces, so somebody else walking in just then would get that number as well.
 
-A photo is saved when somebody starts an activity, and every minute while it goes on. Photos show
+A photo is saved when somebody starts an activity, and every minute while it goes on. Looking up or down
+is not a new activity. Nothing is saved while it isn't clear which way up the picture is. Photos show
 the person's outline, the activity and what they touch. They are kept in `activity_photos/` next to
 the recordings, for as long as the recordings, and the newest twelve are on the dashboard.
 `--no-photos` turns this off.
