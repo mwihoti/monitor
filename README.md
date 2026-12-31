@@ -50,7 +50,7 @@ machine follows to see movement. Lengths are in pixels until something has been 
 
 ### Drawn over the picture
 
-Four more buttons work together with every view:
+Five more buttons work together with every view:
 
 | Button | Key | Shows |
 |---|---|---|
@@ -58,6 +58,7 @@ Four more buttons work together with every view:
 | Predict | P | where hands and people will be in ¼, ½ and 1 second |
 | Heat map | H | where people spent their time, today or over the last 7 days (not in the 3D views) |
 | Measure | M | the tool that teaches the monitor real sizes |
+| Name | N | the tool to tell the monitor what a thing is |
 
 **Predict** draws circles that should hold the hand four times out of five. A hand often turns round
 within a quarter of a second, so its speed is measured over the camera's own pictures, and the monitor
@@ -77,6 +78,11 @@ list of objects and in the maths view, where the hands get cm/s.
   hidden is really larger.
 - When the camera is moved, the sizes disappear and the tool asks to measure again. This is noticed
   while a 3D view or the maths view is open.
+
+### Teaching it names
+
+Some things no model gets right, such as a hat that hangs upside down on a whiteboard. Press **Name** (N),
+click on the thing, or drag a box around it, and type what it is. "Name it" in the list of unsure things
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
 Escape or "Back to live" returns to the camera.
