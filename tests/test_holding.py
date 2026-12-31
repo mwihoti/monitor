@@ -13,3 +13,9 @@ import doing  # noqa: E402
 import head  # noqa: E402
 import holding  # noqa: E402
 import later  # noqa: E402
+import memory  # noqa: E402
+import pipeline  # noqa: E402
+from behaviour import State  # noqa: E402
+from tests.test_bodyparts import hand_on, person  # noqa: E402
+
+
