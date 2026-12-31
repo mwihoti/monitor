@@ -34,3 +34,12 @@ class FakeCamera:
 
             def do_POST(self):
                 body = self.rfile.read(int(self.headers["Content-Length"])).decode()
+                camera.asked.append(body)
+                restarting = "SystemReboot" in body
+                data = (done if restarting else TIME).encode()
+                self.send_response(status if restarting else 200)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        self.server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
