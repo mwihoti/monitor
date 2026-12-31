@@ -113,7 +113,12 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual(xs, sorted(set(xs)))
 
     def test_circle_that_is_too_wide_ends_the_path(self):
-        self.assertTrue(path["from"][0] < xs[0] < xs[1] < xs[2], (path["from"], xs))
+        with mock.patch.object(predict, "WIDEST", 20.0):
+            self.assertEqual(self.p.paths(1, self.walk()), [])
+
+    def test_no_circle_is_wider_than_allowed(self):
+        for way in self.p.paths(1, self.walk(speed=900)):
+            self.assertLessEqual(max(step[2] for step in way["path"]), predict.WIDEST)
 
     def test_still_hand_has_no_path(self):
         for i in range(10):
