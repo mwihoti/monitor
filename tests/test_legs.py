@@ -74,3 +74,9 @@ class LiftedTests(unittest.TestCase):
     def test_standing(self):
         self.assertIsNone(legs.lifted(body(), STANDING))
 
+    def test_a_step_is_not_a_lifted_leg(self):
+        self.assertIsNone(legs.lifted(body(35), STANDING))
+
+    def test_knee_up(self):
+        self.assertEqual(legs.lifted(body(80), STANDING), "lifting a leg")
+
