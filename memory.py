@@ -378,11 +378,13 @@ class Subject:
 
     def update_activity(self, t: float) -> None:
         work = self.touch.work
-        self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work), t, work)
+        self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work,
+                                  self.own.on_head(t)), t, work)
 
     def doing(self, t: float) -> str:
         """Short text for the label on the picture."""
-        return replace(self.state, hands=self.hand_words(t)).text()
+        on = [f"touching {part}" for part in self.own.words(t)]
+        return replace(self.state, hands=on + self.hand_words(t)).text()
 
     def face_word(self) -> Optional[str]:
         """Expression to show, with talking added when the mouth keeps moving."""
