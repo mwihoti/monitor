@@ -121,3 +121,13 @@ class LookingTests(unittest.TestCase):
         self.assertEqual(self.look(room(hat=None), 10, people=[(80, 0, 300, 360)]), [])
         self.assertEqual(self.names(), ["hat"])
 
+    def test_dark_picture_proves_nothing(self):
+        self.assertEqual(self.look(np.zeros(SIZE, np.uint8), 10), [])
+        self.assertEqual(self.names(), ["hat"])
+
+    def test_not_looked_at_all_the_time(self):
+        self.assertEqual(self.taught.look(room(hat=None), [], self.t + 0.1), [])
+        self.assertEqual(self.hat.misses, 0)
+
+    def test_turned_picture_starts_over(self):
+        self.taught.start_over()
