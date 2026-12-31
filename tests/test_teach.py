@@ -278,3 +278,8 @@ class AddressTests(unittest.TestCase):
         self.assertIn("hat", words)
         self.assertNotIn("person", words)
 
+    def test_reason_reaches_the_page(self):
+        status, answer = self.ask({"box": HAT, "name": "x" * 40})
+        self.assertEqual(status, 400)
+        self.assertIn("30 letters", answer["error"])
+
