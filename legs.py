@@ -179,3 +179,7 @@ class LegMemory:
             return None
         return Counter(name for _, name in reversed(lately) if name).most_common(1)[0][0]
 
+    def maybe(self, t: float) -> bool:
+        """Did any look lately show a lifted leg, even a single one?"""
+        return any(look.lifted and t - at <= LASTS for at, look in self.seen)
+
