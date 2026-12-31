@@ -205,3 +205,10 @@ class Taught:
         box = tuple(int(round(v)) for v in (x1, y1, x2, y2))
         if min(box[2] - box[0], box[3] - box[1]) < LEAST_SIDE:
             raise ValueError("The box is too small. Draw it around the whole thing.")
+        if box[2] - box[0] > 0.95 * w and box[3] - box[1] > 0.95 * h:
+            raise ValueError("That is the whole picture. Draw the box around one thing.")
+        return box
+
+    def remove(self, number: int) -> None:
+        with self.lock:
+            self.lessons = [x for x in self.lessons if x.id != number]
