@@ -361,6 +361,10 @@ class Pipeline:
 
     def _know_holding(self, s: memory.Subject, looks: List[holding.HandLook], now: float) -> None:
         worn, held = s.held.watch, s.held.current(now)
+        s.held.add(looks, now)
+        if s.held.watch != worn:
+            what = "is wearing a watch" if s.held.watch else "has no watch on"
+            self._log_event(now, "objects", f"Person {s.number} {what}", person=s.number, thing="watch", what="on" if s.held.watch else "off")
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
