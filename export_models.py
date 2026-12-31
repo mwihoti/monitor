@@ -95,6 +95,12 @@ def export_holding_model() -> None:
     import numpy as np
     import openvino
     import torch
+    from transformers import AutoModel, AutoProcessor
+
+    model, processor = AutoModel.from_pretrained(HOLDING_ID).eval(), AutoProcessor.from_pretrained(HOLDING_ID)
+
+    def vector(texts) -> np.ndarray:
+        words = processor(text=list(texts), return_tensors="pt", padding="max_length", max_length=64)
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
