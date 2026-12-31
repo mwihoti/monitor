@@ -87,3 +87,11 @@ class EatingTests(unittest.TestCase):
         self.assertEqual(doing.name(state, [], None, eats=True, holds=["spoon"]), "eating with a spoon")
         self.assertEqual(doing.name(state, [], None, holds=["spoon"]), doing.KEYBOARD)
 
+    def test_eating_is_an_activity_of_its_own(self):
+        self.assertFalse(doing.quiet("eating with a spoon"))
+        self.assertIn("eating with a spoon", doing.CLEAR)
+
+
+class WatchTests(unittest.TestCase):
+    def test_seen_a_few_times(self):
+        held, _ = after([look(watch=2.0)] * 2)
