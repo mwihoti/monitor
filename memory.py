@@ -13,10 +13,12 @@ import numpy as np
 
 import naming
 from behaviour import Behaviour, State
+from bodyparts import OwnTouch
 from doing import Doing, name
 from face import Expression
 from hands import SignMemory
 from touch import Touch
+from wearing import Headphones
 
 CONFIRM_HITS = 3        # sightings before an object is announced
 FORGET_SECONDS = 20.0   # missing this long before it is reported as gone
@@ -25,6 +27,7 @@ SETTLED_SECONDS = 90.0  # and is missed for longer before it is reported as gone
 FIXED = {"tap", "sink"}      # these stay where they are, even when the detector loses them
 FIXED_SECONDS = 600.0
 MATCH_IOU = 0.45
+LYING_HITS = 3          # sightings without a hand after which a thing lies there by itself
 FADE = 0.9              # weight of older sightings, each time a thing is seen again
 MIN_LOOKS = 2           # close-ups compared before a name is announced
 UNCHECKED_HITS = 8      # sightings needed when no close-up can be compared
@@ -37,6 +40,7 @@ RESTLESS = 0.04         # parts changing in this share of the frames, with nobod
 RESTLESS_FRAMES = 240   # frames over which that is learned (a minute at 4 fps)
 HAND_CHANGE = 0.2       # share of the square around a wrist that has to change
 AREA_CHANGE = 0.012     # share of the box that has to move
+VAGUE = {"hand at face", "hand on head", "hands on head"}       # said less exactly than by bodyparts.py
 
 
 def iou(a: tuple, b: tuple) -> float:
@@ -80,6 +84,14 @@ class Item:
     share: float = 0.0          # and how much of the evidence is for the strongest name
     outline: list = field(default_factory=list)     # its edge when last seen
     guess: Optional[str] = None     # the strongest name, believed or not
+    spot: Optional[tuple] = None    # where it was when somebody last had no hand near it
+    alone: int = 0                  # sightings in that place without a hand near it
+
+    @property
+    def lying(self) -> bool:
+        """It lies there by itself, so a hand that comes near isn't holding it."""
+        return self.alone >= LYING_HITS
+
 
     @property
     def label(self) -> str:
