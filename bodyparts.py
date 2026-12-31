@@ -211,3 +211,10 @@ def behind_head(k: np.ndarray, side: int) -> Optional[str]:
     return "back of the head" if level and np.linalg.norm(elbow - face) < 2.2 * upper else None
 
 
+class OwnTouch:
+    """What each hand of one person has been on lately."""
+
+    def __init__(self):
+        self.seen = {side: deque() for side in (0, 1)}      # (t, part or None)
+        self.last: Dict[Tuple[int, str], float] = {}        # (hand, part) -> when last touched
+
