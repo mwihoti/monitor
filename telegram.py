@@ -134,3 +134,21 @@ class Choice:
                 self.told[text] = t
                 self.now = (self.now + [News(t, kind, text)])[-MOST_WAITING:]
 
+    def take(self, t: float) -> Optional[News]:
+        """The next message, if one is due."""
+        self.told = {text: at for text, at in self.told.items() if t - at < AGAIN}
+        while self.now:
+            news = self.now.pop(0)
+            if t - news.t <= STALE:
+                return news
+        if t - self.last < GAP:
+            return None
+        for person, news in sorted(self.doing.items(), key=lambda item: item[1].t):
+            if t - news.t < SETTLE:
+                continue
+            del self.doing[person]
+            if t - news.t <= STALE and news.text not in self.told and not news.text.endswith(NOTHING_NEW):
+                self.told[news.text] = self.last = t
+                return news
+        return None
+
