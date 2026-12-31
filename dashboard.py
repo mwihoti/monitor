@@ -130,11 +130,7 @@ class Dashboard:
             length = int(req.headers.get("Content-Length") or 0)
             if not 0 < length <= LONGEST_REQUEST:
                 raise ValueError("The request is too long or empty.")
-            asked = json.loads(req.rfile.read(length))
-            if "remove" in asked:
-                self.ruler.remove(int(asked["remove"]))
-            else:
-                self._measure(asked)
+            answer = take(json.loads(req.rfile.read(length)))
         except (ValueError, KeyError, TypeError) as exc:
             why = str(exc) if type(exc) is ValueError else "Draw a line and give its length."
             self._json(req, {"error": why}, 400)
