@@ -57,3 +57,7 @@ class AngleTests(unittest.TestCase):
         self.assertGreater(legs.from_down(np.array([0.0, 0]), np.array([1.0, -9])), 150)
 
 
+class ScaleTests(unittest.TestCase):
+    def test_size_is_found_again(self):
+        self.assertAlmostEqual(legs.scale(body()), 0.5, delta=0.05)
+
