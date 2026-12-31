@@ -28,3 +28,18 @@ class LaterTests(unittest.TestCase):
     def finished(self, name):
         return until(lambda: self.later.jobs[name][0].done())
 
+    def test_answer_comes_when_it_is_collected(self):
+        self.later.ask("sum", lambda: 1 + 1, self.got.append)
+        self.assertTrue(self.finished("sum"))
+        self.assertEqual(self.got, [])
+        self.later.collect()
+        self.assertEqual(self.got, [2])
+
+    def test_asking_does_not_wait(self):
+        gate = threading.Event()
+        started = time.monotonic()
+        self.later.ask("slow", gate.wait, self.got.append)
+        self.later.collect()
+        self.assertLess(time.monotonic() - started, 0.5)
+        gate.set()
+
