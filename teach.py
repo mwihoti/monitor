@@ -126,3 +126,9 @@ class Lesson:
         x1, y1, x2, y2 = self.box
         return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
 
+    def shifted(self, box: tuple) -> bool:
+        """Is this another place, or the same one as exactly as it can be told at this size?"""
+        return max(abs(box[0] - self.box[0]), abs(box[1] - self.box[1])) > WOBBLE / self.scale
+
+    def compare(self, grey: np.ndarray) -> Tuple[float, tuple]:
+        """Is it still in its place? Returns how alike it is, and where exactly."""
