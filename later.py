@@ -22,3 +22,15 @@ class Later:
         self.jobs: Dict[str, Tuple[Future, Callable[[Any], None]]] = {}
         self.rested: Dict[str, float] = {}      # kind of work -> when it may be asked for again
 
+    def free(self, name: str) -> bool:
+        """May this kind of work be asked for now? Not while it runs, nor right after it: on a slow
+        day it would fill all the time there is."""
+        return name not in self.jobs and time.monotonic() >= self.rested.get(name, -1e9)
+
+    def ask(self, name: str, work: Callable[[], Any], then: Callable[[Any], None]) -> None:
+        """Do `work` soon, and call `then` with its answer from the thread that calls collect()."""
+        if self.pool is None:
+            then(work())
+        elif self.free(name):
+            self.jobs[name] = (self.pool.submit(self._timed, name, work), then)
+
