@@ -140,3 +140,7 @@ class CloseUpTests(unittest.TestCase):
         self.assertLess((rows > 200).sum(), 40)
         self.assertGreater((turned[int(rows.argmax()), :, 0] > 200).sum(), 100)
 
+    def test_hand_outside_the_picture(self):
+        self.assertIsNone(holding.close_up(self.frame, hand_on((2000, 2000)), 0.8))
+        self.assertEqual(holding.close_up(self.frame, hand_on((500, 300)), 0.8).shape, (224, 224, 3))
+
