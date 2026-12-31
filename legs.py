@@ -72,3 +72,6 @@ def scale(k: np.ndarray) -> Optional[float]:
 
 def legs(k: np.ndarray) -> List[Leg]:
     """The legs of which at least the hip and the knee are seen."""
+    size, out = scale(k), []
+    for side in (0, 1):
+        hip, knee, ankle = point(k, HIP[side]), point(k, KNEE[side]), point(k, ANKLE[side])
