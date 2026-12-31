@@ -19,3 +19,9 @@ from behaviour import State  # noqa: E402
 from tests.test_bodyparts import hand_on, person  # noqa: E402
 
 
+def look(thing="nothing", share=0.8, eats=-3.0, watch=None, at=(500, 400)):
+    return holding.HandLook(np.array(at, float), {thing: share, "rest": 1 - share}, eats, watch)
+
+
+def after(looks, every=2.0):
+    held = holding.Held()
