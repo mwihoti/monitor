@@ -90,6 +90,11 @@ def export_depth_model() -> None:
 def export_holding_model() -> None:
     """Build the model that sees what a hand holds (180 MB, downloads 1.5 GB once). The descriptions are
     turned into vectors here, so that the live system doesn't need the model's larger half."""
+    if holding.MODEL.exists() and holding.WORDS.exists():
+        return
+    import numpy as np
+    import openvino
+    import torch
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
