@@ -205,3 +205,10 @@ class MemoryTests(unittest.TestCase):
         kept.add(body(80), STANDING, 0.0, "large")
         self.assertEqual(kept.doing(0.5), "lifting a leg")
 
+    def test_an_answer_that_comes_late(self):
+        kept = legs.LegMemory()
+        kept.add(body(80), STANDING, 2.0, "small")
+        kept.add(body(80), STANDING, 1.0, "large")
+        self.assertEqual(kept.doing(2.0), "lifting a leg")
+
+
