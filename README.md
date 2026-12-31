@@ -181,9 +181,17 @@ agrees. For every thing, three numbers are multiplied for each possible name (as
 - how well the name fits close-ups of the thing, judged by CLIP, a second model;
 - how likely such a thing is in this kind of room (a toilet in an office is not).
 
+A thing that keeps the same name for forty sightings gains weight: seen from below, a screen or a desk
+fits no close-up well, but the detector is right about it fifty times in a row. This doesn't apply when
+the close-up clearly shows something else.
+
+A close-up of a desk also shows the whiteboard behind it. What the comparison says about a neighbour
+that is already known is therefore left out.
+
 A name that holds less than 55% of the total is not reported. The thing is then listed under "Not
 sure what these are", with the best guess, and drawn in grey. Something that stays behind a person
-can't be compared; it is named only when the detector alone is at least 58% sure.
+can't be compared; it is named only when the detector alone is at least 58% sure, or 40% once the name has proved steady. A find that is too uncertain to be
+announced (15 to 30%) still counts as a sign that a known thing hasn't gone.
 `--no-second-opinion` turns the comparison off.
 
 To change what the system looks for, edit `vocabulary.py` and run `export_models.py` again.
