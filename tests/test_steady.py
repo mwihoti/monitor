@@ -126,3 +126,13 @@ class SteadyThingTests(unittest.TestCase):
 
     def test_weak_find_leaves_the_name_alone(self):
         t = self.see(45)
+        before = self.things.items[0].seen()
+        self.things.update([Detection("desk", 0.2, BOX, weak=True)], t)
+        self.assertEqual(self.things.items[0].seen(), before)
+
+    def test_weak_find_of_something_else_proves_nothing(self):
+        t = self.see(45)
+        self.things.update([Detection("cat", 0.2, BOX, weak=True)], t + 50)
+        self.assertLess(self.things.items[0].last_seen, t)
+
+
