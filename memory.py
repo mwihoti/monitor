@@ -398,8 +398,7 @@ class Subject:
         leg = self.legs.doing(t)
         if leg or (self.held.eats(t) and self.activity.name in CLEAR):
             on = [part for part in self.touching(t) if part.startswith("own ")] if leg else []
-        if self.held.eats(t) and self.activity.name in CLEAR:
-            return self.activity.name
+            return ", ".join([leg or self.activity.name] + [f"touching {part[4:]}" for part in on])
         on = [f"holding a {thing}" for thing in self.held.current(t)]
         on += [f"touching {part}" for part in self.own.words(t)]
         return replace(self.state, hands=on + self.hand_words(t)).text()
