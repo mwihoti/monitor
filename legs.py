@@ -52,3 +52,9 @@ class Look(NamedTuple):
     touched: Optional[str]  # "leg", "knee", "foot" or None
 
 
+def point(k: np.ndarray, i: int) -> Optional[np.ndarray]:
+    return k[i, :2].astype(float) if k[i, 2] >= SEEN else None
+
+
+def from_down(a: np.ndarray, b: np.ndarray) -> float:
+    """Degrees between the line from a to b and straight down."""
