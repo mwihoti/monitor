@@ -217,3 +217,6 @@ class Messenger:
             raise
         return True
 
+    def _send_news(self) -> None:
+        self._keep_on(lambda: self.send_next(time.time()), 0.5)
+
