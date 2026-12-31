@@ -105,3 +105,12 @@ class SteadyThingTests(unittest.TestCase):
 
     def test_covered_thing_is_named_once_it_is_steady(self):
         self.see(20)
+        self.assertEqual(self.things.visible(), [])
+        self.see(25, start=20.0)
+        self.assertEqual([o.label for o in self.things.visible()], ["desk"])
+
+    def test_announced_name_survives_a_weaker_spell(self):
+        t = self.see(45)
+        self.see(10, conf=0.36, start=t)
+        self.assertEqual([o.label for o in self.things.visible()], ["desk"])
+
