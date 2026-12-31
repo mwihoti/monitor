@@ -119,3 +119,17 @@ function sheet(w,h,fine){                  // a texture that can be drawn into
   gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
   return {t,f,w,h};
 }
+function setUp(){
+  gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
+  // The direction of edges needs numbers below zero, which only fine textures hold.
+  if(!gl||!gl.getExtension('EXT_color_buffer_float')){gl=null;return}
+  try{
+    ways={steady:program(PASS,STEADY,['fresh','old','texel','first']),clean:program(PASS,CLEAN,['steady','texel']),
+      edges:program(PASS,EDGES,['clean','texel']),enlarge:program(SHOW,ENLARGE,['clean','edges','raw','size','part','split'])};
+  }catch(e){console.error(e);gl=null;return}
+  quad=gl.createVertexArray();gl.bindVertexArray(quad);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  rawPicture=texture();sheets=null;shape='';first=true;
+}
+const give=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)};
