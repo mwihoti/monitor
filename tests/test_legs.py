@@ -163,3 +163,6 @@ class TouchTests(unittest.TestCase):
         self.assertIsNone(legs.touched(k))
 
 
+class MemoryTests(unittest.TestCase):
+    def follow(self, looks, every=1.5):
+        kept = legs.LegMemory()
