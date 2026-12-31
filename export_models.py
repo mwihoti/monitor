@@ -101,6 +101,11 @@ def export_holding_model() -> None:
 
     def vector(texts) -> np.ndarray:
         words = processor(text=list(texts), return_tensors="pt", padding="max_length", max_length=64)
+        with torch.no_grad():
+            out = model.get_text_features(**words)
+        out = (out if hasattr(out, "shape") else out.pooler_output).numpy()
+        return holding.direction(out / np.linalg.norm(out, axis=1, keepdims=True))
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
