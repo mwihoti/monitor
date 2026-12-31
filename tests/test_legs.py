@@ -263,3 +263,8 @@ class PipelineTests(unittest.TestCase):
     def see(self, k, times=3):
         for t in (i * 1.1 for i in range(times)):
             self.s.last_seen, self.s.keypoints = t, k
+            self.p._check_legs(None, t)
+        return t
+
+    def test_small_model_alone(self):
+        t = self.see(body(80))
