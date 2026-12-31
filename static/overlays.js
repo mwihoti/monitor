@@ -171,7 +171,7 @@ function start(){
     set(value,saved&&!POINTING.includes(value));
   });
   addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&on.measure)return set('measure',false);
+    if(e.key==='Escape')for(const name of POINTING)if(on[name])return set(name,false);
     if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input'))return;
     const tool=TOOLS.find(t=>t[2]===e.key);if(tool)set(tool[0],!on[tool[0]]);
   });
@@ -183,6 +183,7 @@ function start(){
   layer.addEventListener('pointercancel',()=>{drawing=false;line=null;step()});
   $('rulerform').addEventListener('submit',e=>{e.preventDefault();if(line)send({a:line[0],b:line[1],cm:parseFloat($('cm').value)})});
   $('rulerdone').onclick=()=>set('measure',false);
+  Names.start(()=>set('name',false));
   setInterval(readHeat,HEAT_EVERY);
 }
 /* `at` turns a place in the camera picture into one on the screen, and `k` is the enlargement. */
@@ -192,6 +193,7 @@ function over(g,state,at,view){
   if(on.arrows)drawArrows(g,state,at,view.k);
   if(on.ahead)drawAhead(g,state,at,view.k);
   if(on.measure)drawRuler(g,at);
+  if(on.name)Names.draw(g,state,at,view);
   $('aheadnote').hidden=!on.ahead;if(on.ahead)$('aheadnote').textContent=aheadNote(state);
 }
 return {start,under,over,set};
