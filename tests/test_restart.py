@@ -96,3 +96,11 @@ class RestarterTests(unittest.TestCase):
             restarter.restart()
         self.assertEqual(len(camera.asked), 2)
 
+    def test_again_after_a_while(self):
+        camera, restarter = self.camera()
+        restarter.restart()
+        later = restarter.now() + restart.AGAIN_SECONDS + 1
+        restarter.now = lambda: later
+        restarter.restart()
+        self.assertEqual(len(camera.asked), 4)
+
