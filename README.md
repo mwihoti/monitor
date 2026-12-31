@@ -232,6 +232,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   often; a television or screen in view is learned and ignored.
 - `photos.py` keeps photos of what people do; `clearer.py` makes them sharper than the camera's picture.
 - `recorder.py` and `storage.py` write the video and choose where it goes.
+- `restart.py` restarts a camera whose video hangs, over ONVIF.
 - `dashboard.py` and `static/index.html` are the live screen; `static/views.js` draws the other ways
   of seeing on the graphics chip.
 - `geometry.py` measures outlines and joints; `static/maths.js` draws the measurements.
@@ -247,9 +248,12 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 
 The dashboard says how long the picture has been gone and what is wrong:
 
-- "on the network but sends no video": the camera's video server hangs. Unplug the camera, wait ten
-  seconds and plug it in again.
+- "on the network but sends no video": the camera's video server hangs. Press "Restart the camera", or
+  unplug the camera, wait ten seconds and plug it in again.
 - "cannot be found on the network": check its power and Wi-Fi, and `CAMERA_HOST` in `.env`.
+
+The button asks the camera's ONVIF service to restart it, which often still works when the video doesn't.
+Nothing else on the camera is changed. `CAMERA_ONVIF_PORT` sets the port when it isn't 8899.
 
 The monitor keeps trying, after 5, 10, 20, 40 and then every 60 seconds, so that a struggling camera
 isn't flooded with connections. Nothing needs to be restarted once the camera works again.
