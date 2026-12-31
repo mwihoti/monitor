@@ -199,3 +199,14 @@ class QuietActivityTests(unittest.TestCase):
     def test_lasting_change_is_noticed(self):
         self.assertEqual(self.follow([(doing.COMPUTER, 20), (ROOM, 14)]), [doing.COMPUTER, ROOM])
 
+    def test_clear_action_is_noticed_quickly(self):
+        self.assertEqual(self.follow([(doing.COMPUTER, 20), (doing.DRINKING, 3)])[-1], doing.DRINKING)
+
+    def test_posture_with_a_look_is_quiet(self):
+        self.assertTrue(doing.quiet(ROOM))
+        self.assertTrue(doing.quiet("in the room"))
+        self.assertFalse(doing.quiet(doing.WALKING))
+        self.assertFalse(doing.quiet(None))
+
+    def test_name_at_the_desk(self):
+        state = behaviour.State(posture="standing", attention="looking down", at_desk=True)
