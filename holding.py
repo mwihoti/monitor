@@ -155,3 +155,8 @@ def shared(names: Sequence[str], likeness: np.ndarray) -> Dict[str, float]:
     return shares
 
 
+class Held:
+    """What the looks at one person's hands add up to."""
+
+    def __init__(self):
+        self.things: deque = deque()        # (t, name)
