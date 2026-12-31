@@ -115,3 +115,14 @@ class Lesson:
     known: bool = False         # whether it was looked for since the start
     edges: np.ndarray = field(default=None, repr=False)
 
+    def __post_init__(self):
+        self.edges = edges(self.picture)
+
+    @property
+    def scale(self) -> float:
+        return min(SIDE / max(self.box[2] - self.box[0], self.box[3] - self.box[1]), 1.0)
+
+    def outline(self) -> list:
+        x1, y1, x2, y2 = self.box
+        return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
+
