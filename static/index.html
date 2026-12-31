@@ -36,7 +36,24 @@ h2 span{color:var(--dim);font-weight:400}
 #pics img{width:100%;flex:1;min-height:60px;object-fit:cover;border:1px solid var(--line);border-radius:3px;margin-bottom:5px}
 #pics button:hover img,#pics button:focus-visible img,#pics button[aria-pressed="true"] img{border-color:var(--cyan)}
 #pics time{font-family:var(--mono);color:var(--dim)}
-#people{grid-area:people} #objects{grid-area:objects}
+#people{grid-area:people}
+#side{grid-area:side;display:flex;flex-direction:column;gap:12px;min-height:0} #objects{flex:1}
+#hd{flex:none;padding:10px 12px;border-color:#2a5a73} #hd h2{margin-bottom:8px}
+#hdframe{position:relative;aspect-ratio:16/9;overflow:hidden;background:#02060a;cursor:ew-resize;touch-action:none;border-radius:2px}
+#hdview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#hdline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--amber);pointer-events:none}
+#hdline::after{content:'';position:absolute;top:50%;left:-8px;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--amber)}
+#hdframe span{position:absolute;bottom:6px;background:#04101ad9;font:600 11px var(--mono);padding:2px 7px;border-radius:2px;pointer-events:none}
+#hdframe .was{left:6px;color:var(--dim)} #hdframe .is{right:6px;color:var(--green)}
+#hdbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} #hdsizes{display:flex}
+#hdbar button{border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;font:600 12px var(--mono);padding:5px 9px;border-radius:3px}
+#hdsizes button{border-radius:0;margin-left:-1px} #hdbar button:hover{color:var(--text)}
+#hdbar button:focus-visible{outline:2px solid var(--amber)} #hdbar button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04231a}
+#hdnote{margin:7px 0 0;font-size:12.5px;line-height:1.35;color:var(--dim)}
+#hd.large{position:fixed;inset:0;z-index:20;background:var(--bg);border-radius:0}
+#hd.large #hdframe{flex:1;min-height:0;aspect-ratio:auto;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;cursor:move}
+#hd.large #hdview{position:static;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9}
+#hd.large #hdline,#hd.large #hdframe span{display:none}
 #feed{grid-area:feed;position:relative;padding:0;overflow:hidden;background:#02060a;border-color:#2a5a73}
 #feed img,#feed canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #view{cursor:default;touch-action:none}
