@@ -1,0 +1,21 @@
+/* The improved picture: what the camera sends, enlarged to 1080p, 2K or 4K.
+
+   The camera's largest picture has 1280 x 720 pixels. The missing ones are worked out here, on the graphics
+   chip, in four steps: what stands still is averaged over several pictures, which removes noise;
+   compression blocks are smoothed; the direction of every edge is measured; and the picture is enlarged
+   along those edges, so that lines and letters have no steps. It looks cleaner and is easier to read, but
+   it can't show anything that the camera didn't catch.
+
+   The line in the picture can be dragged: left of it is the camera's own picture, right of it this one. */
+const HD=(()=>{
+const SIZES={'1080p':[1920,1080],'2K':[2560,1440],'4K':[3840,2160]};
+const SMALL_EVERY=200,LARGE_EVERY=110;      // milliseconds between two pictures
+const CLOSE=2.6,DEEPEST=8;                  // how far the small screen, and the wheel, go in
+
+const PASS=`#version 300 es
+in vec2 at; out vec2 uv;
+void main(){ uv=at*.5+.5; gl_Position=vec4(at,0.,1.); }`;
+const SHOW=`#version 300 es
+in vec2 at; out vec2 uv;
+void main(){ uv=vec2(at.x*.5+.5,.5-at.y*.5); gl_Position=vec4(at,0.,1.); }`;
+
