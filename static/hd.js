@@ -31,3 +31,17 @@ void main(){
   color=vec4(mix(was,now,max(first,mix(.14,1.,moved))),1.);
 }`;
 
+/* 2: smooth noise and blocks, but never across an edge. */
+const CLEAN=`#version 300 es
+precision highp float;
+in vec2 uv; out vec4 color; uniform sampler2D steady; uniform vec2 texel;
+void main(){
+  vec3 here=texture(steady,uv).rgb,sum=here; float all=1.;
+  for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){
+    if(x==0&&y==0)continue;
+    vec3 v=texture(steady,uv+vec2(x,y)*texel).rgb,d=v-here;
+    float w=exp(-float(x*x+y*y)*.22-dot(d,d)*3000.); sum+=v*w; all+=w;
+  }
+  color=vec4(sum/all,1.);
+}`;
+
