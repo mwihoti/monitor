@@ -16,6 +16,7 @@ class Person:
     expression: Optional[str] = None
     touching: List[str] = field(default_factory=list)
     wearing: List[str] = field(default_factory=list)
+    holding: List[str] = field(default_factory=list)
 
 
 def sentence(text: str) -> str:
@@ -29,6 +30,8 @@ def about(person: Person) -> str:
                 else "") + "."]
     if person.wearing:
         lines.append(f"Wearing: {', '.join(person.wearing)}.")
+    if person.holding:
+        lines.append(f"Holding: {', '.join(person.holding)}.")
     if person.touching:
         lines.append(f"Touching: {', '.join(person.touching)}.")
     if person.motions:
