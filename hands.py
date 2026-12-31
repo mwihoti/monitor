@@ -128,7 +128,8 @@ class HandReader:
         self.finder = core.compile_model(str(found), "CPU", small) if found.exists() else None
         self.places = finder_places()
 
-    def find(self, frame: np.ndarray, centre, width: float, scale: float) -> List[np.ndarray]:
+    def find(self, frame: np.ndarray, centre, width: float, scale: float,
+             least: float = FOUND_PRESENCE) -> List[np.ndarray]:
         """Hands in a square around `centre`, as their 21 points, the surest first. `scale` is pixels
         per millimetre there, to leave out what can't be a hand by its size."""
         if self.finder is None:
