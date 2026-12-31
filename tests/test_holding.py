@@ -33,3 +33,11 @@ def after(looks, every=2.0):
 class ThingTests(unittest.TestCase):
     def test_two_looks_are_needed(self):
         held, t = after([look("phone")])
+        self.assertEqual(held.current(t), [])
+        held, t = after([look("phone")] * 2)
+        self.assertEqual(held.current(t), ["phone"])
+
+    def test_unsure_looks_do_not_count(self):
+        held, t = after([look("phone", 0.55)] * 5)
+        self.assertEqual(held.current(t), [])
+
