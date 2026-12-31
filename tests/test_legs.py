@@ -96,3 +96,8 @@ class LiftedTests(unittest.TestCase):
     def test_sitting_with_a_leg_stretched_out(self):
         self.assertEqual(legs.lifted(body(80, 75), SITTING), "stretching a leg out")
 
+    def test_lying(self):
+        self.assertIsNone(legs.lifted(body(90, 90), LYING))
+
+    def test_without_the_ankle(self):
+        k = body(80, 80)
