@@ -67,3 +67,8 @@ def scale(k: np.ndarray) -> Optional[float]:
     found = [np.linalg.norm(a - b) / size for i, j, size in (
         (5, 11, TORSO), (6, 12, TORSO), (5, 6, SHOULDERS), (11, 13, THIGH), (12, 14, THIGH), (13, 15, SHIN), (14, 16, SHIN))
         if (a := point(k, i)) is not None and (b := point(k, j)) is not None]
+    return float(max(found)) if found and max(found) > 0 else None
+
+
+def legs(k: np.ndarray) -> List[Leg]:
+    """The legs of which at least the hip and the knee are seen."""
