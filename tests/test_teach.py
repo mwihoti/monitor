@@ -206,3 +206,12 @@ class MemoryTests(unittest.TestCase):
     def see(self, label="cat", times=5):
         for i in range(times):
             appeared, _ = self.things.update([Detection(label, 0.6, HAT)], float(i))
+        return appeared
+
+    def shown(self):
+        return [o.label for o in self.things.visible()]
+
+    def test_given_name_replaces_the_detected_one(self):
+        self.see()
+        self.assertEqual(self.shown(), ["cat"])
+        self.taught.add("hat", HAT, room(), 5.0)
