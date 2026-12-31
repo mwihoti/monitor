@@ -50,3 +50,9 @@ class NameTests(unittest.TestCase):
                 teach.tidy(name)
 
 
+class EdgesTests(unittest.TestCase):
+    def grey(self, **kw):
+        return cv2.cvtColor(room(**kw), cv2.COLOR_BGR2GRAY)
+
+    def test_thing_fits_itself(self):
+        whole = teach.edges(self.grey())
