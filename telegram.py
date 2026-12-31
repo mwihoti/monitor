@@ -44,3 +44,20 @@ WITH_PICTURE = {"arrived", "fall", "activity"}
 RETRY = 5.0                 # seconds before the first new try, doubled each time
 LONGEST_RETRY = 300.0
 
+HELP = ("/snapshot - a picture of the room now\n/status - what is happening now\n"
+        "/pause - no messages for an hour; /pause 30 for 30 minutes\n/resume - messages again")
+
+
+class TelegramError(Exception):
+    """Telegram said no, or can't be reached. The text never holds the token."""
+
+    def __init__(self, text: str, code: int = 0, wait: float = 0.0):
+        super().__init__(text)
+        self.code, self.wait = code, wait
+
+    @property
+    def for_good(self) -> bool:
+        """Trying the same again would not help."""
+        return 400 <= self.code < 500 and self.code != 429
+
+
