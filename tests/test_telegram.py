@@ -175,3 +175,16 @@ class MessengerTests(unittest.TestCase):
         self.assertEqual(jpeg[:2], b"\xff\xd8")
         self.assertIn("lifting a leg", words)
 
+    def test_without_a_picture_the_words_go(self):
+        self.m.frame = lambda: None
+        self.m.event(0, "fall", "Possible fall", 1)
+        self.m.send_next(0)
+        self.bot.text.assert_called_once()
+
+    def test_failed_alarm_is_tried_again(self):
+        self.bot.picture.side_effect = [telegram.TelegramError("away"), None]
+        self.m.event(0, "fall", "Possible fall", 1)
+        with self.assertRaises(telegram.TelegramError):
+            self.m.send_next(0)
+        self.assertTrue(self.m.send_next(5))
+
