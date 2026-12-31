@@ -33,3 +33,14 @@ BOARD = thing("whiteboard", 280, 250, 800, 640)
 KEYS_AT, BOARD_AT = np.array([1100.0, 640.0]), np.array([600.0, 400.0])
 
 
+class ComputerTests(unittest.TestCase):
+    def test_hand_below_the_screen(self):
+        self.assertTrue(touch.at_computer(KEYS_AT, [SCREEN], 10))
+
+    def test_hand_elsewhere(self):
+        for at in ((600, 640), (1100, 100)):
+            self.assertFalse(touch.at_computer(np.array(at, float), [SCREEN], 10))
+
+    def test_keyboard_that_is_seen(self):
+        self.assertTrue(touch.at_computer(np.array([110.0, 110.0]), [thing("keyboard", 100, 100, 200, 130)], 5))
+
