@@ -20,6 +20,17 @@ def camera_url() -> str:
     return f"rtsp://{auth}{host}:{port}{path}"
 
 
+def camera_restarter():
+    """What can restart the camera when its video hangs, or None without a camera address."""
+    import restart
+
+    host = os.environ.get("CAMERA_HOST")
+    if not host:
+        return None
+    return restart.Restarter(host, os.environ.get("CAMERA_USER", ""), os.environ.get("CAMERA_PASSWORD", ""),
+                             int(os.environ.get("CAMERA_ONVIF_PORT") or restart.PORT))
+
+
 def redacted(url: str) -> str:
     """Hide credentials so the URL is safe to print or log."""
     if "@" not in url:
