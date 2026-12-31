@@ -35,6 +35,8 @@ SCREEN_PITCH = 28.0         # looking at a screen allows this much up or down
 HEAD_LOW = 0.05             # nose this close above the shoulder line (or below) => head down
 REST_SECONDS = 4.0          # head down and still this long => resting on the table
 STAND_RISE = 1.0            # shoulders this far above their usual seated height => standing
+ABOVE_CHAIR = 0.5           # shoulders this far above the back of a chair somebody isn't on => standing
+AT_DESK = 0.35              # a wrist this close to a desk is at it
 LEAN_ANGLE = 40.0           # torso tipped this many degrees from upright => leaning
 HOLD_ANGLE = 50.0           # a hand this close to the line of sight => looking at what it holds
 RAISED_GAP = 1.25           # a high hand this many head sizes from the head => raised, not on the head
@@ -46,6 +48,7 @@ ARM_STRAIGHT = 150.0        # elbow angle of a stretched-out arm
 SCREENS = {"screen", "tv", "laptop", "tablet"}
 READING = {"papers", "book"}
 DRINKS = {"cup", "bottle"}
+DESKS = {"desk", "table"}
 
 
 @dataclass
@@ -56,6 +59,7 @@ class State:
     hands: List[str] = field(default_factory=list)
     heading: Optional[str] = None       # to the left, to the right (while walking)
     motions: List[str] = field(default_factory=list)    # how each hand moves
+    at_desk: bool = False               # a hand is at a desk or table
 
     def body(self) -> str:
         """Posture and movement, e.g. 'walking to the left'."""
@@ -167,6 +171,12 @@ def near(point: np.ndarray, box: tuple, reach: float) -> bool:
             and box[1] - reach <= point[1] <= box[3] + reach)
 
 
+def at_desk(body: Body, objects: list, size: float) -> bool:
+    """Is a hand on, or just above, a desk or table?"""
+    desks = [o.box for o in objects if o.label in DESKS]
+    return any(w is not None and near(w, d, AT_DESK * size) for w in body.wrists for d in desks)
+
+
 def angle_at(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
     """Angle in degrees at b between a and c."""
     u, v = a - b, c - b
@@ -185,6 +195,7 @@ class Behaviour:
         self.moving = Steady(0.4)
         self.attention = Steady(1.0)
         self.posture = Steady(1.5)
+        self.at_desk = Steady(1.5)
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
         self.paths = motion.Hands()
         self.hidden = False                         # only a shape was seen last time
@@ -214,6 +225,7 @@ class Behaviour:
         state.posture = self.posture.update(self._posture(body, box, objects, size, posture), t)
         state.posture = state.posture or activities.UNKNOWN
         state.attention = self.attention.update(self._attention(body, objects, size, moving, t), t)
+        state.at_desk = bool(self.at_desk.update(at_desk(body, objects, size), t))
         self._follow_hands(body, size, t, changing)
         state.hands = self._hands(body, objects, size, t)
         state.motions = self._motions(t)
