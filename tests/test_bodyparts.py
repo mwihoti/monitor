@@ -28,3 +28,18 @@ def person(yaw=0.0, pitch=8.0, scale=0.8, at=(600.0, 250.0)):
     return k
 
 
+def hand_on(place, spread=6.0):
+    """21 points of a hand whose fingertips are at a place and whose palm is below it."""
+    points = np.array([(place[0] + 4 * (i % 5 - 2), place[1] + 60.0) for i in range(21)], np.float32)
+    for n, i in enumerate((4, 8, 12, 16, 20)):
+        points[i] = (place[0] + spread * (n - 2) / 2, place[1])
+    return points
+
+
+def part_under(k, name, exact=True, side=0, **more):
+    found = head.read(k)
+    place = head.by_name(found)[name].at
+    tips = bp.fingertips(hand_on(place), None, None, 1.0)
+    return bp.touched(k, side, tips, bp.zones(k, found), exact, **more)
+
+
