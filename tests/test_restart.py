@@ -164,3 +164,17 @@ class ButtonTests(unittest.TestCase):
 
     def test_reason_reaches_the_page(self):
         self.restarter.why = "The camera refused."
+        self.assertEqual(self.post({"restart": True}), (400, {"error": "The camera refused."}))
+
+    def test_other_websites_cannot_restart_it(self):
+        self.assertEqual(self.post({"restart": True}, **{"Sec-Fetch-Site": "cross-site"})[0], 403)
+        self.assertEqual(self.post({"restart": True}, **{"Content-Type": "text/plain"})[0], 415)
+        self.assertEqual(self.restarter.times, 0)
+
+    def test_no_camera_no_button(self):
+        self.board.restarter = None
+        self.assertEqual(self.post({"restart": True})[0], 404)
+
+
+if __name__ == "__main__":
+    unittest.main()
