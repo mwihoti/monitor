@@ -186,3 +186,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(80), None, None, None, body(80)])
         self.assertIsNone(kept.doing(t))
 
+    def test_it_ends(self):
+        kept, t = self.follow([body(80)] * 3)
+        self.assertIsNone(kept.doing(t + legs.KEEP + 0.1))
+
