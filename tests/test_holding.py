@@ -153,3 +153,8 @@ class CloseUpTests(unittest.TestCase):
 class ReportTests(unittest.TestCase):
     def subject(self):
         s = memory.Subject(1, (0, 0, 10, 10), 0.0, 0.0)
+        s.behaviour.head = head.read(person(75))
+        return s
+
+    def test_sentence(self):
+        text = actions.about(actions.Person(1, "eating with a spoon", wearing=["headphones", "watch"], holding=["spoon"]))
