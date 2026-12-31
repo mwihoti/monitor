@@ -218,3 +218,16 @@ class QuietActivityTests(unittest.TestCase):
         state = behaviour.State(attention="focused on the screen", at_desk=True)
         self.assertEqual(doing.name(state, [], None), doing.COMPUTER)
 
+    def test_facing_the_camera_comes_before_the_desk(self):
+        state = behaviour.State(attention="looking at the camera", at_desk=True)
+        self.assertIn("facing the camera", doing.name(state, [], None))
+
+
+class PhotoTests(unittest.TestCase):
+    def test_turn_of_the_head_is_no_new_photo(self):
+        last = ("standing, looking around", 0.0)
+        self.assertFalse(photos.ActivityPhotos.due("standing, looking down", 20.0, last))
+        self.assertTrue(photos.ActivityPhotos.due("standing, looking down", 61.0, last))
+
+    def test_new_activity_is(self):
+        last = ("standing, looking around", 0.0)
