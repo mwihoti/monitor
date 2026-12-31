@@ -231,3 +231,6 @@ class PersonTests(unittest.TestCase):
 class ActivityTests(unittest.TestCase):
     def test_before_walking(self):
         state = State(posture=STANDING, moving="walking")
+        self.assertEqual(doing.name(state, [], None), doing.WALKING)
+        self.assertEqual(doing.name(state, [], None, leg="lifting a leg"), "lifting a leg")
+
