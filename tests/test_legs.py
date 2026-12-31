@@ -170,3 +170,7 @@ class MemoryTests(unittest.TestCase):
             kept.add(k, STANDING, i * every)
         return kept, (len(looks) - 1) * every
 
+    def test_one_look_is_not_enough(self):
+        kept, t = self.follow([body(), body(80), body()])
+        self.assertIsNone(kept.doing(t))
+
