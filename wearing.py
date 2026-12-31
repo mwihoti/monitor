@@ -29,3 +29,12 @@ def middle(found: headmod.Head) -> np.ndarray:
     return (parts["top of the head"].at + parts["chin"].at) / 2
 
 
+def cut_out(frame: np.ndarray, found: headmod.Head) -> Optional[np.ndarray]:
+    """The head with a little around it, or None when it is too small."""
+    (x, y), half = middle(found), AROUND * found.scale
+    part = frame[max(int(y - half), 0):int(y + half), max(int(x - half), 0):int(x + half)]
+    if min(part.shape[:2], default=0) < SMALLEST:
+        return None
+    return naming.square(part).copy()
+
+
