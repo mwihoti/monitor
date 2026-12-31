@@ -12,3 +12,12 @@ less than 0.45. CLIP, which knows the meaning of pictures, can't tell the two ap
 A thing that is no longer in its place is looked for in the rest of the picture. It is found again when it
 still looks about the same: not when it was turned round or is much nearer now.
 """
+import base64
+import json
+import logging
+import math
+import os
+import pathlib
+import re
+import threading
+from dataclasses import dataclass, field
