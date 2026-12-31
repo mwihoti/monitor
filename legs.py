@@ -81,3 +81,7 @@ def legs(k: np.ndarray) -> List[Leg]:
     return out
 
 
+def lifted(k: np.ndarray, posture: str) -> Optional[str]:
+    """What is done with a leg, if one is lifted."""
+    if posture == activities.LYING:
+        return None
