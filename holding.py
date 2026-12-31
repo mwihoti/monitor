@@ -84,3 +84,10 @@ def squares(found: headmod.Head) -> list:
 
 def close_up(frame: np.ndarray, hand: np.ndarray, scale: float) -> Optional[np.ndarray]:
     """The hand and what is near it, upright as in the picture."""
+    (x, y), half = hand.mean(axis=0), AROUND_HAND / 2 * scale
+    part = frame[max(int(y - half), 0):int(y + half), max(int(x - half), 0):int(x + half)]
+    return naming.square(part) if min(part.shape[:2], default=0) >= FEW_PIXELS else None
+
+
+def wrist(frame: np.ndarray, hand: np.ndarray, scale: float) -> np.ndarray:
+    """The wrist, turned so that the hand is above it. A watch is then a band from side to side."""
