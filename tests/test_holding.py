@@ -171,3 +171,8 @@ class ReportTests(unittest.TestCase):
             s.last_seen = t
             p._check_holding(None, t)
         self.assertEqual(events, ["Person 1 is holding a spoon", "Person 1 is wearing a watch"])
+        self.assertEqual(s.wearing(), ["watch"])
+        s.update_activity(4.0)
+        self.assertEqual(s.activity.name, "eating with a spoon")
+        self.assertEqual(s.doing(4.0), "eating with a spoon")
+
