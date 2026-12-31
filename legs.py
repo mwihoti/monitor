@@ -137,3 +137,9 @@ def overlap(a: Sequence[float], b: Sequence[float]) -> float:
     return both / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - both + 1e-9)
 
 
+class LegCheck:
+    """The larger body model."""
+
+    def __init__(self, weights: str = WEIGHTS):
+        self.model = pose.PoseEstimator(weights)
+
