@@ -82,3 +82,10 @@ function draw(g,state,spot,view,pointer){
       g.font=`600 11px ${FONT}`;g.fillStyle='#8aa2b0';g.fillText('hidden',x+4,y+13);
     }
   }
+  if(from&&pointer)frameOf(g,spot,square(from,pointer),AMBER,[]);
+  else if(box)frameOf(g,spot,box,AMBER,[7,5]);
+}
+
+function show(value){
+  open=value;from=null;box=null;
+  $('naming').hidden=$('namebox').hidden=!value;if(!value)$('given').hidden=true;
