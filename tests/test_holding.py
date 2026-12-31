@@ -185,3 +185,8 @@ class ReportTests(unittest.TestCase):
     def test_works_without_the_model(self):
         p = pipeline.Pipeline.__new__(pipeline.Pipeline)
         p.holding = None
+        p._check_holding(None, 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
