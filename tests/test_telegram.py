@@ -259,3 +259,14 @@ class SetUpTests(unittest.TestCase):
             self.assertEqual(path.read_text(), "CAMERA_HOST=x\nTELEGRAM_TOKEN=new\nTELEGRAM_CHAT=7\n")
             self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
 
+    def test_off_without_a_token(self):
+        with mock.patch.dict(os.environ, {"TELEGRAM_TOKEN": "", "TELEGRAM_CHAT": ""}):
+            self.assertIsNone(telegram.from_env(lambda: None))
+
+    def test_on(self):
+        with mock.patch.dict(os.environ, {"TELEGRAM_TOKEN": "1:a", "TELEGRAM_CHAT": "7"}):
+            self.assertEqual(telegram.from_env(lambda: None).chat, "7")
+
+
+if __name__ == "__main__":
+    unittest.main()
