@@ -100,3 +100,11 @@ class LookingTests(unittest.TestCase):
 
     def test_it_is_gone_after_a_few_looks(self):
         self.assertEqual(self.look(room(hat=None), teach.MISSES - 1), [])
+        self.assertEqual(self.look(room(hat=None), 1), [("gone", "hat")])
+        self.assertEqual(self.names(), [])
+        self.assertEqual(self.look(room(hat=None), 10), [])     # said once
+
+    def test_it_comes_back(self):
+        self.look(room(hat=None), 5)
+        self.assertEqual(self.look(room(), 1), [("back", "hat")])
+
