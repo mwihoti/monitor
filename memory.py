@@ -351,6 +351,8 @@ class Subject:
     expression: Expression = field(default_factory=Expression)
     signs: SignMemory = field(default_factory=SignMemory)
     touch: Touch = field(default_factory=Touch)
+    own: OwnTouch = field(default_factory=OwnTouch)         # hands on their own body
+    headphones: Headphones = field(default_factory=Headphones)
     activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
     photo: Optional[Tuple[str, float]] = None      # (activity, time) of the last photo
@@ -365,7 +367,14 @@ class Subject:
 
     def hand_words(self, t: float) -> List[str]:
         """Hand signs first, then what the arms are doing."""
-        return self.signs.current(t) + self.state.hands
+        words = self.signs.current(t) + self.state.hands
+        # A wrist near the head may be holding a phone. Where the head's parts are known, only a hand
+        # that was seen on one of them counts, and that is told by touching().
+        return [w for w in words if w not in VAGUE] if self.behaviour.head is not None else words
+
+    def touching(self, t: float) -> List[str]:
+        """Things, and the parts of their own body."""
+        return self.touch.current(t) + [part if " of the " in part else f"own {part}" for part in self.own.words(t)]
 
     def update_activity(self, t: float) -> None:
         work = self.touch.work
