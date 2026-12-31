@@ -130,3 +130,9 @@ class TouchTests(unittest.TestCase):
         k[8, :2] = k[10, :2] - (0, 20)
         self.assertEqual(legs.touched(k), "leg")
 
+    def test_hand_on_the_knee(self):
+        k = body(80, hand=(0, 0))
+        k[10, :2] = k[14, :2]
+        k[8, :2] = k[10, :2] - (0, 20)
+        self.assertEqual(legs.touched(k), "knee")
+
