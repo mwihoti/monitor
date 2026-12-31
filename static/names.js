@@ -10,3 +10,12 @@ const $=id=>document.getElementById(id);
 function tell(text,bad){$('nametext').textContent=text;$('nametext').classList.toggle('bad',!!bad)}
 function step(){
   $('nameform').hidden=!box;
+  tell(box?'What is this?':'Click on a thing, or drag a box around it.');
+}
+function choose(found,guess){
+  box=found;step();
+  if(box){$('thing').value='';$('thing').placeholder=guess?`maybe ${guess}`:'for example hat';$('thing').focus()}
+}
+
+/* ---- pointing ---- */
+function at(e){
