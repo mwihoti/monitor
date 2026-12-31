@@ -52,6 +52,9 @@ def quiet(activity: Optional[str]) -> bool:
 
 def kind(activity: str) -> str:
     """What a photo is about. Looking up or down is not worth another one."""
+    if at_rest(activity):
+        return "at rest"
+    return "at the desk" if quiet(activity) else activity
 
 
 def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None) -> str:
@@ -80,6 +83,8 @@ def name(state: State, signs: List[str], face: Optional[str], work: Optional[str
         return LEANING_OVER
     if state.attention == "focused on the screen":
         return COMPUTER_STANDING if state.posture == activities.STANDING else COMPUTER
+    if state.at_desk and state.attention not in ("looking at the camera", "facing away"):
+        return DESK_STANDING if state.posture == activities.STANDING else DESK
     posture = state.posture if state.posture != activities.UNKNOWN else "in the room"
     rest = AT_REST.get(state.attention or "", "looking around" if state.attention else "")
     return f"{posture}, {rest}" if rest else posture
@@ -99,7 +104,7 @@ class Doing:
         while t - self.work[0][0] > WORK_SECONDS:
             self.work.popleft()
         self.votes.append((t, activity))
-        while t - self.votes[0][0] > VOTE_SECONDS:
+        while t - self.votes[0][0] > QUIET_SECONDS:
             self.votes.popleft()
         totals: Dict[str, int] = {}
         for _, vote in self.votes:
