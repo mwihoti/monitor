@@ -58,3 +58,11 @@ class WordsTests(unittest.TestCase):
     def test_own_clock_without_an_answer(self):
         self.assertRegex(restart.clock("nothing"), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
+    def test_digest_is_the_standard_one(self):
+        # The example from the ONVIF programmer's guide.
+        nonce = restart.base64.b64decode("LKqI6G/AikKCQrN0zqZFlg==")
+        self.assertEqual(restart.digest("userpassword", nonce, "2010-09-16T07:50:45Z"),
+                         "tuOSpGlFlIXsozq4HFNeeGeFLEI=")
+
+    def test_password_is_never_sent(self):
+        text = restart.signed("me", "s3cret", "2026-12-30T21:05:09Z")
