@@ -141,7 +141,7 @@ before it counts, because a chair with clothes on it can be nudged.
 | Touching | names of the things under a moving hand | the hand is over the thing for a moment |
 | Touching (own body) | nose, mouth, chin, cheek, ear, eye, forehead, temple, jaw, throat, top or back of the head, back of the neck, shoulder, chest, arm, elbow, hip, knee, or only "head" or "face" when the exact part isn't clear | the fingertips compared with a simple head and the body's joints, in two pictures at least |
 | Holding | spoon, fork, knife, phone, cup, glass, bottle | close-ups of every hand within reach, compared with descriptions; two looks have to agree |
-| Wearing | headphones | several looks at the head, compared with a bare one |
+| Wearing | headphones, watch | several looks at the head and the wrists, compared with bare ones |
 | Movement | which hand moves, the shape (straight line, zigzag, circle, curve, side to side, up and down, there and back), the direction, wide or small, slowly or quickly; hands moving apart or together | the path of each wrist over the last 3 seconds |
 | Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
 
@@ -268,6 +268,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `head.py` turns a simple 3D head until it fits the tracked nose, eyes and ears, which gives the other parts
   of the head; `bodyparts.py` tells which part a hand is on.
 - `wearing.py` tells whether somebody wears headphones.
+- `holding.py` finds hands anywhere within reach and tells what they hold, whether somebody eats, and whether
+  there is a watch on the wrist, with SigLIP 2 and CLIP.
 - `later.py` runs slow models beside the live picture, so that they don't hold it up.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
 - `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
