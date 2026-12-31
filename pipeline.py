@@ -389,6 +389,11 @@ class Pipeline:
         for s in self.people.values():
             s.behaviour.leg_up = s.legs.doing(now) is not None
 
+    def _know_legs(self, boxes: Dict[int, tuple], found: list, now: float) -> None:
+        for number, box in boxes.items():
+            s = self.people.get(number)
+            if s is not None:
+                s.legs.add(legs.of(box, found), s.state.posture, now)
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
