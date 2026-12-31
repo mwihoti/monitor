@@ -48,3 +48,11 @@ class ThingTests(unittest.TestCase):
 
     def test_it_is_put_down(self):
         held, t = after([look("cup")] * 3)
+        self.assertEqual(held.current(t + holding.HELD_SECONDS + 1), [])
+
+    def test_one_look_at_a_spoon_is_enough_while_eating(self):
+        held, t = after([look("spoon", eats=8.0), look("glass", 0.4, eats=5.0)])
+        self.assertEqual(held.current(t), ["spoon"])
+
+    def test_but_not_for_other_things(self):
+        held, t = after([look("phone", eats=8.0), look(eats=5.0)])
