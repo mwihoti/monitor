@@ -244,3 +244,11 @@ class Taught:
     def _search(self, lesson: Lesson, grey: np.ndarray, people: Sequence[tuple], t: float,
                 before: bool) -> List[Tuple[str, str]]:
         """It isn't in its place: is it anywhere else?"""
+        if lesson.hidden:
+            return []
+        if t - lesson.searched >= SEARCH_SECONDS:
+            lesson.searched = t
+            score, box = lesson.search(grey)
+            taken = any(shared(x.box, box) >= SAME for x in self.lessons if x is not lesson and x.there)
+            if score >= FOUND and not taken and not behind(box, people):
+                lesson.box, lesson.score = self._inside(box, grey.shape), score
