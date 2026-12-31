@@ -159,13 +159,14 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div id="restartbar" hidden><button type="button" id="restart">Restart the camera</button><span id="restarttext" role="status"></span></div>
 </section>
 <section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll"><div id="olist"></div><div id="unsure"></div>
-<section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll" id="olist"></div></section>
+  <div id="given" hidden><div class="note">Named by you:</div><div id="taught"></div></div></div></section>
 <div id="bottom">
 <section id="log"><h2>What is happening</h2><p id="summary"></p><div class="scroll" id="entries"></div></section>
 <section id="photos"><h2>Activity photos</h2><div id="pics"></div></section>
 </div>
 <script src="/views.js"></script>
 <script src="/maths.js"></script>
+<script src="/names.js"></script>
 <script src="/overlays.js"></script>
 <script>
 const $=id=>document.getElementById(id), CYAN='#64dcff', AMBER='#ffb454', GREY='#8aa2b0';
@@ -201,13 +202,16 @@ function openPhoto(p){
   const img=$('still');
   img.dataset.name=p.name;img.alt=`Person ${p.person}, ${p.activity}`;img.src='/photos/'+p.name;img.hidden=false;
   $('stilltext').textContent=`Photo of person ${p.person}, ${p.activity}, ${time(p.t)}`;$('stillbar').hidden=false;
-  Overlays.set('measure',false);Views.show(img);markPhoto();
+  Overlays.set('measure',false);Overlays.set('name',false);Views.show(img);markPhoto();
 }
 function closePhoto(){$('still').hidden=$('stillbar').hidden=true;delete $('still').dataset.name;Views.show(null);markPhoto()}
 function markPhoto(){for(const b of $('pics').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===$('still').dataset.name)}
 $('live').onclick=closePhoto;
 $('still').onerror=()=>{if(!$('still').hidden)closePhoto()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&Views.photo())closePhoto()});
+
+/* The list is only rebuilt when it changes, so that its buttons can be pressed. */
+function unsure(found){
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
