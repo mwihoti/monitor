@@ -286,3 +286,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.s.touching(t), ["own leg"])
         self.assertEqual(self.s.doing(t), "lifting a leg, touching leg")
 
+    def test_standing_still(self):
+        t = self.see(body())
+        self.assertIsNone(self.s.legs.doing(t))
+        self.assertFalse(self.s.behaviour.leg_up)
