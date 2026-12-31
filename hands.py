@@ -128,6 +128,30 @@ class HandReader:
         self.finder = core.compile_model(str(found), "CPU", small) if found.exists() else None
         self.places = finder_places()
 
+    def find(self, frame: np.ndarray, centre, width: float, scale: float) -> List[np.ndarray]:
+        """Hands in a square around `centre`, as their 21 points, the surest first. `scale` is pixels
+        per millimetre there, to leave out what can't be a hand by its size."""
+        if self.finder is None:
+            return []
+        light = brightening(frame, centre, width / 2)
+        crop, back = cut(frame, np.asarray(centre, np.float32), width, 0.0, FINDER)
+        boxes, scores = self.finder(crop[None] ** light).values()
+        if boxes.shape[-1] != 18:
+            boxes, scores = scores, boxes
+        scores = 1 / (1 + np.exp(-np.clip(scores[0, :, 0], -50, 50)))
+        found: List[Look] = []
+        for at, angle, size in self._suggested(boxes[0], scores, back, width / FINDER, scale):
+            ahead = np.array([math.sin(angle), -math.cos(angle)]) * 0.5 * size
+            look = self._look(frame, at + ahead, 2.6 * size, angle, light)
+            if look.presence > 0.5:
+                again = self._look(frame, *look.next_square(), light)
+                look = max(look, again, key=lambda v: v.presence)
+            palm = float(np.linalg.norm(look.points[MIDDLE_BASE] - look.points[WRIST])) / scale
+            if look.presence >= FOUND_PRESENCE and PALM[0] <= palm <= PALM[1]:
+                found.append(look)
+        found.sort(key=lambda v: -v.presence)
+        return apart([v.points for v in found], 40 * scale)
+
 
     def read(self, frame: np.ndarray, wrist, elbow, head_size: float) -> Optional[Hand]:
         """Read the hand beyond `wrist`, on the line from `elbow`."""
