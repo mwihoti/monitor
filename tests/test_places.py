@@ -69,3 +69,13 @@ class ComputerTests(unittest.TestCase):
         state = State(posture="sitting", attention="looking at a phone", at_computer=True)
         self.assertEqual(doing.name(state, [], None), doing.PHONE)
 
+    def test_hands_on_the_head_are_not_arms_held_up(self):
+        state = State(posture="sitting", attention="looking down", hands=["both arms raised"])
+        self.assertEqual(doing.name(state, [], None), doing.ARMS_UP)
+        self.assertEqual(doing.name(state, [], None, on_head=True), doing.IN_HAND)
+
+    def test_head_in_the_hand(self):
+        state = State(posture="sitting", attention="head down", at_computer=True)
+        self.assertEqual(doing.name(state, [], None, on_head=True), doing.IN_HAND)
+
+
