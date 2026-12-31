@@ -104,3 +104,14 @@ class RestarterTests(unittest.TestCase):
         restarter.restart()
         self.assertEqual(len(camera.asked), 4)
 
+    def test_refusal_is_told(self):
+        _, restarter = self.camera(status=400)
+        with self.assertRaisesRegex(restart.Refused, "refused"):
+            restarter.restart()
+
+    def test_failure_can_be_tried_again_at_once(self):
+        _, restarter = self.camera(done="<nothing/>")
+        for _ in range(2):
+            with self.assertRaisesRegex(restart.Refused, "did not understand"):
+                restarter.restart()
+
