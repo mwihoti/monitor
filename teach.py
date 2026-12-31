@@ -222,3 +222,8 @@ class Taught:
             waiting = [x for x in self.lessons if t - x.looked >= LOOK_SECONDS]
             if not waiting:
                 return []
+            lesson = min(waiting, key=lambda x: x.looked)
+            lesson.looked = t
+            grey = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if behind(lesson.box, people) or float(grey[::8, ::8].std()) < TOO_DARK:
+                return []
