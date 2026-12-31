@@ -83,14 +83,19 @@ def steadiness(seen: Dict[str, float], hits: int) -> float:
 def overruled(name: str, fits: Dict[str, float]) -> bool:
     """Does the close-up clearly show something else? Then it doesn't matter how often the detector
     said this name: it can be wrong in the same way every time."""
+    return any(fit >= OTHERWISE for other, fit in fits.items() if other != name)
+
+
 def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
-            room: Optional[str] = None) -> List[Tuple[str, float]]:
+            room: Optional[str] = None, steady: float = 0.0) -> List[Tuple[str, float]]:
     """Share the evidence out over all names, the strongest first. Without a comparison only the
-    detector's word is left, which is then taken as it is."""
+    detector's word is left, which is then taken as it is. `steady` comes from steadiness()."""
     if not fits:
         total = sum(seen.values())
         shares = {k: v / total for k, v in seen.items()} if total else {}
     else:
+        sure = {k: odds(v) for k, v in seen.items()}
+        most = max(seen, key=seen.get, default=None)
         shares = {k: (odds(seen.get(k, 0.0)) + SEEN_FLOOR) * (fits.get(k, 0.0) + FIT_FLOOR) * expected(k, room)
                   for k in set(seen) | set(fits)}
         total = sum(shares.values())
