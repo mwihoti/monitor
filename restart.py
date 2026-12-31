@@ -72,3 +72,11 @@ class Restarter:
         self.asked = -1e9       # when the last restart was asked for
         self.now: Callable[[], float] = time.monotonic
 
+    def _ask(self, body: str, header: str = "") -> str:
+        request = urllib.request.Request(self.url, ENVELOPE.format(header=header, body=body).encode(),
+                                         {"Content-Type": "application/soap+xml; charset=utf-8"})
+        # The camera is on this network: a proxy that is set for the internet can't reach it.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=TIMEOUT) as reply:
+            return reply.read(65536).decode(errors="replace")
+
