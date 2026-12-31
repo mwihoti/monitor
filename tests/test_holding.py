@@ -182,3 +182,6 @@ class ReportTests(unittest.TestCase):
             s.held.add([look("phone")], t)
         self.assertIn("holding a phone", s.doing(2.0))
 
+    def test_works_without_the_model(self):
+        p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+        p.holding = None
