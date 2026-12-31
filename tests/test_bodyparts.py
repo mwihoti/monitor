@@ -171,3 +171,15 @@ class ForearmTests(unittest.TestCase):
         self.assertEqual(bp.forearm(k, 0), (None, None))
 
 
+class OwnTouchTests(unittest.TestCase):
+    def follow(self, parts, step=0.3):
+        own = bp.OwnTouch()
+        for i, part in enumerate(parts):
+            own.update([part, None], i * step)
+        return own, (len(parts) - 1) * step
+
+    def test_hand_that_stays(self):
+        own, t = self.follow(["chin"] * 4)
+        self.assertEqual(own.words(t), ["chin"])
+        self.assertTrue(own.on_head(t))
+
