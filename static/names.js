@@ -43,3 +43,8 @@ async function send(data){
     const reply=await fetch('/names',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const answer=await reply.json();
     if(!reply.ok){tell(answer.error||'That did not work.',true);return}
+    list(answer.taught);choose(null);
+    if(data.name)tell(`Remembered: ${data.name}. Click on the next thing.`);
+    if(data.hide)tell('It will not be shown any more. Click on the next thing.');
+  }catch{tell('The monitor does not answer.',true)}
+}
