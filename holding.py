@@ -137,3 +137,7 @@ class HandCheck:
             if picture is None:
                 continue
             vector = self.describe(picture)
+            look = HandLook(hand.mean(axis=0), shared(self.names, SHARPNESS * self.things @ vector),
+                            SHARPNESS * float(self.eating @ vector))
+            if self.watch is not None:
+                look.watch = 100 * float(self.watch @ self.clip.embed_image(wrist(frame, hand, found.scale)))
