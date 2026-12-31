@@ -323,3 +323,25 @@ def save(path: pathlib.Path, token: str, chat: str) -> None:
     fresh.replace(path)
 
 
+def set_up() -> None:
+    import getpass
+
+    print("In Telegram, write /newbot to @BotFather and follow it. It answers with a token.")
+    token = getpass.getpass("Paste the token here (it stays invisible): ").strip()
+    bot = Bot(token)
+    try:
+        name = bot.name()
+        code = f"{secrets.randbelow(10 ** 6):06d}"
+        print(f"Now open https://t.me/{name}, press Start, and send it this code: {code}")
+        chat = find_chat(bot, code)
+        if chat is None:
+            raise SystemExit("The code did not arrive within five minutes. Please try again.")
+        save(pathlib.Path(__file__).with_name(".env"), token, chat)
+        bot.text(chat, "The room monitor will write to you here.\n\n" + HELP)
+    except TelegramError as exc:
+        raise SystemExit(f"Telegram: {exc}") from None
+    print("Done. Restart the monitor: systemctl --user restart room-monitor")
+
+
+if __name__ == "__main__":
+    set_up()
