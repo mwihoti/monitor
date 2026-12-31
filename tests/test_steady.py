@@ -41,3 +41,13 @@ class SteadyNameTests(unittest.TestCase):
     def test_doubtful_thing_is_not_steady(self):
         self.assertEqual(naming.steadiness({"mouse": 0.25}, 200), 0.0)
 
+    def test_nothing_seen(self):
+        self.assertEqual(naming.steadiness({}, 60), 0.0)
+
+    def test_steady_desk_is_believed_from_below(self):
+        seen, close = {"desk": 0.41}, fits(desk=0.03, headphones=0.18, screen=0.15)
+        self.assertLess(dict(naming.combine(seen, close))["desk"], naming.SURE)
+        name, share = naming.combine(seen, close, steady=1.0)[0]
+        self.assertEqual(name, "desk")
+        self.assertGreater(share, naming.SURE)
+
