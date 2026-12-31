@@ -306,3 +306,13 @@ class Taught:
     def _load(self) -> None:
         if self.file is None or not self.file.exists():
             return
+        try:
+            for x in json.loads(self.file.read_text(encoding="utf-8")):
+                data = np.frombuffer(base64.b64decode(x["picture"]), np.uint8)
+                picture = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
+                if picture is None:
+                    raise ValueError("a picture is damaged")
+                self.lessons.append(Lesson(int(x["id"]), str(x["name"]), tuple(int(v) for v in x["box"]), picture,
+                                           float(x["since"]), bool(x["hidden"])))
+        except (OSError, ValueError, KeyError, TypeError, cv2.error) as exc:
+            log.warning("Names given earlier can't be read (%s)", exc)
