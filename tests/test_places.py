@@ -54,3 +54,18 @@ class ComputerTests(unittest.TestCase):
             hands.update([(KEYS_AT, False)], [SCREEN], 20, i * 0.3, "office")
         self.assertEqual(hands.current(0.9), ["keyboard"])
 
+    def test_slow_pictures_are_enough(self):
+        hands = touch.Touch()
+        for i in range(3):
+            hands.update([(KEYS_AT, False)], [SCREEN], 20, i * 1.8, "office")
+        self.assertEqual(hands.current(3.6), ["keyboard"])
+
+    def test_activity(self):
+        state = State(posture="standing", attention="looking down", at_computer=True)
+        self.assertEqual(doing.name(state, [], None), doing.KEYBOARD)
+        self.assertEqual(doing.kind(doing.KEYBOARD), "at the desk")
+
+    def test_phone_comes_first(self):
+        state = State(posture="sitting", attention="looking at a phone", at_computer=True)
+        self.assertEqual(doing.name(state, [], None), doing.PHONE)
+
