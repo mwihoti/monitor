@@ -174,3 +174,13 @@ function target(){
   return [seen.reduce((s,k)=>s+k[0],0)/seen.length/w,seen.reduce((s,k)=>s+k[1],0)/seen.length/h+.05];
 }
 const looked=()=>large?partOf(centre,zoom):partOf(follow,CLOSE);
+function draw(){
+  if(!gl||document.hidden||!video.naturalWidth||gl.isContextLost()||performance.now()<due)return;
+  due=performance.now()+(large?LARGE_EVERY:SMALL_EVERY);
+  const t=target();follow=follow.map((v,i)=>v+(t[i]-v)*.12);
+  prepare();
+  const dpr=Math.min(devicePixelRatio||1,2),[w,h]=large?SIZES[size]:[canvas.clientWidth*dpr,canvas.clientHeight*dpr].map(Math.round);
+  if(w&&h)enlarge(w,h,looked(),split);
+}
+
+/* ---- buttons ---- */
