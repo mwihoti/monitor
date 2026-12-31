@@ -131,7 +131,7 @@ before it counts, because a chair with clothes on it can be nudged.
 
 | Panel line | Values | How |
 |---|---|---|
-| Activity | eating (with a spoon or a fork), using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
+| Activity | lifting a leg, stretching a leg out, eating (with a spoon or a fork), using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
 | Activity at the computer | working at the keyboard | a hand below or in front of a screen, or on a keyboard |
 | Activity at a desk | busy at the desk, standing at the desk | a hand on or just above the desk, when nothing more certain is seen |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
@@ -139,7 +139,7 @@ before it counts, because a chair with clothes on it can be nudged.
 | Hands | hand at face, hand(s) on head, arm(s) raised, arms spread wide, reaching out, drinking | wrists compared with the head and shoulders |
 | Hands (signs) | open palm, fist, thumbs up, thumbs down, pointing up, victory, OK, love-you, rock, two or three fingers | 21 points on each hand held at chest height or above |
 | Touching | names of the things under a moving hand | the hand is over the thing for a moment |
-| Touching (own body) | nose, mouth, chin, cheek, ear, eye, forehead, temple, jaw, throat, top or back of the head, back of the neck, shoulder, chest, arm, elbow, hip, knee, or only "head" or "face" when the exact part isn't clear | the fingertips compared with a simple head and the body's joints, in two pictures at least |
+| Touching (own body) | nose, mouth, chin, cheek, ear, eye, forehead, temple, jaw, throat, top or back of the head, back of the neck, shoulder, chest, arm, elbow, hip, leg, knee, foot, or only "head" or "face" when the exact part isn't clear | the fingertips compared with a simple head and the body's joints, in two pictures at least |
 | Holding | spoon, fork, knife, phone, cup, glass, bottle | close-ups of every hand within reach, compared with descriptions; two looks have to agree |
 | Wearing | headphones, watch | several looks at the head and the wrists, compared with bare ones |
 | Movement | which hand moves, the shape (straight line, zigzag, circle, curve, side to side, up and down, there and back), the direction, wide or small, slowly or quickly; hands moving apart or together | the path of each wrist over the last 3 seconds |
