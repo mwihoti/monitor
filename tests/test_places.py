@@ -185,3 +185,15 @@ class HeadphonesTests(unittest.TestCase):
 
         self.assertGreater(wearing.HeadphoneCheck(Clip()).compare(None), 0)
 
+    def test_sentence(self):
+        text = actions.about(actions.Person(1, "sitting", wearing=["headphones"], touching=["own chin"]))
+        self.assertIn("Wearing: headphones.", text)
+        self.assertIn("Touching: own chin.", text)
+
+
+class SubjectTests(unittest.TestCase):
+    def subject(self):
+        s = memory.Subject(1, (0, 0, 10, 10), 0.0, 0.0)
+        s.behaviour.state = State(hands=["hand at face", "moving hands"])
+        return s
+
