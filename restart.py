@@ -49,3 +49,13 @@ def signed(user: str, password: str, at: str, nonce: Optional[bytes] = None) -> 
     if not user:
         return ""
     nonce = nonce or os.urandom(16)
+    return SECURITY.format(o=OASIS, user=escape(user), digest=digest(password, nonce, at),
+                           nonce=base64.b64encode(nonce).decode(), at=at)
+
+
+def clock(answer: str) -> str:
+    """The camera's own time from its answer, as it wants it back. Its clock may be hours off."""
+    universal = re.search(r"UTCDateTime>(.*?)UTCDateTime>", answer, re.S)
+    parts = []
+    for name in ("Year", "Month", "Day", "Hour", "Minute", "Second"):
+        found = universal and re.search(rf"[:<]{name}>(\d+)<", universal.group(1))
