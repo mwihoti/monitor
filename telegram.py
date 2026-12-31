@@ -188,3 +188,17 @@ class Messenger:
 
     # --- sending --------------------------------------------------------------------------
 
+    def _jpeg(self) -> Optional[bytes]:
+        frame = self.frame()
+        if frame is None:
+            return None
+        ok, data = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
+        return data.tobytes() if ok else None
+
+    def _tell(self, words: str, with_picture: bool) -> None:
+        jpeg = self._jpeg() if with_picture else None
+        if jpeg:
+            self.bot.picture(self.chat, jpeg, words)
+        else:
+            self.bot.text(self.chat, words)
+
