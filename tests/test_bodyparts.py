@@ -262,3 +262,13 @@ class LookTests(unittest.TestCase):
         self.assertFalse(head.at_head(None, found))
         self.assertFalse(head.at_head(chin, None))
 
+    def test_same_hand_is_not_counted_twice(self):
+        hand = hand_on((300, 300))
+        points = [hand, None]
+        bp.add_found(points, [hand + 3], [(None, None)] * 2, 1.0)
+        self.assertIsNone(points[1])
+
+    def test_without_a_reader_the_arms_do(self):
+        self.assertEqual(bp.look(None, None, person(0), head.read(person(0))).hands, [None, None])
+
+
