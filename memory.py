@@ -138,7 +138,7 @@ class ObjectMemory:
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
             it.outline = getattr(d, "outline", [])
         for i, d in enumerate(dets):
-            if i not in used_d:
+            if i not in used_d and not weak(d):
                 self.items.append(Item(self._next, d.box, t, t, d.conf,
                                        votes={**d.also, d.label: d.conf},
                                        outline=getattr(d, "outline", [])))
@@ -154,7 +154,7 @@ class ObjectMemory:
                     left.append(it.announced)
                 continue
             if self.checked:
-                it.decide(self.room)
+                it.decide(self.room, self._neighbours(it))
             if it.hits >= CONFIRM_HITS and self._named(it):
                 if it.announced is None:
                     appeared.append(it.label)
@@ -165,6 +165,10 @@ class ObjectMemory:
         self.items = keep
         return appeared, left
 
+    @staticmethod
+    def _confirm(it: Item, d, t: float) -> None:
+        """An uncertain find where a thing is known to be: it is still there. It says little about
+        the name or the exact edge, so those stay as they are."""
     def _named(self, it: Item) -> bool:
         """Is the name of this thing known well enough to say it?"""
         if not self.checked:
