@@ -228,3 +228,6 @@ class PersonTests(unittest.TestCase):
         self.assertFalse(legs.in_view(None))
 
 
+class ActivityTests(unittest.TestCase):
+    def test_before_walking(self):
+        state = State(posture=STANDING, moving="walking")
