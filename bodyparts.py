@@ -230,3 +230,22 @@ class OwnTouch:
             if len(when) >= FEWEST and len(when) >= SHARE * len(seen) and when[-1] - when[0] >= LASTED:
                 self.last[side, part] = t
 
+    def current(self, t: float) -> Dict[str, str]:
+        """hand -> the part it is on."""
+        out: Dict[str, str] = {}
+        for (side, part), at in sorted(self.last.items(), key=lambda item: item[1]):
+            if t - at <= KEEP_SECONDS:
+                out[HANDS[side]] = part
+        return out
+
+    def on_head(self, t: float) -> bool:
+        return any(part in ON_HEAD for part in self.current(t).values())
+
+    def words(self, t: float) -> List[str]:
+        """For example ["chin"] or ["both ears"]."""
+        parts = list(self.current(t).values())
+        if len(parts) == 2 and parts[0] == parts[1] and parts[0] in ("ear", "eye", "cheek", "knee", "hip", "temple"):
+            return [f"both {parts[0]}s"]
+        return list(dict.fromkeys(parts))
+
+
