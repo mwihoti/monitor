@@ -109,3 +109,8 @@ def direction(vectors: np.ndarray) -> np.ndarray:
 class HandCheck:
     def __init__(self, clip=None):
         """`clip` is a scene.RoomClassifier; without it nothing is said about watches."""
+        import openvino
+
+        self.model = openvino.Core().compile_model(str(MODEL), "CPU", {"PERFORMANCE_HINT": "LATENCY"})
+        words = np.load(WORDS)
+        self.things, self.names, self.eating = words["things"], [str(n) for n in words["names"]], words["eating"]
