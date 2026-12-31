@@ -136,6 +136,10 @@ class Pipeline:
         self.namer = None
         if self.rooms and cfg.second_opinion and cfg.detector.backend == "openvino":
             self.namer = naming.SecondOpinion(self.rooms, self.detector.names)
+        self.headphones = wearing.HeadphoneCheck(self.rooms) if self.rooms else None
+        self.later = later.Later(wait=not cfg.beside)
+        self.searched = None            # the picture that was last searched for objects, and its time
+        self.turned = False             # the picture was turned while this frame was looked at
         self.judged = (None, None)      # how organized and how clean the room looks
         self.known_room: Optional[str] = None       # the last room that was recognised
         self.recorder = (recorder.Recorder(self.store, cfg.fps, cfg.segment_seconds, cfg.live)
@@ -192,6 +196,10 @@ class Pipeline:
 
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
+        self.turned = False
+        self.later.collect()
+        if self.turned:         # this frame is still the wrong way up
+            return
         self.first_frame_t = self.first_frame_t or now
         if self.frames:
             self.frames.add(frame)
