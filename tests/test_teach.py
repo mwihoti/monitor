@@ -262,3 +262,10 @@ class AddressTests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             with error:
                 text = error.read()
+                return error.code, json.loads(text) if text.startswith(b"{") else None
+
+    def test_naming_hiding_and_forgetting(self):
+        status, answer = self.ask({"box": HAT, "name": "Hat"})
+        self.assertEqual((status, answer["taught"][0]["name"]), (200, "hat"))
+        status, answer = self.ask({"box": (380, 230, 640, 360), "hide": True})
+        self.assertEqual([x["hidden"] for x in answer["taught"]], [False, True])
