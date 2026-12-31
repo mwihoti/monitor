@@ -257,12 +257,16 @@ class Pipeline:
 
     def _know_upright(self, wrong: bool, now: float) -> None:
         """Turn the picture if it is upside down, and forget what was seen the wrong way up."""
-        if not self.upright.check(frame):
-            return False
+        if not wrong:
+            if self.upright.doubtful or not self.upright.settled:
+                self.due["upright"] = now + UPRIGHT_SOON
+            return
+        self.turned = True
+        self.later.forget()
         self.turn()
         if self.frames:
             self.frames.clear()
-        self.motion = memory.MotionMap()
+        self.motion, self.searched = memory.MotionMap(), None
         self.objects = self._new_memory()
         self.taught.start_over()
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
@@ -270,9 +274,11 @@ class Pipeline:
         self.arrows = flow.MovementArrows()
         self.predictor.forget([])
         self._log_event(now, "camera", "Picture was upside down; turned it the right way up")
-        return True
 
     def _see_objects(self, frame: np.ndarray, now: float) -> None:
+        self.later.ask("objects", lambda: self.detector.detect(frame, weak=True),
+                       lambda dets: self._know_objects(dets, frame, now))
+
         dets = self.detector.detect(frame, weak=True)
         if self.pose:       # people come from the pose model, which also gives keypoints
             self._vouch([d.box for d in dets if d.label == "person" and not d.weak], now)
