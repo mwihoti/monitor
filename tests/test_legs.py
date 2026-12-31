@@ -194,3 +194,8 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(80)] * 3, every=0.1)
         self.assertIsNone(kept.doing(t))
 
+    def test_one_look_is_a_reason_to_look_again(self):
+        kept, t = self.follow([body(), body(80)])
+        self.assertTrue(kept.maybe(t))
+        self.assertFalse(kept.maybe(t + legs.LASTS + 1))
+
