@@ -1,0 +1,27 @@
+"""Messages on the phone about what is happening in the room, with a picture, through a Telegram bot.
+
+Telegram's Bot API is free. Set it up once:
+
+  1. In Telegram, write /newbot to @BotFather. It answers with a token.
+  2. Run: .venv/bin/python telegram.py
+     It asks for the token, shows a code to send to the new bot, and saves both answers in .env.
+  3. Restart the monitor.
+
+Everything runs in threads of its own, so the live picture never waits for the network. Only the chat from
+the set-up gets messages, and only that chat is obeyed. Anybody can write to a bot, so all others are ignored.
+"""
+import json
+import logging
+import os
+import pathlib
+import secrets
+import threading
+import time
+import urllib.error
+import urllib.request
+from typing import Callable, Dict, List, NamedTuple, Optional
+
+import cv2
+
+log = logging.getLogger(__name__)
+
