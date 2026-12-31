@@ -259,7 +259,12 @@ class ObjectMemory:
                 shown.append(it)
         return [it for it in shown if not self._shield(it)]
 
-        return shown
+    def _shield(self, it: Item) -> bool:
+        """The round shield in front of a microphone looks like a lamp on a bent arm. A lamp with a
+        microphone in it is that."""
+        return it.label == "lamp" and it.id > 0 and any(
+            o is not it and o.hits >= CONFIRM_HITS and "microphone" in (o.guess, o.announced)
+            and inside(o.box, it.box) > 0.6 for o in self.items + self._given())
 
 
 class MotionMap:
