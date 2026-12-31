@@ -117,6 +117,11 @@ def export_holding_model() -> None:
             return self.model(pixel_values=picture).pooler_output
 
     holding.FOLDER.mkdir(parents=True, exist_ok=True)
+    things = [vector([f"a hand holding {w}", f"a person holding {w}", f"a photo of {w}"]) for w in holding.HELD]
+    names = [name or word for word, name in holding.HELD.items()]
+    np.savez(holding.WORDS, things=np.array(things + [vector(holding.EMPTY)]), names=np.array(names + ["nothing"]),
+             eating=vector(holding.EATS) - vector(holding.RESTS))
+    shape = [1, 3, holding.CLOSE_UP, holding.CLOSE_UP]
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
