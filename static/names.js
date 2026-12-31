@@ -89,3 +89,7 @@ function draw(g,state,spot,view,pointer){
 function show(value){
   open=value;from=null;box=null;
   $('naming').hidden=$('namebox').hidden=!value;if(!value)$('given').hidden=true;
+  if(value){step();readWords()}
+}
+let pointer=null;
+function start(done){
