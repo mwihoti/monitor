@@ -234,3 +234,7 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(doing.name(state, [], None), doing.WALKING)
         self.assertEqual(doing.name(state, [], None, leg="lifting a leg"), "lifting a leg")
 
+    def test_it_is_a_clear_action(self):
+        self.assertIn("lifting a leg", doing.CLEAR)
+        self.assertIn("stretching a leg out", doing.CLEAR)
+
