@@ -161,3 +161,7 @@ class LegMemory:
         self.seen: deque = deque()          # (t, Look)
         self.last: dict = {}                # model -> time of its last look
 
+    def add(self, k: Optional[np.ndarray], posture: str, t: float, model: str = "large") -> None:
+        """Both body models are asked: the small one sees more pictures, the large one sees more in them."""
+        if t - self.last.get(model, -1e9) < GAP:
+            return
