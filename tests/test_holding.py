@@ -123,3 +123,7 @@ class CloseUpTests(unittest.TestCase):
     def test_squares_lie_ahead_of_the_face(self):
         for yaw, sign in ((75, 1), (-75, -1)):
             found = head.read(person(yaw))
+            places = holding.squares(found)
+            self.assertEqual(len(places), len(holding.SQUARES))
+            self.assertGreater(sign * (places[1][0][0] - places[0][0][0]), 0)
+
