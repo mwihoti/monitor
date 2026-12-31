@@ -96,7 +96,9 @@ def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
     else:
         sure = {k: odds(v) for k, v in seen.items()}
         most = max(seen, key=seen.get, default=None)
-        shares = {k: (odds(seen.get(k, 0.0)) + SEEN_FLOOR) * (fits.get(k, 0.0) + FIT_FLOOR) * expected(k, room)
+        if steady and not overruled(most, fits):
+            sure[most] *= 1 + (STEADY_ODDS - 1) * steady
+        shares = {k: (sure.get(k, 0.0) + SEEN_FLOOR) * (fits.get(k, 0.0) + FIT_FLOOR) * expected(k, room)
                   for k in set(seen) | set(fits)}
         total = sum(shares.values())
         shares = {k: v / total for k, v in shares.items()}
@@ -115,6 +117,11 @@ def average(old: Optional[Dict[str, float]], new: Dict[str, float], count: int) 
         return dict(new)
     part = 1.0 / min(count, LOOKS_KEPT)
     return {k: old.get(k, 0.0) * (1 - part) + new.get(k, 0.0) * part for k in set(old) | set(new)}
+
+
+def without(fits: Dict[str, float], names: Iterable[str]) -> Dict[str, float]:
+    """The comparison without these names, adding up to 1 again. A close-up of a desk also shows the
+    whiteboard behind it; when that one is known, "whiteboard" says nothing about the desk."""
 
 
 def close_up(frame: np.ndarray, box: tuple, margin: float) -> Optional[np.ndarray]:
