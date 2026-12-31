@@ -167,3 +167,7 @@ class ReportTests(unittest.TestCase):
         p.holding = types.SimpleNamespace(look=lambda frame, found: [look("spoon", eats=8.0, watch=2.0)])
         p._confirmed = lambda now: [s]
         p._log_event = lambda now, kind, text, **more: events.append(text)
+        for t in (0.0, 2.0, 4.0):
+            s.last_seen = t
+            p._check_holding(None, t)
+        self.assertEqual(events, ["Person 1 is holding a spoon", "Person 1 is wearing a watch"])
