@@ -134,3 +134,6 @@ class HandCheck:
         seen = []
         for hand in handsmod.apart(points, 60 * found.scale):
             picture = close_up(frame, hand, found.scale)
+            if picture is None:
+                continue
+            vector = self.describe(picture)
