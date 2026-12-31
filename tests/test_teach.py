@@ -299,3 +299,12 @@ class AddressTests(unittest.TestCase):
 class PageTests(unittest.TestCase):
     def test_page_has_what_the_script_needs(self):
         folder = pathlib.Path(__file__).parent.parent / "static"
+        page, script = ((folder / name).read_text(encoding="utf-8") for name in ("index.html", "names.js"))
+        for name in ("naming", "namebox", "nametext", "nameform", "thing", "words", "namehide", "namedone", "given", "taught"):
+            self.assertIn(f'id="{name}"', page)
+            self.assertIn(f"$('{name}')", script)
+        self.assertLess(page.index("/names.js"), page.index("/overlays.js"))
+
+
+if __name__ == "__main__":
+    unittest.main()
