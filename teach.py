@@ -60,3 +60,13 @@ def alike(view: np.ndarray, thing: np.ndarray) -> Tuple[float, Tuple[int, int]]:
         return 0.0, (0, 0)
     fit = sum(cv2.matchTemplate(view[..., i], thing[..., i], cv2.TM_CCORR) for i in (0, 1))
     ones = np.ones(thing.shape[:2], np.float32)
+    there = cv2.matchTemplate((view ** 2).sum(axis=2), ones, cv2.TM_CCORR)
+    own = float((thing ** 2).sum())
+    # Places with next to no edges would otherwise fit anything, or nothing, by chance.
+    fit = fit / np.sqrt(own * (np.maximum(there, 0) + 0.1 * own) + 1e-6)
+    y, x = np.unravel_index(int(fit.argmax()), fit.shape)
+    return float(fit[y, x]) * math.sqrt(1.1), (int(x), int(y))
+
+
+def cut(grey: np.ndarray, box: Sequence[float], margin: float = 0.0) -> Tuple[np.ndarray, Tuple[int, int]]:
+    """The part of a picture inside a box and a margin around it, and its top left corner."""
