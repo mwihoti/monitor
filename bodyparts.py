@@ -159,3 +159,13 @@ def fingertips(points: Optional[np.ndarray], wrist, elbow, scale: float) -> List
     return [(wrist + arm * reach * scale, w) for reach, w in ((60, 0.8), (100, 1.0), (140, 1.0))]
 
 
+def hangs(shoulder, elbow, wrist) -> bool:
+    """An arm that hangs down ends at the hip and the thigh without touching them on purpose."""
+    if shoulder is None or elbow is None or wrist is None:
+        return False
+    down = np.array([0.0, 1.0])
+    parts = [(elbow - shoulder), (wrist - elbow)]
+    return all(np.degrees(np.arccos(np.clip(p @ down / (np.linalg.norm(p) + 1e-6), -1, 1))) < HANGING
+               for p in parts)
+
+
