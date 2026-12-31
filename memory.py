@@ -206,11 +206,15 @@ class ObjectMemory:
     def _given(self) -> List[Item]:
         """The things that somebody named, as far as they are in view. Their numbers are below zero, so
         that they can't be mixed up with the others."""
+        if self.taught is None:
+            return []
+        return [Item(-x.id, x.box, x.since, x.looked, 1.0, hits=SETTLED_HITS, votes={x.name: 1.0},
+                     announced=x.name, name=x.name, share=1.0, outline=x.outline()) for x in self.taught.present()]
 
     def unsure(self, t: float) -> List[Item]:
         """Things that are there, but that no name fits well enough."""
         named = self.visible()
-        return [it for it in self.items if not it.announced and it.hits >= CONFIRM_HITS
+        return [it for it in self.items if not it.announced and not self._replaced(it) and it.hits >= CONFIRM_HITS
                 and it.looks >= MIN_LOOKS and t - it.last_seen <= UNSURE_SECONDS
                 and all(iou(it.box, n.box) < MATCH_IOU for n in named)]
 
@@ -224,6 +228,9 @@ class ObjectMemory:
         return SETTLED_SECONDS if it.hits >= SETTLED_HITS else FORGET_SECONDS
 
     def visible(self) -> List[Item]:
+        """Announced objects, without parts that carry the same name as a larger whole. Things that
+        somebody named come first."""
+        shown: List[Item] = self._given()
         """Announced objects, without parts that carry the same name as a larger whole."""
         shown: List[Item] = []
         for it in sorted((i for i in self.items if i.announced),
