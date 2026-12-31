@@ -267,3 +267,14 @@ class Taught:
 
     def start_over(self) -> None:
         """The picture was turned: nothing is known to be there until it is seen again."""
+        with self.lock:
+            for x in self.lessons:
+                x.there, x.known, x.misses, x.looked = False, False, 0, -1e9
+
+    # --- what is known ------------------------------------------------------------------------
+
+    def present(self) -> List[Lesson]:
+        """Named things that are there now."""
+        with self.lock:
+            return [x for x in self.lessons if x.there and not x.hidden]
+
