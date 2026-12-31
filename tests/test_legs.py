@@ -182,3 +182,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(80), None, body(80)])
         self.assertEqual(kept.doing(t), "lifting a leg")
 
+    def test_looks_far_apart_do_not_count_together(self):
+        kept, t = self.follow([body(80), None, None, None, body(80)])
+        self.assertIsNone(kept.doing(t))
+
