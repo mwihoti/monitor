@@ -91,3 +91,10 @@ def tidy(name: object) -> str:
         raise ValueError("Type a name.")
     if len(name) > LONGEST_NAME:
         raise ValueError(f"The name can have {LONGEST_NAME} letters at most.")
+    if not all(c.isalnum() or c in " -'&.+/" for c in name):
+        raise ValueError("Use letters, numbers and spaces only.")
+    if name == "person":
+        raise ValueError("People are followed by themselves. Name things only.")
+    return name
+
+
