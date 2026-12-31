@@ -279,11 +279,13 @@ class Pipeline:
         self.later.ask("objects", lambda: self.detector.detect(frame, weak=True),
                        lambda dets: self._know_objects(dets, frame, now))
 
-        dets = self.detector.detect(frame, weak=True)
+    def _know_objects(self, dets: List[det.Detection], frame: np.ndarray, now: float) -> None:
+        """Take in what was found in the picture of the time `now`."""
+        self.searched = (frame, now)
         if self.pose:       # people come from the pose model, which also gives keypoints
             self._vouch([d.box for d in dets if d.label == "person" and not d.weak], now)
-            dets = [d for d in dets if d.label != "person" and not self._is_hair(d)]
-        appeared, left = self.objects.update(dets, now, [s.box for s in self._confirmed(now)])
+            dets = [d for d in dets if d.label != "person" and not self._is_hair(d) and not self._on_a_head(d)]
+        appeared, left = self.objects.update(dets, now, [s.box for s in self._confirmed(now)], self._hands_now(now))
         if appeared or left:
             text = "; ".join(filter(None, [
                 appeared and "Now visible: " + ", ".join(appeared),
