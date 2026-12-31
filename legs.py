@@ -154,3 +154,10 @@ def of(box: Sequence[float], people: Sequence[pose.Person]) -> Optional[np.ndarr
     return best.keypoints if best is not None and overlap(best.box, box) >= SAME else None
 
 
+class LegMemory:
+    """What the looks at one person's legs add up to."""
+
+    def __init__(self):
+        self.seen: deque = deque()          # (t, Look)
+        self.last: dict = {}                # model -> time of its last look
+
