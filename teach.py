@@ -159,3 +159,11 @@ def behind(box: Sequence[float], people: Sequence[Sequence[float]]) -> bool:
     size = (box[2] - box[0]) * (box[3] - box[1])
     for p in people:
         w, h = min(box[2], p[2]) - max(box[0], p[0]), min(box[3], p[3]) - max(box[1], p[1])
+        if w > 0 and h > 0 and w * h > COVERED * size:
+            return True
+    return False
+
+
+class Taught:
+    def __init__(self, folder: Optional[pathlib.Path] = None):
+        self.file = pathlib.Path(folder) / "names.json" if folder else None
