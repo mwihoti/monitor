@@ -100,3 +100,7 @@ function start(done){
   layer.addEventListener('pointercancel',()=>{from=null;step()});
   $('nameform').addEventListener('submit',e=>{e.preventDefault();if(box)send({box,name:$('thing').value})});
   $('namehide').onclick=()=>{if(box)send({box,hide:true})};
+  $('namedone').onclick=done;
+}
+return {start,show,draw:(g,state,spot,view)=>draw(g,state,spot,view,pointer),pick:o=>choose(o.box,o.guess),isOpen:()=>open};
+})();
