@@ -34,3 +34,11 @@ def body(thigh=0.0, shin=0.0, hand=None, side=1, size=0.5, sure=0.9):
         k[15 + i, :2] = k[13 + i, :2] + size * legs.SHIN * np.array([-np.sin(b), np.cos(b)])
     if hand is not None:
         k[7 + side, :2] = (np.array(hand) + k[5 + side, :2]) / 2
+        k[9 + side, :2] = hand
+    return k
+
+
+def middle_of_thigh(k, side=1):
+    return (k[11 + side, :2] + k[13 + side, :2]) / 2
+
+
