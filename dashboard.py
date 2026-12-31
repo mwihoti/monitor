@@ -9,6 +9,8 @@
   /overlays.js  arrows, predictions, the heat map and the ruler
   /heat         where people spent their time, today or over the last week
   /ruler        what was measured in centimetres; POST adds a measurement or removes one
+  /names.js     telling the monitor what things are
+  /names        the things that somebody named; POST names one, hides one or forgets one
   /camera       POST restarts the camera, for when its video hangs
   /depth.png    how far away everything in the live picture is, for the 3D views
   /depth/...    the same for one photo
@@ -26,12 +28,15 @@ from urllib.parse import parse_qs, urlsplit
 
 import cv2
 
+import vocabulary
+
 log = logging.getLogger(__name__)
 
 STATIC = pathlib.Path(__file__).with_name("static")
 PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
+         "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8"),
          "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8")}
 LONGEST_REQUEST = 4096      # bytes
 VIDEO_FPS = 12
