@@ -115,9 +115,17 @@ class Doing:
         if busy and best not in CLEAR:
             if busy != self.name:
                 self.name, self.since = busy, t
-        elif best != self.name and totals[best] > totals.get(self.name, 0):
+        elif best != self.name and totals[best] > lead * totals.get(self.name, 0):
             self.name, self.since = best, t
         return self.name
+
+    def _count(self, t: float, seconds: float) -> Dict[str, int]:
+        """How often each activity was seen over the last seconds."""
+        totals: Dict[str, int] = {}
+        for at, vote in self.votes:
+            if t - at <= seconds:
+                totals[vote] = totals.get(vote, 0) + (STRONG if vote in CLEAR else 1)
+        return totals
 
     def _busy(self, t: float) -> Optional[str]:
         """The work seen most, when there was enough of it and it isn't over."""
