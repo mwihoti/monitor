@@ -157,3 +157,10 @@ class ButtonTests(unittest.TestCase):
         self.assertEqual(self.post({"restart": True}), (200, {"restarting": True}))
         self.assertEqual(self.restarter.times, 1)
 
+    def test_anything_else_does_nothing(self):
+        for data in ({}, {"restart": "yes"}, [], 3):
+            self.assertEqual(self.post(data)[0], 400, data)
+        self.assertEqual(self.restarter.times, 0)
+
+    def test_reason_reaches_the_page(self):
+        self.restarter.why = "The camera refused."
