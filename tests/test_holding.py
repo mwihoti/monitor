@@ -64,3 +64,10 @@ class ThingTests(unittest.TestCase):
         self.assertEqual(held.where(t + holding.SHOWN_SECONDS + 1), [])
 
 
+class EatingTests(unittest.TestCase):
+    def test_hand_at_the_mouth_twice(self):
+        held, t = after([look(eats=4.0), None, None, look(eats=3.0)])
+        self.assertTrue(held.eats(t))
+
+    def test_once_may_be_a_mistake(self):
+        held, t = after([look(eats=9.0), look(), look()])
