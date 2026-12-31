@@ -379,6 +379,9 @@ class Pipeline:
     def _check_legs(self, frame: np.ndarray, now: float) -> None:
         """Follow lifted legs with the points of the small body model, and now and then with a large one."""
         seen = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden and legs.in_view(s.keypoints)]
+        for s in seen:
+            s.legs.add(s.keypoints, s.state.posture, now, "small")
+        busy = any(s.state.moving or s.legs.maybe(now) for s in seen)
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
