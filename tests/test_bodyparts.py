@@ -61,3 +61,14 @@ class HeadTests(unittest.TestCase):
     def test_bowed_head_does(self):
         self.assertGreater(head.read(person(60, 50)).pitch, 32)
 
+    def test_mouth_is_between_nose_and_chin(self):
+        parts = head.by_name(head.read(person(70)))
+        self.assertLess(parts["nose"].at[1], parts["mouth"].at[1])
+        self.assertLess(parts["mouth"].at[1], parts["chin"].at[1])
+
+    def test_back_of_the_head_is_opposite_the_nose(self):
+        right = head.by_name(head.read(person(80)))
+        left = head.by_name(head.read(person(-80)))
+        self.assertLess(right["back of the head"].at[0], right["nose"].at[0])
+        self.assertGreater(left["back of the head"].at[0], left["nose"].at[0])
+
