@@ -14,6 +14,7 @@ import urllib.request
 import zipfile
 
 import depth
+import holding
 import vocabulary
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ HAND_URL = ("https://storage.googleapis.com/mediapipe-models/gesture_recognizer/
 HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite", "hand_detector.tflite"],     # zips in a zip
               "hand_gesture_recognizer.task": ["gesture_embedder.tflite", "canned_gesture_classifier.tflite"]}
 DEPTH_ID = "depth-anything/Depth-Anything-V2-Small-hf"
+HOLDING_ID = "google/siglip2-base-patch16-224"
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
@@ -85,6 +87,9 @@ def export_depth_model() -> None:
     print("Ready:", depth.MODEL.parent)
 
 
+def export_holding_model() -> None:
+    """Build the model that sees what a hand holds (180 MB, downloads 1.5 GB once). The descriptions are
+    turned into vectors here, so that the live system doesn't need the model's larger half."""
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
