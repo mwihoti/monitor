@@ -122,6 +122,7 @@ def main() -> None:
             board = dashboard.Dashboard(camera, args.port)
             board.depth = depth.DepthReader()
             board.ruler = ruler.Ruler(out)
+            board.restarter = config.camera_restarter()
             board.depth.told = lambda raw: board.ruler.learn(raw, time.time())
     monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
     if board and monitor.photos:
