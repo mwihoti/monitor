@@ -25,3 +25,12 @@ import cv2
 
 log = logging.getLogger(__name__)
 
+SERVER = "https://api.telegram.org"
+TIMEOUT = 20.0              # seconds for one request
+LISTEN = 50                 # seconds that Telegram holds a question for new messages open
+LONGEST_CAPTION = 1024      # Telegram's limits
+LONGEST_TEXT = 4096
+JPEG_QUALITY = 88
+
+SETTLE = 4.0                # an activity has to last this long before it is told
+GAP = 20.0                  # seconds between two messages about activities
