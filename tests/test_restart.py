@@ -122,3 +122,15 @@ class RestarterTests(unittest.TestCase):
             restart.Restarter("127.0.0.1", port=camera.port).restart()
 
 
+class ButtonTests(unittest.TestCase):
+    def setUp(self):
+        class Camera:
+            def latest(self, after=-1, timeout=5.0):
+                return 1, np.zeros((36, 64, 3), np.uint8)
+
+        class Restarter:
+            times, why = 0, None
+
+            def restart(self):
+                if self.why:
+                    raise restart.Refused(self.why)
