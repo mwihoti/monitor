@@ -62,11 +62,14 @@ def name(state: State, signs: List[str], face: Optional[str], work: Optional[str
          on_head: bool = False, eats: bool = False, holds: Sequence[str] = ()) -> str:
     """The activity in one frame; the first rule that fits decides. `work` is what the hands are
     busy with, from touch.py, `on_head` tells that one is on the
-    busy with, from touch.py, and `on_head` tells that one is on the head."""
+    head, `eats` that food is brought to the mouth, and `holds` what is in the hands."""
     if state.moving == "walking":
         return WALKING
     if state.posture == activities.LYING:
         return LYING
+    if eats:
+        cutlery = next((thing for thing in holds if thing in ("spoon", "fork")), None)
+        return f"{EATING} with a {cutlery}" if cutlery else EATING
     if "drinking" in state.hands:
         return DRINKING
     if "both arms raised" in state.hands and not on_head:
