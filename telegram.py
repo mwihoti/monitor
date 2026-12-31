@@ -168,3 +168,23 @@ class Messenger:
         self._lock = threading.Lock()
         self._stop = threading.Event()
 
+    def start(self) -> None:
+        for work, name in ((self._send_news, "telegram-news"), (self._listen, "telegram-listen")):
+            threading.Thread(target=work, name=name, daemon=True).start()
+        log.info("Telegram messages are on")
+
+    def stop(self) -> None:
+        self._stop.set()
+
+    # --- called from the live loop: these only take notes ---------------------------------
+
+    def event(self, t: float, kind: str, text: str, person: int = 0) -> None:
+        with self._lock:
+            if t >= self.quiet_until:
+                self.choice.add(t, kind, text, person)
+
+    def know(self, state: dict) -> None:
+        self.state = state
+
+    # --- sending --------------------------------------------------------------------------
+
