@@ -212,6 +212,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&Views.photo())closePhoto()})
 
 /* The list is only rebuilt when it changes, so that its buttons can be pressed. */
 function unsure(found){
+  const key=JSON.stringify(found.map(o=>[o.id,o.guess])),box=$('unsure');
+  if(box.dataset.key===key)return;box.dataset.key=key;
+  box.replaceChildren(...(found.length?[el('div','note','Not sure what these are:')]:[]),...found.map(o=>{
+    const d=el('div','row unsure'),b=el('button','','Name it');
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
