@@ -136,3 +136,15 @@ class ChoiceTests(unittest.TestCase):
         self.choice.add(1, "arrived", "Person 1 detected", 1)
         self.assertEqual(self.choice.take(1).kind, "arrived")
 
+    def test_flickering_arrival(self):
+        for t in (0, 5, 10):
+            self.choice.add(t, "arrived", "Person 1 is back", 1)
+        self.assertIsNotNone(self.choice.take(10))
+        self.assertIsNone(self.choice.take(10))
+
+    def test_somebody_who_left_does_nothing_more(self):
+        self.choice.add(0, "activity", "a", 1)
+        self.choice.add(1, "left", "Person 1 left the view", 1)
+        self.assertEqual(self.choice.take(9).kind, "left")
+        self.assertIsNone(self.choice.take(60))
+
