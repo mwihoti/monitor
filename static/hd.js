@@ -156,3 +156,13 @@ function prepare(){
   run(ways.edges,edges,{clean:clean.t},texel(ways.edges));
   sheets=[now,old,clean,edges];first=false;
 }
+/* Step 4 fills the canvas with the part of the picture that is looked at. */
+function enlarge(w,h,part,line){
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  run(ways.enlarge,null,{clean:sheets[2].t,edges:sheets[3].t,raw:rawPicture},()=>{
+    gl.uniform2f(ways.enlarge.size,video.naturalWidth,video.naturalHeight);
+    gl.uniform4f(ways.enlarge.part,...part);gl.uniform1f(ways.enlarge.split,line)});
+}
+function partOf([x,y],z){const s=1/z;return [clamp(x-s/2,0,1-s),clamp(y-s/2,0,1-s),s,s]}
+
+/* The small screen looks at somebody's head and hands, where detail matters most. */
