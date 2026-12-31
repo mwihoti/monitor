@@ -290,3 +290,10 @@ class Taught:
 
     # --- on disk ---------------------------------------------------------------------------
 
+    def _save(self) -> None:
+        if self.file is None:
+            return
+        data = [{"id": x.id, "name": x.name, "box": list(x.box), "since": x.since, "hidden": x.hidden,
+                 "picture": base64.b64encode(cv2.imencode(".png", x.picture)[1].tobytes()).decode()}
+                for x in self.lessons]
+        partly = self.file.with_suffix(".tmp")
