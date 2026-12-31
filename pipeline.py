@@ -535,15 +535,20 @@ class Pipeline:
     def _see_room(self, frame: np.ndarray, now: float) -> None:
         self.view.update(self.counts(), frame, now)
         hint = scene.room_from_objects(self.view.lasting() | set(self.counts()))
+        if self.rooms is None:
+            self._know_room(frame, now, hint, hint, None)
+        else:
+            self.later.ask("room", lambda: self.rooms.update(frame, hint),
+                           lambda found: self._know_room(frame, now, hint, *found))
+
+    def _know_room(self, frame: np.ndarray, now: float, hint: Optional[str], room: Optional[str],
+                   conf: Optional[float]) -> None:
         if self.rooms is not None:
-            room, conf = self.rooms.update(frame, hint)
             if self.known_room and room != self.known_room and conf < scene.NIGHT_CONFIDENCE \
                     and scenery.night_vision(frame):
                 return      # the light went off, which doesn't make it another room
             room = scene.accept_room(room, conf, scene.KEEP_CONFIDENCE if room == self.room
                                      else self.cfg.room_min_confidence)
-        else:
-            room, conf = hint, None
         if room != self.room:
             if room and self.known_room not in (None, room):        # the camera was moved: forget what the last room held
                 self.view.forget(self.counts())
@@ -560,7 +565,7 @@ class Pipeline:
 
     def _judge_room(self, frame: np.ndarray, now: float) -> None:
         """Is the room organized and clean? Checked now and then, when people don't block it."""
-        if self.condition is None:
+        if self.condition is None or not self.later.free("condition"):
             return
         people = sum((s.box[2] - s.box[0]) * (s.box[3] - s.box[1]) for s in self._confirmed(now))
         if people < condition.MAX_COVERED * frame.shape[0] * frame.shape[1] \
