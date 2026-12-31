@@ -180,3 +180,7 @@ class Held:
         elif len(self.wrists) == NO_WATCH_LOOKS and not any(self.wrists):
             self.watch = False
 
+    def current(self, t: float) -> List[str]:
+        """What is in the hands."""
+        while self.things and t - self.things[0][0] > EATING_SECONDS:
+            self.things.popleft()
