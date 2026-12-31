@@ -204,3 +204,14 @@ class MessengerTests(unittest.TestCase):
         self.bot.picture.assert_not_called()
         self.assertIn("no picture", self.bot.text.call_args[0][1])
 
+    def test_status(self):
+        self.m.know({"t": 999, "online": True, "summary": "One person.",
+                     "people": [{"id": 1, "doing": "sitting", "verified": True},
+                                {"id": 2, "doing": "?", "verified": False}]})
+        self.say("/status")
+        self.assertEqual(self.bot.text.call_args[0][1], "One person.\nPerson 1: sitting")
+
+    def test_status_that_is_old(self):
+        self.m.know({"t": 900, "online": True, "summary": "One person."})
+        self.assertIn("no picture", self.m.status(1000))
+
