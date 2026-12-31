@@ -70,3 +70,13 @@ def turned(yaw, pitch, roll) -> np.ndarray:
     return turn @ nod @ tilt
 
 
+def grid(yaws, pitches, rolls) -> Tuple[np.ndarray, np.ndarray]:
+    angles = np.stack(np.meshgrid(yaws, pitches, rolls, indexing="ij"), -1).reshape(-1, 3)
+    return angles, turned(*angles.T)
+
+
+ROUGH = grid(np.arange(-165, 181, 15), np.arange(-40, 71, 10), (-16, 0, 16))
+FINER = np.stack(np.meshgrid((-7, 0, 7), (-5, 0, 5), (-8, 0, 8), indexing="ij"), -1).reshape(-1, 3)
+FINEST = FINER / 3
+
+
