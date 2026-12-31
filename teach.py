@@ -278,3 +278,15 @@ class Taught:
         with self.lock:
             return [x for x in self.lessons if x.there and not x.hidden]
 
+    def replaces(self, box: tuple) -> bool:
+        """Has somebody said what is in this box, or that it isn't to be shown?"""
+        with self.lock:
+            return any(x.there and shared(x.box, box) >= SAME for x in self.lessons)
+
+    def describe(self) -> List[dict]:
+        with self.lock:
+            return [{"id": x.id, "name": x.name, "hidden": x.hidden, "there": x.there, "box": list(x.box)}
+                    for x in self.lessons]
+
+    # --- on disk ---------------------------------------------------------------------------
+
