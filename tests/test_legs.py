@@ -252,3 +252,6 @@ class ActivityTests(unittest.TestCase):
         self.assertNotEqual(self.walk(True), "walking")
 
 
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        p, s = pipeline.Pipeline.__new__(pipeline.Pipeline), memory.Subject(1, (300, 0, 700, 700), 0.0, 0.0)
