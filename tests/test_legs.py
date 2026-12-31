@@ -42,3 +42,10 @@ def middle_of_thigh(k, side=1):
     return (k[11 + side, :2] + k[13 + side, :2]) / 2
 
 
+class AngleTests(unittest.TestCase):
+    def test_straight_down(self):
+        self.assertAlmostEqual(legs.from_down(np.array([0.0, 0]), np.array([0.0, 9])), 0)
+
+    def test_level(self):
+        self.assertAlmostEqual(legs.from_down(np.array([0.0, 0]), np.array([9.0, 0])), 90)
+
