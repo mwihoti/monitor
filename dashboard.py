@@ -37,7 +37,7 @@ PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
          "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8"),
-         "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8")}
+         "/names.js": ("names.js", "text/javascript; charset=utf-8")}
 LONGEST_REQUEST = 4096      # bytes
 VIDEO_FPS = 12
 VIDEO_WIDTH = 1280
@@ -52,6 +52,7 @@ class Dashboard:
         self.depth = None       # a depth.DepthReader, for the 3D views
         self.ruler = None       # a ruler.Ruler, for sizes in centimetres
         self.heat = None        # a heat.HeatMap
+        self.taught = None      # a teach.Taught, the things that somebody named
         self.restarter = None   # a restart.Restarter, for a camera whose video hangs
         self._state: Optional[bytes] = None
         self._version = 0
@@ -100,6 +101,8 @@ class Dashboard:
                 self._json(req, self.heat.total(7 if days == "7" else 1, time.time()))
             elif path == "/ruler" and self.ruler is not None:
                 self._json(req, self.ruler.describe())
+            elif path == "/names" and self.taught is not None:
+                self._json(req, self._names())
             elif path == "/depth.png":
                 self._live_depth(req)
             elif path.startswith("/depth/"):
@@ -123,7 +126,8 @@ class Dashboard:
         which this server never agrees to."""
         if not self._allowed(req):
             return
-        takers = {"/ruler": self.ruler and self._take_measure, "/camera": self.restarter and self._restart}
+        takers = {"/ruler": self.ruler and self._take_measure, "/camera": self.restarter and self._restart,
+                  "/names": self.taught and self._take_name}
         take = takers.get(req.path)
         if not take:
             req.send_error(404)
