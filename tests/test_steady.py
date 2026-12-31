@@ -98,3 +98,10 @@ class SteadyThingTests(unittest.TestCase):
     def setUp(self):
         self.things = memory.ObjectMemory(checked=True)
 
+    def see(self, times, conf=0.45, start=0.0, label="desk", **kw):
+        for i in range(times):
+            self.things.update([Detection(label, conf, BOX, **kw)], start + i)
+        return start + times
+
+    def test_covered_thing_is_named_once_it_is_steady(self):
+        self.see(20)
