@@ -83,6 +83,15 @@ list of objects and in the maths view, where the hands get cm/s.
 
 Some things no model gets right, such as a hat that hangs upside down on a whiteboard. Press **Name** (N),
 click on the thing, or drag a box around it, and type what it is. "Name it" in the list of unsure things
+does the same. "Hide it" stops the monitor from showing something that isn't there or doesn't matter.
+
+A named thing is recognised by its edges, which stay the same when the light changes, so it needs no
+model that knows it. The monitor looks at each one every two seconds or so, and says when it is gone,
+back, or was moved. Somebody standing in front of it doesn't count as gone.
+
+It is found in another place only when it still looks about the same there: not when it was turned
+round, or is much nearer. When the camera itself is moved, things may have to be named again. Plain
+surfaces without edges can't be recognised. The names, with a small grey picture of each thing, are kept in
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
 Escape or "Back to live" returns to the camera.
