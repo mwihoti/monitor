@@ -66,3 +66,16 @@ class WordsTests(unittest.TestCase):
 
     def test_password_is_never_sent(self):
         text = restart.signed("me", "s3cret", "2026-12-30T21:05:09Z")
+        self.assertIn("<Username>me</Username>", text)
+        self.assertNotIn("s3cret", text)
+
+    def test_name_cannot_break_the_request(self):
+        self.assertIn("a&lt;b", restart.signed("a<b", "x", "now"))
+
+    def test_nothing_is_signed_without_a_name(self):
+        self.assertEqual(restart.signed("", "", "now"), "")
+
+
+class RestarterTests(unittest.TestCase):
+    def camera(self, **kw):
+        camera = FakeCamera(**kw)
