@@ -246,3 +246,8 @@ class AddressTests(unittest.TestCase):
                 return 1, self.frame
 
         self.camera = Camera()
+        self.board = dashboard.Dashboard(self.camera, 0)
+        self.board.taught = teach.Taught()
+        self.addCleanup(self.board.server.server_close)
+        self.addCleanup(self.board.server.shutdown)
+
