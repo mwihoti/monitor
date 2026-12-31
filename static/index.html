@@ -75,7 +75,7 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #marks div{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);padding:3px 0}
 #aheadnote{background:#04101ae6;color:var(--green);font:500 12px var(--mono);padding:4px 10px;border-radius:3px}
 #switches::before{content:'';order:1;flex-basis:100%} #aheadnote{order:0} #views,#tools{order:2}
-.box[hidden],#ruling[hidden],#rulerform[hidden],#rulermoved[hidden],#aheadnote[hidden]{display:none}
+.box[hidden],#ruling[hidden],#naming[hidden],#nameform[hidden],#given[hidden],#rulerform[hidden],#rulermoved[hidden],#aheadnote[hidden]{display:none}
 .size{display:block;font-size:12px;color:var(--dim)}
 #viewnote{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#04101ae6;color:var(--amber);
   font:600 13px var(--mono);padding:6px 12px;border-radius:3px}
@@ -140,7 +140,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 <section id="feed">
   <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
   <canvas id="view" hidden></canvas><canvas id="hud"></canvas>
-  <div id="viewnote" role="status" hidden></div><div id="ruling" hidden></div>
+  <div id="viewnote" role="status" hidden></div><div id="ruling" hidden></div><div id="naming" hidden></div>
   <div class="box" id="heatbox" hidden><button type="button" value="1" aria-pressed="true">Today</button>
     <button type="button" value="7" aria-pressed="false">7 days</button><i></i><span id="heattext"></span></div>
   <div class="box" id="rulerbox" hidden><p id="rulertext" role="status"></p>
@@ -148,12 +148,17 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
       cm <button>Save</button></form>
     <p id="rulermoved" hidden>The camera has moved. Remove these and measure again.</p>
     <div id="marks"></div><button type="button" id="rulerdone">Done</button></div>
+  <div class="box" id="namebox" hidden><p id="nametext" role="status"></p>
+    <form id="nameform" hidden autocomplete="off"><input id="thing" list="words" maxlength="30" required aria-label="Name of this thing">
+      <button>Save</button><button type="button" id="namehide">Hide it</button></form><datalist id="words"></datalist>
+    <button type="button" id="namedone">Done</button></div>
   <div id="switches"><span id="aheadnote" hidden></span><div id="views" role="group" aria-label="Way of seeing"></div>
     <div id="tools" role="group" aria-label="Drawn over the picture"></div></div>
   <div id="stillbar" hidden><span id="stilltext"></span><button type="button" id="live">Back to live</button></div>
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
   <div id="restartbar" hidden><button type="button" id="restart">Restart the camera</button><span id="restarttext" role="status"></span></div>
 </section>
+<section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll"><div id="olist"></div><div id="unsure"></div>
 <section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll" id="olist"></div></section>
 <div id="bottom">
 <section id="log"><h2>What is happening</h2><p id="summary"></p><div class="scroll" id="entries"></div></section>
