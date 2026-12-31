@@ -50,3 +50,13 @@ def edges(grey: np.ndarray) -> np.ndarray:
     """The direction in which the brightness changes at every place, weaker where it hardly does."""
     grey = cv2.GaussianBlur(grey.astype(np.float32), (3, 3), 0)
     across, down = cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1)
+    strength = np.hypot(across, down) + FAINT
+    return np.dstack([across / strength, down / strength])
+
+
+def alike(view: np.ndarray, thing: np.ndarray) -> Tuple[float, Tuple[int, int]]:
+    """How well the edges of a thing fit the best place in a view (up to 1), and where that is."""
+    if view.shape[0] < thing.shape[0] or view.shape[1] < thing.shape[1]:
+        return 0.0, (0, 0)
+    fit = sum(cv2.matchTemplate(view[..., i], thing[..., i], cv2.TM_CCORR) for i in (0, 1))
+    ones = np.ones(thing.shape[:2], np.float32)
