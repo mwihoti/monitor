@@ -116,3 +116,6 @@ def touched(k: np.ndarray) -> Optional[str]:
             for joint, name in ((leg.knee, "knee"), (leg.ankle, "foot")):
                 if joint is not None:
                     found.append((np.linalg.norm(hand - joint) / (ON_JOINT * size), name))
+            gap, along = off_line(hand, leg.hip, leg.knee)
+            if leg.thigh >= LIFTED and along > 0.15:
+                found.append((gap / (ON_LEG * size) + 0.15, "leg"))
