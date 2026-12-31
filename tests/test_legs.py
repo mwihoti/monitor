@@ -255,3 +255,8 @@ class ActivityTests(unittest.TestCase):
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         p, s = pipeline.Pipeline.__new__(pipeline.Pipeline), memory.Subject(1, (300, 0, 700, 700), 0.0, 0.0)
+        p.later, p.due, p.people, p.legs = later.Later(wait=True), {}, {1: s}, None
+        p._confirmed = lambda now: [s]
+        s.state.posture = STANDING
+        self.p, self.s = p, s
+
