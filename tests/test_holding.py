@@ -79,3 +79,11 @@ class EatingTests(unittest.TestCase):
 
     def test_the_meal_ends(self):
         held, t = after([look(eats=9.0)] * 4)
+        self.assertFalse(held.eats(t + holding.EATING_SECONDS + 1))
+
+    def test_activity(self):
+        state = State(posture="sitting", attention="focused on the screen", at_computer=True)
+        self.assertEqual(doing.name(state, [], None, eats=True), "eating")
+        self.assertEqual(doing.name(state, [], None, eats=True, holds=["spoon"]), "eating with a spoon")
+        self.assertEqual(doing.name(state, [], None, holds=["spoon"]), doing.KEYBOARD)
+
