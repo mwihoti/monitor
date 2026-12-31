@@ -1,0 +1,13 @@
+"""What a hand holds, whether somebody eats, and whether there is a watch on the wrist.
+
+A spoon is about thirty pixels long in the camera's picture. The object detector doesn't notice it, and the
+body tracker often gives both wrists to the same arm, so that the hand with the spoon isn't even followed.
+Here hands are looked for on their own, wherever this person can reach. Each one is cut out, enlarged and
+compared with descriptions, by two models:
+
+  SigLIP 2   what the hand holds, and whether it brings food to the mouth
+  CLIP       whether there is a watch on the wrist, in a cut-out turned so that the hand points up
+
+One comparison is often wrong, for a spoon seen from its edge is only a line. So nothing is said before
+several looks agree. All this takes a second or two and runs beside the live picture.
+"""
