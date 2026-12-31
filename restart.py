@@ -7,3 +7,11 @@ the camera, which brings the video back without anybody having to pull the plug.
 Only two things are ever asked of the camera: what time it thinks it is, because a password is only
 valid together with the time, and to restart. Its settings are not touched.
 """
+import base64
+import datetime
+import hashlib
+import logging
+import os
+import re
+import time
+import urllib.error
