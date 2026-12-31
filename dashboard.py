@@ -9,6 +9,7 @@
   /overlays.js  arrows, predictions, the heat map and the ruler
   /heat         where people spent their time, today or over the last week
   /ruler        what was measured in centimetres; POST adds a measurement or removes one
+  /hd.js        the improved picture: 1080p, 2K and 4K
   /names.js     telling the monitor what things are
   /names        the things that somebody named; POST names one, hides one or forgets one
   /camera       POST restarts the camera, for when its video hangs
@@ -37,6 +38,7 @@ PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
          "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8"),
+         "/hd.js": ("hd.js", "text/javascript; charset=utf-8"),
          "/names.js": ("names.js", "text/javascript; charset=utf-8")}
 LONGEST_REQUEST = 4096      # bytes
 VIDEO_FPS = 12
