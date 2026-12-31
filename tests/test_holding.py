@@ -144,3 +144,9 @@ class CloseUpTests(unittest.TestCase):
         self.assertIsNone(holding.close_up(self.frame, hand_on((2000, 2000)), 0.8))
         self.assertEqual(holding.close_up(self.frame, hand_on((500, 300)), 0.8).shape, (224, 224, 3))
 
+    def test_shares(self):
+        shares = holding.shared(["pen", "pen", "cup"], np.array([1.0, 1.0, 1.0]))
+        self.assertAlmostEqual(shares["pen"], 2 / 3)
+        self.assertAlmostEqual(sum(shares.values()), 1.0)
+
+
