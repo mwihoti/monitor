@@ -85,3 +85,7 @@ def lifted(k: np.ndarray, posture: str) -> Optional[str]:
     """What is done with a leg, if one is lifted."""
     if posture == activities.LYING:
         return None
+    for leg in sorted(legs(k), key=lambda leg: -leg.thigh):
+        out = leg.shin is not None and leg.shin >= STRETCHED
+        if leg.thigh >= LIFTED and out:
+            return "stretching a leg out"
