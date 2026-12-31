@@ -212,3 +212,6 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(kept.doing(2.0), "lifting a leg")
 
 
+class PersonTests(unittest.TestCase):
+    def test_right_person(self):
+        near = types.SimpleNamespace(box=(0, 0, 100, 200), keypoints="near")
