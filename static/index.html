@@ -216,6 +216,10 @@ function unsure(found){
   if(box.dataset.key===key)return;box.dataset.key=key;
   box.replaceChildren(...(found.length?[el('div','note','Not sure what these are:')]:[]),...found.map(o=>{
     const d=el('div','row unsure'),b=el('button','','Name it');
+    b.type='button';b.setAttribute('aria-label',`Name this thing, maybe ${o.guess}`);
+    b.onclick=()=>{if(Views.photo())closePhoto();Overlays.set('name',true);Names.pick(o)};
+    d.append(el('span','',`maybe ${o.guess}`),b);return d}));
+}
 
 function status(ok,text){$('dot').className='dot'+(ok?' on':'');$('status').textContent=text}
 
@@ -256,7 +260,7 @@ function render(s){
       const d=el('div','row'),name=el('span','',c.length>1?`${k} ×${c.length}`:k);
       const sizes=c.filter(o=>o.cm).map(o=>`${o.cm.sure?'':'about '}${o.cm.long} × ${o.cm.wide} cm`);
       if(sizes.length)name.append(el('span','size',sizes.slice(0,3).join(', ')));
-      d.append(name,el('i','',Math.round(Math.max(...c.map(o=>o.conf))*100)+'%'));return d
+      d.append(name,el('i','',c.every(o=>o.taught)?'named':Math.round(Math.max(...c.map(o=>o.conf))*100)+'%'));return d
     }):[el('div','empty','No objects recognised yet')]));
     if(s.unsure&&s.unsure.length){
       $('olist').append(el('div','note','Not sure what these are:'),...s.unsure.map(o=>{
