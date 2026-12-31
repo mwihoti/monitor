@@ -38,3 +38,17 @@ def cut_out(frame: np.ndarray, found: headmod.Head) -> Optional[np.ndarray]:
     return naming.square(part).copy()
 
 
+def on_head(box: tuple, found: headmod.Head) -> bool:
+    """Is what is in this box on this head, going by its place and size?"""
+    at = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+    size = max(box[2] - box[0], box[3] - box[1])
+    return bool(size <= LARGEST * found.scale and np.linalg.norm(at - middle(found)) <= ON_HEAD * found.scale)
+
+
+class HeadphoneCheck:
+    def __init__(self, clip):
+        self.clip = clip
+        ends = [np.asarray(clip.embed_text(words)).mean(axis=0) for words in (WITH, WITHOUT)]
+        ends = [e / np.linalg.norm(e) for e in ends]
+        self.axis = ends[0] - ends[1]
+
