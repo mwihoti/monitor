@@ -120,3 +120,18 @@ def read(keypoints: np.ndarray) -> Optional[Head]:
     return Head((yaw + 180) % 360 - 180, pitch, roll, size, parts)
 
 
+def by_name(head: Head) -> Dict[str, Part]:
+    """The parts by name; of those on both sides the one nearer to the camera."""
+    found: Dict[str, Part] = {}
+    for part in head.parts:
+        if part.name not in found or part.front > found[part.name].front:
+            found[part.name] = part
+    return found
+
+
+def at_head(point: Optional[np.ndarray], found: Optional[Head]) -> bool:
+    """Is a hand in front of or on this head? Then it isn't typing, whatever is behind it."""
+    if point is None or found is None:
+        return False
+    centre = np.mean([p.at for p in by_name(found).values()], axis=0)
+    return bool(np.linalg.norm(np.asarray(point) - centre) <= HEAD_REACH * found.scale)
