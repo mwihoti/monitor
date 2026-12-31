@@ -29,3 +29,8 @@ log = logging.getLogger(__name__)
 
 FOLDER = pathlib.Path(__file__).with_name("models") / "held"
 MODEL, WORDS = FOLDER / "looks.xml", FOLDER / "words.npz"
+CLOSE_UP = 224
+SHARPNESS = 113.0           # turns likeness into shares; the model was trained with this number
+
+# What a hand may hold. Those that are None only take their share: they are often behind the hand, or were
+# only ever seen by mistake, such as a pen in an empty hand in front of a whiteboard.
