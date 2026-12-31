@@ -58,6 +58,8 @@ MOTION_GAP = 3.0            # log at most one hand movement per person this ofte
 SHOWN_SECONDS = 2.0         # stop drawing a person this long after they were last seen
 FACE_SEARCH = 1.8           # look for the face in a square this many head sizes wide
 SURE_HAT = 0.55             # hats less certain than this may just be hair
+UPRIGHT_SOON = 1.5          # look again this soon while it isn't clear which way up the picture is
+UPRIGHT_WAIT = 45.0         # but don't hold activities and photos back for longer than this
 HIDDEN_SECONDS = 1.0        # after this without a skeleton, the object detector may vouch for them
 
 
@@ -133,6 +135,7 @@ class Pipeline:
         self.developing: list = []      # (photo being made, what to log once it is there)
         self.trouble: Callable[[], Optional[str]] = lambda: None        # why there is no picture
         self.offline = False
+        self.first_frame_t: Optional[float] = None
         self.upright = orientation.UprightCheck(
             lambda image: sum(d.conf for d in self.detector.detect(image)))
         self.motion = memory.MotionMap()
@@ -177,6 +180,7 @@ class Pipeline:
 
     def process(self, frame: np.ndarray, now: float) -> None:
         self.last_frame_t = now
+        self.first_frame_t = self.first_frame_t or now
         if self.frames:
             self.frames.add(frame)
         present = any(s.skeletons >= 3 for s in self._confirmed(now, LEFT_SECONDS))
@@ -186,6 +190,9 @@ class Pipeline:
         self.arrows.update(greys, ingest.SMALL, self.motion.by_itself())
         active = now - self.last_motion_t < ACTIVE_SECONDS
 
+        if self.turn and self._is_due("upright", now, self.cfg.upright_every):
+            if self._check_upright(frame, now):
+                return
         if self.turn and self._is_due("upright", now, self.cfg.upright_every if self.upright.settled
                                       else 1.5) and self._check_upright(frame, now):
             return
