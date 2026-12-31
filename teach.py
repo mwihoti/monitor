@@ -190,3 +190,10 @@ class Taught:
                 raise ValueError(f"There are {MOST_THINGS} names already. Remove one first.")
             lesson = Lesson(max((x.id for x in self.lessons), default=0) + 1, name, box, picture, t, hidden,
                             there=True, score=1.0, looked=t, known=True)
+            self.lessons = kept + [lesson]
+            self._save()
+        return lesson
+
+    @staticmethod
+    def _checked(box: Sequence[float], shape: Sequence[int]) -> tuple:
+        values = [float(v) for v in box]
