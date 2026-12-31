@@ -135,3 +135,8 @@ class CloseUpTests(unittest.TestCase):
         self.frame[250:350, 555:565] = 255
         turned = holding.wrist(self.frame, hand, 1.0)
         rows = turned[:, 112, 0]
+        self.assertEqual(turned.shape, (224, 224, 3))
+        self.assertGreater(rows.max(), 200)
+        self.assertLess((rows > 200).sum(), 40)
+        self.assertGreater((turned[int(rows.argmax()), :, 0] > 200).sum(), 100)
+
