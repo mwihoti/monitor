@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -106,8 +107,12 @@ class PredictorTests(unittest.TestCase):
 
     def test_path_goes_the_way_the_hand_goes(self):
         path = self.p.paths(1, self.walk())[0]
-        xs = [step[0] for step in path["path"]]
+        xs = [path["from"][0]] + [step[0] for step in path["path"]]
         self.assertEqual(path["name"], "left hand")
+        self.assertGreater(len(xs), 2)
+        self.assertEqual(xs, sorted(set(xs)))
+
+    def test_circle_that_is_too_wide_ends_the_path(self):
         self.assertTrue(path["from"][0] < xs[0] < xs[1] < xs[2], (path["from"], xs))
 
     def test_still_hand_has_no_path(self):
