@@ -34,6 +34,7 @@ KEPT = 300                  # outcomes remembered for its width
 FEW = 25                    # nothing is claimed about how good predictions are before so many outcomes
 FORGET = 0.995              # weight of older outcomes, each time a new one comes in
 DOUBT = 40 * 50.0 ** 2      # it takes about this much evidence before a speed is believed
+WIDEST = 130.0              # a circle wider than this says nothing, so it is left out
 SMALLEST = 12.0             # a circle is at least this wide, in pixels; places are not seen more exactly
 WRISTS = {"left hand": 9, "right hand": 10}
 
@@ -165,7 +166,7 @@ class Predictor:
 
     def paths(self, person: int, t: float) -> List[dict]:
         """The way ahead of everything of this person that moves: for each moment the most likely
-        place, and the radius of the circle around it."""
+        place, and the radius of the circle around it. It ends where the circle gets too wide."""
         found = []
         for (who, name), (at, seen_t, speed) in self.last.items():
             size = float(np.hypot(*speed))
@@ -174,6 +175,11 @@ class Predictor:
             path = []
             for s in AHEAD:
                 known, far = self.known[kind(name), s], reach(s) * speed
+                place, width = at + known.believed() * far, known.width(reach(s) * size)
+                if width > WIDEST:
+                    break       # it could be anywhere by then, and later even more so
+                path.append([int(place[0]), int(place[1]), int(width), s])
+            if not path:
                 place = at + known.believed() * far
                 path.append([int(place[0]), int(place[1]), int(known.width(reach(s) * size)), s])
             found.append({"name": name, "from": [int(v) for v in at], "speed": [int(v) for v in speed],
