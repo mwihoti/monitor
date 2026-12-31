@@ -89,3 +89,8 @@ def lifted(k: np.ndarray, posture: str) -> Optional[str]:
         out = leg.shin is not None and leg.shin >= STRETCHED
         if leg.thigh >= LIFTED and out:
             return "stretching a leg out"
+        if leg.thigh >= HIGH or (leg.thigh >= LIFTED and posture != activities.SITTING):
+            return "lifting a leg"
+    return None
+
+
