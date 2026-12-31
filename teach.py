@@ -132,3 +132,12 @@ class Lesson:
 
     def compare(self, grey: np.ndarray) -> Tuple[float, tuple]:
         """Is it still in its place? Returns how alike it is, and where exactly."""
+        part, corner = cut(grey, self.box, NEAR)
+        score, at = alike(edges(shrink(part, self.scale)), self.edges)
+        return score, self._moved_to(corner, at)
+
+    def search(self, grey: np.ndarray) -> Tuple[float, tuple]:
+        """The same for the best place in the whole picture."""
+        score, at = alike(edges(shrink(grey, self.scale)), self.edges)
+        return score, self._moved_to((0, 0), at)
+
