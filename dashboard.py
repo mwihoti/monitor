@@ -132,9 +132,14 @@ class Dashboard:
                 raise ValueError("The request is too long or empty.")
             answer = take(json.loads(req.rfile.read(length)))
         except (ValueError, KeyError, TypeError) as exc:
-            why = str(exc) if type(exc) is ValueError else "Draw a line and give its length."
-            self._json(req, {"error": why}, 400)
+            unclear = isinstance(exc, (json.JSONDecodeError, KeyError, TypeError))
+            self._json(req, {"error": "Something is missing in this request." if unclear else str(exc)}, 400)
             return
+        self._json(req, answer)
+
+    def _restart(self, asked: dict) -> dict:
+        if asked["restart"] is not True:
+            raise ValueError("Nothing to do.")
         self._json(req, self.ruler.describe())
 
     def _measure(self, asked: dict) -> None:
