@@ -78,3 +78,17 @@ class BotTests(unittest.TestCase):
         self.server.answers = [(200, {"ok": True, "result": {"username": "room_bot"}})]
         self.assertEqual(self.server.bot.name(), "room_bot")
 
+    def test_refused(self):
+        self.server.answers = [(403, {"ok": False, "description": "bot was blocked"})]
+        with self.assertRaises(telegram.TelegramError) as caught:
+            self.server.bot.text("7", "x")
+        self.assertTrue(caught.exception.for_good)
+        self.assertEqual(str(caught.exception), "bot was blocked")
+
+    def test_too_many(self):
+        self.server.answers = [(429, {"description": "slow down", "parameters": {"retry_after": 9}})]
+        with self.assertRaises(telegram.TelegramError) as caught:
+            self.server.bot.text("7", "x")
+        self.assertEqual(caught.exception.wait, 9)
+        self.assertFalse(caught.exception.for_good)
+
