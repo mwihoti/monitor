@@ -199,3 +199,16 @@ class OwnTouchTests(unittest.TestCase):
         own, t = self.follow(["chin", "chin", "chin", "nose", "chin"])
         self.assertEqual(own.words(t), ["chin"])
 
+    def test_both_hands(self):
+        own = bp.OwnTouch()
+        for i in range(4):
+            own.update(["ear", "ear"], i * 0.3)
+        self.assertEqual(own.words(0.9), ["both ears"])
+        self.assertEqual(own.current(0.9), {"left": "ear", "right": "ear"})
+
+    def test_words_about_somebody(self):
+        self.assertEqual(bp.of_them("own chin"), "their chin")
+        self.assertEqual(bp.of_them("top of the head"), "top of their head")
+        self.assertEqual(bp.of_them("back of the neck"), "back of their neck")
+        self.assertEqual(bp.of_them("keyboard"), "keyboard")
+
