@@ -35,6 +35,7 @@ class Detection:
     track_id: Optional[int] = None
     also: Dict[str, float] = field(default_factory=dict)    # other names given to the same thing
     outline: list = field(default_factory=list)     # corners of its edge, [x, y] in pixels
+    weak: bool = False      # too uncertain to be a new thing, but enough to say a known one is still there
 
 
 @dataclass
@@ -42,6 +43,7 @@ class DetectorConfig:
     backend: str = "openvino"
     weights: str = "models/objects_openvino_model"
     conf: float = 0.3
+    weak: float = 0.15      # less certain finds only confirm things that are already known
     imgsz: int = 640
     vocab: List[str] = field(default_factory=lambda: list(DEFAULT_VOCAB))
 
@@ -65,6 +67,9 @@ class Detector:
         else:
             raise ValueError(f"unknown backend: {cfg.backend}")
 
+    def detect(self, frame: np.ndarray, weak: bool = False) -> List[Detection]:
+        """Find objects in one BGR frame. Tracking over time is done by memory.ObjectMemory. With
+        `weak`, finds that are too uncertain to stand alone are included and marked."""
     def detect(self, frame: np.ndarray) -> List[Detection]:
         """Find objects in one BGR frame. Tracking over time is done by memory.ObjectMemory."""
         size = (384, 640) if self.cfg.backend == "openvino" else self.cfg.imgsz
