@@ -105,3 +105,13 @@ class Lesson:
     name: str
     box: tuple
     picture: np.ndarray         # small and grey
+    since: float
+    hidden: bool = False
+    there: bool = False         # seen at the last looks
+    score: float = 0.0
+    misses: int = 0
+    looked: float = -1e9
+    searched: float = -1e9
+    known: bool = False         # whether it was looked for since the start
+    edges: np.ndarray = field(default=None, repr=False)
+
