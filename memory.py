@@ -18,6 +18,7 @@ from doing import CLEAR, Doing, name
 from face import Expression
 from hands import SignMemory
 from holding import Held
+from legs import LegMemory
 from touch import Touch
 from wearing import Headphones
 
@@ -355,6 +356,7 @@ class Subject:
     own: OwnTouch = field(default_factory=OwnTouch)         # hands on their own body
     headphones: Headphones = field(default_factory=Headphones)
     held: Held = field(default_factory=Held)                # what is in their hands and on their wrists
+    legs: LegMemory = field(default_factory=LegMemory)      # lifted legs, and hands on them
     activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
     photo: Optional[Tuple[str, float]] = None      # (activity, time) of the last photo
@@ -376,6 +378,8 @@ class Subject:
 
     def touching(self, t: float) -> List[str]:
         """Things, and the parts of their own body."""
+        parts = self.own.words(t)
+        leg = self.legs.touching(t)
         return self.touch.current(t) + [part if " of the " in part else f"own {part}" for part in self.own.words(t)]
 
     def wearing(self) -> List[str]:
