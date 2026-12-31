@@ -91,6 +91,7 @@ def main() -> None:
         photos=not args.no_photos,
         clear_photos=not args.plain_photos,
         live=not args.source,
+        beside=not args.source,
         storage=storage.Storage(
             local_dir=out,
             usb_uuid=env("USB_UUID") or None,
