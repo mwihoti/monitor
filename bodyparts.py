@@ -134,3 +134,16 @@ def zones(k: np.ndarray, found: Optional[headmod.Head]) -> List[Zone]:
     return out
 
 
+def visible_parts(found: headmod.Head) -> list:
+    """The head's parts on the side of the camera. What is behind the head can't be seen being touched,
+    unless it sticks out at the edge."""
+    near = headmod.by_name(found)
+    centre = np.mean([near["top of the head"].at, near["chin"].at], axis=0)
+    out = []
+    for part in near.values():
+        sticks_out = np.linalg.norm(part.at - centre) > 62 * found.scale
+        if part.front >= BEHIND or sticks_out:
+            out.append(part)
+    return out
+
+
