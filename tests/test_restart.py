@@ -89,3 +89,10 @@ class RestarterTests(unittest.TestCase):
         self.assertIn("SystemReboot", camera.asked[1])
         self.assertIn("2026-12-30T21:05:09Z", camera.asked[1])
 
+    def test_not_twice_in_a_row(self):
+        camera, restarter = self.camera()
+        restarter.restart()
+        with self.assertRaisesRegex(restart.Refused, "still starting"):
+            restarter.restart()
+        self.assertEqual(len(camera.asked), 2)
+
