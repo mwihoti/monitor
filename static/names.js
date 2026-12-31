@@ -26,3 +26,11 @@ function at(e){
 const square=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
 const area=b=>(b[2]-b[0])*(b[3]-b[1]);
 function under([x,y]){              // the smallest thing at this place: a cup on a desk is meant, not the desk
+  return things.filter(o=>x>=o.box[0]&&x<=o.box[2]&&y>=o.box[1]&&y<=o.box[3]).sort((a,b)=>area(a.box)-area(b.box))[0];
+}
+function finish(e){
+  if(!from)return;
+  const to=at(e)||from,drawn=square(from,to),start=from;from=null;
+  if(drawn[2]-drawn[0]>=LEAST&&drawn[3]-drawn[1]>=LEAST)return choose(drawn);
+  const thing=under(start);
+  if(thing)return choose(thing.box,thing.guess||thing.label);
