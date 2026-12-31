@@ -106,3 +106,8 @@ class LiftedTests(unittest.TestCase):
 
     def test_without_the_knee(self):
         k = body(80)
+        k[13:15, 2] = 0.1
+        self.assertIsNone(legs.lifted(k, STANDING))
+
+    def test_thigh_that_points_at_the_camera(self):
+        k = body()
