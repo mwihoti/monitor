@@ -26,3 +26,11 @@ class FakeCamera:
 
     def __init__(self, status=200, done=DONE):
         self.asked = []
+        camera = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"])).decode()
