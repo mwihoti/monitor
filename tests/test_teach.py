@@ -44,3 +44,9 @@ class NameTests(unittest.TestCase):
     def test_other_languages_are_fine(self):
         self.assertEqual(teach.tidy("Kikombe cha chaï"), "kikombe cha chaï")
 
+    def test_names_that_make_no_sense(self):
+        for name in ("", "   ", None, 7, "x" * 31, "<b>hat</b>", "person"):
+            with self.assertRaises(ValueError, msg=repr(name)):
+                teach.tidy(name)
+
+
