@@ -51,3 +51,12 @@ class SteadyNameTests(unittest.TestCase):
         self.assertEqual(name, "desk")
         self.assertGreater(share, naming.SURE)
 
+    def test_clear_close_up_overrules_it(self):
+        seen, close = {"iron": 0.45}, fits(kettle=0.6)
+        self.assertEqual(naming.combine(seen, close, steady=1.0), naming.combine(seen, close))
+
+    def test_shares_still_add_up(self):
+        shares = naming.combine({"desk": 0.5, "table": 0.1}, fits(desk=0.1), steady=0.7)
+        self.assertAlmostEqual(sum(share for _, share in shares), 1.0)
+
+
