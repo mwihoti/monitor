@@ -11,3 +11,8 @@ compared with descriptions, by two models:
 One comparison is often wrong, for a spoon seen from its edge is only a line. So nothing is said before
 several looks agree. All this takes a second or two and runs beside the live picture.
 """
+import logging
+import math
+import pathlib
+from collections import Counter, deque
+from dataclasses import dataclass, field
