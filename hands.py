@@ -26,6 +26,12 @@ HAND_LENGTH = 1.0           # wrist to fingertips, in head sizes
 # Where to look first: (how far past the wrist, how wide), in hand lengths. Wrist positions are
 # often a little off, so the best of a few tries is taken.
 LOOKS = ((0.5, 2.2), (0.8, 2.0), (0.3, 1.6))
+FOUND = 0.2                 # the finder's own certainty; low, because every find is checked again
+FOUND_PRESENCE = 0.93       # a found hand needs this from the point network
+TRIED = 3                   # places the finder may suggest at a time
+FINDER = 192                # the finder looks at a square of this many pixels
+PALM = (45.0, 125.0)        # wrist to the middle finger's base, in millimetres; hands seen end on are shorter
+LEAST_FIND = 45.0           # and finds smaller than this are no palms
 SIGN_SECONDS = 1.6          # a sign has to be seen MIN_SEEN times within this
 MIN_SEEN = 2
 
@@ -68,6 +74,16 @@ class Look:
         width = float((high - low).max())
         middle = (low + high) / 2 - (0, 0.1 * width)
         return np.array([[c, -s], [s, c]]) @ middle, 2.0 * width, angle
+
+
+def finder_places() -> np.ndarray:
+    """Centres of the 2016 places the finder looks at, in its own pixels."""
+    out = []
+    for cells, each in ((24, 2), (12, 6)):
+        for y in range(cells):
+            for x in range(cells):
+                out += [((x + 0.5) / cells, (y + 0.5) / cells)] * each
+    return np.array(out, np.float32) * FINDER
 
 
 def normalised(points: np.ndarray) -> np.ndarray:
