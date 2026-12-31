@@ -40,3 +40,13 @@ MISSES = 3                  # looks in a row without it before it is taken to be
 LOOK_SECONDS = 2.0          # between two looks at the same thing
 SEARCH_SECONDS = 10.0       # between two searches of the whole picture for it
 TOO_DARK = 6.0              # a picture with less contrast than this shows nothing
+LEAST_SIDE = 16             # smaller things can't be compared, in pixels
+LEAST_EDGES = 0.02          # nor can things without any edges, such as a piece of wall
+MOST_THINGS = 40
+LONGEST_NAME = 30
+
+
+def edges(grey: np.ndarray) -> np.ndarray:
+    """The direction in which the brightness changes at every place, weaker where it hardly does."""
+    grey = cv2.GaussianBlur(grey.astype(np.float32), (3, 3), 0)
+    across, down = cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1)
