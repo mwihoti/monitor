@@ -132,12 +132,15 @@ before it counts, because a chair with clothes on it can be nudged.
 | Panel line | Values | How |
 |---|---|---|
 | Activity | using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
+| Activity at the computer | working at the keyboard | a hand below or in front of a screen, or on a keyboard |
 | Activity at a desk | busy at the desk, standing at the desk | a hand on or just above the desk, when nothing more certain is seen |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
 | Attention | focused on the screen, looking down (at papers, at a phone), looking at something in hand, head down, resting head, looking at the camera, left, right, facing away | where the nose points compared with the ears, and what is there |
 | Hands | hand at face, hand(s) on head, arm(s) raised, arms spread wide, reaching out, drinking | wrists compared with the head and shoulders |
 | Hands (signs) | open palm, fist, thumbs up, thumbs down, pointing up, victory, OK, love-you, rock, two or three fingers | 21 points on each hand held at chest height or above |
 | Touching | names of the things under a moving hand | the hand is over the thing for a moment |
+| Touching (own body) | nose, mouth, chin, cheek, ear, eye, forehead, temple, jaw, throat, top or back of the head, back of the neck, shoulder, chest, arm, elbow, hip, knee, or only "head" or "face" when the exact part isn't clear | the fingertips compared with a simple head and the body's joints, in two pictures at least |
+| Wearing | headphones | several looks at the head, compared with a bare one |
 | Movement | which hand moves, the shape (straight line, zigzag, circle, curve, side to side, up and down, there and back), the direction, wide or small, slowly or quickly; hands moving apart or together | the path of each wrist over the last 3 seconds |
 | Face | calm, smiling, laughing, yawning, frowning, surprised, eyes closed, talking | 478 points on the face |
 
@@ -149,7 +152,8 @@ The room line gives the kind of room, the light, and what the room is equipped f
 objects seen in the last ten minutes. When the light goes off the camera switches to infrared and the
 picture loses its colours; the room then keeps its name unless another one is at least 75% certain.
 
-The camera sees no depth, so a hand in front of a thing counts as touching it. Work is judged over
+The camera sees no depth, so a hand in front of a thing counts as touching it, and a hand in front of the
+face as touching the face. What hangs on the wall only counts for somebody who faces it. Work is judged over
 the last 20 seconds, so a short pause doesn't end it. "Washing or tidying up at the sink" means
 busy hands around the tap; which of the two it is can't be told apart.
 
@@ -260,6 +264,10 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   last few seconds.
 - `shapes.py` learns the empty room and finds people the pose model can't make out.
 - `touch.py` works out what the hands touch and what work that is.
+- `head.py` turns a simple 3D head until it fits the tracked nose, eyes and ears, which gives the other parts
+  of the head; `bodyparts.py` tells which part a hand is on.
+- `wearing.py` tells whether somebody wears headphones.
+- `later.py` runs slow models beside the live picture, so that they don't hold it up.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
 - `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
 - `face.py` reads the face with three small MediaPipe networks run by OpenVINO.
@@ -281,7 +289,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `heat.py` adds up where people spend their time.
 - `ruler.py` turns pixels into centimetres: pixels per centimetre grow in a straight line with the
   depth model's numbers, and the measured things give that line.
-- `static/overlays.js` draws those four.
+- `static/hd.js` makes the improved picture.
+- `static/overlays.js` draws the arrows, the predictions, the heat map and the ruler.
 - `teach.py` remembers the things you named and finds them again by their edges; `static/names.js` is the
   part of the page where you name them.
 
