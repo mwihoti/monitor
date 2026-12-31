@@ -43,3 +43,13 @@ class LaterTests(unittest.TestCase):
         self.assertLess(time.monotonic() - started, 0.5)
         gate.set()
 
+    def test_same_work_is_not_asked_twice(self):
+        gate = threading.Event()
+        self.later.ask("slow", gate.wait, self.got.append)
+        self.assertFalse(self.later.free("slow"))
+        self.later.ask("slow", lambda: "again", self.got.append)
+        gate.set()
+        self.finished("slow")
+        self.later.collect()
+        self.assertEqual(self.got, [True])
+
