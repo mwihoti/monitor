@@ -40,3 +40,14 @@ THUMB, INDEX, MIDDLE, RING, LITTLE = 4, 8, 12, 16, 20
 TIPS = {THUMB: 0.7, INDEX: 1.0, MIDDLE: 1.0, RING: 0.7, LITTLE: 0.5,
         5: 0.35, 9: 0.35, 13: 0.35, 17: 0.35, 0: 0.2}      # and the palm: a head can rest in a hand
 
+FACE = {"eye", "nose", "mouth", "cheek", "chin", "jaw", "forehead", "temple"}
+HEAD = {"top of the head", "back of the head", "ear"}
+NECK = {"throat", "back of the neck"}
+COARSE = {**{p: "face" for p in FACE}, **{p: "head" for p in HEAD}, **{p: "neck" for p in NECK}}
+UNDER_HEADPHONES = {"ear", "temple"}
+ON_HEAD = FACE | HEAD | {"face", "head", "headphones"}
+WHOLE = "head"                  # a hand on the head, but on none of its parts
+TORSO = {"chest", "stomach", "hip", "thigh", "knee"}
+ARMS = {"shoulder", "upper arm", "elbow", "forearm"}
+
+
