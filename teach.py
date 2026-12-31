@@ -197,3 +197,11 @@ class Taught:
     @staticmethod
     def _checked(box: Sequence[float], shape: Sequence[int]) -> tuple:
         values = [float(v) for v in box]
+        if len(values) != 4 or not all(math.isfinite(v) for v in values):
+            raise ValueError("Click on a thing or draw a box around it.")
+        h, w = shape[:2]
+        x1, x2 = (min(max(v, 0), w) for v in sorted((values[0], values[2])))
+        y1, y2 = (min(max(v, 0), h) for v in sorted((values[1], values[3])))
+        box = tuple(int(round(v)) for v in (x1, y1, x2, y2))
+        if min(box[2] - box[0], box[3] - box[1]) < LEAST_SIDE:
+            raise ValueError("The box is too small. Draw it around the whole thing.")
