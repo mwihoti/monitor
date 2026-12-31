@@ -159,3 +159,15 @@ class ForearmTests(unittest.TestCase):
         k[7, 2] = 0.2
         np.testing.assert_array_equal(bp.forearm(k, 0)[1], k[7, :2])
 
+    def test_without_an_elbow_the_arm_comes_from_below(self):
+        k = person()
+        k[7, 2] = 0.0
+        wrist, elbow = bp.forearm(k, 0)
+        self.assertGreater(elbow[1], wrist[1])
+
+    def test_without_a_wrist_there_is_nothing(self):
+        k = person()
+        k[9, 2] = 0.1
+        self.assertEqual(bp.forearm(k, 0), (None, None))
+
+
