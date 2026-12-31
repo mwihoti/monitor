@@ -151,3 +151,9 @@ class TouchTests(unittest.TestCase):
         k[8, :2] = k[10, :2] - (0, 20)
         self.assertEqual(legs.touched(k), "leg")
 
+    def test_nobody(self):
+        self.assertIsNone(legs.touched(body(sure=0.0)))
+
+    def test_arm_that_hangs_beside_the_leg_somebody_stands_on(self):
+        self.assertIsNone(legs.touched(body(80, hand=(300, 100), side=1)))
+
