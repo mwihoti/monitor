@@ -140,3 +140,9 @@ class AddingTests(unittest.TestCase):
     def setUp(self):
         self.taught = teach.Taught()
 
+    def refused(self, why, name="hat", box=HAT):
+        with self.assertRaisesRegex(ValueError, why):
+            self.taught.add(name, box, room(), 0.0)
+
+    def test_boxes_that_make_no_sense(self):
+        self.refused("too small", box=(100, 80, 110, 150))
