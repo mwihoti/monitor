@@ -122,10 +122,16 @@ def export_holding_model() -> None:
     np.savez(holding.WORDS, things=np.array(things + [vector(holding.EMPTY)]), names=np.array(names + ["nothing"]),
              eating=vector(holding.EATS) - vector(holding.RESTS))
     shape = [1, 3, holding.CLOSE_UP, holding.CLOSE_UP]
+    with torch.no_grad():
+        openvino.save_model(openvino.convert_model(Plain(), example_input=torch.zeros(shape), input=shape), holding.MODEL)
+    print("Ready:", holding.FOLDER)
+
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
     export_depth_model()
+    export_holding_model()
     fetch_face_models()
     fetch_hand_models()
     build = MODELS / "build"
