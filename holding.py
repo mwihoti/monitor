@@ -49,3 +49,8 @@ BARE = ("a bare wrist", "a bare arm", "a hand without a watch")
 
 # Where hands are looked for: (forward, down) from the head and the width of the square, in millimetres.
 SQUARES = ((0, 0, 460), (260, 120, 520), (260, 420, 520), (-100, 420, 520))
+SURE_HAND = 0.8
+AROUND_HAND = 260.0         # width of the close-up of a hand, in millimetres
+FEW_PIXELS = 40             # smaller close-ups show too little
+WRIST_BACK, WRIST_WIDE = 0.4, 1.5       # the wrist's close-up, in palm lengths
+
