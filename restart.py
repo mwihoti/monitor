@@ -93,3 +93,8 @@ class Restarter:
             raise Refused("The camera refused. Unplug it, wait ten seconds and plug it in again.") from exc
         except OSError as exc:
             log.warning("The camera can't be asked to restart (%s)", type(exc).__name__)
+            raise Refused("The camera does not answer. Unplug it, wait ten seconds and plug it in again.") from exc
+        if "SystemRebootResponse" not in answer:
+            raise Refused("The camera did not understand. Unplug it and plug it in again.")
+        self.asked = self.now()
+        log.info("The camera was asked to restart")
