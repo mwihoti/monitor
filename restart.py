@@ -59,3 +59,16 @@ def clock(answer: str) -> str:
     parts = []
     for name in ("Year", "Month", "Day", "Hour", "Minute", "Second"):
         found = universal and re.search(rf"[:<]{name}>(\d+)<", universal.group(1))
+        if not found:
+            return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        parts.append(int(found.group(1)))
+    return datetime.datetime(*parts).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class Restarter:
+    def __init__(self, host: str, user: str = "", password: str = "", port: int = PORT):
+        self.url = f"http://{host}:{port}/onvif/device_service"
+        self.user, self.password = user, password
+        self.asked = -1e9       # when the last restart was asked for
+        self.now: Callable[[], float] = time.monotonic
+
