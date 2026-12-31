@@ -272,3 +272,21 @@ class LookTests(unittest.TestCase):
         self.assertEqual(bp.look(None, None, person(0), head.read(person(0))).hands, [None, None])
 
 
+class FinderTests(unittest.TestCase):
+    def test_places(self):
+        places = hands.finder_places()
+        self.assertEqual(places.shape, (2016, 2))
+        self.assertTrue(((places > 0) & (places < hands.FINDER)).all())
+
+    def test_hands_that_are_apart(self):
+        a, b = np.zeros((21, 2)), np.full((21, 2), 100.0)
+        self.assertEqual(len(hands.apart([a, a + 5, b], 40)), 2)
+
+    def test_older_installation_without_the_finder(self):
+        reader = hands.HandReader.__new__(hands.HandReader)
+        reader.finder = None
+        self.assertEqual(reader.find(None, (0, 0), 10, 1.0), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
