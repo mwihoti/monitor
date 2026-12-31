@@ -107,3 +107,15 @@ function program(vertex,pixel,names){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
   return {p,...Object.fromEntries(names.map(n=>[n,gl.getUniformLocation(p,n)]))};
 }
+function texture(filter=gl.LINEAR){
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter],
+      [gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  return t;
+}
+function sheet(w,h,fine){                  // a texture that can be drawn into
+  const t=texture(),f=gl.createFramebuffer();
+  gl.texImage2D(gl.TEXTURE_2D,0,fine?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,fine?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  return {t,f,w,h};
+}
