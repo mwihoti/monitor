@@ -155,6 +155,15 @@ class Dashboard:
         self.restarter.restart()
         return {"restarting": True}
 
+    def _names(self) -> dict:
+        """The things that were named, and words to choose from."""
+        return {"taught": self.taught.describe(), "words": sorted(set(vocabulary.PROMPTS.values()) - {"person"})}
+
+    def _take_name(self, asked: dict) -> dict:
+        """A name for what is in a box, a thing to hide, or a name to forget."""
+        if "remove" in asked:
+            self.taught.remove(int(asked["remove"]))
+
     def _take_measure(self, asked: dict) -> dict:
         """A new measurement, or one to remove."""
         if "remove" in asked:
