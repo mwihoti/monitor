@@ -148,3 +148,14 @@ class ChoiceTests(unittest.TestCase):
         self.assertEqual(self.choice.take(9).kind, "left")
         self.assertIsNone(self.choice.take(60))
 
+    def test_old_news_is_dropped(self):
+        self.choice.add(0, "arrived", "a", 1)
+        self.choice.add(0, "activity", "b", 1)
+        self.assertIsNone(self.choice.take(telegram.STALE + 1))
+
+    def test_small_things_are_not_told(self):
+        for kind in ("condition", "touch", "gesture", "motion", "expression", "objects", "photo"):
+            self.choice.add(0, kind, "x", 1)
+        self.assertIsNone(self.choice.take(10))
+
+
