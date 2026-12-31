@@ -16,7 +16,9 @@ from typing import Callable, Dict, List, Optional, Tuple
 import numpy as np
 
 import activities
+import head as headmod
 import motion
+import touch
 
 NOSE, EYES, EARS = 0, (1, 2), (3, 4)
 SHOULDERS, ELBOWS, WRISTS, HIPS = (5, 6), (7, 8), (9, 10), (11, 12)
@@ -60,6 +62,8 @@ class State:
     heading: Optional[str] = None       # to the left, to the right (while walking)
     motions: List[str] = field(default_factory=list)    # how each hand moves
     at_desk: bool = False               # a hand is at a desk or table
+    at_computer: bool = False           # a hand is where a keyboard and a mouse are
+    to_wall: bool = False               # turned to the wall behind them
 
     def body(self) -> str:
         """Posture and movement, e.g. 'walking to the left'."""
@@ -196,6 +200,8 @@ class Behaviour:
         self.attention = Steady(1.0)
         self.posture = Steady(1.5)
         self.at_desk = Steady(1.5)
+        self.at_computer = Steady(0.8)
+        self.head: Optional[headmod.Head] = None    # in the newest picture
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
         self.paths = motion.Hands()
         self.hidden = False                         # only a shape was seen last time
@@ -210,6 +216,7 @@ class Behaviour:
             self.paths.clear()
             self.hidden = False
         body = Body(keypoints)
+        self.head = headmod.read(keypoints)
         size = body.size()
         if size:
             self.sizes.append(size)
@@ -226,6 +233,10 @@ class Behaviour:
         state.posture = state.posture or activities.UNKNOWN
         state.attention = self.attention.update(self._attention(body, objects, size, moving, t), t)
         state.at_desk = bool(self.at_desk.update(at_desk(body, objects, size), t))
+        places = [touch.hand_at(w, e) for w, e in zip(body.wrists, body.elbows)]
+        typing = any(touch.at_computer(at, objects, 0.2 * size) and not headmod.at_head(at, self.head) for at in places)
+        state.at_computer = bool(self.at_computer.update(typing and state.moving != "walking", t))
+        state.to_wall = body.facing()[0] == "away"
         self._follow_hands(body, size, t, changing)
         state.hands = self._hands(body, objects, size, t)
         state.motions = self._motions(t)
@@ -306,9 +317,11 @@ class Behaviour:
             self.low_since = None
         elif self.low_since is None:
             self.low_since = t
-        phone = any(o.label == "phone" and any(w is not None and near(w, o.box, 0.5 * size)
+        phone = any(o.label == "phone" and not getattr(o, "lying", False) and any(w is not None and near(w, o.box, 0.5 * size)
                                                for w in body.wrists) for o in objects)
         direction, pitch = body.facing()
+        if self.head is not None:       # comparing the nose with the ears makes everybody look down
+            pitch = self.head.pitch
         if phone and (low or pitch > SCREEN_PITCH):
             return "looking at a phone"
         if pitch > 15 and body.looks_at_hand(size):
