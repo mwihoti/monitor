@@ -190,3 +190,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.follow([body(80)] * 3)
         self.assertIsNone(kept.doing(t + legs.KEEP + 0.1))
 
+    def test_same_moment_counts_once(self):
+        kept, t = self.follow([body(80)] * 3, every=0.1)
+        self.assertIsNone(kept.doing(t))
+
