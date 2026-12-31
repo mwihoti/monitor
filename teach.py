@@ -260,3 +260,10 @@ class Taught:
     @staticmethod
     def _inside(box: tuple, shape: Sequence[int]) -> tuple:
         """The same box, pushed back when it sticks out of the picture."""
+        h, w = shape[:2]
+        x = min(max(box[0], 0), max(w - (box[2] - box[0]), 0))
+        y = min(max(box[1], 0), max(h - (box[3] - box[1]), 0))
+        return x, y, x + box[2] - box[0], y + box[3] - box[1]
+
+    def start_over(self) -> None:
+        """The picture was turned: nothing is known to be there until it is seen again."""
