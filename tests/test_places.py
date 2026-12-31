@@ -208,3 +208,12 @@ class SubjectTests(unittest.TestCase):
         self.assertEqual(s.touching(0.9), ["own chin"])
         self.assertIn("touching chin", s.doing(0.9))
 
+    def test_top_of_the_head(self):
+        s = self.subject()
+        for i in range(4):
+            s.own.update(["top of the head", None], i * 0.3)
+        self.assertEqual(s.touching(0.9), ["top of the head"])
+
+
+if __name__ == "__main__":
+    unittest.main()
