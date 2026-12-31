@@ -212,3 +212,13 @@ class Taught:
     def remove(self, number: int) -> None:
         with self.lock:
             self.lessons = [x for x in self.lessons if x.id != number]
+            self._save()
+
+    # --- looking ---------------------------------------------------------------------------
+
+    def look(self, frame: np.ndarray, people: Sequence[tuple], t: float) -> List[Tuple[str, str]]:
+        """Look at the thing whose turn it is. Returns what is new: ("gone", "back" or "moved", name)."""
+        with self.lock:
+            waiting = [x for x in self.lessons if t - x.looked >= LOOK_SECONDS]
+            if not waiting:
+                return []
