@@ -18,3 +18,7 @@ import pose
 WEIGHTS = "models/body_openvino_model"
 EVERY = 3.0                 # seconds between two looks of the large model, which is slow
 EVERY_BUSY = 1.0            # the same while somebody moves, or a leg may be lifted
+HINT = 0.12                 # a knee or an ankle this likely is worth a look with the large model
+SEEN = 0.3                  # points below this confidence are not used
+LIFTED = 55.0               # degrees between the thigh and straight down, for somebody who stands
+HIGH = 105.0                # the knee is above the hip; that counts for everybody
