@@ -80,3 +80,7 @@ class LiftedTests(unittest.TestCase):
     def test_knee_up(self):
         self.assertEqual(legs.lifted(body(80), STANDING), "lifting a leg")
 
+    def test_either_leg(self):
+        for side in (0, 1):
+            self.assertEqual(legs.lifted(body(80, side=side), STANDING), "lifting a leg")
+
