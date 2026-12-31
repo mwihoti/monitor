@@ -145,3 +145,15 @@ class ButtonTests(unittest.TestCase):
         port = self.board.server.server_address[1]
         request = urllib.request.Request(f"http://127.0.0.1:{port}/camera", json.dumps(data).encode(),
                                          {"Content-Type": "application/json", **headers})
+        try:
+            with urllib.request.urlopen(request, timeout=5) as reply:
+                return reply.status, json.load(reply)
+        except urllib.error.HTTPError as error:
+            with error:
+                text = error.read()
+                return error.code, json.loads(text) if text.startswith(b"{") else None
+
+    def test_button_restarts(self):
+        self.assertEqual(self.post({"restart": True}), (200, {"restarting": True}))
+        self.assertEqual(self.restarter.times, 1)
+
