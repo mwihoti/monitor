@@ -75,3 +75,9 @@ def legs(k: np.ndarray) -> List[Leg]:
     size, out = scale(k), []
     for side in (0, 1):
         hip, knee, ankle = point(k, HIP[side]), point(k, KNEE[side]), point(k, ANKLE[side])
+        if hip is None or knee is None or np.linalg.norm(knee - hip) < SHORTEST * THIGH * size:
+            continue
+        out.append(Leg(hip, knee, ankle, from_down(hip, knee), None if ankle is None else from_down(knee, ankle)))
+    return out
+
+
