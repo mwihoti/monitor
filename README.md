@@ -92,6 +92,7 @@ back, or was moved. Somebody standing in front of it doesn't count as gone.
 It is found in another place only when it still looks about the same there: not when it was turned
 round, or is much nearer. When the camera itself is moved, things may have to be named again. Plain
 surfaces without edges can't be recognised. The names, with a small grey picture of each thing, are kept in
+`output/names.json`; "Forget" removes one.
 
 A click on an activity photo opens it in the same place, where it can be seen in every way as well;
 Escape or "Back to live" returns to the camera.
@@ -170,6 +171,7 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
   way up, stopped, or came back).
 - `output/heat/`: one small file per day and room for the heat map. `output/ruler.json` holds what was
   measured, and `output/predictions.json` how good the predictions were.
+- `output/names.json`: the things you named.
 - `output/status.json`: the current state, rewritten every five seconds. `online` is false while the
   camera sends nothing.
 
@@ -208,6 +210,8 @@ sure what these are", with the best guess, and drawn in grey. Something that sta
 can't be compared; it is named only when the detector alone is at least 58% sure, or 40% once the name has proved steady. A find that is too uncertain to be
 announced (15 to 30%) still counts as a sign that a known thing hasn't gone.
 `--no-second-opinion` turns the comparison off.
+
+A name that you give yourself always wins: see "Teaching it names".
 
 To change what the system looks for, edit `vocabulary.py` and run `export_models.py` again.
 
@@ -258,6 +262,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `ruler.py` turns pixels into centimetres: pixels per centimetre grow in a straight line with the
   depth model's numbers, and the measured things give that line.
 - `static/overlays.js` draws those four.
+- `teach.py` remembers the things you named and finds them again by their edges; `static/names.js` is the
+  part of the page where you name them.
 
 ## When there is no picture
 
