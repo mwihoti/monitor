@@ -44,3 +44,8 @@ CUTLERY = {"spoon", "fork"}     # one look is enough for these while somebody ea
 EMPTY = ("an empty hand", "a bare hand", "a hand holding nothing", "a hand resting on a desk")
 EATS = ("a man eating with a spoon", "a spoon at a mouth")
 RESTS = ("a man resting his chin on his hand", "a hand on a shoulder", "a hand on a head")
+WATCH = ("a wrist with a watch", "a hand with a wrist watch", "an arm wearing a smart watch")
+BARE = ("a bare wrist", "a bare arm", "a hand without a watch")
+
+# Where hands are looked for: (forward, down) from the head and the width of the square, in millimetres.
+SQUARES = ((0, 0, 460), (260, 120, 520), (260, 420, 520), (-100, 420, 520))
