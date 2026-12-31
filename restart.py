@@ -80,3 +80,8 @@ class Restarter:
         with opener.open(request, timeout=TIMEOUT) as reply:
             return reply.read(65536).decode(errors="replace")
 
+    def restart(self) -> None:
+        """Ask for a restart, or raise Refused."""
+        wait = self.asked + AGAIN_SECONDS - self.now()
+        if wait > 0:
+            raise Refused(f"The camera is still starting. Try again in {round(wait)} seconds.")
