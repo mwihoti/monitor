@@ -243,3 +243,11 @@ class PipelineTests(unittest.TestCase):
             p.messenger.event.assert_called_once_with(5.0, "activity", "Person 1 is sitting", 1)
 
 
+class SetUpTests(unittest.TestCase):
+    def test_only_a_private_chat_with_the_code(self):
+        def said(i, chat, kind, text):
+            return {"update_id": i, "message": {"chat": {"id": chat, "type": kind}, "text": text}}
+        bot = mock.Mock()
+        bot.messages.return_value = [said(1, 5, "private", "hi"), said(2, 6, "group", "111"), said(3, 7, "private", "111")]
+        self.assertEqual(telegram.find_chat(bot, "111"), "7")
+
