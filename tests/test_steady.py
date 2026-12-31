@@ -69,3 +69,14 @@ class NeighbourTests(unittest.TestCase):
     def test_something_is_always_left(self):
         self.assertEqual(naming.without({"desk": 1.0}, ["desk"]), {"desk": 1.0})
 
+    def test_surroundings_are_a_square_around_it(self):
+        x1, y1, x2, y2 = naming.surroundings((100, 100, 200, 120))
+        self.assertAlmostEqual(x2 - x1, y2 - y1)
+        self.assertLess(y1, 100)
+
+    def desk(self, board=(280, 245, 806, 634), votes=None):
+        """A desk whose close-ups show mostly the whiteboard behind it."""
+        things = memory.ObjectMemory(checked=True)
+        things.items = [
+            memory.Item(1, board, 0, 0, 0.7, hits=60, votes={"whiteboard": 0.7}, announced="whiteboard"),
+            memory.Item(2, (563, 591, 1278, 712), 0, 0, 0.5, hits=60, votes=votes or {"desk": 0.5})]
