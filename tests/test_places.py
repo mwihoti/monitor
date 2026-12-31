@@ -142,3 +142,23 @@ class OnHeadTests(unittest.TestCase):
     def test_lamp_beside_it(self):
         self.assertFalse(wearing.on_head((self.x + 300, self.y - 50, self.x + 400, self.y + 50), self.head))
 
+    def test_whiteboard_behind_it(self):
+        box = (self.x - FAR / 2, self.y - FAR / 2, self.x + FAR / 2, self.y + FAR / 2)
+        self.assertFalse(wearing.on_head(box, self.head))
+
+    def test_cut_out_is_square(self):
+        frame = np.zeros((720, 1280, 3), np.uint8)
+        self.assertEqual(wearing.cut_out(frame, self.head).shape, (224, 224, 3))
+
+    def test_small_head_shows_too_little(self):
+        small = head.read(person(75, scale=0.1))
+        self.assertIsNone(wearing.cut_out(np.zeros((720, 1280, 3), np.uint8), small))
+
+
+class HeadphonesTests(unittest.TestCase):
+    def after(self, *scores):
+        worn = wearing.Headphones()
+        for s in scores:
+            worn.add(s)
+        return worn.on
+
