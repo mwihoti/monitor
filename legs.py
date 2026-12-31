@@ -32,3 +32,10 @@ ON_LEG, ON_JOINT = 105.0, 110.0     # a hand this close to the middle of the leg
 BEYOND = 0.35               # the hand is this much further than the wrist, in forearm lengths
 
 GAP = 0.6                   # looks closer together than this say the same thing twice
+AGREE = 2                   # looks that have to agree
+LASTS = 4.0                 # seconds; within this long
+KEEP = 2.5                  # still shown this long after the last one
+
+SHOULDER, ELBOW, WRIST, HIP, KNEE, ANKLE = (5, 6), (7, 8), (9, 10), (11, 12), (13, 14), (15, 16)
+
+
