@@ -61,3 +61,8 @@ class ScaleTests(unittest.TestCase):
     def test_size_is_found_again(self):
         self.assertAlmostEqual(legs.scale(body()), 0.5, delta=0.05)
 
+    def test_nothing_seen(self):
+        self.assertIsNone(legs.scale(body(sure=0.1)))
+
+    def test_a_leg_alone_is_enough(self):
+        k = body(80)
