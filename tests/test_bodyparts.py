@@ -43,3 +43,21 @@ def part_under(k, name, exact=True, side=0, **more):
     return bp.touched(k, side, tips, bp.zones(k, found), exact, **more)
 
 
+class HeadTests(unittest.TestCase):
+    def test_angles_are_found_again(self):
+        for yaw in (-75, -45, 0, 45, 75):
+            for pitch in (0, 30) if yaw else (0, 15):       # nodding hardly shows from the front
+                found = head.read(person(yaw, pitch))
+                self.assertAlmostEqual(found.yaw, yaw, delta=22, msg=(yaw, pitch))
+                self.assertAlmostEqual(found.pitch, pitch, delta=16, msg=(yaw, pitch))
+
+    def test_size_is_found_again(self):
+        for scale in (0.4, 0.8, 1.5):
+            self.assertAlmostEqual(head.read(person(60, scale=scale)).scale, scale, delta=0.2 * scale)
+
+    def test_level_head_from_the_side_does_not_look_down(self):
+        self.assertLess(head.read(person(85, 5)).pitch, 20)
+
+    def test_bowed_head_does(self):
+        self.assertGreater(head.read(person(60, 50)).pitch, 32)
+
