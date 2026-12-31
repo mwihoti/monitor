@@ -238,3 +238,6 @@ class ActivityTests(unittest.TestCase):
         self.assertIn("lifting a leg", doing.CLEAR)
         self.assertIn("stretching a leg out", doing.CLEAR)
 
+    def walk(self, leg_up):
+        b = Behaviour()
+        b.leg_up = leg_up
