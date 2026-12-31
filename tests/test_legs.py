@@ -13,3 +13,11 @@ import later  # noqa: E402
 import legs  # noqa: E402
 import memory  # noqa: E402
 import pipeline  # noqa: E402
+from behaviour import Behaviour, State  # noqa: E402
+
+STANDING, SITTING, LYING = "standing", "sitting", "lying"
+
+
+def body(thigh=0.0, shin=0.0, hand=None, side=1, size=0.5, sure=0.9):
+    """Somebody at 0.5 pixels per millimetre. The leg on `side` is turned by these angles from straight
+    down; `hand` is where the hand of the same side is."""
