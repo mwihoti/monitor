@@ -166,3 +166,11 @@ function enlarge(w,h,part,line){
 function partOf([x,y],z){const s=1/z;return [clamp(x-s/2,0,1-s),clamp(y-s/2,0,1-s),s,s]}
 
 /* The small screen looks at somebody's head and hands, where detail matters most. */
+function target(){
+  const p=(state?.people||[]).find(p=>p.verified);
+  if(!p)return [.5,.5];
+  const seen=[0,1,2,3,4].map(i=>p.keypoints[i]).filter(k=>k[2]>=.4),[w,h]=state.size;
+  if(!seen.length)return [(p.box[0]+p.box[2])/2/w,(p.box[1]*.75+p.box[3]*.25)/h];
+  return [seen.reduce((s,k)=>s+k[0],0)/seen.length/w,seen.reduce((s,k)=>s+k[1],0)/seen.length/h+.05];
+}
+const looked=()=>large?partOf(centre,zoom):partOf(follow,CLOSE);
