@@ -76,3 +76,11 @@ def cut(grey: np.ndarray, box: Sequence[float], margin: float = 0.0) -> Tuple[np
     return grey[top:int(math.ceil(y2 + more)), left:int(math.ceil(x2 + more))], (left, top)
 
 
+def shrink(grey: np.ndarray, scale: float) -> np.ndarray:
+    if scale >= 1:
+        return grey
+    return cv2.resize(grey, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
+
+def tidy(name: object) -> str:
+    """A name as it is stored, or ValueError with the reason why it can't be used."""
