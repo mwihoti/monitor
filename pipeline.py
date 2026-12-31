@@ -205,6 +205,8 @@ class Pipeline:
         if self._is_due("objects", now, self.cfg.objects_every) if active else \
                 self._is_due("objects_still", now, self.cfg.objects_every_still):
             self._see_objects(frame, now)
+        if self._is_due("taught", now, TAUGHT_EVERY):
+            self._see_taught(frame, now)
         self._check_name(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
@@ -241,7 +243,8 @@ class Pipeline:
         if self.frames:
             self.frames.clear()
         self.motion = memory.MotionMap()
-        self.objects = memory.ObjectMemory(checked=self.namer is not None)
+        self.objects = self._new_memory()
+        self.taught.start_over()
         self.acts, self.people, self.numbers = activities.ActivityTracker(), {}, {}
         self.empty_room, self.gone = shapes.EmptyRoom(), {}
         self.arrows = flow.MovementArrows()
@@ -260,6 +263,9 @@ class Pipeline:
                 appeared and "Now visible: " + ", ".join(appeared),
                 left and "No longer visible: " + ", ".join(left)]))
             self._log_event(now, "objects", text, appeared=appeared, left=left, counts=self.counts())
+
+    def _new_memory(self) -> memory.ObjectMemory:
+        objects = memory.ObjectMemory(checked=self.namer is not None)
 
     def _check_name(self, frame: np.ndarray, now: float) -> None:
         """Get a second opinion on one thing. One at a time, so the live picture never stalls."""
