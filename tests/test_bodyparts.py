@@ -72,3 +72,14 @@ class HeadTests(unittest.TestCase):
         self.assertLess(right["back of the head"].at[0], right["nose"].at[0])
         self.assertGreater(left["back of the head"].at[0], left["nose"].at[0])
 
+    def test_too_few_points(self):
+        k = person()
+        k[2:5, 2] = 0.1
+        self.assertIsNone(head.read(k))
+
+    def test_points_that_are_no_head(self):
+        k = person()
+        k[:5, :2] = [(0, 0), (900, 0), (20, 700), (500, 30), (100, 400)]
+        k[:5, 2] = 0.9
+        self.assertIsNone(head.read(k))
+
