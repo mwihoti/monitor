@@ -190,3 +190,12 @@ class DiskTests(unittest.TestCase):
         self.assertEqual(again.look(room(), [], 10.0), [])
         self.assertEqual([x.name for x in again.present()], ["hat"])
 
+    def test_damaged_file_is_no_disaster(self):
+        for text in ("nonsense", "[{}]", '[{"id":1,"name":"x","box":[1],"picture":"AAAA","since":0,"hidden":false}]'):
+            (self.folder / "names.json").write_text(text, encoding="utf-8")
+            self.assertEqual(teach.Taught(self.folder).describe(), [])
+
+
+class MemoryTests(unittest.TestCase):
+    """What somebody says always wins over what the detector says."""
+
