@@ -49,3 +49,11 @@ class AngleTests(unittest.TestCase):
     def test_level(self):
         self.assertAlmostEqual(legs.from_down(np.array([0.0, 0]), np.array([9.0, 0])), 90)
 
+    def test_both_sides_count_alike(self):
+        a = np.array([0.0, 0.0])
+        self.assertAlmostEqual(legs.from_down(a, np.array([5.0, 5])), legs.from_down(a, np.array([-5.0, 5])))
+
+    def test_above(self):
+        self.assertGreater(legs.from_down(np.array([0.0, 0]), np.array([1.0, -9])), 150)
+
+
