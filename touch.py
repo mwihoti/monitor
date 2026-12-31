@@ -2,6 +2,9 @@
 
 The camera sees no depth, so "touching" means that a hand is over a thing in the picture and
 moving there for a moment. A hand passing in front of a cup is too short to count.
+
+What hangs on the wall is a special case: it is behind everybody who stands in the room, so their hands
+are in front of it all the time. It only counts for somebody who faces the wall.
 """
 from collections import deque
 from typing import Dict, List, Optional, Tuple
@@ -10,6 +13,8 @@ import numpy as np
 
 HOLD_SECONDS = 1.5          # things are counted over this long
 MIN_SHARE = 0.4             # and have to be under a hand in this share of the frames
+FEWEST = 3                  # pictures needed; when they come slowly, these take longer than HOLD_SECONDS
+OLDEST = 6.0                # but older ones never count
 KEEP_SECONDS = 3.0          # still shown this long after the hand left
 REACH = 0.35                # the hand is this much further than the wrist, in forearm lengths
 
@@ -18,6 +23,13 @@ LARGE = {"desk", "table", "shelf", "cabinet", "door", "window", "curtain", "whit
          "chair", "refrigerator", "lamp", "neon light", "picture", "clock", "washing machine", "mirror",
          "carpet", "bicycle"}
 NOT_TOUCHED = {"person", "cat", "dog", "hat", "jacket", "headphones", "watch", "shoe", "helmet"}  # or worn
+
+ON_THE_WALL = {"whiteboard", "picture", "lamp", "neon light", "clock", "window", "curtain", "mirror", "socket",
+               "switch"}
+SCREENS = {"screen", "laptop"}
+KEYS = {"keyboard", "mouse", "laptop"}
+KEYBOARD = "keyboard"
+BESIDE, ABOVE, BELOW = 0.1, 0.3, 1.0   # where hands are that use a screen, in its widths and heights
 
 DISHES = {"plate", "bowl", "cup", "glass", "spoon", "fork", "dish rack", "knife", "food"}
 KITCHEN_WORK = [
