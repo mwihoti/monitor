@@ -104,3 +104,18 @@ class ChoiceTests(unittest.TestCase):
     def setUp(self):
         self.choice = telegram.Choice()
 
+    def test_an_activity_has_to_last(self):
+        self.choice.add(0, "activity", "Person 1 is walking", 1)
+        self.assertIsNone(self.choice.take(1))
+        self.choice.add(2, "activity", "Person 1 is sitting", 1)
+        self.assertIsNone(self.choice.take(5))
+        self.assertEqual(self.choice.take(7).text, "Person 1 is sitting")
+        self.assertIsNone(self.choice.take(60))
+
+    def test_gap_between_activities(self):
+        self.choice.add(0, "activity", "a", 1)
+        self.choice.add(0, "activity", "b", 2)
+        self.assertEqual(self.choice.take(5).text, "a")
+        self.assertIsNone(self.choice.take(10))
+        self.assertEqual(self.choice.take(5 + telegram.GAP).text, "b")
+
