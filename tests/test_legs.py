@@ -26,3 +26,7 @@ def body(thigh=0.0, shin=0.0, hand=None, side=1, size=0.5, sure=0.9):
     k[:5, :2] = (600, 80)
     k[5, :2], k[6, :2] = (680, 150), (520, 150)
     k[11, :2], k[12, :2] = (640, 390), (560, 390)
+    for i in (0, 1):
+        k[7 + i, :2] = k[5 + i, :2] + (0, 140)
+        k[9 + i, :2] = k[5 + i, :2] + (0, 260)
+        a, b = (np.radians(thigh), np.radians(shin)) if i == side else (0.0, 0.0)
