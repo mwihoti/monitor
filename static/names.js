@@ -55,3 +55,12 @@ async function readWords(){
     $('words').replaceChildren(...(await reply.json()).words.map(w=>{const o=document.createElement('option');o.value=w;return o}));
   }catch{}
 }
+function list(taught){
+  const key=JSON.stringify([open,...taught.map(t=>[t.id,t.name,t.there])]);
+  if($('taught').dataset.key===key)return;$('taught').dataset.key=key;
+  $('given').hidden=!open||!taught.length;
+  $('taught').replaceChildren(...taught.map(t=>{
+    const row=document.createElement('div'),b=document.createElement('button'),text=document.createElement('span');
+    const name=t.hidden?'something hidden':t.name;
+    row.className='row';text.textContent=t.there||t.hidden?name:`${name} (not in view)`;
+    b.type='button';b.textContent=t.hidden?'Show again':'Forget';b.setAttribute('aria-label',`${b.textContent}: ${name}`);
