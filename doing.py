@@ -60,9 +60,11 @@ def kind(activity: str) -> str:
 
 
 def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None,
-         on_head: bool = False, eats: bool = False, holds: Sequence[str] = ()) -> str:
+         on_head: bool = False, eats: bool = False, holds: Sequence[str] = (),
+         leg: Optional[str] = None) -> str:
     """The activity in one frame; the first rule that fits decides. `work` is what the hands are
     busy with, from touch.py, `on_head` tells that one is on the
+    head, `eats` that food is brought to the mouth, `holds` is what is in
     head, `eats` that food is brought to the mouth, and `holds` what is in the hands."""
     if state.moving == "walking":
         return WALKING
