@@ -21,3 +21,14 @@ import pathlib
 import re
 import threading
 from dataclasses import dataclass, field
+from typing import List, Optional, Sequence, Tuple
+
+import cv2
+import numpy as np
+
+log = logging.getLogger(__name__)
+
+SIDE = 48                   # things are compared at this size, in pixels
+FAINT = 50.0                # weaker edges than this count for less, so that noise says nothing
+NEAR = 0.08                 # a thing may shift by this share of its size and still be in its place
+WOBBLE = 1.5                # differences in place up to this are not movement, in small pixels
