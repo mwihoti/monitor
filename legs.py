@@ -7,3 +7,9 @@ therefore looks at the body as well, beside the live picture, and its hips, knee
 A thigh points down when somebody stands and walks. It points forward when they sit, so for somebody who
 sits only a knee above the hip, or a shin stretched out, counts as lifted.
 """
+from collections import Counter, deque
+from typing import List, NamedTuple, Optional, Sequence, Tuple
+
+import numpy as np
+
+import activities
