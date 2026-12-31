@@ -224,3 +224,7 @@ class PersonTests(unittest.TestCase):
         self.assertTrue(legs.in_view(body()))
         k = body()
         k[13:, 2] = 0.02
+        self.assertFalse(legs.in_view(k))
+        self.assertFalse(legs.in_view(None))
+
+
