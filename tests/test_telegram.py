@@ -215,3 +215,12 @@ class MessengerTests(unittest.TestCase):
         self.m.know({"t": 900, "online": True, "summary": "One person."})
         self.assertIn("no picture", self.m.status(1000))
 
+    def test_pause_and_resume(self):
+        self.say("/pause 30")
+        self.m.event(1100, "fall", "x", 1)
+        self.assertFalse(self.m.send_next(1100))
+        self.assertEqual(self.m.quiet_until, 1000 + 1800)
+        self.say("/resume")
+        self.m.event(1200, "fall", "x", 1)
+        self.assertTrue(self.m.send_next(1200))
+
