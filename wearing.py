@@ -11,3 +11,21 @@ import numpy as np
 import head as headmod
 import naming
 
+WITH = ("a man wearing headphones", "headphones on a head", "a man with over-ear headphones")
+WITHOUT = ("a man with short hair", "the side of a man's face", "a man's bare head")
+ON, OFF = 1.3, 0.4          # the average has to be above the first to begin and below the second to end
+NEW = 0.35                  # weight of a new comparison
+FEWEST = 2
+CHECK_SECONDS = 6.0
+AROUND = 175.0              # half the width of the cut-out, in millimetres
+SMALLEST = 40               # pixels; smaller heads show too little
+ON_HEAD = 125.0             # a thing with its middle this close to the head's is on it
+LARGEST = 330.0             # and it is no larger than this
+WORN = {"hat", "helmet"}    # what else may be on a head
+
+
+def middle(found: headmod.Head) -> np.ndarray:
+    parts = headmod.by_name(found)
+    return (parts["top of the head"].at + parts["chin"].at) / 2
+
+
