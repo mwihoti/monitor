@@ -106,6 +106,8 @@ class PipelineConfig:
 
 
 class Pipeline:
+    messenger = None            # a telegram.Messenger, for news on the phone
+
     def __init__(self, cfg: PipelineConfig, publish: Optional[Callable[[dict], None]] = None,
                  turn: Optional[Callable[[], None]] = None):
         self.cfg = cfg
@@ -204,6 +206,8 @@ class Pipeline:
         self.events.flush()
         self.event_id += 1
         self.recent.append({"id": self.event_id, "t": now, "kind": kind, "text": text})
+        if self.messenger:
+            self.messenger.event(now, kind, text, data.get("person", 0))
 
     # --- one frame -------------------------------------------------------------------------
 
