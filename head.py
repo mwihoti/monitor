@@ -39,3 +39,20 @@ PARTS += [(name, (sign * x, y, z), size) for name, ((x, y, z), size) in SIDE_PAR
 PLACES = np.array([at for _, at, _ in PARTS], np.float32)
 
 
+@dataclass
+class Part:
+    name: str
+    at: np.ndarray          # in the picture
+    size: float             # radius in pixels
+    front: float            # millimetres towards the camera from the middle of the head
+
+
+@dataclass
+class Head:
+    yaw: float              # degrees; 0 faces the camera, positive faces the right of the picture
+    pitch: float            # degrees; positive looks down
+    roll: float
+    scale: float            # pixels per millimetre
+    parts: list
+
+
