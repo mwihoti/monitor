@@ -241,3 +241,5 @@ class ActivityTests(unittest.TestCase):
     def walk(self, leg_up):
         b = Behaviour()
         b.leg_up = leg_up
+        for i in range(12):
+            k = body()
