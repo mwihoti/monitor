@@ -241,3 +241,14 @@ class PhotoTests(unittest.TestCase):
 class UpsideDownTests(unittest.TestCase):
     def test_doubt_ends_when_the_picture_is_right(self):
         scores = iter([1.0, 3.0, 3.0, 1.0])
+        check = orientation.UprightCheck(lambda image: next(scores))
+        frame = np.zeros((4, 4, 3), np.uint8)
+        check.check(frame)
+        self.assertTrue(check.doubtful)
+        check.check(frame)
+        self.assertFalse(check.doubtful)
+        self.assertTrue(check.settled)
+
+
+if __name__ == "__main__":
+    unittest.main()
