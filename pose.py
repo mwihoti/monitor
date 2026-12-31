@@ -53,6 +53,10 @@ class PoseEstimator:
 
     def find(self, frame: np.ndarray) -> List[Person]:
         """The people in one frame alone, without following them."""
+        return self._people(self.model.predict(frame, conf=self.conf, imgsz=self.imgsz, verbose=False))
+
+    @staticmethod
+    def _people(results) -> List[Person]:
         people: List[Person] = []
         for r in results:
             if r.boxes is None or len(r.boxes) == 0 or r.keypoints is None:
