@@ -58,3 +58,10 @@ EVERY = 1.5                 # seconds between two looks
 SURE = 0.6                  # share a held thing needs in one look
 EATING = 2.0                # and the likeness to eating, less that to a hand at rest
 SEES_WATCH = 1.2
+AGREE = 2                   # looks that have to agree on a thing in the hand, or on eating
+HELD_SECONDS, EATING_SECONDS = 20.0, 45.0   # within this long
+SHOWN_SECONDS = 4.0         # the hand has moved on after this
+WATCHES, WATCH_LOOKS = 3, 14    # a watch has to be seen in this many of this many looks at wrists
+NO_WATCH_LOOKS = 40         # and in none of this many to be gone: a wrist is often turned away
+
+
