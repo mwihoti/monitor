@@ -183,3 +183,10 @@ class Taught:
         picture = shrink(cut(grey, box)[0], min(SIDE / side, 1.0))
         if float((edges(picture) ** 2).sum(axis=2).mean()) < LEAST_EDGES:
             raise ValueError("There is too little to see here to recognise it again.")
+        with self.lock:
+            # Naming the same thing again corrects the name.
+            kept = [x for x in self.lessons if shared(x.box, box) < SAME]
+            if len(kept) >= MOST_THINGS:
+                raise ValueError(f"There are {MOST_THINGS} names already. Remove one first.")
+            lesson = Lesson(max((x.id for x in self.lessons), default=0) + 1, name, box, picture, t, hidden,
+                            there=True, score=1.0, looked=t, known=True)
