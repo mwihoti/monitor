@@ -163,6 +163,12 @@ class Dashboard:
         """A name for what is in a box, a thing to hide, or a name to forget."""
         if "remove" in asked:
             self.taught.remove(int(asked["remove"]))
+            return self._names()
+        frame = self.camera.latest()[1]
+        if frame is None:
+            raise ValueError("There is no picture from the camera.")
+        self.taught.add(asked.get("name"), asked["box"], frame, time.time(), hidden=asked.get("hide") is True)
+        return self._names()
 
     def _take_measure(self, asked: dict) -> dict:
         """A new measurement, or one to remove."""
