@@ -96,3 +96,23 @@ class WallTests(unittest.TestCase):
 class LyingTests(unittest.TestCase):
     BOX = (780, 640, 860, 700)
 
+    def follow(self, hands, times=4):
+        things = memory.ObjectMemory()
+        for i in range(times):
+            things.update([found("phone", *self.BOX)], float(i), hands=hands)
+        return things
+
+    def test_thing_without_a_hand_lies_there(self):
+        self.assertTrue(self.follow([]).items[0].lying)
+
+    def test_thing_in_a_hand_does_not(self):
+        self.assertFalse(self.follow([(800, 670, 40)]).items[0].lying)
+
+    def test_picked_up_again(self):
+        things = self.follow([])
+        box = (400, 300, 480, 360)
+        things.items[0].box = box
+        things.items[0].rest([(440, 330, 40)])
+        self.assertFalse(things.items[0].lying)
+
+
