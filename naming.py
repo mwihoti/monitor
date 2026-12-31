@@ -70,6 +70,11 @@ def odds(sure: float) -> float:
     return sure / (1 - sure)
 
 
+def steadiness(seen: Dict[str, float], hits: int) -> float:
+    """How far a thing has proved to keep its name, 0 to 1. A camera that looks up from the desk shows
+    things from an angle that fits no close-up well; seeing the same thing fifty times then says more."""
+    total = sum(seen.values())
+    best = max(seen.values(), default=0.0)
 def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
             room: Optional[str] = None) -> List[Tuple[str, float]]:
     """Share the evidence out over all names, the strongest first. Without a comparison only the
