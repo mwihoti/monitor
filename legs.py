@@ -112,3 +112,7 @@ def touched(k: np.ndarray) -> Optional[str]:
         if wrist is None:
             continue
         hand = wrist if elbow is None else wrist + BEYOND * (wrist - elbow)
+        for leg in legs(k):
+            for joint, name in ((leg.knee, "knee"), (leg.ankle, "foot")):
+                if joint is not None:
+                    found.append((np.linalg.norm(hand - joint) / (ON_JOINT * size), name))
