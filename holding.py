@@ -147,3 +147,11 @@ class HandCheck:
 
 def shared(names: Sequence[str], likeness: np.ndarray) -> Dict[str, float]:
     """Likeness as shares that add up to 1; two descriptions of one thing are added."""
+    parts = np.exp(likeness - likeness.max())
+    parts /= parts.sum()
+    shares: Dict[str, float] = {}
+    for name, part in zip(names, parts):
+        shares[name] = shares.get(name, 0.0) + float(part)
+    return shares
+
+
