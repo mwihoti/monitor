@@ -139,7 +139,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 .note{margin:14px 0 2px;font-size:13px;color:var(--dim)}
 .empty{color:var(--dim)}
 @media(max-width:1250px){body{height:auto;grid-template:none;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"top" "feed" "people" "log" "objects"}
+  grid-template-areas:"top" "feed" "side" "people" "log"}
   #feed{aspect-ratio:16/9} #bottom{grid-template-columns:minmax(0,1fr)} #log{max-height:44vh} #photos{height:240px} #people{max-height:30vh}}
 </style>
 </head>
@@ -175,6 +175,13 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div id="alert" role="alert" hidden></div><div id="cover">Connecting to the camera…</div>
   <div id="restartbar" hidden><button type="button" id="restart">Restart the camera</button><span id="restarttext" role="status"></span></div>
 </section>
+<div id="side">
+<section id="hd"><h2>Improved picture <span id="hdsize"></span></h2>
+  <div id="hdframe"><canvas id="hdview" role="img" aria-label="The live picture, enlarged and cleaned"></canvas><div id="hdline"></div>
+    <span class="was">Camera</span><span class="is">Improved</span></div>
+  <div id="hdbar"><div id="hdsizes" role="group" aria-label="Size of the improved picture"></div>
+    <button type="button" id="hdlarge" title="Key F">Open large</button><button type="button" id="hdsave">Save picture</button></div>
+  <p id="hdnote" role="status"></p></section>
 <section id="objects"><h2>Objects <span id="nobjects"></span></h2><div class="scroll"><div id="olist"></div><div id="unsure"></div>
   <div id="given" hidden><div class="note">Named by you:</div><div id="taught"></div></div></div></section>
 <div id="bottom">
