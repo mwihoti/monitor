@@ -125,3 +125,10 @@ def touched(k: np.ndarray) -> Optional[str]:
     return best[1] if best[0] <= 1.0 else None
 
 
+def in_view(k: np.ndarray) -> bool:
+    """Is there a chance to see a leg? At a desk there is none, and the large model can rest."""
+    return bool(k is not None and k[KNEE[0]:, 2].max() >= HINT)
+
+
+def overlap(a: Sequence[float], b: Sequence[float]) -> float:
+    w = min(a[2], b[2]) - max(a[0], b[0])
