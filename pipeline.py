@@ -717,7 +717,7 @@ class Pipeline:
             touching = s.touching(now)
             holds = s.held.current(now)
             words = s.said + (f", holding: {', '.join(holds)}" if holds else "")
-            words = s.said + (f", touching: {', '.join(touching)}" if touching else "")
+            words += f", touching: {', '.join(touching)}" if touching else ""
             pictures = self.frames.moment() if self.frames else [frame]
             photo = self.darkroom.submit(self._make_photo, pictures, s.box, s.keypoints.copy(), words,
                                          now, s.number, s.said)
@@ -773,6 +773,7 @@ class Pipeline:
                 "id": s.number, "box": s.box, "verified": s.number in ids, "since": s.first_seen,
                 "posture": s.state.posture, "moving": s.state.moving,
                 "attention": s.state.attention, "hands": s.hand_words(now),
+                "touching": s.touching(now), "wearing": s.wearing(),
                 "touching": s.touching(now), "wearing": ["headphones"] if s.headphones.on else [],
                 "hands_at": s.own.current(now), "hidden": s.hidden,
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
