@@ -65,3 +65,6 @@ WATCHES, WATCH_LOOKS = 3, 14    # a watch has to be seen in this many of this ma
 NO_WATCH_LOOKS = 40         # and in none of this many to be gone: a wrist is often turned away
 
 
+@dataclass
+class HandLook:
+    """One hand in one picture."""
