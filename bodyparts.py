@@ -85,3 +85,15 @@ def middle(*points) -> Optional[np.ndarray]:
     return np.mean(known, axis=0) if known else None
 
 
+def scale_of(k: np.ndarray, found: Optional[headmod.Head]) -> Optional[float]:
+    """Pixels per millimetre where this person is."""
+    if found is not None:
+        return found.scale
+    left, right = point(k, 5), point(k, 6)
+    if left is None or right is None:
+        return None
+    wide = float(np.linalg.norm(left - right))
+    down = [float(np.linalg.norm(h - s)) for s, h in ((left, point(k, 11)), (right, point(k, 12))) if h is not None]
+    return max(wide / SHOULDER_WIDTH, max(down, default=0.0) / 480.0) or None
+
+
