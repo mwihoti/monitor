@@ -94,3 +94,16 @@ class TouchedPartTests(unittest.TestCase):
         for name in ("mouth", "chin", "nose", "forehead", "ear", "cheek"):
             self.assertEqual(part_under(person(75), name), name)
 
+    def test_top_and_back_of_the_head(self):
+        self.assertEqual(part_under(person(75), "top of the head"), "top of the head")
+        self.assertEqual(part_under(person(85), "back of the head"), "back of the head")
+
+    def test_guessed_fingers_only_say_face(self):
+        self.assertEqual(part_under(person(75), "nose", exact=False), "face")
+
+    def test_headphones_come_before_the_ear(self):
+        k = person(75)
+        x, y = head.by_name(head.read(k))["ear"].at
+        box = (x - 40, y - 40, x + 40, y + 40)
+        self.assertEqual(part_under(k, "ear", headphones=[box]), "headphones")
+
