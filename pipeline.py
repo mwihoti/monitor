@@ -31,6 +31,7 @@ import flow
 import geometry
 import hands as handsmod
 import heat
+import holding
 import ingest
 import later
 import memory
@@ -137,6 +138,7 @@ class Pipeline:
         if self.rooms and cfg.second_opinion and cfg.detector.backend == "openvino":
             self.namer = naming.SecondOpinion(self.rooms, self.detector.names)
         self.headphones = wearing.HeadphoneCheck(self.rooms) if self.rooms else None
+        self.holding = None
         self.later = later.Later(wait=not cfg.beside)
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
