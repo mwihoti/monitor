@@ -215,3 +215,8 @@ class MemoryTests(unittest.TestCase):
 class PersonTests(unittest.TestCase):
     def test_right_person(self):
         near = types.SimpleNamespace(box=(0, 0, 100, 200), keypoints="near")
+        far = types.SimpleNamespace(box=(500, 0, 600, 200), keypoints="far")
+        self.assertEqual(legs.of((10, 0, 110, 200), [far, near]), "near")
+        self.assertIsNone(legs.of((250, 0, 350, 200), [far, near]))
+        self.assertIsNone(legs.of((0, 0, 1, 1), []))
+
