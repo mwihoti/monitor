@@ -180,3 +180,13 @@ class AddingTests(unittest.TestCase):
 class DiskTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = pathlib.Path(folder.name)
+
+    def test_names_survive_a_restart(self):
+        teach.Taught(self.folder).add("hat", HAT, room(), 5.0)
+        again = teach.Taught(self.folder)
+        self.assertEqual(again.present(), [])       # not claimed before it has been seen
+        self.assertEqual(again.look(room(), [], 10.0), [])
+        self.assertEqual([x.name for x in again.present()], ["hat"])
+
