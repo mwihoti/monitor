@@ -251,3 +251,8 @@ class AddressTests(unittest.TestCase):
         self.addCleanup(self.board.server.server_close)
         self.addCleanup(self.board.server.shutdown)
 
+    def ask(self, data=None, path="/names", **headers):
+        port = self.board.server.server_address[1]
+        body = None if data is None else json.dumps(data).encode()
+        request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", body,
+                                         {"Content-Type": "application/json", **headers})
