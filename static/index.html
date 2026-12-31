@@ -54,7 +54,7 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #views button:focus-visible,#tools button:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
 #views button[aria-pressed="true"]{background:var(--cyan);color:#04202c}
 #tools button[aria-pressed="true"]{background:var(--amber);color:#2b1a02}
-#ruling{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+#ruling,#naming{position:absolute;inset:0;cursor:crosshair;touch-action:none}
 .box{position:absolute;top:12px;background:#04101af0;border:1px solid #2a5a73;border-radius:4px;padding:10px 12px;font-size:14px}
 .box button{border:1px solid var(--line);background:none;color:var(--dim);border-radius:3px;font:600 12px var(--mono);
   padding:4px 10px;cursor:pointer}
@@ -63,6 +63,8 @@ body[data-view="3d"] #view:active,body[data-view="robot"] #view:active{cursor:gr
 #heatbox{right:12px;width:230px}
 #heatbox i{display:block;height:8px;margin:8px 0 3px;border-radius:2px;
   background:linear-gradient(90deg,#14328c00,#1e5abe 12%,#3cc8c8 35%,#ffbe50 65%,#ff503c)}
+#rulerbox,#namebox{left:12px;width:290px}
+#nameform{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 #rulerbox{left:12px;width:290px}
 #rulerbox p{margin:0 0 8px;line-height:1.35} #rulerbox .bad,#rulermoved{color:var(--red)}
 #rulerform{display:flex;gap:6px;align-items:center;margin-bottom:8px}
