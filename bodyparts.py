@@ -147,3 +147,15 @@ def visible_parts(found: headmod.Head) -> list:
     return out
 
 
+def fingertips(points: Optional[np.ndarray], wrist, elbow, scale: float) -> List[Tuple[np.ndarray, float]]:
+    """Where the hand can touch something: (place, weight). Without finger points it is guessed from
+    the direction of the forearm."""
+    if points is not None:
+        return [(points[i], w) for i, w in TIPS.items()]
+    if wrist is None or elbow is None:
+        return []
+    arm = wrist - elbow
+    arm = arm / (np.linalg.norm(arm) + 1e-6)
+    return [(wrist + arm * reach * scale, w) for reach, w in ((60, 0.8), (100, 1.0), (140, 1.0))]
+
+
