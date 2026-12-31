@@ -13,3 +13,8 @@ from typing import List, NamedTuple, Optional, Sequence, Tuple
 import numpy as np
 
 import activities
+import pose
+
+WEIGHTS = "models/body_openvino_model"
+EVERY = 3.0                 # seconds between two looks of the large model, which is slow
+EVERY_BUSY = 1.0            # the same while somebody moves, or a leg may be lifted
