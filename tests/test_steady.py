@@ -29,3 +29,15 @@ class SteadyNameTests(unittest.TestCase):
     def test_new_things_are_not_steady(self):
         self.assertEqual(naming.steadiness({"desk": 0.5}, 5), 0.0)
 
+    def test_same_name_for_long_is_steady(self):
+        self.assertEqual(naming.steadiness({"desk": 0.5}, 60), 1.0)
+
+    def test_it_grows_in_between(self):
+        self.assertAlmostEqual(naming.steadiness({"desk": 0.5}, 25), 0.5)
+
+    def test_two_names_that_take_turns_are_not_steady(self):
+        self.assertEqual(naming.steadiness({"desk": 0.4, "table": 0.35}, 60), 0.0)
+
+    def test_doubtful_thing_is_not_steady(self):
+        self.assertEqual(naming.steadiness({"mouse": 0.25}, 200), 0.0)
+
