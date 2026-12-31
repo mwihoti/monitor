@@ -61,3 +61,19 @@ class TelegramError(Exception):
         return 400 <= self.code < 500 and self.code != 429
 
 
+def form(fields: Dict[str, str], picture: bytes) -> tuple:
+    """(content type, body) of a form with one picture."""
+    line = secrets.token_hex(16)
+    parts = [f'--{line}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
+             for name, value in fields.items()]
+    parts.append(f'--{line}\r\nContent-Disposition: form-data; name="photo"; filename="room.jpg"\r\n'
+                 f"Content-Type: image/jpeg\r\n\r\n".encode() + picture + b"\r\n")
+    return f"multipart/form-data; boundary={line}", b"".join(parts) + f"--{line}--\r\n".encode()
+
+
+class Bot:
+    """The few calls of the Bot API that are needed."""
+
+    def __init__(self, token: str, server: str = SERVER):
+        self._base = f"{server}/bot{token}/"
+
