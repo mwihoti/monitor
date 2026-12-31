@@ -48,3 +48,10 @@ async function send(data){
     if(data.hide)tell('It will not be shown any more. Click on the next thing.');
   }catch{tell('The monitor does not answer.',true)}
 }
+async function readWords(){
+  if($('words').childElementCount)return;
+  try{
+    const reply=await fetch('/names');if(!reply.ok)return;
+    $('words').replaceChildren(...(await reply.json()).words.map(w=>{const o=document.createElement('option');o.value=w;return o}));
+  }catch{}
+}
