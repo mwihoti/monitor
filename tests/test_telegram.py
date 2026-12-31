@@ -92,3 +92,15 @@ class BotTests(unittest.TestCase):
         self.assertEqual(caught.exception.wait, 9)
         self.assertFalse(caught.exception.for_good)
 
+    def test_the_token_is_never_told(self):
+        bot = telegram.Bot(TOKEN, "http://127.0.0.1:1")
+        with self.assertRaises(telegram.TelegramError) as caught:
+            bot.text("7", "x")
+        self.assertNotIn("secret", str(caught.exception))
+        self.assertIsNone(caught.exception.__cause__)
+
+
+class ChoiceTests(unittest.TestCase):
+    def setUp(self):
+        self.choice = telegram.Choice()
+
