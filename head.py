@@ -56,3 +56,17 @@ class Head:
     parts: list
 
 
+def turned(yaw, pitch, roll) -> np.ndarray:
+    """Matrices (n, 3, 3) from the head's own directions to right, down and towards the camera."""
+    a, b, c = (np.radians(np.atleast_1d(v).astype(np.float32)) for v in (yaw, pitch, roll))
+    zero, one = np.zeros_like(a), np.ones_like(a)
+
+    def stack(*rows):
+        return np.stack([np.stack(r, -1) for r in rows], -2)
+
+    tilt = stack((np.cos(c), -np.sin(c), zero), (np.sin(c), np.cos(c), zero), (zero, zero, one))
+    nod = stack((one, zero, zero), (zero, np.cos(b), np.sin(b)), (zero, -np.sin(b), np.cos(b)))
+    turn = stack((np.cos(a), zero, np.sin(a)), (zero, one, zero), (-np.sin(a), zero, np.cos(a)))
+    return turn @ nod @ tilt
+
+
