@@ -1,0 +1,9 @@
+"""Lifted legs, and hands on legs.
+
+The body tracker is small, so that it can follow every picture. When only a leg and an arm are in view it
+hardly believes in what it sees, and a leg that swings looks like walking. Every few seconds a larger model
+therefore looks at the body as well, beside the live picture, and its hips, knees and ankles are used here.
+
+A thigh points down when somebody stands and walks. It points forward when they sit, so for somebody who
+sits only a knee above the hip, or a shin stretched out, counts as lifted.
+"""
