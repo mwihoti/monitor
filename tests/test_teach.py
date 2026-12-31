@@ -269,3 +269,12 @@ class AddressTests(unittest.TestCase):
         self.assertEqual((status, answer["taught"][0]["name"]), (200, "hat"))
         status, answer = self.ask({"box": (380, 230, 640, 360), "hide": True})
         self.assertEqual([x["hidden"] for x in answer["taught"]], [False, True])
+        for thing in answer["taught"]:
+            status, answer = self.ask({"remove": thing["id"]})
+        self.assertEqual((status, answer["taught"]), (200, []))
+
+    def test_words_to_choose_from(self):
+        words = self.ask()[1]["words"]
+        self.assertIn("hat", words)
+        self.assertNotIn("person", words)
+
