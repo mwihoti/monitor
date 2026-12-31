@@ -265,3 +265,25 @@ class Seen:
     hands: list                     # what the finger reader returned, or None
 
 
+def look(reader, frame: np.ndarray, k: np.ndarray, found: Optional[headmod.Head], headphones: Sequence[tuple] = (),
+         busy: Sequence[bool] = (False, False)) -> Seen:
+    """Where both hands of one person are. `reader` is a hands.HandReader, or None to go by the arms
+    alone. Hands that are `busy` elsewhere are left out."""
+    places, scale = zones(k, found), scale_of(k, found)
+    points: List[Optional[np.ndarray]] = [None, None]
+    hands = [None, None]
+    arms = [(None, None) if busy[side] else forearm(k, side) for side in (0, 1)]
+    if reader is not None and scale:
+        for side, (wrist, elbow) in enumerate(arms):
+            if wrist is not None and k[9 + side, 2] >= WRIST_SURE:
+                hands[side] = reader.read(frame, wrist, elbow, HAND_LENGTH * scale)
+                points[side] = hands[side].points if hands[side] is not None else None
+        if found is not None and any(may_be_up(arms[i], points[i], busy[i], found) for i in (0, 1)):
+            centre = np.mean([p.at for p in headmod.by_name(found).values()], axis=0)
+            add_found(points, reader.find(frame, centre, AROUND_HEAD * scale, scale), arms, scale)
+    tips = [([], False) if busy[side] else (fingertips(points[side], *arms[side], scale or 1.0),
+                                            points[side] is not None) for side in (0, 1)]
+    return Seen(places, tips, [None if busy[side] else touched(k, side, tips[side][0], places, tips[side][1], headphones)
+                               for side in (0, 1)], hands)
+
+
