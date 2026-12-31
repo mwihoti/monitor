@@ -131,7 +131,8 @@ class HandReader:
     def find(self, frame: np.ndarray, centre, width: float, scale: float,
              least: float = FOUND_PRESENCE) -> List[np.ndarray]:
         """Hands in a square around `centre`, as their 21 points, the surest first. `scale` is pixels
-        per millimetre there, to leave out what can't be a hand by its size."""
+        per millimetre there, to leave out what can't be a hand by its size; `least` is how sure
+        the point network has to be."""
         if self.finder is None:
             return []
         light = brightening(frame, centre, width / 2)
@@ -148,7 +149,7 @@ class HandReader:
                 again = self._look(frame, *look.next_square(), light)
                 look = max(look, again, key=lambda v: v.presence)
             palm = float(np.linalg.norm(look.points[MIDDLE_BASE] - look.points[WRIST])) / scale
-            if look.presence >= FOUND_PRESENCE and PALM[0] <= palm <= PALM[1]:
+            if look.presence >= least and PALM[0] <= palm <= PALM[1]:
                 found.append(look)
         found.sort(key=lambda v: -v.presence)
         return apart([v.points for v in found], 40 * scale)
