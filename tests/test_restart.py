@@ -134,3 +134,14 @@ class ButtonTests(unittest.TestCase):
             def restart(self):
                 if self.why:
                     raise restart.Refused(self.why)
+                self.times += 1
+
+        self.board = dashboard.Dashboard(Camera(), 0)
+        self.board.restarter = self.restarter = Restarter()
+        self.addCleanup(self.board.server.server_close)
+        self.addCleanup(self.board.server.shutdown)
+
+    def post(self, data, **headers):
+        port = self.board.server.server_address[1]
+        request = urllib.request.Request(f"http://127.0.0.1:{port}/camera", json.dumps(data).encode(),
+                                         {"Content-Type": "application/json", **headers})
