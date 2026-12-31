@@ -21,3 +21,26 @@ TOKEN = "123:secret"
 FRAME = np.zeros((36, 64, 3), np.uint8)
 
 
+class Server:
+    def __init__(self):
+        self.calls, self.answers = [], []
+        outer = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                outer.calls.append((self.path, self.headers["Content-Type"], body))
+                code, answer = outer.answers.pop(0) if outer.answers else (200, {"ok": True, "result": {}})
+                data = json.dumps(answer).encode()
+                self.send_response(code)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        self.http = HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        self.bot = telegram.Bot(TOKEN, f"http://127.0.0.1:{self.http.server_port}")
+
