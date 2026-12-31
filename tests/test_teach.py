@@ -291,3 +291,11 @@ class AddressTests(unittest.TestCase):
         self.assertEqual(self.ask({"box": HAT, "name": "hat"}, **{"Sec-Fetch-Site": "cross-site"})[0], 403)
         self.assertEqual(self.board.taught.describe(), [])
 
+    def test_without_a_picture(self):
+        self.camera.frame = None
+        self.assertIn("no picture", self.ask({"box": HAT, "name": "hat"})[1]["error"])
+
+
+class PageTests(unittest.TestCase):
+    def test_page_has_what_the_script_needs(self):
+        folder = pathlib.Path(__file__).parent.parent / "static"
