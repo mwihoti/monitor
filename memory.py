@@ -199,6 +199,14 @@ class ObjectMemory:
                 and o.label not in it.votes
                 and naming.covered(view, o.box) >= naming.NEIGHBOUR]
 
+    def _replaced(self, it: Item) -> bool:
+        """Did somebody say what this is, or that it isn't to be shown?"""
+        return self.taught is not None and self.taught.replaces(it.box)
+
+    def _given(self) -> List[Item]:
+        """The things that somebody named, as far as they are in view. Their numbers are below zero, so
+        that they can't be mixed up with the others."""
+
     def unsure(self, t: float) -> List[Item]:
         """Things that are there, but that no name fits well enough."""
         named = self.visible()
