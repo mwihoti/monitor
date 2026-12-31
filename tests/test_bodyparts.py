@@ -242,3 +242,13 @@ class LookTests(unittest.TestCase):
         self.assertEqual([p for p in seen.parts if p], ["mouth"])
         self.assertEqual(reader.reads, 0)
 
+    def test_busy_hands_cost_nothing(self):
+        reader = Reader()
+        seen = bp.look(reader, None, person(75), head.read(person(75)), busy=(True, True))
+        self.assertEqual((reader.reads, reader.finds, seen.parts), (0, 0, [None, None]))
+
+    def test_hands_far_from_the_head_are_not_looked_for(self):
+        reader = Reader()
+        bp.look(reader, None, person(0), head.read(person(0)))
+        self.assertEqual((reader.reads, reader.finds), (2, 0))
+
