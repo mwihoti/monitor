@@ -70,10 +70,9 @@ class Detector:
     def detect(self, frame: np.ndarray, weak: bool = False) -> List[Detection]:
         """Find objects in one BGR frame. Tracking over time is done by memory.ObjectMemory. With
         `weak`, finds that are too uncertain to stand alone are included and marked."""
-    def detect(self, frame: np.ndarray) -> List[Detection]:
-        """Find objects in one BGR frame. Tracking over time is done by memory.ObjectMemory."""
+        lowest = min(self.cfg.weak, self.cfg.conf) if weak else self.cfg.conf
         size = (384, 640) if self.cfg.backend == "openvino" else self.cfg.imgsz
-        result = self.model.predict(frame, conf=self.cfg.conf, imgsz=size, verbose=False)[0]
+        result = self.model.predict(frame, conf=lowest, imgsz=size, verbose=False)[0]
         found: List[Detection] = []
         area = frame.shape[0] * frame.shape[1]
         outlines = self._outlines(result, frame.shape)
@@ -86,7 +85,7 @@ class Detector:
                 continue
             if label in SMALL_THINGS and (x2 - x1) * (y2 - y1) > SMALL_SHARE * area:
                 continue
-            found.append(Detection(label=label, conf=float(conf), box=box,
+            found.append(Detection(label=label, conf=float(conf), box=box, weak=conf < self.cfg.conf,
                                    outline=geometry.simplify(outline)))
         return drop_duplicates(found)
 
