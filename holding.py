@@ -160,3 +160,8 @@ class Held:
 
     def __init__(self):
         self.things: deque = deque()        # (t, name)
+        self.meals: deque = deque()         # times at which it looked like eating
+        self.wrists: deque = deque(maxlen=NO_WATCH_LOOKS)
+        self.watch = False
+        self.places: Dict[str, tuple] = {}  # thing -> (t, x, y) of the hand it was last seen in
+
