@@ -92,6 +92,13 @@ class Item:
         """It lies there by itself, so a hand that comes near isn't holding it."""
         return self.alone >= LYING_HITS
 
+    def rest(self, hands: Sequence[tuple]) -> None:
+        """Take note of whether a hand is near. `hands` holds (x, y, reach)."""
+        if self.spot is None or iou(self.spot, self.box) < MATCH_IOU:
+            self.spot, self.alone = self.box, 0
+        x1, y1, x2, y2 = self.box
+        if not any(x1 - r <= x <= x2 + r and y1 - r <= y <= y2 + r for x, y, r in hands):
+            self.alone += 1
 
     @property
     def label(self) -> str:
@@ -132,9 +139,11 @@ class ObjectMemory:
         self.taught = None          # a teach.Taught: names that somebody gave, which always win
         self._next = 1
 
-    def update(self, dets: list, t: float, people: Sequence[tuple] = ()) -> Tuple[List[str], List[str]]:
+    def update(self, dets: list, t: float, people: Sequence[tuple] = (),
+               hands: Sequence[tuple] = ()) -> Tuple[List[str], List[str]]:
         """Take one frame of detections. Returns (names that appeared, names that left). Things
-        behind the boxes of `people` are only hidden, so they are not forgotten."""
+        behind the boxes of `people` are only hidden, so they are not forgotten. `hands` tells which
+        things somebody may be holding."""
         pairs = sorted(((iou(d.box, it.box) + (0.1 if d.label == it.label else 0), i, j)
                         for i, d in enumerate(dets) for j, it in enumerate(self.items)), reverse=True)
         used_d, used_i = set(), set()
@@ -150,6 +159,7 @@ class ObjectMemory:
             it.vote(d)
             it.box, it.conf, it.last_seen, it.hits = d.box, d.conf, t, it.hits + 1
             it.outline = getattr(d, "outline", [])
+            it.rest(hands)
         for i, d in enumerate(dets):
             if i not in used_d and not weak(d):
                 self.items.append(Item(self._next, d.box, t, t, d.conf,
@@ -247,6 +257,8 @@ class ObjectMemory:
                          key=lambda i: (i.box[0] - i.box[2]) * (i.box[3] - i.box[1])):
             if all(it.label != s.label or inside(it.box, s.box) <= 0.8 for s in shown):
                 shown.append(it)
+        return [it for it in shown if not self._shield(it)]
+
         return shown
 
 
