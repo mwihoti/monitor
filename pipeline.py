@@ -3,6 +3,9 @@
 To stay light, each model runs only as often as it is useful: people are followed on every
 frame while something is moving and once a second when the room is still, objects are looked up
 every second or two, faces about once a second, and the room a few times a minute.
+
+The slow models run beside all this, in later.py, so that hands are followed even while a busy laptop
+needs a second or two to look for objects.
 """
 import json
 import logging
@@ -19,6 +22,7 @@ import actions
 import activities
 import annotate
 import behaviour
+import bodyparts
 import clearer
 import condition
 import detector as det
@@ -28,6 +32,7 @@ import geometry
 import hands as handsmod
 import heat
 import ingest
+import later
 import memory
 import naming
 import orientation
@@ -43,6 +48,7 @@ import status as statusfile
 import storage
 import teach
 import touch
+import wearing
 
 log = logging.getLogger(__name__)
 
@@ -62,6 +68,8 @@ FACE_SEARCH = 1.8           # look for the face in a square this many head sizes
 SURE_HAT = 0.55             # hats less certain than this may just be hair
 UPRIGHT_SOON = 1.5          # look again this soon while it isn't clear which way up the picture is
 UPRIGHT_WAIT = 45.0         # but don't hold activities and photos back for longer than this
+HAND_REST = 1.0             # after reading hands, rest this many times as long as that took
+HELD_REACH = 0.6            # something this many body sizes around a hand may be held by it
 HIDDEN_SECONDS = 1.0        # after this without a skeleton, the object detector may vouch for them
 
 
@@ -84,6 +92,7 @@ class PipelineConfig:
     clear_photos: bool = True   # make them from several pictures, so that they are sharper
     storage: Optional[storage.Storage] = None
     live: bool = True
+    beside: bool = False        # run the slow models beside the rest; for a live camera
     status_every: float = 5.0
     scene_every: float = 15.0
     objects_every: float = 1.5
