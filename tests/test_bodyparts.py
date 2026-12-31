@@ -149,3 +149,13 @@ class TouchedPartTests(unittest.TestCase):
         k[11:15, 2] = 0.9
         self.assertIn("knee", {z.name for z in bp.zones(k, None)})
 
+    def test_nothing_is_known_without_a_body(self):
+        self.assertEqual(bp.zones(np.zeros((17, 3)), None), [])
+
+
+class ForearmTests(unittest.TestCase):
+    def test_rough_elbow_still_gives_the_direction(self):
+        k = person()
+        k[7, 2] = 0.2
+        np.testing.assert_array_equal(bp.forearm(k, 0)[1], k[7, :2])
+
