@@ -43,3 +43,12 @@ class Leg(NamedTuple):
     hip: np.ndarray
     knee: np.ndarray
     ankle: Optional[np.ndarray]
+    thigh: float            # degrees from straight down
+    shin: Optional[float]
+
+
+class Look(NamedTuple):
+    lifted: Optional[str]   # "lifting a leg", "stretching a leg out" or None
+    touched: Optional[str]  # "leg", "knee", "foot" or None
+
+
