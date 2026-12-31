@@ -5,7 +5,7 @@ the hands do and whether the jaw moves. It is an interpretation of those, so 'us
 means sitting and facing the screen, not that the system knows what is on it.
 """
 from collections import deque
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence
 
 import activities
 from behaviour import LEANING, State
@@ -18,7 +18,7 @@ QUIET_SECONDS = 15.0        # but quiet ones, such as looking around, are told a
 QUIET_LEAD = 1.5            # and only give way to one that was seen this many times as often
 STRONG = 3                  # short, clear actions count this many times
 
-WALKING, DRINKING = "walking around", "having a drink"
+WALKING, DRINKING, EATING = "walking around", "having a drink", "eating"
 COMPUTER, COMPUTER_STANDING = "using the computer", "standing at the computer"
 TALKING_HANDS, TALKING = "talking with hand movements", "talking"
 SIGNING, GESTURING = "making hand signs", "gesturing with the hands"
