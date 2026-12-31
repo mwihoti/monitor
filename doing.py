@@ -14,6 +14,8 @@ WORK_SECONDS = 20.0         # work goes on through short pauses: it is judged ov
 WORK_SHARE = 0.2            # hands have to be busy in this share of the time
 WORK_PAUSE = 8.0            # work has ended when the hands were idle this long
 VOTE_SECONDS = 6.0          # the activity is the one seen most over this long
+QUIET_SECONDS = 15.0        # but quiet ones, such as looking around, are told apart over this long
+QUIET_LEAD = 1.5            # and only give way to one that was seen this many times as often
 STRONG = 3                  # short, clear actions count this many times
 
 WALKING, DRINKING = "walking around", "having a drink"
@@ -22,6 +24,7 @@ TALKING_HANDS, TALKING = "talking with hand movements", "talking"
 SIGNING, GESTURING = "making hand signs", "gesturing with the hands"
 ARMS_UP, RESTING = "holding the arms up", "resting with the head on the table"
 PHONE, READING, HOLDING = "using a phone", "reading papers", "looking at something in the hand"
+DESK, DESK_STANDING = "busy at the desk", "standing at the desk"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
 CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING}
@@ -34,6 +37,14 @@ AT_REST = {
     "looking at the camera": "facing the camera", "facing away": "turned away from the camera",
     "looking down": "looking down", "head down": "with the head down",
 }
+
+
+def at_rest(activity: Optional[str]) -> bool:
+    """Is this only a posture with a look somewhere, such as "standing, looking around"?"""
+    return bool(activity) and activity.split(",")[0] in {
+        "in the room", activities.STANDING, activities.SITTING, LEANING}
+
+
 
 
 def name(state: State, signs: List[str], face: Optional[str], work: Optional[str] = None) -> str:
