@@ -251,3 +251,11 @@ class SetUpTests(unittest.TestCase):
         bot.messages.return_value = [said(1, 5, "private", "hi"), said(2, 6, "group", "111"), said(3, 7, "private", "111")]
         self.assertEqual(telegram.find_chat(bot, "111"), "7")
 
+    def test_save_keeps_the_rest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / ".env"
+            path.write_text("CAMERA_HOST=x\nTELEGRAM_TOKEN=old\n")
+            telegram.save(path, "new", "7")
+            self.assertEqual(path.read_text(), "CAMERA_HOST=x\nTELEGRAM_TOKEN=new\nTELEGRAM_CHAT=7\n")
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+
