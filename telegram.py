@@ -277,3 +277,16 @@ class Messenger:
         else:
             self._tell(HELP, False)
 
+    def sees(self, now: float) -> bool:
+        return bool(self.state.get("online")) and now - self.state.get("t", 0) <= 15
+
+    def status(self, now: float) -> str:
+        state = self.state
+        if not state:
+            return "The monitor has only just started."
+        if not self.sees(now):
+            return "There is no picture from the camera at the moment."
+        people = [f"Person {p['id']}: {p['doing']}" for p in state.get("people", []) if p.get("verified")]
+        return "\n".join([state.get("summary") or "", *people]).strip() or "Nobody is in view."
+
+
