@@ -106,6 +106,11 @@ def export_holding_model() -> None:
         out = (out if hasattr(out, "shape") else out.pooler_output).numpy()
         return holding.direction(out / np.linalg.norm(out, axis=1, keepdims=True))
 
+    class Plain(torch.nn.Module):
+        """Takes a picture and returns only its vector."""
+
+        def __init__(self):
+            super().__init__()
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
