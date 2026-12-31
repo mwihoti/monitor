@@ -111,6 +111,12 @@ def export_holding_model() -> None:
 
         def __init__(self):
             super().__init__()
+            self.model = model.vision_model
+
+        def forward(self, picture):
+            return self.model(pixel_values=picture).pooler_output
+
+    holding.FOLDER.mkdir(parents=True, exist_ok=True)
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
