@@ -52,3 +52,22 @@ class HeadphoneCheck:
         ends = [e / np.linalg.norm(e) for e in ends]
         self.axis = ends[0] - ends[1]
 
+    def compare(self, picture: np.ndarray) -> float:
+        """Above zero speaks for headphones."""
+        return 100.0 * float(self.axis @ self.clip.embed_image(picture))
+
+
+class Headphones:
+    """What is known about one person."""
+
+    def __init__(self):
+        self.score = 0.0
+        self.looks = 0
+        self.on = False
+
+    def add(self, score: float) -> None:
+        self.looks += 1
+        part = max(NEW, 1.0 / self.looks)
+        self.score += part * (score - self.score)
+        if self.looks >= FEWEST:
+            self.on = self.score > (OFF if self.on else ON)
