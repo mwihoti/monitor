@@ -21,3 +21,8 @@ STANDING, SITTING, LYING = "standing", "sitting", "lying"
 def body(thigh=0.0, shin=0.0, hand=None, side=1, size=0.5, sure=0.9):
     """Somebody at 0.5 pixels per millimetre. The leg on `side` is turned by these angles from straight
     down; `hand` is where the hand of the same side is."""
+    k = np.zeros((17, 3), np.float32)
+    k[:, 2] = sure
+    k[:5, :2] = (600, 80)
+    k[5, :2], k[6, :2] = (680, 150), (520, 150)
+    k[11, :2], k[12, :2] = (640, 390), (560, 390)
