@@ -162,3 +162,16 @@ class HeadphonesTests(unittest.TestCase):
             worn.add(s)
         return worn.on
 
+    def test_one_look_is_not_enough(self):
+        self.assertFalse(self.after(4.0))
+
+    def test_two_looks_are(self):
+        self.assertTrue(self.after(3.0, 3.0))
+
+    def test_one_odd_look_changes_nothing(self):
+        self.assertTrue(self.after(3.0, 3.0, 3.0, -1.0))
+        self.assertFalse(self.after(-1.0, -1.0, -1.0, 4.0))
+
+    def test_taken_off(self):
+        self.assertFalse(self.after(3.0, 3.0, *[-1.5] * 5))
+
