@@ -70,3 +70,18 @@ def point(k: np.ndarray, i: int, least: float = SEEN) -> Optional[np.ndarray]:
     return k[i, :2].astype(np.float32) if k[i, 2] >= least else None
 
 
+def forearm(k: np.ndarray, side: int) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
+    """(wrist, elbow) of one arm. A hand at the face often covers the elbow or leaves the picture with
+    it. Then a rough elbow does, or the arm is taken to come from below."""
+    wrist = point(k, 9 + side)
+    if wrist is None:
+        return None, None
+    elbow = point(k, 7 + side, HINT)
+    return wrist, elbow if elbow is not None else wrist + np.array([0.0, 60.0], np.float32)
+
+
+def middle(*points) -> Optional[np.ndarray]:
+    known = [p for p in points if p is not None]
+    return np.mean(known, axis=0) if known else None
+
+
