@@ -68,3 +68,22 @@ class LaterTests(unittest.TestCase):
         self.assertEqual(self.got, [])
         self.assertNotIn("bad", self.later.jobs)
 
+    def test_forgotten_answers_never_come(self):
+        self.later.ask("old", lambda: "old", self.got.append)
+        self.finished("old")
+        self.later.forget()
+        self.later.collect()
+        self.assertEqual(self.got, [])
+
+    def test_an_answer_may_forget_the_others(self):
+        for name in ("one", "two"):
+            self.later.ask(name, lambda: 1, lambda _: (self.got.append(1), self.later.forget()))
+        self.finished("two")
+        self.later.collect()
+        self.assertEqual(self.got, [1])
+
+    def test_files_are_done_at_once(self):
+        Later(wait=True).ask("now", lambda: 3, self.got.append)
+        self.assertEqual(self.got, [3])
+
+
