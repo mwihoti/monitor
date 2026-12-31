@@ -45,3 +45,20 @@ void main(){
   color=vec4(sum/all,1.);
 }`;
 
+/* 3: which way do the edges run, and how clearly? Kept as twice the angle, so that both sides agree. */
+const EDGES=`#version 300 es
+precision highp float;
+in vec2 uv; out vec4 color; uniform sampler2D clean; uniform vec2 texel;
+float l(vec2 p){ return dot(texture(clean,p).rgb,vec3(.299,.587,.114)); }
+void main(){
+  vec3 sum=vec3(0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 p=uv+vec2(x,y)*texel;
+    vec2 g=vec2(l(p+vec2(texel.x,0.))-l(p-vec2(texel.x,0.)),l(p+vec2(0.,texel.y))-l(p-vec2(0.,texel.y)));
+    float w=(x==0?2.:1.)*(y==0?2.:1.); sum+=w*vec3(g.x*g.x-g.y*g.y,2.*g.x*g.y,dot(g,g));
+  }
+  sum/=16.;
+  float clear=smoothstep(.0004,.004,sum.z)*length(sum.xy)/(sum.z+1e-5);
+  color=vec4(normalize(sum.xy+1e-7)*clear,0.,1.);
+}`;
+
