@@ -64,3 +64,12 @@ function list(taught){
     const name=t.hidden?'something hidden':t.name;
     row.className='row';text.textContent=t.there||t.hidden?name:`${name} (not in view)`;
     b.type='button';b.textContent=t.hidden?'Show again':'Forget';b.setAttribute('aria-label',`${b.textContent}: ${name}`);
+    b.onclick=()=>send({remove:t.id});row.append(text,b);return row}));
+}
+
+/* ---- drawing ---- */
+function frameOf(g,spot,[x1,y1,x2,y2],color,dash){
+  const [ax,ay]=spot(x1,y1),[bx,by]=spot(x2,y2);
+  g.strokeStyle=color;g.lineWidth=2;g.setLineDash(dash);g.strokeRect(ax,ay,bx-ax,by-ay);g.setLineDash([]);
+  return [ax,ay];
+}
