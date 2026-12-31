@@ -215,3 +215,8 @@ class MemoryTests(unittest.TestCase):
         self.see()
         self.assertEqual(self.shown(), ["cat"])
         self.taught.add("hat", HAT, room(), 5.0)
+        self.see()
+        self.assertEqual(self.shown(), ["hat"])
+
+    def test_named_thing_needs_no_detector(self):
+        self.taught.add("hat", HAT, room(), 0.0)
