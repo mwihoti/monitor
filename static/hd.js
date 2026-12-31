@@ -184,3 +184,18 @@ function draw(){
 }
 
 /* ---- buttons ---- */
+function say(){
+  const [w,h]=SIZES[size];
+  $('hdsize').textContent=`${w} × ${h}`;
+  $('hdnote').textContent=!gl?'This needs WebGL 2, which is turned off in this browser.':large
+    ?`Enlarged from the camera's 1280 × 720. Scroll to zoom${zoom>1.01?` (now ${zoom.toFixed(1)}×), drag to move`:''}.`
+    :`Close-up. Open it for the whole picture in ${size}.`;
+  $('hdline').style.left=split*100+'%';
+  for(const b of $('hdsizes').children)b.setAttribute('aria-pressed',b.value===size);
+  $('hdlarge').textContent=large?'Close':'Open large';
+}
+function choose(name){size=SIZES[name]?name:'4K';try{localStorage.setItem('hd',size)}catch{}due=0;say()}
+function setLarge(on){
+  large=on;zoom=1;centre=[.5,.5];split=on?0:.5;due=0;
+  box.classList.toggle('large',on);say();if(on)$('hdlarge').focus();
+}
