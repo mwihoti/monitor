@@ -23,7 +23,7 @@ FACE_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarker/fac
 FACE_PARTS = ("face_detector.tflite", "face_landmarks_detector.tflite", "face_blendshapes.tflite")
 HAND_URL = ("https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/"
             "float16/1/gesture_recognizer.task")
-HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite"],      # zips in a zip
+HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite", "hand_detector.tflite"],     # zips in a zip
               "hand_gesture_recognizer.task": ["gesture_embedder.tflite", "canned_gesture_classifier.tflite"]}
 DEPTH_ID = "depth-anything/Depth-Anything-V2-Small-hf"
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
@@ -45,7 +45,7 @@ def fetch_face_models() -> None:
 
 
 def fetch_hand_models() -> None:
-    """Download the hand networks (6 MB used). OpenVINO reads them as they are."""
+    """Download the hand networks (8 MB used). OpenVINO reads them as they are."""
     target = MODELS / "hand"
     target.mkdir(parents=True, exist_ok=True)
     if all((target / part).exists() for parts in HAND_PARTS.values() for part in parts):
