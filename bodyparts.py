@@ -169,3 +169,30 @@ def hangs(shoulder, elbow, wrist) -> bool:
                for p in parts)
 
 
+def touched(k: np.ndarray, side: int, tips: Sequence[Tuple[np.ndarray, float]], places: Sequence[Zone],
+            exact: bool, headphones: Sequence[tuple] = ()) -> Optional[str]:
+    """The part of the body under one hand, or None."""
+    weights: Dict[str, float] = {}
+    places = [z for z in places if z.name != WHOLE or exact]
+    for at, weight in tips:
+        best = min(((z.off(at) + (1.0 if z.name == WHOLE and z.off(at) <= 1 else 0.0), z.name)
+                    for z in places if z.arm != side), default=None)
+        if best and best[0] <= (2.0 if best[1] == WHOLE else FACE_FIRST):
+            name = best[1] if exact else COARSE.get(best[1], best[1])
+            if best[1] in UNDER_HEADPHONES and any(inside(at, box) for box in headphones):
+                name = "headphones"
+            weights[name] = weights.get(name, 0.0) + weight * (1.0 - 0.5 * min(best[0], 1.0))
+    if not weights:
+        return behind_head(k, side)
+    if len(weights) > 1 and weights.get(WHOLE, 0.0) < 2 * max(v for n, v in weights.items() if n != WHOLE):
+        weights.pop(WHOLE, None)        # a part says more than just "head"
+    name = max(weights, key=weights.get)
+    below = name in TORSO or name in ARMS
+    if (below and not exact) or weights[name] < (
+            ENOUGH_BELOW if below else ENOUGH_EXACT if exact else ENOUGH):
+        return None         # arms that lie on the desk cross in the picture without touching
+    if name in TORSO and hangs(*(point(k, i + side) for i in (5, 7, 9))):
+        return None
+    return name
+
+
