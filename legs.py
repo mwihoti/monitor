@@ -183,3 +183,8 @@ class LegMemory:
         """Did any look lately show a lifted leg, even a single one?"""
         return any(look.lifted and t - at <= LASTS for at, look in self.seen)
 
+    def doing(self, t: float) -> Optional[str]:
+        return self._agreed("lifted", t)
+
+    def touching(self, t: float) -> Optional[str]:
+        return self._agreed("touched", t)
