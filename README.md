@@ -189,6 +189,29 @@ instead of guessing. "Talking" means the jaw is seen moving; no sound is recorde
 
 The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face.py`.
 
+## Messages on the phone
+
+A Telegram bot can tell you what is happening while you are away: who arrives and leaves, a possible fall,
+what somebody is doing, and when the camera stops working. Most messages come with a picture. It is free.
+
+1. In Telegram, write `/newbot` to @BotFather. It answers with a token.
+2. Run `.venv/bin/python telegram.py`. It asks for the token and shows a code to send to your new bot.
+3. Run `systemctl --user restart room-monitor`.
+
+| Write to the bot | It answers with |
+|---|---|
+| `/snapshot` | a picture of the room now, and what is happening |
+| `/status` | the same without the picture |
+| `/pause 30` | no messages for 30 minutes; an hour without a number |
+| `/resume` | messages again |
+
+An activity is told once it has lasted four seconds, at most one every 20 seconds, and the same one not again
+within five minutes. The bot obeys only your chat. Telegram can read what bots send: these chats are not
+encrypted from end to end.
+
+WhatsApp has no free official way to do this. Its own interface needs a business account, a second phone number
+and paid templates; programs that act as WhatsApp Web break its terms and can get your number banned.
+
 ## What it saves
 
 - `room_<date>_<time>.mp4`: annotated H.264 video, five minutes per file. It goes to the
