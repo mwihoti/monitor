@@ -340,7 +340,21 @@ class Pipeline:
             self._log_event(now, "objects", f"Person {s.number} {what}", person=s.number, thing="headphones",
                             what="on" if s.headphones.on else "off")
 
-            self.objects.check(thing, self.namer.compare(frame, thing.box, thing.looks), now)
+    def _on_a_head(self, d: det.Detection) -> bool:
+        """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
+        Whether they are headphones is decided by _check_headphones()."""
+        return d.label not in wearing.WORN and any(
+            s.behaviour.head is not None and wearing.on_head(d.box, s.behaviour.head) for s in self.people.values())
+
+    def _hands_now(self, now: float) -> List[tuple]:
+        """Where hands are, as (x, y, reach)."""
+        out = []
+        for s in self._confirmed(now):
+            body = behaviour.Body(s.keypoints)
+            reach = HELD_REACH * (body.size() or 0.3 * (s.box[2] - s.box[0]))
+            hands = [touch.hand_at(w, e) for w, e in zip(body.wrists, body.elbows)]
+            out += [(float(h[0]), float(h[1]), reach) for h in hands if h is not None]
+        return out
 
     def _is_hair(self, d: det.Detection) -> bool:
         """Dark hair is easily taken for a hat: an unsure hat on a real person's head is dropped."""
