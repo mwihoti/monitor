@@ -180,7 +180,7 @@ class ObjectMemory:
             needed = naming.STEADY_PLAIN if it.steady() >= 1 else naming.PLAIN
             if it.announced:
                 needed *= KEEP_PLAIN
-            return it.hits >= UNCHECKED_HITS and max(it.seen().values()) >= naming.PLAIN
+            return it.hits >= UNCHECKED_HITS and max(it.seen().values()) >= needed
         return it.looks >= MIN_LOOKS and it.name is not None
 
     def check(self, it: Item, fits: Optional[Dict[str, float]], t: float) -> None:
@@ -188,7 +188,14 @@ class ObjectMemory:
         it.looks, it.looked = it.looks + 1, t
         if fits:
             it.fits = naming.average(it.fits, fits, it.looks)
-        it.decide(self.room)
+        it.decide(self.room, self._neighbours(it))
+
+    def _neighbours(self, it: Item) -> List[str]:
+        """Names of known things that a close-up of this one shows as well. A name that the detector
+        gave to this very thing is kept: it may be a second one of the same kind."""
+        view = naming.surroundings(it.box)
+        return [o.label for o in self.items if o is not it and o.announced and o.label not in it.votes
+                and naming.covered(view, o.box) >= naming.NEIGHBOUR]
 
     def unsure(self, t: float) -> List[Item]:
         """Things that are there, but that no name fits well enough."""
