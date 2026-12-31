@@ -58,3 +58,9 @@ def point(k: np.ndarray, i: int) -> Optional[np.ndarray]:
 
 def from_down(a: np.ndarray, b: np.ndarray) -> float:
     """Degrees between the line from a to b and straight down."""
+    x, y = b - a
+    return float(np.degrees(np.arctan2(abs(x), y)))
+
+
+def scale(k: np.ndarray) -> Optional[float]:
+    """Pixels per millimetre, from the longest thing that is seen: turned away, all look shorter."""
