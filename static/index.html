@@ -85,6 +85,11 @@ body[data-view="bw"] #pics img{filter:grayscale(1) contrast(1.1)}
 body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rotate(165deg) saturate(1.8) contrast(1.15)}
 #cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#02060ad9;
   justify-items:center;color:var(--amber);font:600 20px/1.5 var(--mono);padding:20px 12%;text-wrap:balance}
+#cover[hidden],#restartbar[hidden]{display:none}
+#restartbar{position:absolute;left:0;right:0;top:62%;display:grid;justify-items:center;gap:10px;font-size:15px}
+#restartbar button{border:1px solid var(--amber);background:#04101a;color:var(--amber);border-radius:3px;
+  font:600 14px var(--mono);padding:9px 18px;cursor:pointer}
+#restartbar button:hover,#restartbar button:focus-visible{background:var(--amber);color:#2b1a02}
 #cover[hidden]{display:none}
 #alert{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);color:#200;
   font:700 20px var(--mono);padding:8px 20px;border-radius:3px}
