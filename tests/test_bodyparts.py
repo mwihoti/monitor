@@ -117,3 +117,12 @@ class TouchedPartTests(unittest.TestCase):
         names = [z.name for z in bp.zones(person(0), head.read(person(0)))]
         self.assertNotIn("back of the head", names)
 
+    def test_other_arm(self):
+        k = person(0)
+        k[7, :2], k[9, :2] = (700, 600), (500, 620)
+        middle = (k[7, :2] + k[9, :2]) / 2
+        tips = bp.fingertips(hand_on(middle, 2), None, None, 1.0)
+        zones = [z for z in bp.zones(k, head.read(k)) if z.name == "forearm"]
+        self.assertEqual(bp.touched(k, 1, tips, zones, True), "forearm")
+        self.assertIsNone(bp.touched(k, 0, tips, [z for z in zones if z.arm == 0], True))
+
