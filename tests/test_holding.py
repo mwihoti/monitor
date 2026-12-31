@@ -150,3 +150,6 @@ class CloseUpTests(unittest.TestCase):
         self.assertAlmostEqual(sum(shares.values()), 1.0)
 
 
+class ReportTests(unittest.TestCase):
+    def subject(self):
+        s = memory.Subject(1, (0, 0, 10, 10), 0.0, 0.0)
