@@ -193,9 +193,8 @@ class Pipeline:
         if self.turn and self._is_due("upright", now, self.cfg.upright_every):
             if self._check_upright(frame, now):
                 return
-        if self.turn and self._is_due("upright", now, self.cfg.upright_every if self.upright.settled
-                                      else 1.5) and self._check_upright(frame, now):
-            return
+            if self.upright.doubtful or not self.upright.settled:
+                self.due["upright"] = now + UPRIGHT_SOON
 
         if self.pose and (active or self._is_due("people", now, self.cfg.people_every_still)):
             self._see_people(frame, now)
