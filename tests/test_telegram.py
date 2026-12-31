@@ -224,3 +224,13 @@ class MessengerTests(unittest.TestCase):
         self.m.event(1200, "fall", "x", 1)
         self.assertTrue(self.m.send_next(1200))
 
+    def test_odd_pauses(self):
+        for text in ("/pause -5", "/pause ²", "/pause soon"):
+            self.say(text)
+            self.assertEqual(self.m.quiet_until, 1000 + 3600)
+
+    def test_anything_else_gets_help(self):
+        self.say("hello")
+        self.assertIn("/snapshot", self.bot.text.call_args[0][1])
+
+
