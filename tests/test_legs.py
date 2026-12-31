@@ -90,3 +90,9 @@ class LiftedTests(unittest.TestCase):
     def test_sitting_lifts_the_thighs_as_well(self):
         self.assertIsNone(legs.lifted(body(85), SITTING))
 
+    def test_sitting_with_a_knee_pulled_up(self):
+        self.assertEqual(legs.lifted(body(140), SITTING), "lifting a leg")
+
+    def test_sitting_with_a_leg_stretched_out(self):
+        self.assertEqual(legs.lifted(body(80, 75), SITTING), "stretching a leg out")
+
