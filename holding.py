@@ -165,3 +165,9 @@ class Held:
         self.watch = False
         self.places: Dict[str, tuple] = {}  # thing -> (t, x, y) of the hand it was last seen in
 
+    def add(self, looks: Sequence[HandLook], t: float) -> None:
+        for look in looks:
+            name = max(look.shares, key=look.shares.get, default=None)
+            if name and name in HELD.values() and look.shares[name] >= SURE:
+                self.things.append((t, name))
+                self.places[name] = (t, int(look.at[0]), int(look.at[1]))
