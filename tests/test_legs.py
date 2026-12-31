@@ -274,3 +274,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_large_model_sees_what_the_small_one_misses(self):
         k = body(80)
+        self.p.legs = types.SimpleNamespace(look=lambda frame: [types.SimpleNamespace(box=self.s.box, keypoints=k)])
+        t = self.see(body(80, sure=0.2), times=8)
+        self.assertEqual(self.s.legs.doing(t), "lifting a leg")
+
