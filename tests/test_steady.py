@@ -60,3 +60,12 @@ class SteadyNameTests(unittest.TestCase):
         self.assertAlmostEqual(sum(share for _, share in shares), 1.0)
 
 
+class NeighbourTests(unittest.TestCase):
+    def test_known_neighbour_is_left_out(self):
+        left = naming.without({"whiteboard": 0.75, "desk": 0.05, "screen": 0.2}, ["whiteboard"])
+        self.assertEqual(set(left), {"desk", "screen"})
+        self.assertAlmostEqual(left["desk"], 0.2)
+
+    def test_something_is_always_left(self):
+        self.assertEqual(naming.without({"desk": 1.0}, ["desk"]), {"desk": 1.0})
+
