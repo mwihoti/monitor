@@ -231,3 +231,13 @@ class PhotoTests(unittest.TestCase):
 
     def test_new_activity_is(self):
         last = ("standing, looking around", 0.0)
+        self.assertTrue(photos.ActivityPhotos.due(doing.DRINKING, 6.0, last))
+        self.assertTrue(photos.ActivityPhotos.due(doing.DESK, 6.0, last))
+
+    def test_screen_and_desk_are_one_place(self):
+        self.assertEqual(doing.kind(doing.COMPUTER), doing.kind(doing.DESK_STANDING))
+
+
+class UpsideDownTests(unittest.TestCase):
+    def test_doubt_ends_when_the_picture_is_right(self):
+        scores = iter([1.0, 3.0, 3.0, 1.0])
