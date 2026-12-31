@@ -205,6 +205,7 @@ class Behaviour:
         self.hands: Dict[str, float] = {}           # what the hands did -> when last seen
         self.paths = motion.Hands()
         self.hidden = False                         # only a shape was seen last time
+        self.leg_up = False                         # set from outside, by what legs.py found
         self.motions: Tuple[float, List[str]] = (-1e9, [])      # since when, words shown
         self.state = State()
 
@@ -226,6 +227,8 @@ class Behaviour:
             self.track.popleft()
 
         moving = self._moving(size)
+        if self.leg_up and moving == "walking":     # on one leg nobody walks
+            moving = "shifting position"
         self.moving.update(moving, t)
         state = State(moving=self.moving.value)
         state.heading = self._heading(size) if state.moving == "walking" else None
