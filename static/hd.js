@@ -199,3 +199,14 @@ function setLarge(on){
   large=on;zoom=1;centre=[.5,.5];split=on?0:.5;due=0;
   box.classList.toggle('large',on);say();if(on)$('hdlarge').focus();
 }
+function save(){
+  if(!gl||!video.naturalWidth)return;
+  const [w,h]=SIZES[size];
+  prepare();enlarge(w,h,[0,0,1,1],0);
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const a=document.createElement('a'),stamp=new Date().toLocaleString('sv').replace(/[: ]/g,'-');
+    a.href=URL.createObjectURL(blob);a.download=`room-${stamp}-${size}.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  },'image/jpeg',.95);
+  due=0;
+}
