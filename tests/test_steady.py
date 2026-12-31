@@ -210,3 +210,11 @@ class QuietActivityTests(unittest.TestCase):
 
     def test_name_at_the_desk(self):
         state = behaviour.State(posture="standing", attention="looking down", at_desk=True)
+        self.assertEqual(doing.name(state, [], None), doing.DESK_STANDING)
+        state.posture = "unknown"
+        self.assertEqual(doing.name(state, [], None), doing.DESK)
+
+    def test_screen_comes_before_the_desk(self):
+        state = behaviour.State(attention="focused on the screen", at_desk=True)
+        self.assertEqual(doing.name(state, [], None), doing.COMPUTER)
+
