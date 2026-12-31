@@ -140,7 +140,16 @@ class Dashboard:
     def _restart(self, asked: dict) -> dict:
         if asked["restart"] is not True:
             raise ValueError("Nothing to do.")
-        self._json(req, self.ruler.describe())
+        self.restarter.restart()
+        return {"restarting": True}
+
+    def _take_measure(self, asked: dict) -> dict:
+        """A new measurement, or one to remove."""
+        if "remove" in asked:
+            self.ruler.remove(int(asked["remove"]))
+        else:
+            self._measure(asked)
+        return self.ruler.describe()
 
     def _measure(self, asked: dict) -> None:
         if self.depth is None or not self.depth.available():
