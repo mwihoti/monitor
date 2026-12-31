@@ -143,3 +143,8 @@ class LegCheck:
     def __init__(self, weights: str = WEIGHTS):
         self.model = pose.PoseEstimator(weights)
 
+    def look(self, frame: np.ndarray) -> list:
+        """Everybody in the picture, as pose.Person without a number."""
+        return self.model.find(frame)
+
+
