@@ -55,3 +55,13 @@ class Later:
             else:
                 then(job.result())
 
+    def forget(self) -> None:
+        """Drop everything that was asked for: the picture it was about no longer counts."""
+        for job, _ in self.jobs.values():
+            job.cancel()
+        self.jobs.clear()
+
+    def close(self) -> None:
+        self.forget()
+        if self.pool:
+            self.pool.shutdown(cancel_futures=True)
