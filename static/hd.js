@@ -142,3 +142,17 @@ function run(way,target,inputs,more){
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
 /* Steps 1 to 3 work on the picture as large as it came. */
+function prepare(){
+  const w=video.naturalWidth,h=video.naturalHeight;
+  give(0,rawPicture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video);
+  if(shape!==w+'x'+h){
+    for(const s of sheets||[]){gl.deleteTexture(s.t);gl.deleteFramebuffer(s.f)}
+    sheets=[sheet(w,h,true),sheet(w,h,true),sheet(w,h,true),sheet(w,h,true)];shape=w+'x'+h;first=true;
+  }
+  gl.bindVertexArray(quad);
+  const [old,now,clean,edges]=sheets,texel=way=>()=>gl.uniform2f(way.texel,1/w,1/h);
+  run(ways.steady,now,{fresh:rawPicture,old:old.t},()=>{texel(ways.steady)();gl.uniform1f(ways.steady.first,first?1:0)});
+  run(ways.clean,clean,{steady:now.t},texel(ways.clean));
+  run(ways.edges,edges,{clean:clean.t},texel(ways.edges));
+  sheets=[now,old,clean,edges];first=false;
+}
