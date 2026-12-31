@@ -19,3 +19,15 @@ const SHOW=`#version 300 es
 in vec2 at; out vec2 uv;
 void main(){ uv=vec2(at.x*.5+.5,.5-at.y*.5); gl_Position=vec4(at,0.,1.); }`;
 
+/* 1: average what stands still, take the new picture where something moves. */
+const STEADY=`#version 300 es
+precision highp float;
+in vec2 uv; out vec4 color; uniform sampler2D fresh,old; uniform vec2 texel; uniform float first;
+void main(){
+  vec3 now=texture(fresh,uv).rgb,was=texture(old,uv).rgb,change=vec3(0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 p=uv+vec2(x,y)*texel*1.5; change+=texture(fresh,p).rgb-texture(old,p).rgb; }
+  change=abs(change/9.);
+  float moved=smoothstep(.016,.05,max(change.r,max(change.g,change.b)));
+  color=vec4(mix(was,now,max(first,mix(.14,1.,moved))),1.);
+}`;
+
