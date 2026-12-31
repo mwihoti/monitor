@@ -199,3 +199,9 @@ class MemoryTests(unittest.TestCase):
         self.assertTrue(kept.maybe(t))
         self.assertFalse(kept.maybe(t + legs.LASTS + 1))
 
+    def test_both_models_agree(self):
+        kept = legs.LegMemory()
+        kept.add(body(80), STANDING, 0.0, "small")
+        kept.add(body(80), STANDING, 0.0, "large")
+        self.assertEqual(kept.doing(0.5), "lifting a leg")
+
