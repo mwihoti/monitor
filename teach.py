@@ -141,3 +141,11 @@ class Lesson:
         score, at = alike(edges(shrink(grey, self.scale)), self.edges)
         return score, self._moved_to((0, 0), at)
 
+    def _moved_to(self, corner: Tuple[int, int], at: Tuple[int, int]) -> tuple:
+        x, y = (round(corner[i] + at[i] / self.scale) for i in (0, 1))
+        return x, y, x + self.box[2] - self.box[0], y + self.box[3] - self.box[1]
+
+
+def shared(a: Sequence[float], b: Sequence[float]) -> float:
+    """What two boxes have in common, as a share of what they cover together."""
+    w, h = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
