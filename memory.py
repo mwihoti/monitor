@@ -169,11 +169,17 @@ class ObjectMemory:
     def _confirm(it: Item, d, t: float) -> None:
         """An uncertain find where a thing is known to be: it is still there. It says little about
         the name or the exact edge, so those stay as they are."""
+        if it.announced and it.known_as(d.label):
+            it.last_seen = t
+
     def _named(self, it: Item) -> bool:
         """Is the name of this thing known well enough to say it?"""
         if not self.checked:
             return True
         if it.looks == 0:       # somebody is in front of it: the detector alone has to be sure
+            needed = naming.STEADY_PLAIN if it.steady() >= 1 else naming.PLAIN
+            if it.announced:
+                needed *= KEEP_PLAIN
             return it.hits >= UNCHECKED_HITS and max(it.seen().values()) >= naming.PLAIN
         return it.looks >= MIN_LOOKS and it.name is not None
 
