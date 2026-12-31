@@ -147,3 +147,7 @@ class TouchTests(unittest.TestCase):
 
     def test_bending_down_to_the_shin(self):
         k = body(hand=(0, 0))
+        k[10, :2] = (k[14, :2] + k[16, :2]) / 2
+        k[8, :2] = k[10, :2] - (0, 20)
+        self.assertEqual(legs.touched(k), "leg")
+
