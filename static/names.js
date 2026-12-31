@@ -73,3 +73,12 @@ function frameOf(g,spot,[x1,y1,x2,y2],color,dash){
   g.strokeStyle=color;g.lineWidth=2;g.setLineDash(dash);g.strokeRect(ax,ay,bx-ax,by-ay);g.setLineDash([]);
   return [ax,ay];
 }
+function draw(g,state,spot,view,pointer){
+  place=view;frame=state.size;things=[...state.objects,...(state.unsure||[])];
+  if(state.taught){
+    list(state.taught);
+    for(const t of state.taught)if(t.there&&t.hidden){
+      const [x,y]=frameOf(g,spot,t.box,'#8aa2b0',[2,5]);
+      g.font=`600 11px ${FONT}`;g.fillStyle='#8aa2b0';g.fillText('hidden',x+4,y+13);
+    }
+  }
