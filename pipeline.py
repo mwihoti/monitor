@@ -332,6 +332,14 @@ class Pipeline:
                                lambda score: self._know_headphones(s, score, now))
                 return
 
+    def _know_headphones(self, s: memory.Subject, score: float, now: float) -> None:
+        before = s.headphones.on
+        s.headphones.add(score)
+        if s.headphones.on != before:
+            what = "is wearing headphones" if s.headphones.on else "took the headphones off"
+            self._log_event(now, "objects", f"Person {s.number} {what}", person=s.number, thing="headphones",
+                            what="on" if s.headphones.on else "off")
+
             self.objects.check(thing, self.namer.compare(frame, thing.box, thing.looks), now)
 
     def _is_hair(self, d: det.Detection) -> bool:
