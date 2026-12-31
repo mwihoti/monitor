@@ -53,3 +53,18 @@ class LaterTests(unittest.TestCase):
         self.later.collect()
         self.assertEqual(self.got, [True])
 
+    def test_long_work_rests_afterwards(self):
+        self.later.ask("slow", lambda: time.sleep(0.2), self.got.append)
+        self.finished("slow")
+        self.later.collect()
+        self.assertFalse(self.later.free("slow"))
+        self.assertTrue(until(lambda: self.later.free("slow")))
+
+    def test_failed_work_stops_nothing(self):
+        self.later.ask("bad", lambda: 1 / 0, self.got.append)
+        self.finished("bad")
+        with self.assertLogs("later", "WARNING"):
+            self.later.collect()
+        self.assertEqual(self.got, [])
+        self.assertNotIn("bad", self.later.jobs)
+
