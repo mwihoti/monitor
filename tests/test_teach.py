@@ -74,3 +74,11 @@ class EdgesTests(unittest.TestCase):
         self.assertEqual(part.shape, (75, 75))
 
 
+class LookingTests(unittest.TestCase):
+    def setUp(self):
+        self.taught = teach.Taught()
+        self.t = 0.0
+        self.hat = self.taught.add("hat", HAT, room(), self.t)
+
+    def look(self, frame, times=1, people=()):
+        news = []
