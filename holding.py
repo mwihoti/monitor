@@ -91,3 +91,6 @@ def close_up(frame: np.ndarray, hand: np.ndarray, scale: float) -> Optional[np.n
 
 def wrist(frame: np.ndarray, hand: np.ndarray, scale: float) -> np.ndarray:
     """The wrist, turned so that the hand is above it. A watch is then a band from side to side."""
+    along = hand[handsmod.MIDDLE_BASE] - hand[handsmod.WRIST]
+    middle = hand[handsmod.WRIST] - WRIST_BACK * along
+    wide = WRIST_WIDE * max(float(np.linalg.norm(along)), 60 * scale)
