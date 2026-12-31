@@ -114,3 +114,6 @@ class HandCheck:
         self.model = openvino.Core().compile_model(str(MODEL), "CPU", {"PERFORMANCE_HINT": "LATENCY"})
         words = np.load(WORDS)
         self.things, self.names, self.eating = words["things"], [str(n) for n in words["names"]], words["eating"]
+        self.reader = handsmod.HandReader()     # its own, because this runs in another thread
+        self.clip = clip
+        self.watch = None
