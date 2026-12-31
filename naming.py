@@ -122,6 +122,18 @@ def average(old: Optional[Dict[str, float]], new: Dict[str, float], count: int) 
 def without(fits: Dict[str, float], names: Iterable[str]) -> Dict[str, float]:
     """The comparison without these names, adding up to 1 again. A close-up of a desk also shows the
     whiteboard behind it; when that one is known, "whiteboard" says nothing about the desk."""
+    names = set(names)
+    left = {k: v for k, v in fits.items() if k not in names}
+    total = sum(left.values())
+    return {k: v / total for k, v in left.items()} if total else dict(fits)
+
+
+def surroundings(box: tuple) -> tuple:
+    """Everything that the widest close-up of a thing shows."""
+    x1, y1, x2, y2 = box
+    half = (0.5 + max(MARGINS)) * max(x2 - x1, y2 - y1)
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    return cx - half, cy - half, cx + half, cy + half
 
 
 def close_up(frame: np.ndarray, box: tuple, margin: float) -> Optional[np.ndarray]:
