@@ -75,6 +75,14 @@ def steadiness(seen: Dict[str, float], hits: int) -> float:
     things from an angle that fits no close-up well; seeing the same thing fifty times then says more."""
     total = sum(seen.values())
     best = max(seen.values(), default=0.0)
+    if not total or best < STEADY_SEEN or best < STEADY_AGREES * total:
+        return 0.0
+    return min(max((hits - STEADY_FROM) / (STEADY_FULL - STEADY_FROM), 0.0), 1.0)
+
+
+def overruled(name: str, fits: Dict[str, float]) -> bool:
+    """Does the close-up clearly show something else? Then it doesn't matter how often the detector
+    said this name: it can be wrong in the same way every time."""
 def combine(seen: Dict[str, float], fits: Optional[Dict[str, float]],
             room: Optional[str] = None) -> List[Tuple[str, float]]:
     """Share the evidence out over all names, the strongest first. Without a comparison only the
