@@ -9,6 +9,7 @@
   /overlays.js  arrows, predictions, the heat map and the ruler
   /heat         where people spent their time, today or over the last week
   /ruler        what was measured in centimetres; POST adds a measurement or removes one
+  /camera       POST restarts the camera, for when its video hangs
   /depth.png    how far away everything in the live picture is, for the 3D views
   /depth/...    the same for one photo
 
@@ -46,6 +47,7 @@ class Dashboard:
         self.depth = None       # a depth.DepthReader, for the 3D views
         self.ruler = None       # a ruler.Ruler, for sizes in centimetres
         self.heat = None        # a heat.HeatMap
+        self.restarter = None   # a restart.Restarter, for a camera whose video hangs
         self._state: Optional[bytes] = None
         self._version = 0
         self._cond = threading.Condition()
@@ -112,11 +114,13 @@ class Dashboard:
         return False
 
     def _receive(self, req) -> None:
-        """A new measurement, or one to remove. Other websites can't send JSON here without being
-        asked first, which this server never agrees to."""
+        """Something the page asks for. Other websites can't send JSON here without being asked first,
+        which this server never agrees to."""
         if not self._allowed(req):
             return
-        if req.path != "/ruler" or self.ruler is None:
+        takers = {"/ruler": self.ruler and self._take_measure, "/camera": self.restarter and self._restart}
+        take = takers.get(req.path)
+        if not take:
             req.send_error(404)
             return
         if (req.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
