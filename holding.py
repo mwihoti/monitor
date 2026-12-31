@@ -129,3 +129,8 @@ class HandCheck:
     def look(self, frame: np.ndarray, found: headmod.Head) -> List[HandLook]:
         """All hands within this person's reach."""
         points: list = []
+        for middle, wide in squares(found):
+            points += self.reader.find(frame, middle, wide, found.scale, SURE_HAND)
+        seen = []
+        for hand in handsmod.apart(points, 60 * found.scale):
+            picture = close_up(frame, hand, found.scale)
