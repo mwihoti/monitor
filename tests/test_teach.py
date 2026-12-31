@@ -131,3 +131,12 @@ class LookingTests(unittest.TestCase):
 
     def test_turned_picture_starts_over(self):
         self.taught.start_over()
+        self.assertEqual(self.names(), [])
+        self.assertEqual(self.look(room(), 1), [])      # it was never gone, so it isn't back
+        self.assertEqual(self.names(), ["hat"])
+
+
+class AddingTests(unittest.TestCase):
+    def setUp(self):
+        self.taught = teach.Taught()
+
