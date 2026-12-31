@@ -252,3 +252,11 @@ class Taught:
             taken = any(shared(x.box, box) >= SAME for x in self.lessons if x is not lesson and x.there)
             if score >= FOUND and not taken and not behind(box, people):
                 lesson.box, lesson.score = self._inside(box, grey.shape), score
+                lesson.there, lesson.misses = True, 0
+                self._save()
+                return [("moved", lesson.name)]
+        return [("gone", lesson.name)] if before else []
+
+    @staticmethod
+    def _inside(box: tuple, shape: Sequence[int]) -> tuple:
+        """The same box, pushed back when it sticks out of the picture."""
