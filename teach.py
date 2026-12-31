@@ -178,3 +178,8 @@ class Taught:
         """Somebody named what is in this box, or wants it `hidden`. ValueError says what is wrong."""
         name = "" if hidden else tidy(name)
         box = self._checked(box, frame.shape)
+        grey = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        side = max(box[2] - box[0], box[3] - box[1])
+        picture = shrink(cut(grey, box)[0], min(SIDE / side, 1.0))
+        if float((edges(picture) ** 2).sum(axis=2).mean()) < LEAST_EDGES:
+            raise ValueError("There is too little to see here to recognise it again.")
