@@ -28,6 +28,7 @@ MATCH_IOU = 0.45
 FADE = 0.9              # weight of older sightings, each time a thing is seen again
 MIN_LOOKS = 2           # close-ups compared before a name is announced
 UNCHECKED_HITS = 8      # sightings needed when no close-up can be compared
+KEEP_PLAIN = 0.8        # an announced name needs this part of the certainty it took to announce it
 UNSURE_SECONDS = 6.0    # things without a sure name are only shown while they are really seen
 
 STILL_SECONDS = 300.0   # a "person" with no movement this long is no longer verified
@@ -54,6 +55,11 @@ def inside(a: tuple, b: tuple) -> float:
     h = min(a[3], b[3]) - max(a[1], b[1])
     smaller = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
     return w * h / smaller if w > 0 and h > 0 and smaller > 0 else 0.0
+
+
+def weak(d) -> bool:
+    """Too uncertain to count as a sighting of its own."""
+    return getattr(d, "weak", False)
 
 
 @dataclass
@@ -83,6 +89,8 @@ class Item:
         """How sure the detector was of each name, averaged over the sightings."""
         return {k: v / self.sightings for k, v in self.votes.items()}
 
+    def steady(self) -> float:
+        """How far this thing has kept its name so far, 0 to 1."""
     def vote(self, d) -> None:
         """Count one more sighting. Its other names count as well, for what they are worth."""
         self.votes = {k: v * FADE for k, v in self.votes.items()}
