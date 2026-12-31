@@ -30,3 +30,10 @@ def room(hat=HAT, light=1.0, noise=0):
         x, y = hat[:2]
         cv2.ellipse(frame, (x + 40, y + 40), (36, 26), 20, 0, 360, (40, 60, 90), -1)
         cv2.circle(frame, (x + 28, y + 34), 8, (220, 220, 220), -1)
+        cv2.line(frame, (x + 45, y + 20), (x + 60, y + 55), (230, 230, 230), 3)
+    frame = frame.astype(np.float32) * light
+    if noise:
+        frame += np.random.default_rng(3).normal(0, noise, frame.shape)
+    return np.clip(frame, 0, 255).astype(np.uint8)
+
+
