@@ -290,3 +290,13 @@ class Messenger:
         return "\n".join([state.get("summary") or "", *people]).strip() or "Nobody is in view."
 
 
+def from_env(frame: Callable[[], object]) -> Optional[Messenger]:
+    """A messenger as set up in .env, or None when it isn't."""
+    token, chat = (os.environ.get(name, "").strip() for name in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT"))
+    if not token or not chat:
+        if token or chat:
+            log.warning("Telegram is only half set up; run telegram.py")
+        return None
+    return Messenger(Bot(token), chat, frame)
+
+
