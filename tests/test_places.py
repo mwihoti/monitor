@@ -131,3 +131,14 @@ class ShieldTests(unittest.TestCase):
                          ["lamp", "microphone"])
 
 
+class OnHeadTests(unittest.TestCase):
+    def setUp(self):
+        self.head = head.read(person(75))
+        self.x, self.y = wearing.middle(self.head)
+
+    def test_lamp_on_a_head(self):
+        self.assertTrue(wearing.on_head((self.x - 50, self.y - 60, self.x + 50, self.y + 40), self.head))
+
+    def test_lamp_beside_it(self):
+        self.assertFalse(wearing.on_head((self.x + 300, self.y - 50, self.x + 400, self.y + 50), self.head))
+
