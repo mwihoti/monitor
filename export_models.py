@@ -142,7 +142,7 @@ def main() -> None:
 
     objects = YOLOE("yoloe-26s-seg.pt")
     objects.set_classes(list(vocabulary.PROMPTS))
-    for name, model in (("objects", objects), ("pose", YOLO("yolo11n-pose.pt"))):
+    for name, model in (("objects", objects), ("pose", YOLO("yolo11n-pose.pt")), ("body", YOLO("yolo26m-pose.pt"))):
         exported = pathlib.Path(model.export(format="openvino", imgsz=SIZE, verbose=False))
         target = MODELS / f"{name}_openvino_model"
         shutil.rmtree(target, ignore_errors=True)
