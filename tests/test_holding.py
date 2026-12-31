@@ -25,3 +25,11 @@ def look(thing="nothing", share=0.8, eats=-3.0, watch=None, at=(500, 400)):
 
 def after(looks, every=2.0):
     held = holding.Held()
+    for i, one in enumerate(looks):
+        held.add([one] if one else [], i * every)
+    return held, (len(looks) - 1) * every
+
+
+class ThingTests(unittest.TestCase):
+    def test_two_looks_are_needed(self):
+        held, t = after([look("phone")])
