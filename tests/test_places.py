@@ -116,3 +116,18 @@ class LyingTests(unittest.TestCase):
         self.assertFalse(things.items[0].lying)
 
 
+class ShieldTests(unittest.TestCase):
+    def names(self, *things):
+        kept = memory.ObjectMemory()
+        for i in range(4):
+            kept.update([found(*t) for t in things], float(i))
+        return sorted(o.label for o in kept.visible())
+
+    def test_lamp_with_a_microphone_in_it_is_its_shield(self):
+        self.assertEqual(self.names(("lamp", 820, 480, 1000, 700), ("microphone", 845, 580, 915, 620)), ["microphone"])
+
+    def test_lamp_on_the_wall_stays(self):
+        self.assertEqual(self.names(("lamp", 350, 50, 510, 150), ("microphone", 845, 580, 915, 620)),
+                         ["lamp", "microphone"])
+
+
