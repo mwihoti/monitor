@@ -188,3 +188,19 @@ class MessengerTests(unittest.TestCase):
             self.m.send_next(0)
         self.assertTrue(self.m.send_next(5))
 
+    def test_strangers_get_nothing(self):
+        self.say("/snapshot", chat=8)
+        self.m.answer({}, 0)
+        self.assertEqual(self.bot.method_calls, [])
+
+    def test_snapshot(self):
+        self.m.know({"t": 999, "online": True, "summary": "Nobody."})
+        self.say("/snapshot@room_bot")
+        self.bot.picture.assert_called_once()
+
+    def test_no_old_picture_while_the_camera_is_away(self):
+        self.m.know({"t": 999, "online": False})
+        self.say("/snapshot")
+        self.bot.picture.assert_not_called()
+        self.assertIn("no picture", self.bot.text.call_args[0][1])
+
