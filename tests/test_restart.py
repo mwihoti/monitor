@@ -115,3 +115,10 @@ class RestarterTests(unittest.TestCase):
             with self.assertRaisesRegex(restart.Refused, "did not understand"):
                 restarter.restart()
 
+    def test_camera_that_is_gone(self):
+        camera = FakeCamera()
+        camera.close()
+        with self.assertRaisesRegex(restart.Refused, "does not answer"):
+            restart.Restarter("127.0.0.1", port=camera.port).restart()
+
+
