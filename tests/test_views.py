@@ -225,8 +225,8 @@ class ScriptTests(unittest.TestCase):
 
     def test_no_key_is_used_twice(self):
         keys = re.findall(r"^  \['\w+','[\w ]+','(\w)'", (STATIC / "overlays.js").read_text(), re.M)
-        self.assertEqual(len(keys), 4)
-        self.assertEqual(len({*keys, "c", *"123456"}), 11)
+        self.assertEqual(len(keys), 5)
+        self.assertEqual(len({*keys, "c", *"123456"}), 12)
 
     def test_typing_a_length_does_not_switch_the_view(self):
         for file in ("views.js", "overlays.js"):
