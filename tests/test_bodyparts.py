@@ -232,3 +232,13 @@ class Reader:
         return self.found
 
 
+class LookTests(unittest.TestCase):
+    def test_lost_hand_is_looked_for_at_the_head(self):
+        k = person(75)
+        k[9:11, 2] = 0.05
+        found = head.read(k)
+        reader = Reader(found=[hand_on(head.by_name(found)["mouth"].at)])
+        seen = bp.look(reader, None, k, found)
+        self.assertEqual([p for p in seen.parts if p], ["mouth"])
+        self.assertEqual(reader.reads, 0)
+
