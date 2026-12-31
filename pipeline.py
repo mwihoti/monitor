@@ -594,6 +594,21 @@ class Pipeline:
             if s.last_seen != now or s.state.moving == "walking" \
                     or not self._is_due(f"hands{s.number}", now, self.cfg.hands_every):
                 continue
+            started = time.monotonic()
+            objects = self.objects.visible()
+            worn = [box for box in (self._headphones_box(s),) if box]
+            places = [touch.hand_at(*bodyparts.forearm(s.keypoints, side)) for side in (0, 1)]
+            busy = [touch.at_computer(at, objects, 0.0) and not bodyparts.headmod.at_head(at, s.behaviour.head)
+                    for at in places]
+            seen = bodyparts.look(self.hands, frame, s.keypoints, s.behaviour.head, worn, busy)
+            s.own.update(seen.parts, now)
+            for hand, part in zip(seen.hands, seen.parts):
+                if hand is not None and part is None and self._held_up(s, hand.points) \
+                        and not bodyparts.headmod.at_head(hand.points.mean(axis=0), s.behaviour.head):
+                    s.signs.add(hand, now)
+            self.due[f"hands{s.number}"] = max(self.due[f"hands{s.number}"],
+                                               now + (1 + HAND_REST) * (time.monotonic() - started))
+
             body = behaviour.Body(s.keypoints)
             head = body.head_size()
             if head is None or body.neck is None:
