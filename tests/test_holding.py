@@ -71,3 +71,11 @@ class EatingTests(unittest.TestCase):
 
     def test_once_may_be_a_mistake(self):
         held, t = after([look(eats=9.0), look(), look()])
+        self.assertFalse(held.eats(t))
+
+    def test_resting_the_chin_is_not_eating(self):
+        held, t = after([look(eats=-1.0)] * 10)
+        self.assertFalse(held.eats(t))
+
+    def test_the_meal_ends(self):
+        held, t = after([look(eats=9.0)] * 4)
