@@ -303,14 +303,20 @@ class Pipeline:
         for what, name in self.taught.look(frame, [s.box for s in self._shown(now)], now):
             self._log_event(now, "objects", words[what].format(name), thing=name, what=what)
 
-    def _check_name(self, frame: np.ndarray, now: float) -> None:
-        """Get a second opinion on one thing. One at a time, so the live picture never stalls."""
-        if self.namer is None:
+    def _check_name(self, now: float) -> None:
+        """Get a second opinion on one thing. The close-up is cut from the picture in which things were
+        found, because by now they may be elsewhere or have somebody in front of them."""
+        if self.namer is None or self.searched is None or not self.later.free("name"):
             return
+        frame, then = self.searched
         self.objects.room = self._room_name()
         people = [s.box for s in self._shown(now)]
-        thing = naming.next_to_check(self.objects.items, now, people)
+        thing = naming.next_to_check(self.objects.items, then, people)
         if thing is not None:
+            box, looks = thing.box, thing.looks
+            self.later.ask("name", lambda: self.namer.compare(frame, box, looks),
+                           lambda fits: self.objects.check(thing, fits, now))
+
             self.objects.check(thing, self.namer.compare(frame, thing.box, thing.looks), now)
 
     def _is_hair(self, d: det.Detection) -> bool:
