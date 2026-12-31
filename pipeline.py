@@ -609,13 +609,23 @@ class Pipeline:
             self.due[f"hands{s.number}"] = max(self.due[f"hands{s.number}"],
                                                now + (1 + HAND_REST) * (time.monotonic() - started))
 
-            body = behaviour.Body(s.keypoints)
-            head = body.head_size()
-            if head is None or body.neck is None:
-                continue
-            for wrist, elbow in zip(body.wrists, body.elbows):
-                if wrist is not None and elbow is not None and wrist[1] < body.neck[1] + 0.8 * head:
-                    s.signs.add(self.hands.read(frame, wrist, elbow, head), now)
+    @staticmethod
+    def _held_up(s: memory.Subject, points: np.ndarray) -> bool:
+        """Signs are made at chest height or above."""
+        body = behaviour.Body(s.keypoints)
+        size = body.size()
+        return size is not None and body.neck is not None and points[handsmod.WRIST][1] < body.neck[1] + 0.8 * size
+
+    @staticmethod
+    def _headphones_box(s: memory.Subject) -> Optional[tuple]:
+        """Where the ear cup of the headphones of this person is."""
+        if not s.headphones.on or s.behaviour.head is None:
+            return None
+        found = s.behaviour.head
+        parts, r = bodyparts.headmod.by_name(found), 45 * found.scale
+        points = np.array([parts[name].at for name in ("ear", "temple")])
+        (x1, y1), (x2, y2) = points.min(axis=0) - r, points.max(axis=0) + r
+        return int(x1), int(y1), int(x2), int(y2)
 
     def _read_faces(self, frame: np.ndarray, now: float) -> None:
         """Read one person's face per frame at most, so the picture never stalls."""
