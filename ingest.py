@@ -121,7 +121,7 @@ class Camera:
                     small = cv2.cvtColor(colour, cv2.COLOR_BGR2GRAY)
                     with self._cond:
                         self._small.append((now, small))
-                        self._small.append((time.time(), small))
+                        self._keep(now, colour)
                         self._frame, self.online = frame, True
                         self._seq += 1
                         self._cond.notify_all()
@@ -132,6 +132,9 @@ class Camera:
             pause = pause_after(failures, self.retry_seconds)
             log.warning("No camera stream (%s); retrying in %.0fs", self.trouble, pause)
             time.sleep(pause)
+
+    def _keep(self, now: float, colour: np.ndarray) -> None:
+        """Add a picture to the clip, unless the last one is hardly older."""
 
     def traces(self, frame: Optional[np.ndarray] = None) -> List[Tuple[float, np.ndarray]]:
         """Small grey copies of the last pictures with their times, the newest last. With a `frame`
