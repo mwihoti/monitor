@@ -41,3 +41,6 @@ def family(activity: Optional[str]) -> Optional[str]:
     return FAMILIES.get(activity, activity)
 
 
+def lasting(seconds: float) -> str:
+    """For example '40 seconds', '3 minutes' or '1 h 5 min'."""
+    seconds = max(int(round(seconds)), 1)
