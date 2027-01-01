@@ -118,3 +118,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.check.look(clip(), (0.2, 0, 0.8, 1)).name, DANCING)
         self.assertEqual(self.asked[0].shape, (1, 3, moves.PICTURES, moves.SIZE, moves.SIZE))
 
+    def test_still_people_cost_nothing(self):
+        self.assertIsNone(self.check.look(clip(moving=False), (0.2, 0, 0.8, 1)).name)
+        self.assertEqual(self.asked, [])
+
