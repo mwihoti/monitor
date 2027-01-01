@@ -398,6 +398,8 @@ class Subject:
     def doing(self, t: float) -> str:
         """Short text for the label on the picture."""
         move = self.moves.doing(t)
+        if move:
+            return move
         leg = self.legs.doing(t)
         if leg or (self.held.eats(t) and self.activity.name in CLEAR):
             on = [part for part in self.touching(t) if part.startswith("own ")] if leg else []
