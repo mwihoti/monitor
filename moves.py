@@ -14,3 +14,8 @@ from collections import deque
 from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 import cv2
+import numpy as np
+
+MODEL = pathlib.Path(__file__).with_name("models") / "moves" / "x3d_s.xml"
+SIZE = 182                  # the model's picture, in pixels
+PICTURES = 13               # and how many of them it gets
