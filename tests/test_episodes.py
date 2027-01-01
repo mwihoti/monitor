@@ -86,3 +86,7 @@ class EpisodeTests(unittest.TestCase):
         self.play(("dancing", 30))
         self.assertEqual([c.what for c in self.all.leave(1)], ["dancing"])
 
+    def test_visit_without_anything(self):
+        self.play((REST, 90))
+        self.assertIn("without doing anything in particular", self.all.leave(1)[0].text)
+
