@@ -164,6 +164,8 @@ skipping rope. Only the actions that it told apart well are used: in a small roo
 ### Conclusions
 
 What somebody does for a while is joined into one episode, even when they pause for up to ten seconds. While it goes
+on, the screen shows it under "So far". When it is over, one sentence sums it up, such as "Person 1 was dancing for
+2 minutes, with short breaks". When somebody leaves after more than a minute, another one sums up the visit:
 
 The camera sees no depth, so a hand in front of a thing counts as touching it, and a hand in front of the
 face as touching the face. What hangs on the wall only counts for somebody who faces it. Work is judged over
