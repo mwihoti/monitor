@@ -114,3 +114,6 @@ class Episodes:
         person = self.people.setdefault(number, Person(t))
         return self._conclude(number, person.see(family(activity), t))
 
+    def leave(self, number: int) -> List[Conclusion]:
+        """Somebody has left: conclude the last episode and the visit."""
+        person = self.people.pop(number, None)
