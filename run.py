@@ -131,6 +131,7 @@ def main() -> None:
         board.find_photo = monitor.photos.find
     if not args.source:
         monitor.trouble, monitor.traces = (lambda: camera.trouble), camera.traces
+        monitor.clip = camera.clip
     if board:
         monitor.ruler, board.heat, board.taught = board.ruler, monitor.heat, monitor.taught
     if not args.source:
