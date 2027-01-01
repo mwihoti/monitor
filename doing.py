@@ -118,7 +118,8 @@ class Doing:
         self.name: Optional[str] = None
         self.since = 0.0
 
-    def update(self, activity: str, t: float, work: Optional[str] = None) -> str:
+    def update(self, activity: str, t: float, work: Optional[str] = None, certain: bool = False) -> str:
+        """`certain` is an activity that several looks agreed on already, so it needs no vote."""
         self.work.append((t, work))
         while t - self.work[0][0] > WORK_SECONDS:
             self.work.popleft()
