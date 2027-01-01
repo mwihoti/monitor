@@ -26,6 +26,7 @@ import bodyparts
 import clearer
 import condition
 import detector as det
+import episodes
 import face as facemod
 import flow
 import geometry
@@ -36,6 +37,7 @@ import ingest
 import later
 import legs
 import memory
+import moves
 import naming
 import orientation
 import photos
@@ -65,6 +67,7 @@ TAUGHT_EVERY = 0.5          # look at one of the things that somebody named this
 GESTURE_GAP = 10.0          # log the same gesture again only after this long
 TOUCH_GAP = 20.0            # log touching the same thing again only after this long
 MOTION_GAP = 3.0            # log at most one hand movement per person this often
+CONCLUSIONS = 20            # so many are kept for the screen
 SHOWN_SECONDS = 2.0         # stop drawing a person this long after they were last seen
 FACE_SEARCH = 1.8           # look for the face in a square this many head sizes wide
 SURE_HAT = 0.55             # hats less certain than this may just be hair
@@ -152,6 +155,7 @@ class Pipeline:
             self.legs = legs.LegCheck()
         elif cfg.pose:
             log.warning("No large body model; run export_models.py to see lifted legs better")
+        self.moves = None
         self.later = later.Later(wait=not cfg.beside)
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
