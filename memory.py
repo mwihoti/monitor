@@ -19,6 +19,7 @@ from face import Expression
 from hands import SignMemory
 from holding import Held
 from legs import LegMemory
+from moves import MoveMemory
 from touch import Touch
 from wearing import Headphones
 
@@ -357,6 +358,7 @@ class Subject:
     headphones: Headphones = field(default_factory=Headphones)
     held: Held = field(default_factory=Held)                # what is in their hands and on their wrists
     legs: LegMemory = field(default_factory=LegMemory)      # lifted legs, and hands on them
+    moves: MoveMemory = field(default_factory=MoveMemory)   # dancing and other actions told by movement
     activity: Doing = field(default_factory=Doing)
     gestures: Dict[str, float] = field(default_factory=dict)    # gesture -> when last logged
     photo: Optional[Tuple[str, float]] = None      # (activity, time) of the last photo
@@ -388,7 +390,7 @@ class Subject:
         return [name for name, on in (("headphones", self.headphones.on), ("watch", self.held.watch)) if on]
 
     def update_activity(self, t: float) -> None:
-        work = self.touch.work
+        work, move = self.touch.work, self.moves.doing(t)
         self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work,
                                   self.own.on_head(t), self.held.eats(t), self.held.current(t),
                                   self.legs.doing(t)), t, work)
