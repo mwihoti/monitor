@@ -120,3 +120,7 @@ class MoveCheck:
 class MoveMemory:
     """What the looks at one person add up to."""
 
+    def __init__(self):
+        self.looks: deque = deque()         # (t, Look)
+        self.boxes: deque = deque()         # (t, box) for as long as a clip lasts
+
