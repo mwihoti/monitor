@@ -59,3 +59,7 @@ class Episode:
         self.what, self.start, self.end = what, t, t
         self.active = 0.0           # seconds in which it was really seen
 
+    @property
+    def length(self) -> float:
+        return self.end - self.start
+
