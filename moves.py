@@ -26,3 +26,6 @@ AROUND = 1.15               # the cut-out is this much wider than the person
 GREY = (114, 114, 114)
 
 EVERY = 1.5                 # seconds between two looks at the same person
+STILL = 0.012               # less change than this between pictures, and nobody has to look
+AGREE = 3                   # looks that have to agree
+WITHIN = 10.0               # seconds; within this long
