@@ -397,7 +397,8 @@ class Pipeline:
 
     def _check_legs(self, frame: np.ndarray, now: float) -> None:
         """Follow lifted legs with the points of the small body model, and now and then with a large one."""
-        seen = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden and legs.in_view(s.keypoints)]
+        seen = [s for s in self._confirmed(now) if s.last_seen == now and not s.hidden and legs.in_view(s.keypoints)
+                and not s.moves.doing(now)]      # what the legs do is part of the dance
         for s in seen:
             s.legs.add(s.keypoints, s.state.posture, now, "small")
         busy = any(s.state.moving or s.legs.maybe(now) for s in seen)
