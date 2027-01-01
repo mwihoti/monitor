@@ -106,3 +106,6 @@ class MoveCheck:
 
         self.model = openvino.Core().compile_model(str(path), "CPU", {"PERFORMANCE_HINT": "LATENCY"})
 
+    def look(self, clip: Sequence[Tuple[float, np.ndarray]], box: Sequence[float]) -> Optional[Look]:
+        """What the person in the box did in this clip; None when the clip can't tell."""
+        pictures = [cut_out(p, box) for p in pick(clip)]
