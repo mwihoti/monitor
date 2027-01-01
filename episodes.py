@@ -128,3 +128,7 @@ class Episodes:
             return None
         return person.now.text()
 
+    @staticmethod
+    def _conclude(number: int, episode: Optional[Episode]) -> List[Conclusion]:
+        if episode is None or not episode.worth_telling():
+            return []
