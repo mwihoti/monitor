@@ -111,3 +111,6 @@ class CheckTests(unittest.TestCase):
 
         def model(x):
             self.asked.append(x)
+            return [shares(dance=0.9)[None]]
+        self.check.model = model
+
