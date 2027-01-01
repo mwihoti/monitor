@@ -98,3 +98,8 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual(episodes.Episodes().leave(5), [])
         self.assertIsNone(episodes.Episodes().going_on(5))
 
+    def test_time_without_a_picture_is_not_counted(self):
+        self.play(("dancing", 20))
+        self.all.see(1, "dancing", self.t + 8)
+        self.assertIn("with short breaks", self.all.going_on(1))
+
