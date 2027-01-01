@@ -100,6 +100,7 @@ class Camera:
         self._frame: Optional[np.ndarray] = None
         self._seq = 0
         self._small: deque = deque(maxlen=TRACED)       # (time, small grey copy) of the newest pictures
+        self._clip: deque = deque()     # (time, small colour copy) of the last seconds
         self._cond = threading.Condition()
         threading.Thread(target=self._read, name="camera", daemon=True).start()
 
@@ -116,6 +117,7 @@ class Camera:
                         break
                     failures, self.trouble = 0, None
                     frame = orient(frame, self.rotate, self.clock_box)
+                    colour, now = smaller(frame), time.time()
                     small = small_grey(frame)
                     with self._cond:
                         self._small.append((time.time(), small))
