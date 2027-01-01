@@ -124,3 +124,8 @@ class MoveMemory:
         self.looks: deque = deque()         # (t, Look)
         self.boxes: deque = deque()         # (t, box) for as long as a clip lasts
 
+    def at(self, box: Sequence[float], t: float) -> None:
+        self.boxes.append((t, tuple(box)))
+        while t - self.boxes[0][0] > SECONDS:
+            self.boxes.popleft()
+
