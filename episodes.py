@@ -109,3 +109,8 @@ class Episodes:
     def __init__(self):
         self.people: Dict[int, Person] = {}
 
+    def see(self, number: int, activity: Optional[str], t: float) -> List[Conclusion]:
+        """Take in what somebody is doing now. Returns the conclusions that can be drawn."""
+        person = self.people.setdefault(number, Person(t))
+        return self._conclude(number, person.see(family(activity), t))
+
