@@ -135,6 +135,8 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
 #entries .fall{color:var(--red);font-weight:600}
 #entries .camera{color:var(--text);font-weight:600}
 #entries .activity,#entries .arrived{color:var(--amber)}
+#entries .conclusion{color:var(--text);font-weight:600}
+#concluded div{font-size:14px;line-height:1.4;padding:5px 0;border-bottom:1px solid #12293a}
 .row.unsure span{color:var(--dim)}
 .note{margin:14px 0 2px;font-size:13px;color:var(--dim)}
 .empty{color:var(--dim)}
@@ -153,6 +155,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div>Recording <b id="rec">–</b></div>
   <div id="clock"></div>
 </header>
+<section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div>
 <section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div></section>
 <section id="feed">
   <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
