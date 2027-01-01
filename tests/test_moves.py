@@ -204,3 +204,6 @@ class PipelineTests(unittest.TestCase):
         p._confirmed = lambda now: [s]
         self.p, self.s, self.frame = p, s, np.zeros((720, 1280, 3), np.uint8)
 
+    def dance(self, seconds):
+        for t in np.arange(0, seconds, 0.5):
+            self.s.last_seen = t
