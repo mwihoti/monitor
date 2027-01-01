@@ -21,3 +21,7 @@ from moves import DANCING, ENERGETIC, EXERCISING, Look  # noqa: E402
 def clip(seconds=3.0, fps=10, moving=True):
     """A bright square that moves from side to side."""
     out = []
+    for i in range(int(seconds * fps) + 1):
+        picture = np.zeros((180, 320, 3), np.uint8)
+        x = 100 + (40 * (i % 2) if moving else 0)
+        picture[40:160, x:x + 60] = 200
