@@ -211,3 +211,8 @@ class PipelineTests(unittest.TestCase):
         self.s.update_activity(t)
         return t
 
+    def test_dancing_reaches_the_screen(self):
+        t = self.dance(8)
+        self.assertEqual(self.s.activity.name, DANCING)
+        self.assertEqual(self.s.doing(t), DANCING)
+
