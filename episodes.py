@@ -103,3 +103,9 @@ class Person:
         return ended
 
 
+class Episodes:
+    """The episodes of everybody."""
+
+    def __init__(self):
+        self.people: Dict[int, Person] = {}
+
