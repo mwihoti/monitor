@@ -75,3 +75,9 @@ def cut_out(picture: np.ndarray, box: Sequence[float]) -> np.ndarray:
     return cv2.warpAffine(picture, place, (SIZE, SIZE), flags=cv2.INTER_LINEAR, borderValue=GREY)
 
 
+def around(boxes: Sequence[Sequence[float]], size: Tuple[int, int]) -> tuple:
+    """The box that holds all of these, in shares of the picture's (width, height)."""
+    b = np.array(boxes, float)
+    return (b[:, 0].min() / size[0], b[:, 1].min() / size[1], b[:, 2].max() / size[0], b[:, 3].max() / size[1])
+
+
