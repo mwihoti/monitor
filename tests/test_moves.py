@@ -56,3 +56,7 @@ class PickTests(unittest.TestCase):
         self.assertEqual(moves.pick([]), [])
 
 
+class CutOutTests(unittest.TestCase):
+    def test_size(self):
+        self.assertEqual(moves.cut_out(clip()[0][1], (0.2, 0.1, 0.5, 1.0)).shape, (moves.SIZE, moves.SIZE, 3))
+
