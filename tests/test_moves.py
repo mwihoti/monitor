@@ -133,3 +133,7 @@ class MemoryTests(unittest.TestCase):
             kept.add(Look(name, 0.9), i * every)
         return kept, (len(names) - 1) * every
 
+    def test_two_looks_are_not_enough(self):
+        kept, t = self.after(DANCING, DANCING)
+        self.assertIsNone(kept.doing(t))
+
