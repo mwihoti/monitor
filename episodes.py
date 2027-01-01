@@ -135,3 +135,6 @@ class Episodes:
         text = f"Person {number} was {episode.text()} ({clock(episode.start)} to {clock(episode.end)})"
         return [Conclusion(number, episode.what, episode.start, episode.end, text)]
 
+    @staticmethod
+    def _visit(number: int, person: Person) -> List[Conclusion]:
+        stayed = person.last - person.first
