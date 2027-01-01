@@ -119,3 +119,8 @@ class PipelineTests(unittest.TestCase):
             p.events, p.event_id, p.recent, p.conclusions = events, 0, [], deque()
             p._conclude([episodes.Conclusion(1, "dancing", 5.0, 50.0, "Person 1 was dancing")], 60.0)
             self.assertEqual(p.recent[0]["kind"], "conclusion")
+            self.assertEqual(p.conclusions[0]["text"], "Person 1 was dancing")
+
+
+if __name__ == "__main__":
+    unittest.main()
