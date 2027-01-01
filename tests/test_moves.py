@@ -18,3 +18,6 @@ from behaviour import State  # noqa: E402
 from moves import DANCING, ENERGETIC, EXERCISING, Look  # noqa: E402
 
 
+def clip(seconds=3.0, fps=10, moving=True):
+    """A bright square that moves from side to side."""
+    out = []
