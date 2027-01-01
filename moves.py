@@ -45,3 +45,9 @@ BELIEVED: Dict[str, Tuple[int, ...]] = {
     "brushing the teeth": (37,),
     "playing the guitar": (232,),
 }
+# Running on a treadmill, jogging, a punching bag, boxing, headbanging, drumming in the air, robot dancing: there is
+# no treadmill here, but whoever looks like that moves the whole body without going anywhere.
+LIVELY = (281, 168, 258, 259, 149, 1, 277)
+SURE = 0.5                  # share that an action needs in one look
+
+
