@@ -10,11 +10,13 @@ import io
 import os
 import pathlib
 import shutil
+import subprocess
 import urllib.request
 import zipfile
 
 import depth
 import holding
+import moves
 import vocabulary
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -28,6 +30,7 @@ HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite", "hand_d
               "hand_gesture_recognizer.task": ["gesture_embedder.tflite", "canned_gesture_classifier.tflite"]}
 DEPTH_ID = "depth-anything/Depth-Anything-V2-Small-hf"
 HOLDING_ID = "google/siglip2-base-patch16-224"
+MOVES_NEEDS = ("torch==2.4.1", "torchvision==0.19.1", "numpy<2", "pytorchvideo==0.1.5", "setuptools<80", "openvino")
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
