@@ -15,3 +15,8 @@ import pipeline  # noqa: E402
 REST = "standing, looking around"
 
 
+class WordsTests(unittest.TestCase):
+    def test_lasting(self):
+        for seconds, text in ((0.2, "1 second"), (42, "42 seconds"), (180, "3 minutes"), (3900, "1 h 5 min")):
+            self.assertEqual(episodes.lasting(seconds), text)
+
