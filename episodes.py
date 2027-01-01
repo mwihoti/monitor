@@ -76,3 +76,8 @@ class Episode:
 class Person:
     def __init__(self, t: float):
         self.first = self.last = t
+        self.before: Optional[str] = None       # the family seen last time
+        self.now: Optional[Episode] = None
+        self.next: Optional[Episode] = None     # what may be about to follow
+        self.spent: Counter = Counter()         # family -> seconds, over the whole visit
+
