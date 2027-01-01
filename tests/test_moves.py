@@ -72,3 +72,7 @@ class CutOutTests(unittest.TestCase):
         self.assertEqual(moves.around([(0, 0, 320, 360), (640, 180, 1280, 720)], (1280, 720)), (0, 0, 1, 1))
 
 
+class JudgeTests(unittest.TestCase):
+    def test_dancing(self):
+        self.assertEqual(moves.judge(shares(dance=0.7)).name, DANCING)
+
