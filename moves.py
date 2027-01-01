@@ -1,0 +1,11 @@
+"""Actions that can only be told from movement, such as dancing.
+
+Dancing has no shape of its own in one picture, and no rule about swaying tells it from mopping the floor: tried
+on 110 clips, it didn't. So this is learned from examples instead. X3D-S, a small video model, was trained
+on hundreds of thousands of clips of 400 actions. It gets two and a half seconds of the camera's own pictures, cut out
+around one person, because the few pictures a second that the rest of the monitor looks at miss most of a step.
+
+The model has to choose one of its 400 actions for everything it sees. In a small room, close to the camera,
+it takes somebody at a desk for a hairdresser. Therefore only a few actions are believed, those it told apart
+well in tests, and only when several looks in a row agree.
+"""
