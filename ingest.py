@@ -140,6 +140,10 @@ class Camera:
         while now - self._clip[0][0] > CLIP_SECONDS:
             self._clip.popleft()
 
+    def clip(self) -> List[Tuple[float, np.ndarray]]:
+        """Small colour copies of the last seconds with their times, the newest last."""
+        with self._cond:
+            return list(self._clip)
 
     def traces(self, frame: Optional[np.ndarray] = None) -> List[Tuple[float, np.ndarray]]:
         """Small grey copies of the last pictures with their times, the newest last. With a `frame`
