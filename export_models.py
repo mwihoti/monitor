@@ -139,6 +139,9 @@ def export_holding_model() -> None:
     print("Ready:", holding.FOLDER)
 
 
+def export_moves_model() -> None:
+    """Build the video model that recognises dancing (8 MB). Its library doesn't work with new versions of Python
+    and PyTorch, so uv makes a throwaway environment with old ones, which downloads about 300 MB."""
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
