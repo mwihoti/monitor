@@ -227,6 +227,7 @@ class Pipeline:
         self.last_frame_t = now
         self.turned = False
         self.later.collect()
+        self.watching.collect()
         if self.turned:         # this frame is still the wrong way up
             return
         self.first_frame_t = self.first_frame_t or now
@@ -256,6 +257,7 @@ class Pipeline:
         self._check_headphones(frame, now)
         self._check_holding(frame, now)
         self._check_legs(frame, now)
+        self._check_moves(frame, now)
         if self._is_due("room", now, self.cfg.scene_every):
             self._see_room(frame, now)
         self._judge_room(frame, now)
@@ -294,6 +296,7 @@ class Pipeline:
             return
         self.turned = True
         self.later.forget()
+        self.watching.forget()
         self.turn()
         if self.frames:
             self.frames.clear()
