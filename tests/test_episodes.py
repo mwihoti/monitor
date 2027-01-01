@@ -24,3 +24,7 @@ class WordsTests(unittest.TestCase):
         self.assertEqual({episodes.family(a) for a in (doing.COMPUTER, doing.KEYBOARD, doing.COMPUTER_STANDING)},
                          {episodes.COMPUTER})
 
+    def test_being_there_is_no_activity(self):
+        for activity in (REST, "sitting", "in the room", None):
+            self.assertIsNone(episodes.family(activity))
+
