@@ -38,3 +38,7 @@ def shares(**parts):
     return out
 
 
+class PickTests(unittest.TestCase):
+    def test_number_of_pictures(self):
+        self.assertEqual(len(moves.pick(clip())), moves.PICTURES)
+
