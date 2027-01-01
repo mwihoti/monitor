@@ -25,3 +25,7 @@ def clip(seconds=3.0, fps=10, moving=True):
         picture = np.zeros((180, 320, 3), np.uint8)
         x = 100 + (40 * (i % 2) if moving else 0)
         picture[40:160, x:x + 60] = 200
+        out.append((i / fps, picture))
+    return out
+
+
