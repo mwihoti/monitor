@@ -104,3 +104,6 @@ class JudgeTests(unittest.TestCase):
         self.assertTrue(all(0 <= n < 400 for n in numbers))
 
 
+class CheckTests(unittest.TestCase):
+    def setUp(self):
+        self.check = moves.MoveCheck.__new__(moves.MoveCheck)
