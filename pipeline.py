@@ -427,6 +427,11 @@ class Pipeline:
         clip, box = self.clip(), moves.around([b for _, b in s.moves.boxes], (frame.shape[1], frame.shape[0]))
         self.watching.ask("moves", lambda: self.moves.look(clip, box), lambda look: self._know_move(s.number, look, now))
 
+    def _know_move(self, number: int, look: Optional[moves.Look], now: float) -> None:
+        s = self.people.get(number)
+        if s is not None and look is not None:
+            s.moves.add(look, now)
+
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
