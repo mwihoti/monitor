@@ -126,6 +126,10 @@ class Doing:
         self.votes.append((t, activity))
         while t - self.votes[0][0] > QUIET_SECONDS:
             self.votes.popleft()
+        if certain:
+            if activity != self.name:
+                self.name, self.since = activity, t
+            return self.name
         totals = self._count(t, VOTE_SECONDS)
         best, lead = max(totals, key=totals.get), 1.0
         if quiet(best) and quiet(self.name):
