@@ -76,3 +76,8 @@ class JudgeTests(unittest.TestCase):
     def test_dancing(self):
         self.assertEqual(moves.judge(shares(dance=0.7)).name, DANCING)
 
+    def test_kinds_of_dance_add_up(self):
+        seen = np.zeros(400, np.float32)
+        seen[list(moves.BELIEVED[DANCING][:4])] = 0.2
+        self.assertEqual(moves.judge(seen).name, DANCING)
+
