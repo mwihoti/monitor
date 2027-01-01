@@ -216,3 +216,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.s.activity.name, DANCING)
         self.assertEqual(self.s.doing(t), DANCING)
 
+    def test_looks_are_spaced(self):
+        self.dance(8)
+        self.assertEqual(len(self.s.moves.looks), 6)
+
