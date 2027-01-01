@@ -29,3 +29,6 @@ def clip(seconds=3.0, fps=10, moving=True):
     return out
 
 
+def shares(**parts):
+    """What the model says, with these shares for one action of each name."""
+    out = np.zeros(400, np.float32)
