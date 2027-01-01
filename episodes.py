@@ -11,3 +11,7 @@ from typing import Dict, List, NamedTuple, Optional
 
 import doing
 
+BRIDGE = 10.0               # an interruption up to this many seconds belongs to the episode
+LONG_ENOUGH = 10.0          # shorter episodes get no conclusion
+QUIET_ENOUGH = 120.0        # at the desk or the computer, where somebody is most of the time
+VISIT = 60.0                # a shorter visit isn't summed up
