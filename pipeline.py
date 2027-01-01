@@ -436,6 +436,7 @@ class Pipeline:
         """Log what somebody did for a while, now that it is over."""
         for c in found:
             self.conclusions.append({"person": c.person, "what": c.what, "start": c.start, "end": c.end, "text": c.text})
+            self._log_event(now, "conclusion", c.text, person=c.person, what=c.what, start=c.start, end=c.end)
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
@@ -516,6 +517,7 @@ class Pipeline:
                 self.numbers = {k: v for k, v in self.numbers.items() if v != number}
                 if s.said is not None:
                     self._log_event(now, "left", f"Person {number} left the view", person=number)
+                self._conclude(self.episodes.leave(number), now)
 
     def _could_be_back(self, box: tuple, others: List[tuple]) -> bool:
         """Somebody who comes back moves. A hat on a chair, taken for a person once they have left, doesn't."""
@@ -745,6 +747,7 @@ class Pipeline:
         for s in self._confirmed(now):
             s.update_activity(now)
             main = s.activity.name
+            self._conclude(self.episodes.see(s.number, main, now), now)
             if main != s.said and self._is_due(f"say{s.number}", now, 2.0):
                 s.said = main
                 self._log_event(now, "activity", f"Person {s.number} is {main}", person=s.number,
@@ -845,6 +848,7 @@ class Pipeline:
                 "holding": s.held.current(now), "held_at": s.held.where(now),
                 "hands_at": s.own.current(now), "hidden": s.hidden,
                 "body": s.state.body(), "motions": s.state.motions, "activity": s.activity.text(now),
+                "going_on": self.episodes.going_on(s.number),
                 "expression": s.face_word(), "face_hidden": s.expression.turned_away,
                 "doing": doing.get(s.number, "not moving, may be an object"),
                 "ahead": self.predictor.paths(s.number, now),
