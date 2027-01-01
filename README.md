@@ -158,6 +158,12 @@ above the hip or a shin that is stretched out counts, because sitting lifts the 
 
 Dancing and the other actions at the start of that row are told from two and a half seconds of film at the camera's
 full speed, by a small video model that learned from examples. Three looks within ten seconds have to agree. On clips
+from UCF101 it recognised dancing in 139 of 140 looks, and took something else for dancing in 4 of 352, all of them
+skipping rope. Only the actions that it told apart well are used: in a small room it is often wrong about the others.
+
+### Conclusions
+
+What somebody does for a while is joined into one episode, even when they pause for up to ten seconds. While it goes
 
 The camera sees no depth, so a hand in front of a thing counts as touching it, and a hand in front of the
 face as touching the face. What hangs on the wall only counts for somebody who faces it. Work is judged over
