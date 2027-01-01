@@ -36,3 +36,8 @@ class Conclusion(NamedTuple):
 
 def family(activity: Optional[str]) -> Optional[str]:
     """Activities that belong together. None for somebody who is only there."""
+    if not activity or doing.at_rest(activity):
+        return None
+    return FAMILIES.get(activity, activity)
+
+
