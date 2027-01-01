@@ -135,6 +135,11 @@ class Camera:
 
     def _keep(self, now: float, colour: np.ndarray) -> None:
         """Add a picture to the clip, unless the last one is hardly older."""
+        if not self._clip or now - self._clip[-1][0] >= CLIP_STEP:
+            self._clip.append((now, colour))
+        while now - self._clip[0][0] > CLIP_SECONDS:
+            self._clip.popleft()
+
 
     def traces(self, frame: Optional[np.ndarray] = None) -> List[Tuple[float, np.ndarray]]:
         """Small grey copies of the last pictures with their times, the newest last. With a `frame`
