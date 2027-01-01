@@ -393,10 +393,11 @@ class Subject:
         work, move = self.touch.work, self.moves.doing(t)
         self.activity.update(name(self.state, self.signs.current(t), self.face_word(), work,
                                   self.own.on_head(t), self.held.eats(t), self.held.current(t),
-                                  self.legs.doing(t)), t, work)
+                                  self.legs.doing(t), move), t, work, certain=move is not None)
 
     def doing(self, t: float) -> str:
         """Short text for the label on the picture."""
+        move = self.moves.doing(t)
         leg = self.legs.doing(t)
         if leg or (self.held.eats(t) and self.activity.name in CLEAR):
             on = [part for part in self.touching(t) if part.startswith("own ")] if leg else []
