@@ -432,6 +432,10 @@ class Pipeline:
         if s is not None and look is not None:
             s.moves.add(look, now)
 
+    def _conclude(self, found: List[episodes.Conclusion], now: float) -> None:
+        """Log what somebody did for a while, now that it is over."""
+        for c in found:
+            self.conclusions.append({"person": c.person, "what": c.what, "start": c.start, "end": c.end, "text": c.text})
 
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
