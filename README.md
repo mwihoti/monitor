@@ -205,7 +205,7 @@ The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face
 ## Messages on the phone
 
 A Telegram bot can tell you what is happening while you are away: who arrives and leaves, a possible fall,
-what somebody is doing, and when the camera stops working. Most messages come with a picture. It is free.
+what somebody is doing, the conclusion afterwards, and when the camera stops working. Most messages come with a picture. It is free.
 
 1. In Telegram, write `/newbot` to @BotFather. It answers with a token.
 2. Run `.venv/bin/python telegram.py`. It asks for the token and shows a code to send to your new bot.
