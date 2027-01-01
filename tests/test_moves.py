@@ -52,3 +52,7 @@ class PickTests(unittest.TestCase):
     def test_too_few_pictures_to_see_a_dance(self):
         self.assertEqual(moves.pick(clip(fps=2)), [])
 
+    def test_nothing(self):
+        self.assertEqual(moves.pick([]), [])
+
+
