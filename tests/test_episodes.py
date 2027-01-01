@@ -44,3 +44,8 @@ class EpisodeTests(unittest.TestCase):
 
     def test_a_dance(self):
         found = self.play((REST, 5), ("dancing", 40), (REST, 15))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0].what, "dancing")
+        self.assertAlmostEqual(found[0].end - found[0].start, 40, delta=1)
+        self.assertIn("Person 1 was dancing for 40 seconds, without a break", found[0].text)
+
