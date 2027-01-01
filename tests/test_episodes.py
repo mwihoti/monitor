@@ -53,3 +53,8 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual(self.play(("dancing", 60)), [])
         self.assertEqual(self.all.going_on(1), "dancing for 60 seconds, without a break")
 
+    def test_a_short_pause_belongs_to_it(self):
+        found = self.play(("dancing", 20), (REST, 6), ("dancing", 20), (REST, 15))
+        self.assertEqual(len(found), 1)
+        self.assertIn("46 seconds, with short breaks", found[0].text)
+
