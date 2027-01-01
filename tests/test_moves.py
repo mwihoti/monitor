@@ -129,3 +129,7 @@ class CheckTests(unittest.TestCase):
 class MemoryTests(unittest.TestCase):
     def after(self, *names, every=2.0):
         kept = moves.MoveMemory()
+        for i, name in enumerate(names):
+            kept.add(Look(name, 0.9), i * every)
+        return kept, (len(names) - 1) * every
+
