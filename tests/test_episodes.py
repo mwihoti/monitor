@@ -39,3 +39,8 @@ class EpisodeTests(unittest.TestCase):
         for activity, seconds in parts:
             for _ in range(int(seconds / every)):
                 found += self.all.see(1, activity, self.t)
+                self.t += every
+        return found
+
+    def test_a_dance(self):
+        found = self.play((REST, 5), ("dancing", 40), (REST, 15))
