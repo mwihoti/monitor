@@ -103,3 +103,7 @@ class EpisodeTests(unittest.TestCase):
         self.all.see(1, "dancing", self.t + 8)
         self.assertIn("with short breaks", self.all.going_on(1))
 
+    def test_two_people(self):
+        both = episodes.Episodes()
+        for t in range(30):
+            both.see(1, "dancing", float(t))
