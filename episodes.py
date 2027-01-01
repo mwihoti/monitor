@@ -98,3 +98,8 @@ class Person:
                 self.next = Episode(what, t)
             self.next.end = t
             self.next.active += same
+        if self.now is None and self.next:
+            self.now, self.next = self.next, None
+        return ended
+
+
