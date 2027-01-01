@@ -30,3 +30,9 @@ class Conclusion(NamedTuple):
     person: int
     what: str               # the activity, or "visit"
     start: float
+    end: float
+    text: str
+
+
+def family(activity: Optional[str]) -> Optional[str]:
+    """Activities that belong together. None for somebody who is only there."""
