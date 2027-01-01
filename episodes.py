@@ -138,3 +138,7 @@ class Episodes:
     @staticmethod
     def _visit(number: int, person: Person) -> List[Conclusion]:
         stayed = person.last - person.first
+        if stayed < VISIT:
+            return []
+        did = [(what, s) for what, s in person.spent.most_common() if what and s >= WORTH * stayed][:TOLD]
+        text = f"Person {number} was here for {lasting(stayed)}"
