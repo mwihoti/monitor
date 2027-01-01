@@ -132,3 +132,6 @@ class Episodes:
     def _conclude(number: int, episode: Optional[Episode]) -> List[Conclusion]:
         if episode is None or not episode.worth_telling():
             return []
+        text = f"Person {number} was {episode.text()} ({clock(episode.start)} to {clock(episode.end)})"
+        return [Conclusion(number, episode.what, episode.start, episode.end, text)]
+
