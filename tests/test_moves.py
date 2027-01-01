@@ -126,3 +126,6 @@ class CheckTests(unittest.TestCase):
         self.assertIsNone(self.check.look([], (0, 0, 1, 1)))
 
 
+class MemoryTests(unittest.TestCase):
+    def after(self, *names, every=2.0):
+        kept = moves.MoveMemory()
