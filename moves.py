@@ -88,3 +88,7 @@ def change(pictures: Sequence[np.ndarray]) -> float:
     return float(np.mean([cv2.absdiff(a, b).mean() for a, b in zip(pictures, pictures[1:])])) / 255
 
 
+def judge(shares: np.ndarray) -> Look:
+    """The action that is believed after one look, if there is one."""
+    name, share = max(((name, float(shares[list(which)].sum())) for name, which in BELIEVED.items()),
+                      key=lambda found: found[1])
