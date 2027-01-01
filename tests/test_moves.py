@@ -68,3 +68,7 @@ class CutOutTests(unittest.TestCase):
         out = moves.cut_out(clip()[0][1], (0.0, 0.0, 0.1, 1.0))
         self.assertEqual(tuple(out[moves.SIZE // 2, 2]), moves.GREY)
 
+    def test_box_around_all_places(self):
+        self.assertEqual(moves.around([(0, 0, 320, 360), (640, 180, 1280, 720)], (1280, 720)), (0, 0, 1, 1))
+
+
