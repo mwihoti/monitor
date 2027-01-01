@@ -225,3 +225,9 @@ class PipelineTests(unittest.TestCase):
         self.dance(8)
         self.assertNotEqual(self.s.activity.name, DANCING)
 
+    def test_somebody_who_left_meanwhile(self):
+        self.p._know_move(9, Look(DANCING, 0.9), 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
