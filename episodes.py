@@ -63,3 +63,9 @@ class Episode:
     def length(self) -> float:
         return self.end - self.start
 
+    def steady(self) -> bool:
+        return self.active >= WITHOUT_BREAK * self.length
+
+    def worth_telling(self) -> bool:
+        return self.length >= (QUIET_ENOUGH if self.what in (COMPUTER, DESK) else LONG_ENOUGH)
+
