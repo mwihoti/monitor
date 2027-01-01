@@ -92,3 +92,9 @@ def judge(shares: np.ndarray) -> Look:
     """The action that is believed after one look, if there is one."""
     name, share = max(((name, float(shares[list(which)].sum())) for name, which in BELIEVED.items()),
                       key=lambda found: found[1])
+    if share >= SURE:
+        return Look(name, share)
+    lively = float(shares[list(LIVELY + BELIEVED[DANCING])].sum())
+    return Look(ENERGETIC, lively) if lively >= SURE else Look(None, share)
+
+
