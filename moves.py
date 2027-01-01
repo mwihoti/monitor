@@ -81,3 +81,5 @@ def around(boxes: Sequence[Sequence[float]], size: Tuple[int, int]) -> tuple:
     return (b[:, 0].min() / size[0], b[:, 1].min() / size[1], b[:, 2].max() / size[0], b[:, 3].max() / size[1])
 
 
+def change(pictures: Sequence[np.ndarray]) -> float:
+    """How much the pictures differ from one to the next, 0 to 1."""
