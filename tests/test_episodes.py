@@ -58,3 +58,7 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn("46 seconds, with short breaks", found[0].text)
 
+    def test_something_else_in_between(self):
+        found = self.play(("dancing", 20), ("walking around", 5), ("dancing", 20), (REST, 15))
+        self.assertEqual([c.what for c in found], ["dancing"])
+
