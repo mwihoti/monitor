@@ -107,3 +107,7 @@ class JudgeTests(unittest.TestCase):
 class CheckTests(unittest.TestCase):
     def setUp(self):
         self.check = moves.MoveCheck.__new__(moves.MoveCheck)
+        self.asked = []
+
+        def model(x):
+            self.asked.append(x)
