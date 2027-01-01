@@ -28,3 +28,7 @@ class WordsTests(unittest.TestCase):
         for activity in (REST, "sitting", "in the room", None):
             self.assertIsNone(episodes.family(activity))
 
+    def test_others_stay_as_they_are(self):
+        self.assertEqual(episodes.family("dancing"), "dancing")
+
+
