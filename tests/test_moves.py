@@ -64,3 +64,7 @@ class CutOutTests(unittest.TestCase):
         out = moves.cut_out(clip()[0][1], (100 / 320, 40 / 180, 160 / 320, 160 / 180))
         self.assertGreater(out[moves.SIZE // 2, moves.SIZE // 2, 0], 150)
 
+    def test_outside_the_picture_is_grey(self):
+        out = moves.cut_out(clip()[0][1], (0.0, 0.0, 0.1, 1.0))
+        self.assertEqual(tuple(out[moves.SIZE // 2, 2]), moves.GREY)
+
