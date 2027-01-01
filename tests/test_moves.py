@@ -149,3 +149,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.after(DANCING, DANCING, DANCING)
         self.assertIsNone(kept.doing(t + moves.KEEP + 0.1))
 
+    def test_far_apart(self):
+        kept, t = self.after(DANCING, DANCING, DANCING, every=7.0)
+        self.assertIsNone(kept.doing(t))
+
