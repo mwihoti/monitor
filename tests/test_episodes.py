@@ -71,3 +71,8 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual(self.play(("dancing", 5), (REST, 20)), [])
         self.assertIsNone(self.all.going_on(1))
 
+    def test_the_computer_needs_longer(self):
+        self.assertEqual(self.play((doing.KEYBOARD, 60), (REST, 15)), [])
+        found = self.play((doing.KEYBOARD, 100), (doing.COMPUTER, 100), (REST, 15))
+        self.assertEqual([c.what for c in found], [episodes.COMPUTER])
+
