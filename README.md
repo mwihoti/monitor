@@ -311,6 +311,8 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
   there is a watch on the wrist, with SigLIP 2 and CLIP.
 - `legs.py` finds lifted legs and hands on legs. A larger body model (YOLO26m-pose) looks for them beside the
   live picture, because the small one loses legs when the head is out of view.
+- `moves.py` recognises dancing and other actions by their movement, with the video model X3D-S.
+- `episodes.py` joins moments into episodes and draws the conclusions.
 - `later.py` runs slow models beside the live picture, so that they don't hold it up.
 - `motion.py` describes the path of each hand; `doing.py` names the activity.
 - `scenery.py` describes the room; `condition.py` judges whether it is organized and clean.
