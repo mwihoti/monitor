@@ -93,3 +93,8 @@ class JudgeTests(unittest.TestCase):
     def test_not_sure(self):
         self.assertIsNone(moves.judge(shares(dance=0.3)).name)
 
+    def test_an_action_that_is_not_believed(self):
+        seen = np.zeros(400, np.float32)
+        seen[290] = 1.0     # a hairdresser, say
+        self.assertIsNone(moves.judge(seen).name)
+
