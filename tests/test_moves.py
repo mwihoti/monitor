@@ -32,3 +32,9 @@ def clip(seconds=3.0, fps=10, moving=True):
 def shares(**parts):
     """What the model says, with these shares for one action of each name."""
     out = np.zeros(400, np.float32)
+    for name, share in parts.items():
+        which = {"dance": moves.BELIEVED[DANCING], "squat": moves.BELIEVED[EXERCISING], "lively": moves.LIVELY}[name]
+        out[which[0]] = share
+    return out
+
+
