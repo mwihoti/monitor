@@ -156,6 +156,10 @@ class Pipeline:
         elif cfg.pose:
             log.warning("No large body model; run export_models.py to see lifted legs better")
         self.moves = None
+        if cfg.pose and moves.MODEL.exists():
+            self.moves = moves.MoveCheck()
+        elif cfg.pose:
+            log.warning("No video model; run export_models.py to recognise dancing")
         self.later = later.Later(wait=not cfg.beside)
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
