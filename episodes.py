@@ -44,3 +44,9 @@ def family(activity: Optional[str]) -> Optional[str]:
 def lasting(seconds: float) -> str:
     """For example '40 seconds', '3 minutes' or '1 h 5 min'."""
     seconds = max(int(round(seconds)), 1)
+    if seconds < 90:
+        return f"{seconds} second{'s' if seconds != 1 else ''}"
+    minutes = round(seconds / 60)
+    return f"{minutes} minutes" if minutes < 60 else f"{minutes // 60} h {minutes % 60} min"
+
+
