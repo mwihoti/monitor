@@ -15,3 +15,8 @@ BRIDGE = 10.0               # an interruption up to this many seconds belongs to
 LONG_ENOUGH = 10.0          # shorter episodes get no conclusion
 QUIET_ENOUGH = 120.0        # at the desk or the computer, where somebody is most of the time
 VISIT = 60.0                # a shorter visit isn't summed up
+MISSING = 3.0               # seconds between two looks that still count as seen without a gap
+WITHOUT_BREAK = 0.9         # share of the time
+TOLD = 3                    # activities named in the conclusion of a visit
+WORTH = 0.05                # and the share of the visit that they need
+
