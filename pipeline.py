@@ -869,7 +869,7 @@ class Pipeline:
             "arrows": self.arrows.arrows, "prediction": self.predictor.score(),
             "ruler": self.ruler.describe() if self.ruler else None,
             "photos": self.photos.newest() if self.photos else [],
-            "events": list(self.recent), "recording": self.disk,
+            "events": list(self.recent), "conclusions": list(self.conclusions), "recording": self.disk,
         }
 
     def _per_cm(self, s: memory.Subject, size: tuple, now: float) -> Optional[float]:
@@ -960,6 +960,7 @@ class Pipeline:
         if self.frames:
             self.frames.clear()
         self.later.forget()
+        self.watching.forget()
 
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
@@ -982,6 +983,7 @@ class Pipeline:
             if self.recorder:
                 self.recorder.close()
             self.later.close()
+            self.watching.close()
             self.darkroom.shutdown()
             self._log_photos()
             self.heat.save(time.time())
