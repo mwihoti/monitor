@@ -35,3 +35,13 @@ DANCING, EXERCISING = "dancing", "exercising"
 ENERGETIC = "moving energetically on the spot"
 
 # What is believed: our name -> numbers of the model's actions.
+BELIEVED: Dict[str, Tuple[int, ...]] = {
+    # Gangnam style, Charleston, macarena, krumping, jumpstyle, belly, line, ballet, zumba, breakdance, salsa,
+    # aerobics, tap, tango, swing. Without robot dancing: that is what somebody looks like who hardly moves.
+    DANCING: (86, 85, 87, 179, 173, 18, 75, 84, 399, 34, 283, 95, 349, 348, 342),
+    # squats, lunges, push-ups, sit-ups, skipping rope, hula hoop
+    EXERCISING: (330, 183, 260, 305, 311, 159),
+    "cleaning the floor": (198, 338, 60),
+    "brushing the teeth": (37,),
+    "playing the guitar": (232,),
+}
