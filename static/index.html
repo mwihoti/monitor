@@ -286,6 +286,8 @@ function render(s){
       return d}):[el('div','empty','Nobody in view')]));
 
     const ends=(s.conclusions||[]).slice(-3).reverse();
+    $('concluded').hidden=!ends.length;
+    $('concluded').replaceChildren(el('p','note','Conclusions'),...ends.map(c=>el('div','',c.text)));
 
     const groups={};s.objects.forEach(o=>(groups[o.label]??=[]).push(o));
     $('nobjects').textContent=s.objects.length;
