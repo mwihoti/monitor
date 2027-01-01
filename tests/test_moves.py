@@ -46,3 +46,9 @@ class PickTests(unittest.TestCase):
         pictures = clip()
         self.assertIs(moves.pick(pictures)[-1], pictures[-1][1])
 
+    def test_too_short(self):
+        self.assertEqual(moves.pick(clip(seconds=1.0)), [])
+
+    def test_too_few_pictures_to_see_a_dance(self):
+        self.assertEqual(moves.pick(clip(fps=2)), [])
+
