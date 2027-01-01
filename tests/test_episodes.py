@@ -62,3 +62,8 @@ class EpisodeTests(unittest.TestCase):
         found = self.play(("dancing", 20), ("walking around", 5), ("dancing", 20), (REST, 15))
         self.assertEqual([c.what for c in found], ["dancing"])
 
+    def test_one_after_the_other(self):
+        found = self.play(("dancing", 30), ("exercising", 30), (REST, 15))
+        self.assertEqual([c.what for c in found], ["dancing", "exercising"])
+        self.assertAlmostEqual(found[1].start, 1030, delta=1)
+
