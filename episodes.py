@@ -26,3 +26,7 @@ FAMILIES = {doing.COMPUTER: COMPUTER, doing.COMPUTER_STANDING: COMPUTER, doing.K
             doing.DESK: DESK, doing.DESK_STANDING: DESK}
 
 
+class Conclusion(NamedTuple):
+    person: int
+    what: str               # the activity, or "visit"
+    start: float
