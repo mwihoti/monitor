@@ -23,3 +23,6 @@ SECONDS = 2.6               # that they cover
 ENOUGH = 0.6                # share of these pictures that the camera has to deliver as different ones
 MIDDLE, SPREAD = 0.45, 0.225
 AROUND = 1.15               # the cut-out is this much wider than the person
+GREY = (114, 114, 114)
+
+EVERY = 1.5                 # seconds between two looks at the same person
