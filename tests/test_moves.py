@@ -81,3 +81,9 @@ class JudgeTests(unittest.TestCase):
         seen[list(moves.BELIEVED[DANCING][:4])] = 0.2
         self.assertEqual(moves.judge(seen).name, DANCING)
 
+    def test_exercise(self):
+        self.assertEqual(moves.judge(shares(squat=0.8)).name, EXERCISING)
+
+    def test_lively(self):
+        self.assertEqual(moves.judge(shares(lively=0.9)).name, ENERGETIC)
+
