@@ -87,3 +87,9 @@ class JudgeTests(unittest.TestCase):
     def test_lively(self):
         self.assertEqual(moves.judge(shares(lively=0.9)).name, ENERGETIC)
 
+    def test_half_a_dance_is_lively(self):
+        self.assertEqual(moves.judge(shares(lively=0.3, dance=0.3)).name, ENERGETIC)
+
+    def test_not_sure(self):
+        self.assertIsNone(moves.judge(shares(dance=0.3)).name)
+
