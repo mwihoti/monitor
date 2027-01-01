@@ -146,6 +146,9 @@ def export_moves_model() -> None:
         return
     if shutil.which("uv") is None:
         print("Skipped the video model, which recognises dancing: it needs uv (https://docs.astral.sh/uv)")
+        return
+    moves.MODEL.parent.mkdir(parents=True, exist_ok=True)
+    needs = [word for need in MOVES_NEEDS for word in ("--with", need)]
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
