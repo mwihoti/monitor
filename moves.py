@@ -56,3 +56,7 @@ class Look(NamedTuple):
     share: float
 
 
+def pick(clip: Sequence[Tuple[float, np.ndarray]]) -> List[np.ndarray]:
+    """Evenly spaced pictures from the end of a clip, or none when the camera sent too few to see a movement."""
+    if not clip or clip[-1][0] - clip[0][0] < 0.85 * SECONDS:
+        return []
