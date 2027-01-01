@@ -51,3 +51,8 @@ LIVELY = (281, 168, 258, 259, 149, 1, 277)
 SURE = 0.5                  # share that an action needs in one look
 
 
+class Look(NamedTuple):
+    name: Optional[str]
+    share: float
+
+
