@@ -60,3 +60,9 @@ def pick(clip: Sequence[Tuple[float, np.ndarray]]) -> List[np.ndarray]:
     """Evenly spaced pictures from the end of a clip, or none when the camera sent too few to see a movement."""
     if not clip or clip[-1][0] - clip[0][0] < 0.85 * SECONDS:
         return []
+    times = np.array([t for t, _ in clip])
+    wanted = np.linspace(max(times[-1] - SECONDS, times[0]), times[-1], PICTURES)
+    nearest = [int(np.abs(times - t).argmin()) for t in wanted]
+    return [clip[i][1] for i in nearest] if len(set(nearest)) >= ENOUGH * PICTURES else []
+
+
