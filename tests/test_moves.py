@@ -114,3 +114,7 @@ class CheckTests(unittest.TestCase):
             return [shares(dance=0.9)[None]]
         self.check.model = model
 
+    def test_look(self):
+        self.assertEqual(self.check.look(clip(), (0.2, 0, 0.8, 1)).name, DANCING)
+        self.assertEqual(self.asked[0].shape, (1, 3, moves.PICTURES, moves.SIZE, moves.SIZE))
+
