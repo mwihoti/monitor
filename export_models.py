@@ -149,6 +149,9 @@ def export_moves_model() -> None:
         return
     moves.MODEL.parent.mkdir(parents=True, exist_ok=True)
     needs = [word for need in MOVES_NEEDS for word in ("--with", need)]
+    subprocess.run(["uv", "run", "--isolated", "--no-project", "--python", "3.11", "--index",
+                    "https://download.pytorch.org/whl/cpu", *needs, "python", "-c", MOVES_SCRIPT,
+                    str(moves.MODEL), str(moves.PICTURES), str(moves.SIZE)], check=True)
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
