@@ -116,3 +116,6 @@ class PipelineTests(unittest.TestCase):
     def test_conclusions_are_logged_and_shown(self):
         with tempfile.TemporaryDirectory() as folder, open(pathlib.Path(folder) / "events", "w") as events:
             p = pipeline.Pipeline.__new__(pipeline.Pipeline)
+            p.events, p.event_id, p.recent, p.conclusions = events, 0, [], deque()
+            p._conclude([episodes.Conclusion(1, "dancing", 5.0, 50.0, "Person 1 was dancing")], 60.0)
+            self.assertEqual(p.recent[0]["kind"], "conclusion")
