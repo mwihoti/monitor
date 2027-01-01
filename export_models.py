@@ -152,11 +152,15 @@ def export_moves_model() -> None:
     subprocess.run(["uv", "run", "--isolated", "--no-project", "--python", "3.11", "--index",
                     "https://download.pytorch.org/whl/cpu", *needs, "python", "-c", MOVES_SCRIPT,
                     str(moves.MODEL), str(moves.PICTURES), str(moves.SIZE)], check=True)
+    print("Ready:", moves.MODEL.parent)
+
+
 def main() -> None:
     from ultralytics import YOLO, YOLOE
 
     export_depth_model()
     export_holding_model()
+    export_moves_model()
     fetch_face_models()
     fetch_hand_models()
     build = MODELS / "build"
