@@ -82,3 +82,7 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual([c.what for c in found], ["visit"])
         self.assertIn("here for 6 minutes: mostly at the computer (5 minutes), dancing (60 seconds)", found[0].text)
 
+    def test_leaving_in_the_middle(self):
+        self.play(("dancing", 30))
+        self.assertEqual([c.what for c in self.all.leave(1)], ["dancing"])
+
