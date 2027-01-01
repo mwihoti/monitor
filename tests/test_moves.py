@@ -161,3 +161,5 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.after(DANCING, EXERCISING, "playing the guitar")
         self.assertIsNone(kept.doing(t))
 
+    def test_places_are_kept_for_one_clip(self):
+        kept = moves.MoveMemory()
