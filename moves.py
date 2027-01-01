@@ -113,3 +113,10 @@ class MoveCheck:
             return None
         if change(pictures) < STILL:
             return Look(None, 0.0)
+        x = (np.float32(pictures)[..., ::-1] / 255 - MIDDLE) / SPREAD
+        return judge(self.model(x.transpose(3, 0, 1, 2)[None])[0][0])
+
+
+class MoveMemory:
+    """What the looks at one person add up to."""
+
