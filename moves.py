@@ -66,3 +66,7 @@ def pick(clip: Sequence[Tuple[float, np.ndarray]]) -> List[np.ndarray]:
     return [clip[i][1] for i in nearest] if len(set(nearest)) >= ENOUGH * PICTURES else []
 
 
+def cut_out(picture: np.ndarray, box: Sequence[float]) -> np.ndarray:
+    """A square around the box, which is given in shares of the picture's width and height."""
+    h, w = picture.shape[:2]
+    x1, y1, x2, y2 = box[0] * w, box[1] * h, box[2] * w, box[3] * h
