@@ -157,3 +157,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.after(DANCING, ENERGETIC, DANCING)
         self.assertEqual(kept.doing(t), ENERGETIC)
 
+    def test_different_actions_do_not_add_up(self):
+        kept, t = self.after(DANCING, EXERCISING, "playing the guitar")
+        self.assertIsNone(kept.doing(t))
+
