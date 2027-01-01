@@ -141,3 +141,6 @@ class MoveMemory:
         for names in ({DANCING}, {EXERCISING}, *({n} for n in BELIEVED if n not in (DANCING, EXERCISING)),
                       {ENERGETIC, DANCING}):
             times = [at for at, name in lately if name in names]
+            if len(times) >= AGREE and t - times[-1] <= KEEP and times[-1] - times[-AGREE] <= WITHIN:
+                return ENERGETIC if ENERGETIC in names else next(iter(names))
+        return None
