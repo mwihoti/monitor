@@ -20,3 +20,7 @@ class WordsTests(unittest.TestCase):
         for seconds, text in ((0.2, "1 second"), (42, "42 seconds"), (180, "3 minutes"), (3900, "1 h 5 min")):
             self.assertEqual(episodes.lasting(seconds), text)
 
+    def test_computer_work_belongs_together(self):
+        self.assertEqual({episodes.family(a) for a in (doing.COMPUTER, doing.KEYBOARD, doing.COMPUTER_STANDING)},
+                         {episodes.COMPUTER})
+
