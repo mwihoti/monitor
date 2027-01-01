@@ -54,3 +54,8 @@ def clock(t: float) -> str:
     return time.strftime("%H:%M:%S", time.localtime(t))
 
 
+class Episode:
+    def __init__(self, what: str, t: float):
+        self.what, self.start, self.end = what, t, t
+        self.active = 0.0           # seconds in which it was really seen
+
