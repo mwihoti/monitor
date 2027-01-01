@@ -153,3 +153,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.after(DANCING, DANCING, DANCING, every=7.0)
         self.assertIsNone(kept.doing(t))
 
+    def test_dancing_and_lively_together(self):
+        kept, t = self.after(DANCING, ENERGETIC, DANCING)
+        self.assertEqual(kept.doing(t), ENERGETIC)
+
