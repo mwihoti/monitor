@@ -134,3 +134,7 @@ class MoveMemory:
         while t - self.looks[0][0] > WITHIN + KEEP:
             self.looks.popleft()
 
+    def doing(self, t: float) -> Optional[str]:
+        """The action that enough looks agree on. Dancing also counts as moving energetically: when some looks say
+        the one and some the other, at least the second is certain."""
+        lately = [(at, look.name) for at, look in self.looks if look.name and t - at <= WITHIN + KEEP]
