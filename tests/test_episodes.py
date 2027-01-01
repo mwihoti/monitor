@@ -67,3 +67,7 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual([c.what for c in found], ["dancing", "exercising"])
         self.assertAlmostEqual(found[1].start, 1030, delta=1)
 
+    def test_too_short(self):
+        self.assertEqual(self.play(("dancing", 5), (REST, 20)), [])
+        self.assertIsNone(self.all.going_on(1))
+
