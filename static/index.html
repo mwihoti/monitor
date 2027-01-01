@@ -156,7 +156,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div id="clock"></div>
 </header>
 <section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div>
-<section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div></section>
+    <div id="concluded" hidden></div></section>
 <section id="feed">
   <img id="video" alt="Live camera picture"><img id="still" alt="" hidden>
   <canvas id="view" hidden></canvas><canvas id="hud"></canvas>
@@ -271,6 +271,7 @@ function render(s){
       d.append(el('strong','',p.verified?`Person ${p.id}`:'Unverified shape'),el('div','doing',p.verified?p.activity[0].toUpperCase()+p.activity.slice(1):p.doing));
       if(p.verified){
         const row=(name,value,cls)=>{const r=el('div','fact'+(cls?' '+cls:''));r.append(el('span','',name),el('b','',value));d.append(r)};
+        if(p.going_on)row('So far',p.going_on,'live');
         row('Body',[p.hidden&&'partly hidden',p.body].filter(Boolean).join(', ')||'not clear');
         row('Attention',p.attention||'not clear');
         if(p.holding?.length)row('Holding',p.holding.join(', '),'live');
@@ -283,6 +284,8 @@ function render(s){
       }
       d.append(el('div','meta',`In view for ${ago(s.t-p.since)}`));
       return d}):[el('div','empty','Nobody in view')]));
+
+    const ends=(s.conclusions||[]).slice(-3).reverse();
 
     const groups={};s.objects.forEach(o=>(groups[o.label]??=[]).push(o));
     $('nobjects').textContent=s.objects.length;
