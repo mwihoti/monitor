@@ -9,3 +9,8 @@ The model has to choose one of its 400 actions for everything it sees. In a smal
 it takes somebody at a desk for a hairdresser. Therefore only a few actions are believed, those it told apart
 well in tests, and only when several looks in a row agree.
 """
+import pathlib
+from collections import deque
+from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
+
+import cv2
