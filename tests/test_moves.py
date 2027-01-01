@@ -184,3 +184,6 @@ class ActivityTests(unittest.TestCase):
         self.assertTrue({DANCING, EXERCISING, ENERGETIC} <= doing.CLEAR)
 
 
+class CameraTests(unittest.TestCase):
+    def test_clip_is_thinned_and_short(self):
+        camera = ingest.Camera.__new__(ingest.Camera)
