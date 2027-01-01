@@ -160,7 +160,11 @@ class Pipeline:
             self.moves = moves.MoveCheck()
         elif cfg.pose:
             log.warning("No video model; run export_models.py to recognise dancing")
+        self.episodes = episodes.Episodes()
+        self.conclusions: deque = deque(maxlen=CONCLUSIONS)
+        self.clip: Callable[[], list] = list    # the camera's pictures of the last seconds
         self.later = later.Later(wait=not cfg.beside)
+        self.watching = later.Later(wait=not cfg.beside)    # the video model is quick, so it needn't queue for the slow ones
         self.searched = None            # the picture that was last searched for objects, and its time
         self.turned = False             # the picture was turned while this frame was looked at
         self.judged = (None, None)      # how organized and how clean the room looks
