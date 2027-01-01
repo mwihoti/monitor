@@ -85,8 +85,7 @@ def smaller(frame: np.ndarray) -> np.ndarray:
 
 
 def small_grey(frame: np.ndarray) -> np.ndarray:
-    return cv2.cvtColor(cv2.resize(frame, None, fx=1 / SMALL, fy=1 / SMALL, interpolation=cv2.INTER_AREA),
-                        cv2.COLOR_BGR2GRAY)
+    return cv2.cvtColor(smaller(frame), cv2.COLOR_BGR2GRAY)
 
 
 class Camera:
