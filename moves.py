@@ -138,3 +138,6 @@ class MoveMemory:
         """The action that enough looks agree on. Dancing also counts as moving energetically: when some looks say
         the one and some the other, at least the second is certain."""
         lately = [(at, look.name) for at, look in self.looks if look.name and t - at <= WITHIN + KEEP]
+        for names in ({DANCING}, {EXERCISING}, *({n} for n in BELIEVED if n not in (DANCING, EXERCISING)),
+                      {ENERGETIC, DANCING}):
+            times = [at for at, name in lately if name in names]
