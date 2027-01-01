@@ -81,3 +81,7 @@ class Person:
         self.next: Optional[Episode] = None     # what may be about to follow
         self.spent: Counter = Counter()         # family -> seconds, over the whole visit
 
+    def see(self, what: Optional[str], t: float) -> Optional[Episode]:
+        """Take in one moment. Returns the episode that this ends."""
+        step = t - self.last if t - self.last <= MISSING else 0.0
+        same = step if what == self.before else 0.0
