@@ -31,6 +31,15 @@ HAND_PARTS = {"hand_landmarker.task": ["hand_landmarks_detector.tflite", "hand_d
 DEPTH_ID = "depth-anything/Depth-Anything-V2-Small-hf"
 HOLDING_ID = "google/siglip2-base-patch16-224"
 MOVES_NEEDS = ("torch==2.4.1", "torchvision==0.19.1", "numpy<2", "pytorchvideo==0.1.5", "setuptools<80", "openvino")
+MOVES_SCRIPT = """
+import sys
+import openvino, torch, torchvision.transforms.functional as functional
+sys.modules["torchvision.transforms.functional_tensor"] = functional    # an old name that pytorchvideo still uses
+from pytorchvideo.models import hub
+shape = [1, 3, int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[3])]
+model = hub.x3d_s(pretrained=True).eval()
+openvino.save_model(openvino.convert_model(model, example_input=torch.zeros(shape), input=shape), sys.argv[1])
+"""
 SIZE = (384, 640)   # height, width: matches the camera's 16:9 picture
 
 
