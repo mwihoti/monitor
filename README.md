@@ -131,7 +131,7 @@ before it counts, because a chair with clothes on it can be nudged.
 
 | Panel line | Values | How |
 |---|---|---|
-| Activity | lifting a leg, stretching a leg out, eating (with a spoon or a fork), using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
+| Activity | dancing, exercising, cleaning the floor, brushing the teeth, playing the guitar, moving energetically on the spot, lifting a leg, stretching a leg out, eating (with a spoon or a fork), using the computer, reading papers, using a phone, having a drink, talking, talking with hand movements, making hand signs, gesturing, washing or tidying up at the sink, handling the dishes, busy with the pots or the stove, using the oven or microwave, busy at the fridge or whiteboard, walking around, resting, lying down, ... and for how long | the lines below, over the last 6 seconds; quiet ones, such as looking around, over 15 |
 | Activity at the computer | working at the keyboard | a hand below or in front of a screen, or on a keyboard |
 | Activity at a desk | busy at the desk, standing at the desk | a hand on or just above the desk, when nothing more certain is seen |
 | Body | standing, sitting, leaning on the table, lying, walking (to the left, to the right), shifting position | how far the shoulders travel, their height, the chair |
@@ -155,6 +155,9 @@ picture loses its colours; the room then keeps its name unless another one is at
 
 A lifted leg is one whose thigh points forward or up while somebody stands. For somebody who sits only a knee
 above the hip or a shin that is stretched out counts, because sitting lifts the thighs as well.
+
+Dancing and the other actions at the start of that row are told from two and a half seconds of film at the camera's
+full speed, by a small video model that learned from examples. Three looks within ten seconds have to agree. On clips
 
 The camera sees no depth, so a hand in front of a thing counts as touching it, and a hand in front of the
 face as touching the face. What hangs on the wall only counts for somebody who faces it. Work is judged over
