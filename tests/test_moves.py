@@ -60,3 +60,7 @@ class CutOutTests(unittest.TestCase):
     def test_size(self):
         self.assertEqual(moves.cut_out(clip()[0][1], (0.2, 0.1, 0.5, 1.0)).shape, (moves.SIZE, moves.SIZE, 3))
 
+    def test_the_person_is_in_the_middle(self):
+        out = moves.cut_out(clip()[0][1], (100 / 320, 40 / 180, 160 / 320, 160 / 180))
+        self.assertGreater(out[moves.SIZE // 2, moves.SIZE // 2, 0], 150)
+
