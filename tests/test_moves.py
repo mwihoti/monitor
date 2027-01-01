@@ -98,3 +98,9 @@ class JudgeTests(unittest.TestCase):
         seen[290] = 1.0     # a hairdresser, say
         self.assertIsNone(moves.judge(seen).name)
 
+    def test_no_action_counts_twice(self):
+        numbers = [n for which in moves.BELIEVED.values() for n in which] + list(moves.LIVELY)
+        self.assertEqual(len(numbers), len(set(numbers)))
+        self.assertTrue(all(0 <= n < 400 for n in numbers))
+
+
