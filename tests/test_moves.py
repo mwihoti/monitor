@@ -168,3 +168,6 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual([b[0] for _, b in kept.boxes], [7, 8, 9])
 
 
+class ActivityTests(unittest.TestCase):
+    def test_a_dancer_walks_and_lifts_legs_too(self):
+        state = State(posture="standing", moving="walking")
