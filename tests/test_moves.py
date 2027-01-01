@@ -171,3 +171,7 @@ class MemoryTests(unittest.TestCase):
 class ActivityTests(unittest.TestCase):
     def test_a_dancer_walks_and_lifts_legs_too(self):
         state = State(posture="standing", moving="walking")
+        self.assertEqual(doing.name(state, [], None, leg="lifting a leg", move=DANCING), DANCING)
+
+    def test_three_looks_need_no_vote(self):
+        what = doing.Doing()
