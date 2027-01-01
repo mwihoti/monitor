@@ -101,3 +101,8 @@ def judge(shares: np.ndarray) -> Look:
 class MoveCheck:
     """The video model."""
 
+    def __init__(self, path: pathlib.Path = MODEL):
+        import openvino
+
+        self.model = openvino.Core().compile_model(str(path), "CPU", {"PERFORMANCE_HINT": "LATENCY"})
+
