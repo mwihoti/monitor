@@ -96,3 +96,5 @@ class Person:
         elif what:
             if self.next is None or self.next.what != what:
                 self.next = Episode(what, t)
+            self.next.end = t
+            self.next.active += same
