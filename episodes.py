@@ -124,3 +124,7 @@ class Episodes:
     def going_on(self, number: int) -> Optional[str]:
         """The episode somebody is in, such as 'dancing for 40 seconds, without a break'."""
         person = self.people.get(number)
+        if person is None or person.now is None or not person.now.worth_telling():
+            return None
+        return person.now.text()
+
