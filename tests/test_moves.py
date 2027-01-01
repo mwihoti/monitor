@@ -190,3 +190,9 @@ class CameraTests(unittest.TestCase):
         camera._clip, camera._cond = ingest.deque(), ingest.threading.Condition()
         for i in range(200):
             camera._keep(i / 20, i)
+        times = [t for t, _ in camera.clip()]
+        self.assertLessEqual(times[-1] - times[0], ingest.CLIP_SECONDS)
+        self.assertGreaterEqual(min(np.diff(times)), ingest.CLIP_STEP)
+        self.assertGreater(len(times), 20)
+
+
