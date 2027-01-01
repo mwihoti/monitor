@@ -78,3 +78,7 @@ class EpisodeTests(unittest.TestCase):
 
     def test_visit(self):
         self.play((doing.COMPUTER, 300), ("dancing", 60), (REST, 20))
+        found = self.all.leave(1)
+        self.assertEqual([c.what for c in found], ["visit"])
+        self.assertIn("here for 6 minutes: mostly at the computer (5 minutes), dancing (60 seconds)", found[0].text)
+
