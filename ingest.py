@@ -118,8 +118,9 @@ class Camera:
                     failures, self.trouble = 0, None
                     frame = orient(frame, self.rotate, self.clock_box)
                     colour, now = smaller(frame), time.time()
-                    small = small_grey(frame)
+                    small = cv2.cvtColor(colour, cv2.COLOR_BGR2GRAY)
                     with self._cond:
+                        self._small.append((now, small))
                         self._small.append((time.time(), small))
                         self._frame, self.online = frame, True
                         self._seq += 1
