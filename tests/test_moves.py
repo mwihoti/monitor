@@ -122,3 +122,7 @@ class CheckTests(unittest.TestCase):
         self.assertIsNone(self.check.look(clip(moving=False), (0.2, 0, 0.8, 1)).name)
         self.assertEqual(self.asked, [])
 
+    def test_clip_that_cannot_tell(self):
+        self.assertIsNone(self.check.look([], (0, 0, 1, 1)))
+
+
