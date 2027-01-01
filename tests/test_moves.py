@@ -180,3 +180,7 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(what.update(DANCING, 6.0, certain=True), DANCING)
         self.assertEqual(what.since, 6.0)
 
+    def test_all_are_clear_actions(self):
+        self.assertTrue({DANCING, EXERCISING, ENERGETIC} <= doing.CLEAR)
+
+
