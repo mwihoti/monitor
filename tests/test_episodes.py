@@ -107,3 +107,8 @@ class EpisodeTests(unittest.TestCase):
         both = episodes.Episodes()
         for t in range(30):
             both.see(1, "dancing", float(t))
+            both.see(2, "exercising", float(t))
+        self.assertIn("dancing", both.going_on(1))
+        self.assertIn("exercising", both.going_on(2))
+
+
