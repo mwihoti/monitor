@@ -88,3 +88,5 @@ class Person:
         self.spent[what] += step
         self.last, self.before = t, what
         ended = None
+        if self.now and what != self.now.what and t - self.now.end > BRIDGE:
+            ended, self.now = self.now, None
