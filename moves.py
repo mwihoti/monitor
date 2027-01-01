@@ -98,3 +98,6 @@ def judge(shares: np.ndarray) -> Look:
     return Look(ENERGETIC, lively) if lively >= SURE else Look(None, share)
 
 
+class MoveCheck:
+    """The video model."""
+
