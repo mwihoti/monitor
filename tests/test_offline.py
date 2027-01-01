@@ -57,7 +57,7 @@ class OfflineTests(unittest.TestCase):
         self.told = []
         p = self.p = pipeline.Pipeline.__new__(pipeline.Pipeline)       # without loading models
         p.cfg = pipeline.PipelineConfig(out_dir=self.dir)
-        p.later = later.Later(wait=True)
+        p.later, p.watching = later.Later(wait=True), later.Later(wait=True)
         p.trouble, p.offline, p.frames, p.recorder = (lambda: ingest.SILENT), False, None, None
         p.publish, p.last_frame_t, p.due, p.recent, p.event_id = self.told.append, 100.0, {}, [], 0
         p.events = open(self.dir / "events.jsonl", "a", encoding="utf-8")
@@ -110,7 +110,7 @@ class RoomAtNightTests(unittest.TestCase):
     def see(self, frame, conf):
         p = pipeline.Pipeline.__new__(pipeline.Pipeline)
         p.cfg, p.view = pipeline.PipelineConfig(), scenery.RoomView()
-        p.later = later.Later(wait=True)
+        p.later, p.watching = later.Later(wait=True), later.Later(wait=True)
         p.objects, p.room, p.known_room, p.room_conf = memory.ObjectMemory(), "an office", "an office", 0.9
         p.rooms = types.SimpleNamespace(update=lambda frame, hint: ("a laundry room", conf))
         p.condition, p._log_event = None, lambda *a, **k: None
