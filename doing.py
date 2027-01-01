@@ -67,7 +67,9 @@ def name(state: State, signs: List[str], face: Optional[str], work: Optional[str
     busy with, from touch.py, `on_head` tells that one is on the
     head, `eats` that food is brought to the mouth, `holds` is what is in
     the hands, `leg` what is done with a lifted leg, from legs.py,
-    the hands, and `leg` what is done with a lifted leg, from legs.py."""
+    and `move` what the video model in moves.py recognised."""
+    if move:        # a dancer walks, lifts legs and arms as well, so this comes first
+        return move
     if leg:         # before walking: a leg that swings moves the whole body a little
         return leg
     if state.moving == "walking":
