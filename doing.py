@@ -9,6 +9,7 @@ from typing import Dict, List, Optional, Sequence
 
 import activities
 from behaviour import LEANING, State
+from moves import BELIEVED, ENERGETIC
 
 WORK_SECONDS = 20.0         # work goes on through short pauses: it is judged over this long
 WORK_SHARE = 0.2            # hands have to be busy in this share of the time
@@ -29,7 +30,7 @@ DESK, DESK_STANDING = "busy at the desk", "standing at the desk"
 LYING, LEANING_OVER = "lying down", "leaning over the table"
 
 CLEAR = {WALKING, DRINKING, ARMS_UP, SIGNING, EATING, "eating with a spoon", "eating with a fork",
-         "lifting a leg", "stretching a leg out"}
+         "lifting a leg", "stretching a leg out", ENERGETIC, *BELIEVED}
 
 BY_ATTENTION = {
     "resting head": RESTING, "looking at a phone": PHONE, "looking down at papers": READING,
