@@ -25,6 +25,8 @@ ROTATIONS = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
 RETRY_SECONDS = 5.0
 SMALL = 4                   # pictures are kept this many times smaller for tracing movement
 TRACED = 10                 # so many of them, half a second
+CLIP_SECONDS = 3.0          # small colour pictures are kept this long, to recognise movements such as dancing
+CLIP_STEP = 0.09            # seconds between two of them
 LONGEST_RETRY = 60.0        # a camera that keeps failing is left alone this long between two tries
 UNREACHABLE = "unreachable"     # nothing answers at the camera's address
 SILENT = "silent"               # the camera answers but sends no picture
@@ -76,6 +78,10 @@ def orient(frame: np.ndarray, degrees: int, clock_box: Optional[Tuple[int, ...]]
         if 0 <= x1 < x2 <= w and 0 <= y1 < y2 <= h:
             out[h - y2:h - y1, w - x2:w - x1] = frame[y1:y2, x1:x2]
     return out
+
+
+def smaller(frame: np.ndarray) -> np.ndarray:
+    return cv2.resize(frame, None, fx=1 / SMALL, fy=1 / SMALL, interpolation=cv2.INTER_AREA)
 
 
 def small_grey(frame: np.ndarray) -> np.ndarray:
