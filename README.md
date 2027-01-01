@@ -249,7 +249,7 @@ Recordings are deleted when older than `RETENTION_DAYS`, or oldest first when th
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt    # ffmpeg must be installed too
 cp .env.example .env                         # camera address, credentials, USB drive
-.venv/bin/python export_models.py            # downloads and builds the models, once
+.venv/bin/python export_models.py            # downloads and builds the models, once; needs uv for the video model
 ```
 
 ### How things get their names
