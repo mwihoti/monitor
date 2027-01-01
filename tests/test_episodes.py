@@ -112,3 +112,7 @@ class EpisodeTests(unittest.TestCase):
         self.assertIn("exercising", both.going_on(2))
 
 
+class PipelineTests(unittest.TestCase):
+    def test_conclusions_are_logged_and_shown(self):
+        with tempfile.TemporaryDirectory() as folder, open(pathlib.Path(folder) / "events", "w") as events:
+            p = pipeline.Pipeline.__new__(pipeline.Pipeline)
