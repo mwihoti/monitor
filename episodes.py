@@ -73,3 +73,6 @@ class Episode:
         return f"{self.what} for {lasting(self.length)}, {'without a break' if self.steady() else 'with short breaks'}"
 
 
+class Person:
+    def __init__(self, t: float):
+        self.first = self.last = t
