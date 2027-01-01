@@ -70,3 +70,8 @@ def cut_out(picture: np.ndarray, box: Sequence[float]) -> np.ndarray:
     """A square around the box, which is given in shares of the picture's width and height."""
     h, w = picture.shape[:2]
     x1, y1, x2, y2 = box[0] * w, box[1] * h, box[2] * w, box[3] * h
+    zoom = SIZE / max(AROUND * max(x2 - x1, y2 - y1), 1.0)
+    place = np.float32([[zoom, 0, SIZE / 2 - zoom * (x1 + x2) / 2], [0, zoom, SIZE / 2 - zoom * (y1 + y2) / 2]])
+    return cv2.warpAffine(picture, place, (SIZE, SIZE), flags=cv2.INTER_LINEAR, borderValue=GREY)
+
+
