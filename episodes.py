@@ -20,3 +20,9 @@ WITHOUT_BREAK = 0.9         # share of the time
 TOLD = 3                    # activities named in the conclusion of a visit
 WORTH = 0.05                # and the share of the visit that they need
 
+COMPUTER = "at the computer"
+DESK = "busy at the desk"
+FAMILIES = {doing.COMPUTER: COMPUTER, doing.COMPUTER_STANDING: COMPUTER, doing.KEYBOARD: COMPUTER,
+            doing.DESK: DESK, doing.DESK_STANDING: DESK}
+
+
