@@ -220,3 +220,8 @@ class PipelineTests(unittest.TestCase):
         self.dance(8)
         self.assertEqual(len(self.s.moves.looks), 6)
 
+    def test_without_the_model(self):
+        self.p.moves = None
+        self.dance(8)
+        self.assertNotEqual(self.s.activity.name, DANCING)
+
