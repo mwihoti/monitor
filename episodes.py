@@ -145,3 +145,6 @@ class Episodes:
         if did:
             mostly = "mostly " if did[0][1] >= stayed / 2 else ""
             text += f": {mostly}" + ", ".join(f"{what} ({lasting(s)})" for what, s in did)
+        else:
+            text += ", without doing anything in particular"
+        return [Conclusion(number, "visit", person.first, person.last, text)]
