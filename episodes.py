@@ -69,3 +69,7 @@ class Episode:
     def worth_telling(self) -> bool:
         return self.length >= (QUIET_ENOUGH if self.what in (COMPUTER, DESK) else LONG_ENOUGH)
 
+    def text(self) -> str:
+        return f"{self.what} for {lasting(self.length)}, {'without a break' if self.steady() else 'with short breaks'}"
+
+
