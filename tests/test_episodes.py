@@ -36,3 +36,6 @@ class EpisodeTests(unittest.TestCase):
     def play(self, *parts, start=1000.0, every=0.5):
         """Each part is (activity, seconds). Returns the episodes and all conclusions."""
         self.t, self.all, found = start, episodes.Episodes(), []
+        for activity, seconds in parts:
+            for _ in range(int(seconds / every)):
+                found += self.all.see(1, activity, self.t)
