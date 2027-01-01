@@ -207,3 +207,7 @@ class PipelineTests(unittest.TestCase):
     def dance(self, seconds):
         for t in np.arange(0, seconds, 0.5):
             self.s.last_seen = t
+            self.p._check_moves(self.frame, t)
+        self.s.update_activity(t)
+        return t
+
