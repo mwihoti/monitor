@@ -85,3 +85,6 @@ class Person:
         """Take in one moment. Returns the episode that this ends."""
         step = t - self.last if t - self.last <= MISSING else 0.0
         same = step if what == self.before else 0.0
+        self.spent[what] += step
+        self.last, self.before = t, what
+        ended = None
