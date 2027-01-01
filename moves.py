@@ -83,3 +83,8 @@ def around(boxes: Sequence[Sequence[float]], size: Tuple[int, int]) -> tuple:
 
 def change(pictures: Sequence[np.ndarray]) -> float:
     """How much the pictures differ from one to the next, 0 to 1."""
+    if len(pictures) < 2:
+        return 0.0
+    return float(np.mean([cv2.absdiff(a, b).mean() for a, b in zip(pictures, pictures[1:])])) / 255
+
+
