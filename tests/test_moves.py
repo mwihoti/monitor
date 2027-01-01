@@ -175,3 +175,8 @@ class ActivityTests(unittest.TestCase):
 
     def test_three_looks_need_no_vote(self):
         what = doing.Doing()
+        for t in range(6):
+            what.update(doing.WALKING, float(t))
+        self.assertEqual(what.update(DANCING, 6.0, certain=True), DANCING)
+        self.assertEqual(what.since, 6.0)
+
