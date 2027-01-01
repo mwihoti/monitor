@@ -129,3 +129,8 @@ class MoveMemory:
         while t - self.boxes[0][0] > SECONDS:
             self.boxes.popleft()
 
+    def add(self, look: Look, t: float) -> None:
+        self.looks.append((t, look))
+        while t - self.looks[0][0] > WITHIN + KEEP:
+            self.looks.popleft()
+
