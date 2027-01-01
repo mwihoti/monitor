@@ -187,3 +187,6 @@ class ActivityTests(unittest.TestCase):
 class CameraTests(unittest.TestCase):
     def test_clip_is_thinned_and_short(self):
         camera = ingest.Camera.__new__(ingest.Camera)
+        camera._clip, camera._cond = ingest.deque(), ingest.threading.Condition()
+        for i in range(200):
+            camera._keep(i / 20, i)
