@@ -141,3 +141,7 @@ class MemoryTests(unittest.TestCase):
         kept, t = self.after(DANCING, DANCING, DANCING)
         self.assertEqual(kept.doing(t), DANCING)
 
+    def test_with_one_miss(self):
+        kept, t = self.after(DANCING, None, DANCING, DANCING)
+        self.assertEqual(kept.doing(t), DANCING)
+
