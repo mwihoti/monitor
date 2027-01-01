@@ -42,3 +42,7 @@ class PickTests(unittest.TestCase):
     def test_number_of_pictures(self):
         self.assertEqual(len(moves.pick(clip())), moves.PICTURES)
 
+    def test_the_newest_is_last(self):
+        pictures = clip()
+        self.assertIs(moves.pick(pictures)[-1], pictures[-1][1])
+
