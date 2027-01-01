@@ -49,3 +49,7 @@ class EpisodeTests(unittest.TestCase):
         self.assertAlmostEqual(found[0].end - found[0].start, 40, delta=1)
         self.assertIn("Person 1 was dancing for 40 seconds, without a break", found[0].text)
 
+    def test_nothing_is_concluded_while_it_goes_on(self):
+        self.assertEqual(self.play(("dancing", 60)), [])
+        self.assertEqual(self.all.going_on(1), "dancing for 60 seconds, without a break")
+
