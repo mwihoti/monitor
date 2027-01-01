@@ -90,3 +90,7 @@ class EpisodeTests(unittest.TestCase):
         self.play((REST, 90))
         self.assertIn("without doing anything in particular", self.all.leave(1)[0].text)
 
+    def test_short_visit(self):
+        self.play((REST, 20))
+        self.assertEqual(self.all.leave(1), [])
+
