@@ -19,3 +19,7 @@ import numpy as np
 MODEL = pathlib.Path(__file__).with_name("models") / "moves" / "x3d_s.xml"
 SIZE = 182                  # the model's picture, in pixels
 PICTURES = 13               # and how many of them it gets
+SECONDS = 2.6               # that they cover
+ENOUGH = 0.6                # share of these pictures that the camera has to deliver as different ones
+MIDDLE, SPREAD = 0.45, 0.225
+AROUND = 1.15               # the cut-out is this much wider than the person
