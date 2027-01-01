@@ -13,3 +13,8 @@ import ingest  # noqa: E402
 import later  # noqa: E402
 import memory  # noqa: E402
 import moves  # noqa: E402
+import pipeline  # noqa: E402
+from behaviour import State  # noqa: E402
+from moves import DANCING, ENERGETIC, EXERCISING, Look  # noqa: E402
+
+
