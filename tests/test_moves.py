@@ -199,3 +199,8 @@ class CameraTests(unittest.TestCase):
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         p, s = pipeline.Pipeline.__new__(pipeline.Pipeline), memory.Subject(1, (300, 0, 700, 700), 0.0, 0.0)
+        p.watching, p.due, p.people, p.clip = later.Later(wait=True), {}, {1: s}, list
+        p.moves = types.SimpleNamespace(look=lambda pictures, box: Look(DANCING, 0.9))
+        p._confirmed = lambda now: [s]
+        self.p, self.s, self.frame = p, s, np.zeros((720, 1280, 3), np.uint8)
+
