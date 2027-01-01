@@ -415,6 +415,10 @@ class Pipeline:
             if s is not None:
                 s.legs.add(legs.of(box, found), s.state.posture, now)
 
+    def _check_moves(self, frame: np.ndarray, now: float) -> None:
+        """Let the video model look at one person after the other."""
+        seen = [s for s in self._confirmed(now) if s.last_seen == now]
+
     def _on_a_head(self, d: det.Detection) -> bool:
         """What the detector sees on a head is hair, or headphones that it calls a lamp or a camera.
         Whether they are headphones is decided by _check_headphones()."""
