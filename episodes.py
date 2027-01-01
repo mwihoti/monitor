@@ -90,3 +90,6 @@ class Person:
         ended = None
         if self.now and what != self.now.what and t - self.now.end > BRIDGE:
             ended, self.now = self.now, None
+        if self.now and what == self.now.what:
+            self.now.end, self.next = t, None
+            self.now.active += same
