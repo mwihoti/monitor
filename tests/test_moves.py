@@ -163,3 +163,8 @@ class MemoryTests(unittest.TestCase):
 
     def test_places_are_kept_for_one_clip(self):
         kept = moves.MoveMemory()
+        for t in range(10):
+            kept.at((t, 0, 1, 1), t)
+        self.assertEqual([b[0] for _, b in kept.boxes], [7, 8, 9])
+
+
