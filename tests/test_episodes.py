@@ -94,3 +94,7 @@ class EpisodeTests(unittest.TestCase):
         self.play((REST, 20))
         self.assertEqual(self.all.leave(1), [])
 
+    def test_somebody_unknown(self):
+        self.assertEqual(episodes.Episodes().leave(5), [])
+        self.assertIsNone(episodes.Episodes().going_on(5))
+
