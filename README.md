@@ -202,6 +202,18 @@ instead of guessing. "Talking" means the jaw is seen moving; no sound is recorde
 
 The thresholds are constants at the top of `behaviour.py`, `motion.py` and `face.py`.
 
+### Diary
+
+"Diary" at the top of the live screen opens a page for each day: a few sentences that sum it up, a timeline of when somebody
+was in view and what they were doing, and every visit of a minute or longer. Today's page follows along. It is put together
+from the event log, so it also covers days before the diary existed.
+
+- It adds up time for the room, not for each person: the monitor numbers people, but doesn't know who they are.
+- The same activity again within a minute counts as once, and a pause inside isn't added to its time.
+- It is only as good as what was recognised: a hat on a chair taken for a person counts as somebody in view.
+- Time in which the monitor or the camera was off is shown as such. Logs from before 2 January 2027 don't say when the
+  monitor was stopped, so on those days only the camera's interruptions are shown.
+
 ## Messages on the phone
 
 A Telegram bot can tell you what is happening while you are away: who arrives and leaves, a possible fall,
@@ -231,8 +243,8 @@ and paid templates; programs that act as WhatsApp Web break its terms and can ge
   `room-monitor` folder on the USB drive named by `USB_UUID`, or to `output/` when the drive is
   not plugged in. The drive is tried again at each new file.
 - `output/events.jsonl`: one JSON line per change: `room`, `objects`, `arrived`, `left`,
-  `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, and `camera` (the picture was turned the right
-  way up, stopped, or came back).
+  `condition`, `activity`, `touch`, `motion`, `gesture`, `expression`, `fall`, `camera` (the picture was turned the right
+  way up, stopped, or came back) and `monitor` (started or stopped). The diary is made from it.
 - `output/heat/`: one small file per day and room for the heat map. `output/ruler.json` holds what was
   measured, and `output/predictions.json` how good the predictions were.
 - `output/names.json`: the things you named.
@@ -335,6 +347,7 @@ To change what the system looks for, edit `vocabulary.py` and run `export_models
 - `heat.py` adds up where people spend their time.
 - `ruler.py` turns pixels into centimetres: pixels per centimetre grow in a straight line with the
   depth model's numbers, and the measured things give that line.
+- `diary.py` turns the event log into the days of the diary; `static/diary.html` shows them.
 - `telegram.py` sends messages to the phone and answers there, in threads of its own.
 - `static/hd.js` makes the improved picture.
 - `static/overlays.js` draws the arrows, the predictions, the heat map and the ruler.
