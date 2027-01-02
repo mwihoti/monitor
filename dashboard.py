@@ -9,6 +9,7 @@
   /overlays.js  arrows, predictions, the heat map and the ruler
   /heat         where people spent their time, today or over the last week
   /ruler        what was measured in centimetres; POST adds a measurement or removes one
+  /diary        what happened on one day, as a page; /diary.json?day=2027-01-02 is what it shows
   /hd.js        the improved picture: 1080p, 2K and 4K
   /names.js     telling the monitor what things are
   /names        the things that somebody named; POST names one, hides one or forgets one
@@ -35,6 +36,7 @@ log = logging.getLogger(__name__)
 
 STATIC = pathlib.Path(__file__).with_name("static")
 PAGES = {"/": ("index.html", "text/html; charset=utf-8"),
+         "/diary": ("diary.html", "text/html; charset=utf-8"),
          "/views.js": ("views.js", "text/javascript; charset=utf-8"),
          "/maths.js": ("maths.js", "text/javascript; charset=utf-8"),
          "/overlays.js": ("overlays.js", "text/javascript; charset=utf-8"),
@@ -54,6 +56,7 @@ class Dashboard:
         self.depth = None       # a depth.DepthReader, for the 3D views
         self.ruler = None       # a ruler.Ruler, for sizes in centimetres
         self.heat = None        # a heat.HeatMap
+        self.diary = None       # a diary.Diary
         self.taught = None      # a teach.Taught, the things that somebody named
         self.restarter = None   # a restart.Restarter, for a camera whose video hangs
         self._state: Optional[bytes] = None
@@ -101,6 +104,8 @@ class Dashboard:
             elif path == "/heat" and self.heat is not None:
                 days = parse_qs(urlsplit(req.path).query).get("days", ["1"])[0]
                 self._json(req, self.heat.total(7 if days == "7" else 1, time.time()))
+            elif path == "/diary.json" and self.diary is not None:
+                self._diary(req)
             elif path == "/ruler" and self.ruler is not None:
                 self._json(req, self.ruler.describe())
             elif path == "/names" and self.taught is not None:
@@ -113,6 +118,13 @@ class Dashboard:
                 req.send_error(404)
         except (BrokenPipeError, ConnectionResetError):
             pass
+
+    def _diary(self, req) -> None:
+        day = parse_qs(urlsplit(req.path).query).get("day", [None])[0]
+        try:
+            self._json(req, self.diary.day(day, time.time()))
+        except (ValueError, OverflowError):
+            self._json(req, {"error": "This is not a day."}, 400)
 
     @staticmethod
     def _allowed(req) -> bool:

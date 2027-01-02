@@ -119,11 +119,13 @@ def main() -> None:
         if args.port:
             import dashboard
             import depth
+            import diary
             import ruler
 
             board = dashboard.Dashboard(camera, args.port)
             board.depth = depth.DepthReader()
             board.ruler = ruler.Ruler(out)
+            board.diary = diary.Diary(out / "events.jsonl")
             board.restarter = config.camera_restarter()
             board.depth.told = lambda raw: board.ruler.learn(raw, time.time())
     monitor = pl.Pipeline(cfg, board.publish if board else None, turn)
