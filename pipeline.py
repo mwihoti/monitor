@@ -221,6 +221,11 @@ class Pipeline:
         if self.messenger:
             self.messenger.event(now, kind, text, data.get("person", 0))
 
+    def _mark(self, what: str) -> None:
+        """Log that the monitor starts or stops, so that the diary doesn't take a restart for somebody staying."""
+        self.events.write(json.dumps({"t": time.time(), "kind": "monitor", "what": what}) + "\n")
+        self.events.flush()
+
     # --- one frame -------------------------------------------------------------------------
 
     def process(self, frame: np.ndarray, now: float) -> None:
@@ -964,6 +969,7 @@ class Pipeline:
 
     def run(self, frames: Iterable[Optional[np.ndarray]], max_seconds: Optional[float] = None) -> None:
         start = time.time()
+        self._mark("started")
         try:
             for frame in frames:
                 now = time.time()
@@ -988,4 +994,5 @@ class Pipeline:
             self._log_photos()
             self.heat.save(time.time())
             self.predictor.save()
+            self._mark("stopped")
             self.events.close()
