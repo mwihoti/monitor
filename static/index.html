@@ -22,6 +22,8 @@ header{grid-area:top;display:flex;align-items:center;gap:22px;flex-wrap:wrap;fon
 header b{color:var(--text);font-weight:600}
 #room{font:600 22px var(--sans);color:var(--cyan)}
 #room::first-letter{text-transform:uppercase}
+#todiary{color:var(--cyan);border:1px solid var(--line);border-radius:3px;padding:4px 12px;text-decoration:none;font-weight:600}
+#todiary:hover,#todiary:focus-visible{border-color:var(--cyan)}
 #clock{margin-left:auto;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px}
 .dot.on{background:var(--green)}
@@ -153,6 +155,7 @@ body[data-view="xray"] #pics img{filter:grayscale(1) invert(1) sepia(1) hue-rota
   <div>Movement <b id="motion">–</b></div>
   <div>Room looks <b id="condition">–</b></div>
   <div>Recording <b id="rec">–</b></div>
+  <a id="todiary" href="/diary">Diary</a>
   <div id="clock"></div>
 </header>
 <section id="people"><h2>People <span id="npeople"></span></h2><div class="scroll" id="plist"></div>

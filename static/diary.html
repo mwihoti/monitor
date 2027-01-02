@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diary · Room monitor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2364dcff' stroke-width='4'/><circle cx='16' cy='16' r='4' fill='%23ffb454'/></svg>">
+<style>
+:root{
+  --bg:#050b12; --panel:#0a1622; --line:#1b3a4d; --text:#d5edf7; --dim:#83a6b8;
+  --cyan:#64dcff; --amber:#ffb454; --red:#ff5d5d;
+  --mono:"JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace;
+  --sans:Inter,"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1240px;padding:20px;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px}
+h1{font-size:26px;margin:0 auto 0 0;color:var(--cyan);font-weight:600}
+h2{font:600 14px var(--mono);color:var(--cyan);margin:0 0 12px}
+header a,header button,select{font:600 14px var(--mono);color:var(--text);background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;padding:7px 12px;text-decoration:none;cursor:pointer}
+header button:disabled{opacity:.35;cursor:default}
+header a:hover,header button:hover:enabled{border-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:14px}
+#text p{margin:0 0 6px;max-width:75ch} #text p:first-child{font-size:20px} #text .fall{color:var(--red);font-weight:600}
+.line{display:grid;grid-template-columns:230px minmax(0,1fr) 190px;gap:14px;align-items:center;padding:5px 0}
+.line .name::first-letter{text-transform:uppercase}
+.line .sum{font:13px/1.35 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums} .line .sum b{color:var(--text);font-weight:600}
+.bar{position:relative;height:18px;background:#0e2030;border-radius:2px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;min-width:2px;background:var(--amber)}
+.here .bar i{background:var(--cyan)}
+.blind .bar i{background:repeating-linear-gradient(135deg,#51697a 0 3px,transparent 3px 7px)}
+.hours{position:relative;height:18px;font:12px var(--mono);color:var(--dim)}
+.hours span{position:absolute;transform:translateX(-50%)}
+#visits div{display:grid;grid-template-columns:130px 90px 1fr;gap:14px;padding:7px 0;border-top:1px solid #12293a}
+#visits div:first-child{border-top:0} #visits time{font-family:var(--mono)} #visits span{color:var(--dim)}
+.note{color:var(--dim);font-size:14px;margin:12px 0 0}
+[hidden]{display:none!important}
+@media(max-width:760px){.line{grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0}.line .bar,.line .hours{grid-column:1/-1;grid-row:2}
+  .axis .name,.axis .sum{display:none} #visits div{grid-template-columns:auto 1fr;gap:0 12px} #visits p{grid-column:1/-1}}
+#visits p{margin:0}
+#visits p::first-letter{text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Diary</h1>
+  <button type="button" id="earlier">Earlier</button>
+  <select id="days" aria-label="Day"></select>
+  <button type="button" id="later">Later</button>
+  <a href="/">Live screen</a>
+</header>
+<section id="text" aria-live="polite"><p>Reading the diary…</p></section>
+<section id="time" hidden><h2>Through the day</h2><div id="lines"></div>
+  <p class="note" id="quiet"></p></section>
+<section id="came" hidden><h2>Visits</h2><div id="visits"></div><p class="note" id="passing"></p></section>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+const named=day=>new Date(day+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const lasting=s=>{s=Math.max(1,Math.round(s));if(s<90)return `${s} s`;const m=Math.round(s/60);return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`};
+let shown=null,newest=null,asked=0;
+
+/* From the first full hour with something in it to the last, so that an empty night takes no room. */
+function range(d){
+  const all=[...d.here,...d.blind];
+  if(!all.length)return [d.start,d.end];
+  const first=Math.min(...all.map(s=>s[0])),last=Math.max(...all.map(s=>s[1]));
+  return [d.start+Math.floor((first-d.start)/3600)*3600,Math.min(d.end,d.start+Math.ceil((last-d.start)/3600)*3600)];
+}
+function line(cls,name,spans,sum,[from,to]){
+  const row=el('div','line '+cls),bar=el('div','bar'),right=el('div','sum');
+  bar.setAttribute('role','img');bar.setAttribute('aria-label',`${name}: ${spans.length} stretches`);
+  for(const [a,b] of spans){const i=el('i');i.style.left=(a-from)/(to-from)*100+'%';i.style.width=(b-a)/(to-from)*100+'%';
+    i.title=`${name}, ${clock(a)} to ${clock(b)} (${lasting(b-a)})`;bar.append(i)}
+  right.append(el('b','',sum[0]));if(sum[1])right.append(el('br'),sum[1]);
+  row.append(el('div','name',name),bar,right);return row;
+}
+function axis([from,to]){
+  const row=el('div','line axis'),hours=el('div','hours'),n=Math.round((to-from)/3600);
+  const step=[1,2,3,4,6].find(s=>n/s<=(innerWidth<760?5:12))||6;
+  for(let h=step;h<n;h+=step){const s=el('span','',clock(from+h*3600));s.style.left=h/n*100+'%';hours.append(s)}
+  row.append(el('div','name'),hours,el('div','sum'));return row;
+}
+function render(d){
+  shown=d.day;newest=d.days[d.days.length-1];
+  const key=d.days.join();
+  if($('days').dataset.key!==key){$('days').dataset.key=key;
+    $('days').replaceChildren(...d.days.slice().reverse().map(day=>{const o=el('option','',day===newest?'Today':named(day));o.value=day;return o}))}
+  $('days').value=d.day;
+  const at=d.days.indexOf(d.day);
+  $('earlier').disabled=at<=0;$('later').disabled=at<0||at===d.days.length-1;
+  $('earlier').onclick=()=>load(d.days[at-1]);$('later').onclick=()=>load(d.days[at+1]);
+  $('title').textContent=named(d.day);
+  $('text').replaceChildren(...d.text.map((t,i)=>el('p',i===0&&d.falls.length?'fall':'',t)));
+  const span=range(d),many=r=>r.times===1?'once':`${r.times} times, longest ${lasting(r.longest)}`;
+  $('time').hidden=!d.here.length&&!d.blind.length;
+  $('lines').replaceChildren(axis(span),
+    ...(d.here.length?[line('here','In view',d.here,[lasting(d.present)],span)]:[]),
+    ...d.rows.map(r=>line('',r.what,r.spans,[lasting(r.seconds),many(r)],span)),
+    ...(d.blind.length?[line('blind','Monitor or camera off',d.blind,[lasting(d.blind.reduce((n,[a,b])=>n+b-a,0))],span)]:[]));
+  $('quiet').textContent=d.quiet>=60?`For ${lasting(d.quiet)} somebody was only there, doing nothing that the monitor recognised.`:'';
+  $('came').hidden=!d.visits.length&&!d.passing;
+  $('visits').replaceChildren(...d.visits.map(v=>{const row=el('div');
+    row.append(el('time','',`${clock(v.start)} – ${clock(v.end)}`),el('span','',lasting(v.end-v.start)),el('p','',v.text));return row}));
+  $('passing').textContent=d.passing?`And ${d.passing} shorter than a minute.`:'';
+}
+async function load(day){
+  const mine=++asked;
+  try{
+    const reply=await fetch('/diary.json'+(day?'?day='+encodeURIComponent(day):''));
+    const d=await reply.json();
+    if(mine!==asked)return;
+    if(!reply.ok)throw Error(d.error);
+    render(d);history.replaceState(null,'',d.day===newest?'/diary':'/diary?day='+d.day);
+  }catch(e){if(mine===asked&&(!shown||day!==shown)){
+    $('text').replaceChildren(el('p','',e instanceof TypeError||e instanceof SyntaxError?'The monitor does not answer.':e.message));
+    $('time').hidden=$('came').hidden=true}}
+}
+$('days').onchange=e=>load(e.target.value);
+load(new URLSearchParams(location.search).get('day'));
+/* Today goes on, and so does this page. */
+setInterval(()=>{if(!document.hidden&&(!shown||shown===newest))load(null)},60000);
+</script>
+</body>
+</html>
